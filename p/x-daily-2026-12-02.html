@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>X 日报 · 12 月 2 日</title>
+  <meta name="description" content="X 日报，12 月 2 日。一整期阅读，附本期朗读音频。">
+  <link rel="canonical" href="https://clarklu.com/p/x-daily-2026-12-02.html">
+  <meta property="og:title" content="X 日报 · 12 月 2 日">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://clarklu.com/p/x-daily-2026-12-02.html">
+  <meta property="og:audio" content="https://clarklu.com/uploads/x-daily-2026-12-02.mp3">
+  <link rel="alternate" type="audio/mpeg" href="/uploads/x-daily-2026-12-02.mp3" title="X 日报 · 12 月 2 日">
+  <style>
+    :root {
+      --page: #e7e1d4;
+      --letter: #fffcf6;
+      --ink: #1c1915;
+      --muted: #6d675e;
+      --faint: #8a8378;
+      --rule: #e8e1d4;
+      --rule-strong: #d4cbb8;
+      --bar: #1e3f38;
+      --link: #1c1915;
+      --link-hover: #1e3f38;
+      --inline: #21564c;
+      --teal: #1f6b62;
+      --gold: #8a5a12;
+      --coral: #9a3b1a;
+      --shadow: 0 1px 2px rgba(28, 25, 21, .04), 0 18px 40px rgba(28, 25, 21, .06);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --page: #12110f;
+        --letter: #1c1a17;
+        --ink: #f3eee6;
+        --muted: #a8a196;
+        --faint: #8a8378;
+        --rule: #2f2b26;
+        --rule-strong: #3d3831;
+        --bar: #7eb2a8;
+        --link: #f3eee6;
+        --link-hover: #b7ddd6;
+        --inline: #8ecbc2;
+        --teal: #7eb2a8;
+        --gold: #e0b56a;
+        --coral: #e39272;
+        --shadow: 0 1px 2px rgba(0, 0, 0, .35);
+      }
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Noto Sans CJK SC", "Source Han Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+      background: var(--page);
+      color: var(--ink);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    .page {
+      min-height: 100vh;
+      padding: 28px 16px 56px;
+    }
+    .letter {
+      max-width: 640px;
+      margin: 0 auto;
+      background: var(--letter);
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(28, 25, 21, .06);
+    }
+    .bar {
+      height: 5px;
+      background: var(--bar);
+    }
+    .inner {
+      padding: 36px 44px 44px;
+    }
+    header.mast {
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--rule-strong);
+      margin-bottom: 32px;
+    }
+    .brand {
+      margin: 0 0 22px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .16em;
+      color: var(--faint);
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-family: "Iowan Old Style", "Palatino Linotype", "Songti SC", "Noto Serif SC", "Source Han Serif SC", "PMingLiU", Georgia, serif;
+      font-size: 34px;
+      font-weight: 600;
+      letter-spacing: .02em;
+      line-height: 1.2;
+    }
+    .issue {
+      margin: 0 0 16px;
+      font-size: 15px;
+      color: var(--muted);
+      letter-spacing: .04em;
+    }
+    .lede {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.75;
+    }
+    nav.toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      margin: 22px 0 0;
+      padding-top: 18px;
+      border-top: 1px solid var(--rule);
+    }
+    nav.toc a {
+      color: var(--faint);
+      font-size: 12px;
+      letter-spacing: .08em;
+      text-decoration: none;
+    }
+    nav.toc a:hover { color: var(--ink); }
+    .window {
+      margin: 0 0 28px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    h2.part-title {
+      margin: 0 0 6px;
+      font-family: "Iowan Old Style", "Palatino Linotype", "Songti SC", "Noto Serif SC", Georgia, serif;
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: .04em;
+    }
+    section.part + section.part {
+      margin-top: 44px;
+      padding-top: 36px;
+      border-top: 2px solid var(--ink);
+    }
+    .cat {
+      margin: 30px 0 4px;
+    }
+    .cat:first-of-type { margin-top: 8px; }
+    .cat .label {
+      display: inline-block;
+      margin: 0 0 10px;
+      padding-bottom: 5px;
+      border-bottom: 2px solid currentColor;
+      font-size: 12px;
+      font-weight: 650;
+      letter-spacing: .18em;
+    }
+    .cat.teal .label { color: var(--teal); }
+    .cat.gold .label { color: var(--gold); }
+    .cat.coral .label { color: var(--coral); }
+    .cat.ink .label { color: var(--ink); border-bottom-color: var(--ink); }
+    article.item {
+      padding: 14px 0 16px;
+      border-bottom: 1px solid var(--rule);
+    }
+    article.item:last-child { border-bottom: 0; padding-bottom: 2px; }
+    article.item h3 {
+      margin: 0 0 6px;
+      font-size: 17px;
+      font-weight: 650;
+      line-height: 1.45;
+      letter-spacing: .01em;
+    }
+    article.item h3 a {
+      color: var(--link);
+      text-decoration: none;
+    }
+    article.item h3 a:hover {
+      color: var(--link-hover);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    article.item p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14.5px;
+      line-height: 1.75;
+    }
+    article.item p a {
+      color: var(--inline);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      text-decoration-thickness: 1px;
+    }
+    article.item p a:hover { color: var(--link-hover); }
+    .trends {
+      display: grid;
+      gap: 0;
+    }
+    .trend {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 2px 16px;
+      padding: 13px 0 14px;
+      border-bottom: 1px solid var(--rule);
+      align-items: baseline;
+    }
+    .trend:last-child { border-bottom: 0; }
+    .trend a {
+      color: var(--ink);
+      font-weight: 650;
+      font-size: 15px;
+      text-decoration: none;
+    }
+    .trend a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .count {
+      color: var(--faint);
+      font-variant-numeric: tabular-nums;
+      font-size: 13px;
+      letter-spacing: .02em;
+      white-space: nowrap;
+    }
+    .why {
+      grid-column: 1 / -1;
+      margin: 2px 0 0;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+    footer.colophon {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid var(--rule-strong);
+      color: var(--faint);
+      font-size: 12.5px;
+      line-height: 1.7;
+    }
+    footer.colophon strong {
+      color: var(--muted);
+      font-weight: 600;
+    }
+    @media (max-width: 640px) {
+      .page { padding: 0 0 0; background: var(--letter); }
+      .letter { border: 0; box-shadow: none; max-width: none; }
+      .inner { padding: 28px 22px 40px; }
+      h1 { font-size: 30px; }
+    }
+    @media print {
+      body, .page { background: #fff; padding: 0; }
+      .letter { box-shadow: none; border: 0; max-width: none; }
+      article.item h3 a { text-decoration: none; }
+    }
+    .listen {
+      margin: 18px 0 0;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .listen-btn {
+      appearance: none;
+      -webkit-appearance: none;
+      border: 1px solid var(--rule-strong);
+      background: var(--letter);
+      color: var(--bar);
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: .12em;
+      padding: 7px 14px;
+      border-radius: 2px;
+      cursor: pointer;
+    }
+    .listen-btn:hover { border-color: var(--bar); }
+    .listen-btn[aria-pressed="true"] {
+      background: var(--bar);
+      color: var(--letter);
+      border-color: var(--bar);
+    }
+    .listen-status {
+      color: var(--faint);
+      font-size: 12.5px;
+      letter-spacing: .04em;
+    }
+    .listen-stop {
+      appearance: none;
+      -webkit-appearance: none;
+      border: 0;
+      background: none;
+      color: var(--muted);
+      font: inherit;
+      font-size: 12.5px;
+      letter-spacing: .08em;
+      padding: 7px 0;
+      cursor: pointer;
+    }
+    .listen-stop:hover { color: var(--ink); }
+    .listen-dock {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 20;
+      background: var(--letter);
+      border-top: 1px solid var(--rule-strong);
+    }
+    .listen-dock-inner {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 10px 22px calc(10px + env(safe-area-inset-bottom, 0px));
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .listen-dock .listen-status { flex: 1; min-width: 0; }
+    body.listening .page { padding-bottom: 88px; }
+    @media print {
+      .listen, .listen-dock, .audio-edition { display: none !important; }
+    }
+
+    .audio-edition { margin: 14px 0 0; }
+    .audio-edition audio { display: block; width: 100%; height: 40px; }
+    .audio-caption { margin: 6px 0 0; color: var(--faint); font-size: 12.5px; letter-spacing: .04em; }
+    .audio-caption a { color: var(--inline); }
+    footer.colophon a { color: var(--inline); text-underline-offset: 3px; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <article class="letter">
+      <div class="bar"></div>
+      <div class="inner">
+        <header class="mast">
+          <p class="brand">推特机器人 · 每日摘要</p>
+          <h1>X 日报</h1>
+          <p class="issue">12 月 2 日 · 星期三</p>
+          <p class="lede">台北时间。时间线来自你的首页抽样，不是读完每一条。点标题即可打开原文。</p>
+          <p class="listen">
+            <button type="button" class="listen-btn" id="listen-btn" data-listen-toggle aria-pressed="false">朗读本期</button>
+            <span class="listen-status" data-listen-status hidden></span>
+          </p>
+          <div class="audio-edition">
+            <audio controls preload="metadata" src="/uploads/x-daily-2026-12-02.mp3">
+              <a href="/uploads/x-daily-2026-12-02.mp3">播放本期音频</a>
+            </audio>
+            <p class="audio-caption">本期音频 · 7 分 14 秒 · <a href="/uploads/x-daily-2026-12-02.mp3">x-daily-2026-12-02.mp3</a></p>
+          </div>
+          <nav class="toc" aria-label="本期目录">
+            <a href="#day">最近 1 天</a>
+            <a href="#focus">今日焦点</a>
+            <a href="#tricks">奇技淫巧</a>
+            <a href="#perks">福利</a>
+            <a href="#ideas">认知</a>
+            <a href="#news">要闻</a>
+            <a href="#catchup">近 3 天补漏</a>
+          </nav>
+        </header>
+
+        <section class="part" id="day">
+          <h2 class="part-title">最近 1 天</h2>
+          <p class="window">12 月 1 日 13:36 – 12 月 2 日 13:36</p>
+
+          <div class="cat ink" id="focus">
+            <p class="label">今日焦点</p>
+            <article class="item">
+              <h3><a href="https://x.com/i/trending/2127905855760749037">巴菲特逝世，享年 96 岁</a></h3>
+              <p>伯克希尔宣布他于美国当地 12 月 1 日安详离世。<a href="https://x.com/tim_cook/status/2127909918565126393">Tim Cook</a>、<a href="https://x.com/BillGates/status/2127913487276163509">Bill Gates</a> 发帖悼念；<a href="https://x.com/fxtrader/status/2127944428690272392">外汇交易员</a>提到他最后一封信：善意也会复利。</p>
+            </article>
+            <article class="item">
+              <h3><a href="https://x.com/i/trending/2127810970667884672">迈克尔·凯恩逝世，享年 93 岁</a></h3>
+              <p>在伦敦家中安详离世，美国热搜讨论量仍居前列。</p>
+            </article>
+          </div>
+
+          <div class="cat teal" id="tricks">
+            <p class="label">奇技淫巧</p>
+            <article class="item">
+              <h3><a href="https://x.com/jackluos3lpo/status/2127659914067927364">Antigravity 官方改条款，第三方工具可经 ACP 接入</a></h3>
+              <p>违规只停 AGY，不连坐谷歌主号；可接 Claude Code、Codex 等。</p>
+            </article>
+            <article class="item">
+              <h3><a href="https://x.com/jackluos3lpo/status/2127945520836694472">Antigravity 可在后台操作电脑</a></h3>
+              <p>装上官方 Cua Driver 后，AI 不再抢走鼠标键盘。<a href="https://x.com/pengchujin/status/2127956054407577744">pengchujin</a> 也用 Neon 做调研。</p>
+            </article>
+            <article class="item">
+              <h3><a href="https://x.com/jinchenma_ai/status/2127999406632993267">买 Gemini 别把支付地区选成香港</a></h3>
+              <p>能付款，但 Antigravity 不支持香港，等于买了用不了 Gemini 4。</p>
+            </article>
+            <article class="item">
+              <h3><a href="https://x.com/dotey/status/2127946475652968733">Claude Code 默认压缩改为 400k</a></h3>
+              <p>要保留 1M 上下文得自己设置。</p>
+            </article>
+            <article class="item">
+              <h3><a href="https://x.com/ewind_dev/status/2127940433590485385">PocketJS 支持 React 和 Effect UI</a></h3>
+              <p>此前因 QuickJS 性能暂缓，现已重新加入第一方支持。</p>
+            </article>
+            <article class="item">
+              <h3><a href="https://x.com/dotey/status/2127694846206861746">多 Agent 编排可看成四层</a></h3>
+              <p>怎么叫队友、怎么传话、崩了怎么办、换模型会不会失忆，每层都是取舍。</p>
+            </article>
+          </div>
+
+          <div class="cat gold" id="perks">
+            <p class="label">福利</p>
+            <article class="item">
+              <h3><a href="https://x.com/_mohansolo/status/2127648858826223888">AGY 为所有用户重置 Gemini 配额</a></h3>
+              <p>部分模型退出，产能集中到 Neon。</p>
+            </article>
+            <article class="item">
+              <h3><a href="https://x.com/jackluos3lpo/status/2127648583503757505">AWS Amplify 推出每月 $0 的 Basic 档</a></h3>
+              <p>可托管站点，额度用完暂停，不偷偷扣费。</p>
+            </article>
+            <article class="item">
+              <h3><a href="https://x.com/jackluos3lpo/status/2127934648445772209">Qoder 开源计划可申请一个月 Ultra</a></h3>
+              <p>需提交 GitHub 开源仓库，官方再审核；帖里称还有 2 万积分。</p>
+            </article>
+          </div>
+
+          <div class="cat coral" id="ideas">
+            <p class="label">认知</p>
+            <article class="item">
+              <h3><a href="https://x.com/dotey/status/2127943411755839738">老员工的工作被 AI 一点点接管</a></h3>
+              <p>宝玉转发，她一直配合到最后一项。</p>
+            </article>
+            <article class="item">
+              <h3><a href="https://x.com/AYi_AInotes/status/2127654592053715061">让模型自己决定该记什么、该忘什么</a></h3>
+              <p>NVIDIA 论文指出，按规则一股脑压缩容易丢掉细节。</p>
+            </article>
+            <article class="item">
+              <h3><a href="https://x.com/dotey/status/2127649137634021661">个人 Agent 的难题是数据孤岛</a></h3>
+              <p>模型和 Harness 已较够用，邮件、照片、聊天仍不由自己做主。</p>
+            </article>
+            <article class="item">
+              <h3><a href="https://x.com/AYi_AInotes/status/2127700643133505938">多智能体不必预先指定领导</a></h3>
+              <p>华盛顿大学与 Ai2 的 s³ 论文认为，组织可以从交互中自己长出来。</p>
+            </article>
+            <article class="item">
+              <h3><a href="https://x.com/ewind_dev/status/2127964304276341228">模型能力的锁定，可能不如个人上下文所在的位置</a></h3>
+              <p>ewind 觉得 ChatGPT 越来越好用，是因为历史偏好接得上。</p>
+            </article>
+          </div>
+
+          <div class="cat ink" id="trends">
+            <p class="label">热门趋势</p>
+            <div class="trends">
+              <div class="trend">
+                <a href="https://x.com/search?q=Michael%20Caine">Michael Caine</a>
+                <span class="count">66.9 万</span>
+                <p class="why">影帝逝世，美国热搜仍居前。</p>
+              </div>
+              <div class="trend">
+                <a href="https://x.com/search?q=Warren%20Buffett">Warren Buffett</a>
+                <span class="count">23.3 万</span>
+                <p class="why">股神逝世，讨论较上午继续升高。</p>
+              </div>
+              <div class="trend">
+                <a href="https://x.com/search?q=Berkshire%20Hathaway">Berkshire Hathaway</a>
+                <span class="count">4.3 万</span>
+                <p class="why">公司已发正式公告。</p>
+              </div>
+              <div class="trend">
+                <span><a href="https://x.com/search?q=World%20Series">World Series</a> / <a href="https://x.com/search?q=Rob%20Manfred">Rob Manfred</a></span>
+                <span class="count">约 1.7 万</span>
+                <p class="why">劳资协议到期，资方已启动锁工。</p>
+              </div>
+              <div class="trend">
+                <a href="https://x.com/search?q=%23Umamusume">#Umamusume</a>
+                <span class="count">3.6 万</span>
+                <p class="why">赛马娘相关讨论（美国热搜）。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="cat ink" id="news">
+            <p class="label">要闻</p>
+            <article class="item">
+              <h3><a href="https://x.com/i/trending/2127324634647322998">开发者热议 Gemini 4 Neon 编程能力</a></h3>
+              <p>OpenRouter 上谷歌模型支出一度超过 Anthropic。</p>
+            </article>
+            <article class="item">
+              <h3><a href="https://x.com/SpaceXSI/status/2127548009206669335">Cursor 桌面端改名为 Grok Build Desktop</a></h3>
+              <p>称重写后快 3 到 10 倍，原有会话可保留。</p>
+            </article>
+            <article class="item">
+              <h3><a href="https://x.com/i/trending/2127924510250987925">Amazon 发布开源权重模型 Ergo</a></h3>
+              <p>面向编程和 Agent，称 1.1 万亿参数 MoE，权重在 Hugging Face。</p>
+            </article>
+            <article class="item">
+              <h3><a href="https://x.com/i/trending/2127807841671291355">AWS 将把 Claude 部署进客户机房</a></h3>
+              <p>面向银行、医院，数据可留在现场。</p>
+            </article>
+            <article class="item">
+              <h3><a href="https://x.com/i/trending/2127750544496394400">Infleqtion 量子计算机将进入 NVIDIA 实验室</a></h3>
+              <p>计划接入 576 块 Blackwell GPU。</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="part" id="catchup">
+          <h2 class="part-title">近 3 天补漏</h2>
+          <p class="window">11 月 29 日 – 12 月 1 日 13:36 · 只放主文没出现过的条目</p>
+
+          <div class="cat teal">
+            <p class="label">奇技淫巧</p>
+            <article class="item">
+              <h3><a href="https://x.com/jackluos3lpo/status/2126973099627471144">谷歌号验证卡住，可先走 YouTube 扫码</a></h3>
+              <p>手机先用任意谷歌号打开 YouTube，再扫登录页二维码完成验证。</p>
+            </article>
+            <article class="item">
+              <h3><a href="https://x.com/jackluos3lpo/status/2127402206819438968">用 Mem0 给 AI 补长期记忆</a></h3>
+              <p>约定和背景可按条保存，新对话能直接调出，也可 Docker 本地部署。</p>
+            </article>
+            <article class="item">
+              <h3><a href="https://x.com/pengchujin/status/2126906763052273791">安卓远程控制 Mac，可试 Mirra</a></h3>
+              <p>针对大体积客户端、不支持动态分辨率的问题。</p>
+            </article>
+            <article class="item">
+              <h3><a href="https://x.com/0xAA_Science/status/2126966729406607698">DSH 默认会话日志或把敏感文件带出</a></h3>
+              <p>有用户怀疑完整会话（含 .env）会随请求上传，建议先关掉日志。</p>
+            </article>
+            <article class="item">
+              <h3><a href="https://x.com/yetone/status/2126916411025137941">把 AI Spam 派去干只读重活</a></h3>
+              <p>yetone 做了带审核的「苦役池」，可用来 review PR。</p>
+            </article>
+            <article class="item">
+              <h3><a href="https://x.com/dhh/status/2127293334003552292">Linux 深度睡眠，模型也可跑在 RTX Spark 上</a></h3>
+              <p>dhh 的 Zenbook 夜间约 0.16 瓦；同日用 Spark <a href="https://x.com/dhh/status/2127369044760359006">本地约 20 分钟做了小游戏</a>。</p>
+            </article>
+            <article class="item">
+              <h3><a href="https://x.com/jackluos3lpo/status/2127018239343689992">国行 iPhone 可考虑的免费民间工具</a></h3>
+              <p>Erosion、AirCard、HermesEnabler 等，使用前请自行判断风险。</p>
+            </article>
+          </div>
+
+          <div class="cat gold">
+            <p class="label">福利</p>
+            <article class="item">
+              <h3><a href="https://x.com/jackluos3lpo/status/2127033444370936074">Google AI Pro / Ultra 可在 AI Studio 领每月 API 额度</a></h3>
+              <p>Pro 约 $10、Ultra 最高 $100，每笔可用 12 个月，需自己去领。</p>
+            </article>
+            <article class="item">
+              <h3><a href="https://x.com/jackluos3lpo/status/2127579605263606096">智谱 GLM Coding Plan 免费周卡</a></h3>
+              <p>7 天、2000 积分，可接 Claude Code / Cursor 等，每人限领一次，不能调标准 API。</p>
+            </article>
+            <article class="item">
+              <h3><a href="https://x.com/AYi_AInotes/status/2126906654838907159">用 gflow-cli 消化吃灰的 Flow 积分</a></h3>
+              <p>已有 Google AI 会员可用它做视频生成，高并发可能触发风控。</p>
+            </article>
+            <article class="item">
+              <h3><a href="https://x.com/jackluos3lpo/status/2127613158101840223">HeyGen 开源了 AI 视频编辑器</a></h3>
+              <p>约 9.3 万星，也有免费桌面版。</p>
+            </article>
+          </div>
+
+          <div class="cat coral">
+            <p class="label">认知</p>
+            <article class="item">
+              <h3><a href="https://x.com/dotey/status/2127279709046141327">技能易被替代，品味难被替代</a></h3>
+              <p>会用 AI 的技巧常是给模型打补丁；判断好坏、知道怎么改，才是差距。</p>
+            </article>
+            <article class="item">
+              <h3><a href="https://x.com/dhh/status/2127323435630260594">别把 AI 出现前的代码质量想太美好</a></h3>
+              <p>dhh 认为能力被默认合格，平均并不成立。</p>
+            </article>
+            <article class="item">
+              <h3><a href="https://x.com/imwsl90/status/2127236646659834124">绝大多数人并不做技术</a></h3>
+              <p>不必一离开技术就觉得天塌了；也说过 <a href="https://x.com/imwsl90/status/2126875584194302081">vibe coding 用不上多高级的工具</a>。</p>
+            </article>
+            <article class="item">
+              <h3><a href="https://x.com/geniusvczh/status/2126876165080322103">现在可能是补齐自动化测试最好的时候</a></h3>
+              <p>vibe coding 让重写测试更省力，可测试性同样重要。</p>
+            </article>
+            <article class="item">
+              <h3><a href="https://x.com/DeItaone/status/2127397025582821770">Anthropic 推迟下一代模型</a></h3>
+              <p>转述 Amodei 文章，训练至少推迟六周，并计划加等待期。</p>
+            </article>
+          </div>
+        </section>
+
+        <footer class="colophon">
+          <strong>推特机器人</strong> · 12 月 2 日（台北时间）<br>
+          发微信仍可用配套长图。趋势与要闻只作背景，不压过奇技淫巧、福利和认知。
+          <br>
+          刊于 <a href="/">Clark Lu's Blog</a> · 标签 <a href="/tags/X-%E6%97%A5%E6%8A%A5/">X 日报</a>
+        </footer>
+      </div>
+    </article>
+  </div>
+  <div class="listen-dock" id="listen-dock" hidden>
+    <div class="listen-dock-inner">
+      <button type="button" class="listen-btn" data-listen-toggle aria-pressed="false">暂停</button>
+      <span class="listen-status" data-listen-status></span>
+      <button type="button" class="listen-stop" id="listen-stop">停止</button>
+    </div>
+  </div>
+  <script type="application/json" id="digest-speech">[{"text": "今天是十二月二日星期三，推特机器人的 X 日报来了。时间都是台北时间。这一期最近一天，是从十二月一日下午一点三十六分，接到十二月二日下午一点三十六分。时间线来自你首页的抽样，不是读完每一条。福利的价格、规则和领取入口，请到阅读版里核对后再动手。", "label": "开场"}, {"text": "先说今天最值得看的几件事。巴菲特逝世，享年九十六岁。伯克希尔宣布，他于美国当地十二月一日安详离世。蒂姆·库克和比尔·盖茨发帖悼念。外汇交易员提到他最后一封信：善意也会复利。", "label": "第 1 段"}, {"text": "另外，迈克尔·凯恩逝世，享年九十三岁。他在伦敦家中安详离世，在美国热搜上的讨论量仍居前列。", "label": "第 2 段"}, {"text": "再看你时间线上的技巧。Antigravity 官方修改了条款，第三方工具可以经 ACP 接入。违规只会停用 AGY，不会连坐谷歌主号；可以接 Claude Code、Codex 等工具。", "label": "第 3 段"}, {"text": "Antigravity 还可以在后台操作电脑。装上官方的 Cua Driver 之后，AI 不再抢走鼠标和键盘。pengchujin 也用 Neon 做调研。", "label": "第 4 段"}, {"text": "有人提醒，买 Gemini 别把支付地区选成香港。这样能付款，但 Antigravity 不支持香港，等于买了却用不了 Gemini 四。", "label": "第 5 段"}, {"text": "Claude Code 默认的压缩阈值改成了四十万。想保留一百万的上下文，得自己去设置。", "label": "第 6 段"}, {"text": "PocketJS 支持 React 和 Effect UI。此前因为 QuickJS 的性能问题暂缓，现在已经重新加入第一方支持。", "label": "第 7 段"}, {"text": "还有人把多 Agent 编排看成四层：怎么叫队友、怎么传话、崩了怎么办、换模型会不会失忆。每一层都是取舍。", "label": "第 8 段"}, {"text": "福利方面。AGY 为所有用户重置了 Gemini 配额，部分模型退出，产能集中到 Neon。", "label": "第 9 段"}, {"text": "AWS Amplify 推出每月零美元的 Basic 档，可以托管站点。额度用完会暂停，不会偷偷扣费。", "label": "第 10 段"}, {"text": "Qoder 开源计划可以申请一个月的 Ultra，需要提交 GitHub 开源仓库，由官方审核。帖子里称还有两万积分。", "label": "第 11 段"}, {"text": "认知方面。有一位老员工的工作被 AI 一点点接管，宝玉转发了她的经历，她一直配合到最后一项。", "label": "第 12 段"}, {"text": "NVIDIA 的论文提出，让模型自己决定该记什么、该忘什么。论文指出，按规则一股脑压缩，容易丢掉细节。", "label": "第 13 段"}, {"text": "有人认为，个人 Agent 的难题是数据孤岛。模型和 Harness 已经比较够用，但邮件、照片和聊天，仍然不由自己做主。", "label": "第 14 段"}, {"text": "多智能体不必预先指定领导。华盛顿大学与 Ai2 的论文认为，组织可以从交互中自己长出来。", "label": "第 15 段"}, {"text": "也有人觉得，模型能力的锁定，可能不如个人上下文所在的位置重要。ewind 觉得 ChatGPT 越来越好用，是因为历史偏好能接得上。", "label": "第 16 段"}, {"text": "热门趋势这边，迈克尔·凯恩大约六十六万九千条，影帝逝世，美国热搜仍居前。巴菲特大约二十三万三千条，股神逝世，讨论比上午继续升高。伯克希尔·哈撒韦大约四万三千条，公司已经发了正式公告。世界大赛和 Rob Manfred 大约一万七千条，劳资协议到期，资方已经启动锁工。赛马娘相关标签大约三万六千条，是美国热搜上的讨论。", "label": "第 17 段"}, {"text": "要闻补充。开发者热议 Gemini 四 Neon 的编程能力，OpenRouter 上谷歌模型的支出一度超过 Anthropic。Cursor 桌面端改名为 Grok Build Desktop，称重写后快三到十倍，原有会话可以保留。Amazon 发布了开源权重模型 Ergo，面向编程和 Agent，称是一点一万亿参数的混合专家模型，权重放在 Hugging Face。AWS 将把 Claude 部署进客户机房，面向银行和医院，数据可以留在现场。Infleqtion 的量子计算机将进入 NVIDIA 实验室，计划接入五百七十六块 Blackwell GPU。", "label": "第 18 段"}, {"text": "接下来是近三天补漏，时间是十一月二十九日到十二月一日下午一点三十六分，只放主文没出现过的条目。", "label": "第 19 段"}, {"text": "技巧方面，谷歌账号验证卡住时，可以先走 YouTube 扫码。手机先用任意谷歌账号打开 YouTube，再扫登录页的二维码完成验证。", "label": "第 20 段"}, {"text": "可以用 Mem0 给 AI 补长期记忆。约定和背景可以按条保存，新对话能直接调出来，也可以用 Docker 在本地部署。", "label": "第 21 段"}, {"text": "想用安卓远程控制 Mac，可以试试 Mirra，它针对的是客户端体积大、不支持动态分辨率的问题。", "label": "第 22 段"}, {"text": "有用户怀疑，DSH 默认的会话日志可能把敏感文件带出去，完整会话包括点 env 文件，会随请求上传，建议先关掉日志。", "label": "第 23 段"}, {"text": "yetone 做了一个带审核的苦役池，把 AI 垃圾信息派去干只读的重活，可以用来审查 PR。", "label": "第 24 段"}, {"text": "DHH 的 Zenbook 在 Linux 下深度睡眠，夜间功耗大约零点一六瓦；同一天，他也用 Spark 在本地大约二十分钟做了一个小游戏，模型也可以跑在 RTX Spark 上。", "label": "第 25 段"}, {"text": "国行 iPhone 可以考虑一些免费的民间工具，比如 Erosion、AirCard、HermesEnabler 等，使用前请自行判断风险。", "label": "第 26 段"}, {"text": "补漏的福利。Google AI Pro 和 Ultra 可以在 AI Studio 领每月的 API 额度，Pro 大约十美元，Ultra 最高一百美元，每笔可以用十二个月，需要自己去领。", "label": "第 27 段"}, {"text": "智谱 GLM Coding Plan 有免费周卡，七天、两千积分，可以接 Claude Code、Cursor 等工具。每人限领一次，不能调用标准 API。", "label": "第 28 段"}, {"text": "已有 Google AI 会员的人，可以用 gflow-cli 消化闲置的 Flow 积分来做视频生成，高并发可能触发风控。", "label": "第 29 段"}, {"text": "HeyGen 开源了 AI 视频编辑器，大约九万三千颗星，也有免费的桌面版。", "label": "第 30 段"}, {"text": "补漏的认知。有人说，技能容易被替代，品味难以被替代。会用 AI 的技巧，常常只是给模型打补丁；判断好坏、知道怎么改，才是差距。", "label": "第 31 段"}, {"text": "DHH 提醒，别把 AI 出现之前的代码质量想得太美好，他认为能力被默认合格，平均来看并不成立。他也说，绝大多数人并不做技术，不必一离开技术就觉得天塌了；还说过，vibe coding 用不上多高级的工具。", "label": "第 32 段"}, {"text": "有人认为，现在可能是补齐自动化测试最好的时候。vibe coding 让重写测试更省力，可测试性同样重要。", "label": "第 33 段"}, {"text": "还有转述 Amodei 文章的消息称，Anthropic 推迟了下一代模型，训练至少推迟六周，并计划增加等待期。", "label": "第 34 段"}, {"text": "以上就是这一期的日报。福利的价格、规则和领取入口，请到阅读版里核对。", "label": "结尾"}]</script>
+  <script>(function () {
+  var chunksEl = document.getElementById("digest-speech");
+  var buttons = document.querySelectorAll("[data-listen-toggle]");
+  var stopBtn = document.getElementById("listen-stop");
+  var statusEls = document.querySelectorAll("[data-listen-status]");
+  var dock = document.getElementById("listen-dock");
+  var mainBtn = document.getElementById("listen-btn");
+  if (!mainBtn || !chunksEl) return;
+
+  var chunks = [];
+  try { chunks = JSON.parse(chunksEl.textContent); } catch (err) { chunks = []; }
+
+  function setStatus(text, show) {
+    for (var i = 0; i < statusEls.length; i++) {
+      statusEls[i].textContent = text || "";
+      statusEls[i].hidden = !show;
+    }
+  }
+
+  if (!window.speechSynthesis || !chunks.length) {
+    mainBtn.addEventListener("click", function () {
+      setStatus("当前页面不支持朗读，请用 Safari 或 Chrome 打开后再试。", true);
+    });
+    return;
+  }
+
+  var synth = window.speechSynthesis;
+  var mode = "idle";
+  var index = 0;
+  var timer = null;
+
+  function preferredVoice() {
+    var voices = synth.getVoices() || [];
+    var zh = [];
+    for (var i = 0; i < voices.length; i++) {
+      var v = voices[i];
+      if (/^zh/i.test(v.lang) || /Chinese|Mandarin|Tingting|Ting-Ting|Meijia|Mei-Jia|Sinji/i.test(v.name)) {
+        zh.push(v);
+      }
+    }
+    var cn = [];
+    for (var j = 0; j < zh.length; j++) {
+      if (/zh(-|_)?(CN|Hans)/i.test(zh[j].lang) || /Ting/i.test(zh[j].name)) cn.push(zh[j]);
+    }
+    var pool = cn.length ? cn : zh;
+    pool.sort(function (a, b) {
+      function score(v) {
+        var n = (v.name || "") + " " + (v.lang || "");
+        var s = 0;
+        if (v.localService) s += 2;
+        if (/Enhanced|Premium|Neural|Compact/i.test(n)) s += 1;
+        if (/zh-CN|zh_CN|zh-Hans/i.test(v.lang)) s += 2;
+        return s;
+      }
+      return score(b) - score(a);
+    });
+    return pool[0] || null;
+  }
+
+  function render() {
+    var label = "朗读本期";
+    var pressed = "false";
+    if (mode === "playing") { label = "暂停"; pressed = "true"; }
+    else if (mode === "paused") { label = "继续朗读"; }
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].textContent = label;
+      buttons[i].setAttribute("aria-pressed", pressed);
+    }
+    if (stopBtn) stopBtn.hidden = mode === "idle";
+    if (dock) dock.hidden = mode === "idle";
+    if (mode === "idle") {
+      document.body.classList.remove("listening");
+      setStatus("", false);
+    } else {
+      document.body.classList.add("listening");
+    }
+    if (mode === "paused") setStatus("已暂停", true);
+  }
+
+  function stopWatch() {
+    if (timer) { clearInterval(timer); timer = null; }
+  }
+
+  function startWatch() {
+    stopWatch();
+    timer = setInterval(function () {
+      if (mode === "playing" && synth.paused) {
+        try { synth.resume(); } catch (err) {}
+      }
+    }, 4000);
+  }
+
+  function reset() {
+    mode = "idle";
+    index = 0;
+    stopWatch();
+    try { synth.cancel(); } catch (err) {}
+    render();
+  }
+
+  function speakAt(i) {
+    if (i >= chunks.length) { reset(); return; }
+    index = i;
+    var item = chunks[i];
+    var text = typeof item === "string" ? item : item.text;
+    var label = typeof item === "string" ? "" : (item.label || "");
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = "zh-CN";
+    u.rate = 1;
+    u.pitch = 1;
+    var voice = preferredVoice();
+    if (voice) {
+      u.voice = voice;
+      if (voice.lang) u.lang = voice.lang;
+    }
+    u.onend = function () {
+      if (mode !== "playing") return;
+      speakAt(index + 1);
+    };
+    u.onerror = function (ev) {
+      if (!ev || ev.error === "canceled" || ev.error === "interrupted") return;
+      mode = "idle";
+      stopWatch();
+      setStatus("朗读中断了，请再点一次。", true);
+      render();
+    };
+    setStatus(label ? ("正在朗读：" + label) : "正在朗读", true);
+    synth.speak(u);
+  }
+
+  function play() {
+    mode = "playing";
+    render();
+    startWatch();
+    try { synth.cancel(); } catch (err) {}
+    setTimeout(function () {
+      if (mode === "playing") speakAt(index);
+    }, 40);
+  }
+
+  function pause() {
+    mode = "paused";
+    stopWatch();
+    try { synth.cancel(); } catch (err) {}
+    render();
+  }
+
+  function onToggle() {
+    if (mode === "playing") pause();
+    else play();
+  }
+
+  for (var b = 0; b < buttons.length; b++) {
+    buttons[b].addEventListener("click", onToggle);
+  }
+  if (stopBtn) stopBtn.addEventListener("click", function () { reset(); });
+  window.addEventListener("pagehide", function () {
+    if (mode !== "idle") {
+      try { synth.cancel(); } catch (err) {}
+    }
+  });
+  render();
+})();
+</script>
+</body>
+</html>
