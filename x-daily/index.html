@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>X 日报</title>
+  <link rel="canonical" href="https://clarklu.com/x-daily/">
+  <style>
+    :root {
+      --page: #e7e1d4;
+      --letter: #fffcf6;
+      --ink: #1c1915;
+      --muted: #6d675e;
+      --faint: #8a8378;
+      --rule: #e8e1d4;
+      --rule-strong: #d4cbb8;
+      --bar: #1e3f38;
+      --shadow: 0 1px 2px rgba(28, 25, 21, .04), 0 18px 40px rgba(28, 25, 21, .06);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --page: #12110f;
+        --letter: #1c1a17;
+        --ink: #f3eee6;
+        --muted: #a8a196;
+        --faint: #8a8378;
+        --rule: #2f2b26;
+        --rule-strong: #3d3831;
+        --bar: #7eb2a8;
+        --shadow: 0 1px 2px rgba(0, 0, 0, .35);
+      }
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Noto Sans CJK SC", "Source Han Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+      background: var(--page);
+      color: var(--ink);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    .page { min-height: 100vh; padding: 28px 16px 56px; }
+    .letter {
+      max-width: 640px;
+      margin: 0 auto;
+      background: var(--letter);
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(28, 25, 21, .06);
+    }
+    .bar { height: 5px; background: var(--bar); }
+    .inner { padding: 36px 44px 44px; }
+    .crumb { margin: 0 0 18px; font-size: 12px; letter-spacing: .08em; }
+    .crumb a { color: var(--faint); text-decoration: none; }
+    .crumb a:hover { color: var(--ink); }
+    h1 {
+      margin: 0 0 6px;
+      font-family: "Iowan Old Style", "Palatino Linotype", "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+      font-size: 34px;
+      font-weight: 600;
+      letter-spacing: .02em;
+      line-height: 1.2;
+    }
+    .lede { margin: 0 0 28px; color: var(--muted); font-size: 14px; }
+    .issues { list-style: none; margin: 0; padding: 0; }
+    .issues a {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: baseline;
+      padding: 16px 0;
+      border-top: 1px solid var(--rule);
+      color: var(--ink);
+      text-decoration: none;
+      min-height: 44px;
+    }
+    .issues a:hover { color: var(--bar); }
+    .issues .when { font-weight: 650; }
+    .issues .name { color: var(--muted); font-size: 14px; }
+    .more { margin: 22px 0 0; font-size: 13px; }
+    .more a { color: var(--muted); }
+    @media (max-width: 640px) {
+      .page { padding: 0; background: var(--letter); }
+      .letter { border: 0; box-shadow: none; max-width: none; }
+      .inner { padding: 28px 22px 40px; }
+      h1 { font-size: 30px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <article class="letter">
+      <div class="bar"></div>
+      <div class="inner">
+        <p class="crumb"><a href="/">返回博客</a></p>
+        <h1>X 日报</h1>
+        <p class="lede">首页时间线的每日摘要。点进某一期后，可以按今日焦点、奇技淫巧、福利、认知、创业/副业思路、热门趋势、要闻，或近 3 天补漏筛选。</p>
+        <ul class="issues">
+          <li><a href="/x-daily/2026-12-11.html"><span class="when">2026-12-11</span><span class="name">12 月 11 日 · 星期五</span></a></li>
+        </ul>
+        <p class="more"><a href="/categories/X%20%E6%97%A5%E6%8A%A5/">在博客分类里查看</a></p>
+      </div>
+    </article>
+  </div>
+</body>
+</html>
