@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>X 日报 · 12 月 3 日</title>
+  <meta name="description" content="X 日报，12 月 3 日。一整期阅读，附本期朗读音频。">
+  <link rel="canonical" href="https://clarklu.com/p/x-daily-2026-12-03.html">
+  <meta property="og:title" content="X 日报 · 12 月 3 日">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://clarklu.com/p/x-daily-2026-12-03.html">
+  <meta property="og:audio" content="https://clarklu.com/uploads/x-daily-2026-12-03.mp3">
+  <link rel="alternate" type="audio/mpeg" href="/uploads/x-daily-2026-12-03.mp3" title="X 日报 · 12 月 3 日">
+  <style>
+    :root {
+      --page: #e7e1d4;
+      --letter: #fffcf6;
+      --ink: #1c1915;
+      --muted: #6d675e;
+      --faint: #8a8378;
+      --rule: #e8e1d4;
+      --rule-strong: #d4cbb8;
+      --bar: #1e3f38;
+      --link: #1c1915;
+      --link-hover: #1e3f38;
+      --inline: #21564c;
+      --teal: #1f6b62;
+      --gold: #8a5a12;
+      --coral: #9a3b1a;
+      --shadow: 0 1px 2px rgba(28, 25, 21, .04), 0 18px 40px rgba(28, 25, 21, .06);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --page: #12110f;
+        --letter: #1c1a17;
+        --ink: #f3eee6;
+        --muted: #a8a196;
+        --faint: #8a8378;
+        --rule: #2f2b26;
+        --rule-strong: #3d3831;
+        --bar: #7eb2a8;
+        --link: #f3eee6;
+        --link-hover: #b7ddd6;
+        --inline: #8ecbc2;
+        --teal: #7eb2a8;
+        --gold: #e0b56a;
+        --coral: #e39272;
+        --shadow: 0 1px 2px rgba(0, 0, 0, .35);
+      }
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Noto Sans CJK SC", "Source Han Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+      background: var(--page);
+      color: var(--ink);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    .page {
+      min-height: 100vh;
+      padding: 28px 16px 56px;
+    }
+    .letter {
+      max-width: 640px;
+      margin: 0 auto;
+      background: var(--letter);
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(28, 25, 21, .06);
+    }
+    .bar {
+      height: 5px;
+      background: var(--bar);
+    }
+    .inner {
+      padding: 36px 44px 44px;
+    }
+    header.mast {
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--rule-strong);
+      margin-bottom: 32px;
+    }
+    .brand {
+      margin: 0 0 22px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .16em;
+      color: var(--faint);
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-family: "Iowan Old Style", "Palatino Linotype", "Songti SC", "Noto Serif SC", "Source Han Serif SC", "PMingLiU", Georgia, serif;
+      font-size: 34px;
+      font-weight: 600;
+      letter-spacing: .02em;
+      line-height: 1.2;
+    }
+    .issue {
+      margin: 0 0 16px;
+      font-size: 15px;
+      color: var(--muted);
+      letter-spacing: .04em;
+    }
+    .lede {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.75;
+    }
+    nav.toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      margin: 22px 0 0;
+      padding-top: 18px;
+      border-top: 1px solid var(--rule);
+    }
+    nav.toc a {
+      color: var(--faint);
+      font-size: 12px;
+      letter-spacing: .08em;
+      text-decoration: none;
+    }
+    nav.toc a:hover { color: var(--ink); }
+    .window {
+      margin: 0 0 28px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    h2.part-title {
+      margin: 0 0 6px;
+      font-family: "Iowan Old Style", "Palatino Linotype", "Songti SC", "Noto Serif SC", Georgia, serif;
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: .04em;
+    }
+    section.part + section.part {
+      margin-top: 44px;
+      padding-top: 36px;
+      border-top: 2px solid var(--ink);
+    }
+    .cat {
+      margin: 30px 0 4px;
+    }
+    .cat:first-of-type { margin-top: 8px; }
+    .cat .label {
+      display: inline-block;
+      margin: 0 0 10px;
+      padding-bottom: 5px;
+      border-bottom: 2px solid currentColor;
+      font-size: 12px;
+      font-weight: 650;
+      letter-spacing: .18em;
+    }
+    .cat.teal .label { color: var(--teal); }
+    .cat.gold .label { color: var(--gold); }
+    .cat.coral .label { color: var(--coral); }
+    .cat.ink .label { color: var(--ink); border-bottom-color: var(--ink); }
+    article.item {
+      padding: 14px 0 16px;
+      border-bottom: 1px solid var(--rule);
+    }
+    article.item:last-child { border-bottom: 0; padding-bottom: 2px; }
+    article.item h3 {
+      margin: 0 0 6px;
+      font-size: 17px;
+      font-weight: 650;
+      line-height: 1.45;
+      letter-spacing: .01em;
+    }
+    article.item h3 a {
+      color: var(--link);
+      text-decoration: none;
+    }
+    article.item h3 a:hover {
+      color: var(--link-hover);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    article.item p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14.5px;
+      line-height: 1.75;
+    }
+    article.item p a {
+      color: var(--inline);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      text-decoration-thickness: 1px;
+    }
+    article.item p a:hover { color: var(--link-hover); }
+    .trends {
+      display: grid;
+      gap: 0;
+    }
+    .trend {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 2px 16px;
+      padding: 13px 0 14px;
+      border-bottom: 1px solid var(--rule);
+      align-items: baseline;
+    }
+    .trend:last-child { border-bottom: 0; }
+    .trend a {
+      color: var(--ink);
+      font-weight: 650;
+      font-size: 15px;
+      text-decoration: none;
+    }
+    .trend a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .count {
+      color: var(--faint);
+      font-variant-numeric: tabular-nums;
+      font-size: 13px;
+      letter-spacing: .02em;
+      white-space: nowrap;
+    }
+    .why {
+      grid-column: 1 / -1;
+      margin: 2px 0 0;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+    footer.colophon {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid var(--rule-strong);
+      color: var(--faint);
+      font-size: 12.5px;
+      line-height: 1.7;
+    }
+    footer.colophon strong {
+      color: var(--muted);
+      font-weight: 600;
+    }
+    @media (max-width: 640px) {
+      .page { padding: 0 0 0; background: var(--letter); }
+      .letter { border: 0; box-shadow: none; max-width: none; }
+      .inner { padding: 28px 22px 40px; }
+      h1 { font-size: 30px; }
+    }
+    @media print {
+      body, .page { background: #fff; padding: 0; }
+      .letter { box-shadow: none; border: 0; max-width: none; }
+      article.item h3 a { text-decoration: none; }
+    }
+  
+    .when { color: var(--faint); font-size: 12px; font-variant-numeric: tabular-nums; letter-spacing: .02em; margin-left: 6px; white-space: nowrap; }
+    .window small { display:block; color: var(--faint); font-size: 12px; margin-top: 2px; }
+    .note { margin: 10px 0 0; color: var(--faint); font-size: 12.5px; line-height: 1.7; }
+    .listen {
+      margin: 18px 0 0;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .listen-btn {
+      appearance: none;
+      -webkit-appearance: none;
+      border: 1px solid var(--rule-strong);
+      background: var(--letter);
+      color: var(--bar);
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: .12em;
+      padding: 7px 14px;
+      border-radius: 2px;
+      cursor: pointer;
+    }
+    .listen-btn:hover { border-color: var(--bar); }
+    .listen-btn[aria-pressed="true"] {
+      background: var(--bar);
+      color: var(--letter);
+      border-color: var(--bar);
+    }
+    .listen-status {
+      color: var(--faint);
+      font-size: 12.5px;
+      letter-spacing: .04em;
+    }
+    .listen-stop {
+      appearance: none;
+      -webkit-appearance: none;
+      border: 0;
+      background: none;
+      color: var(--muted);
+      font: inherit;
+      font-size: 12.5px;
+      letter-spacing: .08em;
+      padding: 7px 0;
+      cursor: pointer;
+    }
+    .listen-stop:hover { color: var(--ink); }
+    .listen-dock {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 20;
+      background: var(--letter);
+      border-top: 1px solid var(--rule-strong);
+    }
+    .listen-dock-inner {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 10px 22px calc(10px + env(safe-area-inset-bottom, 0px));
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .listen-dock .listen-status { flex: 1; min-width: 0; }
+    body.listening .page { padding-bottom: 88px; }
+    @media print {
+      .listen, .listen-dock, .audio-edition { display: none !important; }
+    }
+
+    .audio-edition { margin: 14px 0 0; }
+    .audio-edition audio { display: block; width: 100%; height: 40px; }
+    .audio-caption { margin: 6px 0 0; color: var(--faint); font-size: 12.5px; letter-spacing: .04em; }
+    .audio-caption a { color: var(--inline); }
+    footer.colophon a { color: var(--inline); text-underline-offset: 3px; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <article class="letter">
+      <div class="bar"></div>
+      <div class="inner">
+        <header class="mast">
+          <p class="brand">推特机器人 · 每日摘要</p>
+          <h1>X 日报</h1>
+          <p class="issue">12 月 3 日 · 星期四</p>
+          <p class="lede">时间均为台北时间。时间线来自你的首页（@ClarkHang1203）抽样，不是读完每一条；点标题打开原帖。趋势讨论量取自 X 返回值。</p>
+          <p class="listen">
+            <button type="button" class="listen-btn" id="listen-btn" data-listen-toggle aria-pressed="false">朗读本期</button>
+            <span class="listen-status" data-listen-status hidden></span>
+          </p>
+          <div class="audio-edition">
+            <audio controls preload="metadata" src="/uploads/x-daily-2026-12-03.mp3">
+              <a href="/uploads/x-daily-2026-12-03.mp3">播放本期音频</a>
+            </audio>
+            <p class="audio-caption">本期音频 · 11 分 17 秒 · <a href="/uploads/x-daily-2026-12-03.mp3">x-daily-2026-12-03.mp3</a></p>
+          </div>
+          <nav class="toc" aria-label="本期目录">
+            <a href="#focus">今日焦点</a>
+            <a href="#tricks">奇技淫巧</a>
+            <a href="#perks">福利</a>
+            <a href="#ideas">认知</a>
+            <a href="#trends">热门趋势</a>
+            <a href="#news">要闻</a>
+            <a href="#catchup">近 3 天补漏</a>
+          </nav>
+        </header>
+
+        <section class="part" id="day">
+          <h2 class="part-title">最近 1 天</h2>
+          <p class="window">12 月 2 日 08:00 – 12 月 3 日 08:15（台北时间）<small>首页抽样 12 段、1161 条原帖（不含转推和回复），覆盖 12/2 08:48 – 12/3 08:12</small></p>
+
+          <div class="cat ink" id="focus">
+            <p class="label">今日焦点</p>
+            <article class="item">
+              <h3><a href="https://x.com/OpenAI/status/2128275305320399293">OpenAI 模型进入 Grok Build</a><span class="when">12/3 07:49</span></h3>
+              <p>OpenAI 与 SpaceX 达成新协议，GPT-6 全系（含 Astra、Sol 6.2）可在 Grok Build（原 Cursor）里直接选用。 另见：<a href="https://x.com/build/status/2128274521883054094">Grok Build 公告</a>。</p>
+            </article>
+            <article class="item">
+              <h3><a href="https://x.com/thsottiaux/status/2128180097371021400">ChatGPT dots 开放给 Plus 和欧盟用户</a><span class="when">12/3 01:30</span></h3>
+              <p>dots 是会主动干活的个人 Agent，现已包含在 Plus 套餐内；sama 说 ChatGPT App 也同时改版。 另见：<a href="https://x.com/sama/status/2128248766792618217">sama</a>、<a href="https://x.com/i/trending/2128144253650084170">X 新闻汇总</a>。</p>
+            </article>
+            <article class="item">
+              <h3><a href="https://x.com/sundarpichai/status/2128176058906399018">Gemini 4 Live 与 Live Translate 发布</a><span class="when">12/3 01:14</span></h3>
+              <p>首个音频响应 0.39 秒，比 3.8 Live 快 3 倍以上；翻译支持 70 多种语言，开发者可在 AI Studio 试用。 另见：<a href="https://x.com/GoogleAIStudio/status/2128177324956721495">AI Studio</a>。</p>
+            </article>
+            <article class="item">
+              <h3><a href="https://x.com/i/trending/2128269736245117300">黄仁勋接受国会约 11 小时闭门质询</a><span class="when">12/3 08:19 更新</span></h3>
+              <p>焦点是芯片流入中国和一笔 2500 万美元白宫捐款；据众议员 Meeks 说，黄仁勋承认有部分芯片流入中国。本周还将在参院公开作证。</p>
+            </article>
+          </div>
+
+          <div class="cat teal" id="tricks">
+            <p class="label">你的时间线 · 奇技淫巧</p>
+            <article class="item">
+              <h3><a href="https://x.com/dotey/status/2128204210994925990">用「先审设计、再实测验收」代替看代码</a><span class="when">12/3 03:06</span></h3>
+              <p>宝玉已不让 AI 审代码：复杂功能先让 Agent 写设计文档审方向，做完后新开会话用 Computer Use 实际跑一遍并交截图。</p>
+            </article>
+            <article class="item">
+              <h3><a href="https://x.com/BkashJosi/status/2128126560112914896">用 Antigravity 订阅驱动 Hermes 多 Agent</a><span class="when">12/2 21:58</span></h3>
+              <p>装 antigravity-agy 插件后可用 kanban swarm 并行派活；会占 AGY 额度，最多常驻 4 个约 400MB 的进程。</p>
+            </article>
+            <article class="item">
+              <h3><a href="https://x.com/jinchenma_ai/status/2128005970710380808">分流策略：国内直连，海外 AI 各配固定节点</a><span class="when">12/2 13:58</span></h3>
+              <p>代理可一直开着；每个海外 AI Agent 走固定出口，减少 IP 频繁变化带来的封号风险。</p>
+            </article>
+            <article class="item">
+              <h3><a href="https://x.com/dotey/status/2128218433359606181">Claude Code 和 Codex 改同一仓库怎么不打架</a><span class="when">12/3 04:03</span></h3>
+              <p>推荐先做 ACP 驱动、worktree 隔离和流程关卡，沙箱等团队大了再加。</p>
+            </article>
+            <article class="item">
+              <h3><a href="https://x.com/dotey/status/2128196006265164000">高质量字幕翻译的六步做法</a><span class="when">12/3 02:34</span></h3>
+              <p>词级时间戳 → 纠错断句 → 带术语表整篇翻译 → 句内拆分 → 人工校对 → 烧录；附开源 Baocut。</p>
+            </article>
+            <article class="item">
+              <h3><a href="https://x.com/PhyrexNi/status/2128164677511528737">X 推荐算法 12/2 调整解读</a><span class="when">12/3 00:29</span></h3>
+              <p>博主读代码后称：「不感兴趣」权重加大；对非关注者，转赞比超过 7%（点赞满 50 后）或外链点击预估过高会被降权 70%。</p>
+            </article>
+            <article class="item">
+              <h3><a href="https://x.com/jackluos3lpo/status/2127929861956370575">Find Skills：让 AI 自己找、装 Skill</a><span class="when">12/2 08:56</span></h3>
+              <p>Vercel 出品，一行 npx skills add 安装；Claude Code、Codex、Antigravity 等支持 Skill 的 Agent 都能用。</p>
+            </article>
+            <article class="item">
+              <h3><a href="https://x.com/virushuo/status/2128176298317234330">定期让 AI 用极端标准列出可删代码</a><span class="when">12/3 01:15</span></h3>
+              <p>先让它列清单，自己判断哪些真能删，再一点点处理。</p>
+            </article>
+            <article class="item">
+              <h3><a href="https://x.com/appinn/status/2128124128225894902">Windows 原生收发苹果隔空投送</a><span class="when">12/2 21:48</span></h3>
+              <p>小众软件推荐的开源工具，也能和安卓等互传。</p>
+            </article>
+            <article class="item">
+              <h3><a href="https://x.com/patloeber/status/2128126250853990507">Gemini 4 Argon 将于 12/15 下线</a><span class="when">12/2 21:56</span></h3>
+              <p>API 请求届时自动转到 Carbon，建议提前改用 Carbon 或 Neon。</p>
+            </article>
+          </div>
+
+          <div class="cat gold" id="perks">
+            <p class="label">你的时间线 · 福利</p>
+            <article class="item">
+              <h3><a href="https://x.com/waylybaye/status/2127963292815835236">Ultra Mobile 紫卡：$3/月，国内可开 WiFi Calling</a><span class="when">12/2 11:09</span></h3>
+              <p>博主说官方似已停售，需要蹲货。</p>
+            </article>
+            <article class="item">
+              <h3><a href="https://x.com/jackluos3lpo/status/2128095625724256312">日本 ANA Pay Visa 重新开放申请</a><span class="when">12/2 19:55</span></h3>
+              <p>0 开卡费、0 年费，可用 JCB 或港卡充值；需 +81 手机号和 ANA 账号，工作日北京时间 8:00–16:00 放号。</p>
+            </article>
+            <article class="item">
+              <h3><a href="https://x.com/jackluos3lpo/status/2128157648218718717">AWS Quick 免费试用 30 天 Plus</a><span class="when">12/3 00:01</span></h3>
+              <p>博主称普通邮箱注册、不绑卡，内置 Claude Opus 5.5 等模型，试用含 10 小时智能体额度。</p>
+            </article>
+            <article class="item">
+              <h3><a href="https://x.com/GeminiApp/status/2128202754875441383">Gemini Tasks 免费扩展到 190 个国家和地区</a><span class="when">12/3 03:00</span></h3>
+              <p>让 Gemini 在后台替你办事，新增覆盖数亿合格用户。</p>
+            </article>
+            <article class="item">
+              <h3><a href="https://x.com/jackluos3lpo/status/2128120846934065257">Nodaroo 免费 VPS 升级</a><span class="when">12/2 21:35</span></h3>
+              <p>2 核 / 4GB / 50GB NVMe、洛杉矶机房，送 IPv6；Discord 登录、不绑卡。</p>
+            </article>
+            <article class="item">
+              <h3><a href="https://x.com/jackluos3lpo/status/2128006261493076233">Bright Data MCP 每月 5000 次免费抓取</a><span class="when">12/2 14:00</span></h3>
+              <p>注册不绑卡，每月 1 号重置；可接 Claude Code、Cursor、Codex。</p>
+            </article>
+            <article class="item">
+              <h3><a href="https://x.com/abskoop/status/2128026893928837208">Learn Buffett：免费的巴菲特股东信中文知识库</a><span class="when">12/2 15:22</span></h3>
+              <p>1956–2026 年 102 篇文献、概念与公司档案，支持搜索、知识图谱和 AI 问答。</p>
+            </article>
+            <article class="item">
+              <h3><a href="https://x.com/jackluos3lpo/status/2128073736834490668">阿里 QBot 新用户送 2 周专业版云电脑</a><span class="when">12/2 18:28</span></h3>
+              <p>4 核 8G 云电脑，做任务另领小额卡券，活动到 12/21。</p>
+            </article>
+          </div>
+
+          <div class="cat coral" id="ideas">
+            <p class="label">你的时间线 · 认知</p>
+            <article class="item">
+              <h3><a href="https://x.com/dhh/status/2128158222552809729">给 Agent 用的 Web 框架，会和过去完全不同</a><span class="when">12/3 00:03</span></h3>
+              <p>dhh 认为应追求大规模并行和极少抽象：DRY 是人的习惯，Agent 需要小而底层的库。</p>
+            </article>
+            <article class="item">
+              <h3><a href="https://x.com/kasong2048/status/2128131168809955696">AI 友好的架构，人可能看不懂</a><span class="when">12/2 22:16</span></h3>
+              <p>核心是把约束做成可测量的指标，用「评估→修复→再评估」的循环对抗代码腐化。</p>
+            </article>
+            <article class="item">
+              <h3><a href="https://x.com/FuSheng_0306/status/2128053919657959902">国产卡做推理，第一次算得过账</a><span class="when">12/2 17:09</span></h3>
+              <p>傅盛更正测算：昇腾单卡租金约 ¥15.6/小时，DeepSeek 公布收入 ¥117.9/卡时。</p>
+            </article>
+            <article class="item">
+              <h3><a href="https://x.com/turingou/status/2128121641502916642">云环境会成为 AI 原生公司的基准</a><span class="when">12/2 21:38</span></h3>
+              <p>郭宇已删掉本地和服务器上的代码仓库，开发全部迁到 coding agent 云环境。 另见：<a href="https://x.com/turingou/status/2128150744285196386">迁移贴</a>。</p>
+            </article>
+            <article class="item">
+              <h3><a href="https://x.com/waylybaye/status/2128094595255074870">同题对比：Neon 的 PR 合并率为 0</a><span class="when">12/2 19:51</span></h3>
+              <p>waylybaye 连测数日，Opus 5.5 全部胜出；Neon 做设计图 one shot 尚可，多轮修改不及格。</p>
+            </article>
+            <article class="item">
+              <h3><a href="https://x.com/geniusvczh/status/2128054608899838321">vibe coding 该靠 CI，而不是看 AI 怎么说</a><span class="when">12/2 17:12</span></h3>
+              <p>geniusvczh：测试自动化建好，过了测试才算做对。</p>
+            </article>
+          </div>
+
+          <div class="cat ink" id="trends">
+            <p class="label">热门趋势</p>
+            <div class="trends">
+              <div class="trend">
+                <a href="https://x.com/i/trending/2128200516786430384">Spotify</a>
+                <span class="count">234.5 万</span>
+                <p class="why">Spotify Wrapped 2026 上线：新增把听歌习惯比作恋爱状态的 sound status；Bad Bunny 第五年成为全球播放最多的艺人。</p>
+              </div>
+              <div class="trend">
+                <a href="https://x.com/i/trending/2127798166590259337">Supreme Court / AR-15 / SCOTUS</a>
+                <span class="count">11.2 万 / 7.4 万 / 2.1 万</span>
+                <p class="why">美国最高法院听取康州与伊州库克县 AR-15 类步枪禁令的口头辩论，预计 2027 年 6 月前裁决。</p>
+              </div>
+              <div class="trend">
+                <a href="https://x.com/i/trending/2127380447051083842">Fort Hood / Nidal Hasan</a>
+                <span class="count">1.3 万 / 6642</span>
+                <p class="why">联邦法官暂停 2009 年胡德堡枪击案凶手的死刑执行至 2027-06-01，司法部已上诉。</p>
+              </div>
+            </div>
+            <p class="note">全球榜其余多为英超、西甲比赛和日本节日标签，已略；榜单上暂无 AI 相关趋势。台湾地区榜单接口返回的是全球榜，未单列。</p>
+          </div>
+
+          <div class="cat ink" id="news">
+            <p class="label">要闻补充</p>
+            <article class="item">
+              <h3><a href="https://x.com/OpenAI/status/2128193948124619259">OpenAI 模型可跑进客户自有机房</a><span class="when">12/3 02:25</span></h3>
+              <p>通过 AWS AI Factories 和 Bedrock，推理留在客户的安全边界内，API 与云上一致。</p>
+            </article>
+            <article class="item">
+              <h3><a href="https://x.com/awscloud/status/2128211061367013628">AWS 推出 Bedrock Gateway 预览和 Trainium3SR</a><span class="when">12/3 03:33</span></h3>
+              <p>前者统一管控 AI 请求、模型权限和预算；后者是解码专用服务器，称在 Ergo 上最高每秒 2200 token。 另见：<a href="https://x.com/awscloud/status/2128187488703242481">Trainium3SR</a>。</p>
+            </article>
+            <article class="item">
+              <h3><a href="https://x.com/Google/status/2128248771276341728">DeepMind 用 AlphaGenome 定位罕见病突变</a><span class="when">12/3 06:03</span></h3>
+              <p>人类 DNA 约有 90 亿种单字母突变，模型帮助找出致病的那一个。</p>
+            </article>
+            <article class="item">
+              <h3><a href="https://x.com/PyTorch/status/2128211236206895317">PyTorch TorchCodec 1.0 发布</a><span class="when">12/3 03:34</span></h3>
+              <p>可解码和编码视频、音频、图片，支持 GPU 解码；Hugging Face、vLLM、SGLang 已在用。</p>
+            </article>
+            <article class="item">
+              <h3><a href="https://x.com/fxtrader/status/2128067965056905711">腾讯、阿里、字节将部分英伟达预算转向国产</a><span class="when">12/2 18:05</span></h3>
+              <p>转述路透社：腾讯考虑把多至一半的英伟达相关预算转给国内供应商。</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="part" id="catchup">
+          <h2 class="part-title">近 3 天补漏</h2>
+          <p class="window">11 月 30 日 08:00 – 12 月 2 日 08:00（台北时间）<small>抽样 8 段并合并昨日抓取数据；已去掉最近 1 天和 12/2 那期发过的条目</small></p>
+
+          <div class="cat teal">
+            <p class="label">奇技淫巧</p>
+            <article class="item">
+              <h3><a href="https://x.com/jackluos3lpo/status/2127411191542931591">谷歌账号「关联地区」从中国改到美国的流程</a><span class="when">11/30 22:35</span></h3>
+              <p>先关旧区付款资料、用干净节点正常用一两周，再以「经常旅行」提交申请，被拒可重复提交；不保证成功。</p>
+            </article>
+            <article class="item">
+              <h3><a href="https://x.com/vista8/status/2127304046705098824">乔木 UI 学习等 4 个插件改成 Antigravity 插件</a><span class="when">11/30 15:29</span></h3>
+              <p>13561 套 UI 参考，复制即可发给 Agent 复刻；全部开源。 另见：<a href="https://x.com/vista8/status/2127306217454481643">4 个插件合集</a>。</p>
+            </article>
+            <article class="item">
+              <h3><a href="https://x.com/Khazix0918/status/2127636586569588762">一句让 Agent 极限优化的提示词</a><span class="when">12/1 13:31</span></h3>
+              <p>「举一反三，继续从本质出发，遍历项目里可以极限优化和节省的地方」；作者称包体积降一半、启动快 93 倍。</p>
+            </article>
+            <article class="item">
+              <h3><a href="https://x.com/vista8/status/2127799073914929505">每天让 Claude 写一篇「你可能不知道的事」</a><span class="when">12/2 00:16</span></h3>
+              <p>万维钢的用法，结果常让他意外。</p>
+            </article>
+            <article class="item">
+              <h3><a href="https://x.com/BkashJosi/status/2127688689501565212">Hermes 接本地 Firecrawl，抓网页不花额度</a><span class="when">12/1 16:58</span></h3>
+              <p>cargo 安装 firecrawl-local 后，把 web_extract 指向本机即可；部分页面仍抓不到。</p>
+            </article>
+            <article class="item">
+              <h3><a href="https://x.com/Khazix0918/status/2127583175929123025">Agent 调度：预设职位，直接 @</a><span class="when">12/1 09:58</span></h3>
+              <p>数字生命卡兹克调研一圈后认为这最符合普通人直觉，人回看也容易。</p>
+            </article>
+            <article class="item">
+              <h3><a href="https://x.com/Docker/status/2127797967302074646">Docker VMM 正式可用</a><span class="when">12/2 00:12</span></h3>
+              <p>常见任务约快一倍，容器结束后把内存还给机器；需 Docker Desktop 4.101。</p>
+            </article>
+          </div>
+
+          <div class="cat gold">
+            <p class="label">福利</p>
+            <article class="item">
+              <h3><a href="https://x.com/jackluos3lpo/status/2127738711332827482">万里汇可开土耳其区万事达卡</a><span class="when">12/1 20:16</span></h3>
+              <p>身份证注册，可直接付 iOS 土区订阅，不必再买礼品卡。</p>
+            </article>
+            <article class="item">
+              <h3><a href="https://x.com/vista8/status/2127607056085688816">百度文心 Unlimited SVG 开源</a><span class="when">12/1 11:33</span></h3>
+              <p>约 0.5B 激活参数，把图片「临摹」成可编辑的 SVG，普通电脑也可能跑得动。 另见：<a href="https://x.com/BaiduResearch/status/2127642642498666781">官方发布</a>。</p>
+            </article>
+            <article class="item">
+              <h3><a href="https://x.com/retiredxu/status/2127737910904631753">开源免费的「投资入门指南」</a><span class="when">12/1 20:13</span></h3>
+              <p>GitHub 已 5.6k star，作者另做了网站持续更新。</p>
+            </article>
+            <article class="item">
+              <h3><a href="https://x.com/AYi_AInotes/status/2127214018557300890">Raschka 放出完整蒸馏代码</a><span class="when">11/30 09:31</span></h3>
+              <p>用 DeepSeek-R1 教 0.6B 的 Qwen3 做数学题，从造数据到训练验收全流程。</p>
+            </article>
+          </div>
+
+          <div class="cat coral">
+            <p class="label">认知</p>
+            <article class="item">
+              <h3><a href="https://x.com/dotey/status/2127549067517370653">Claude 找到攻击后量子标准的量子算法，但现实跑不动</a><span class="when">12/1 07:43</span></h3>
+              <p>理论上削弱 ML-KEM 的根基，实际成本大到算不过来；现有加密依然安全。</p>
+            </article>
+            <article class="item">
+              <h3><a href="https://x.com/AYi_AInotes/status/2127306193483796650">皮查伊：算力基建有两年滞后</a><span class="when">11/30 15:38</span></h3>
+              <p>今天用上的算力，都是在为两年前的决定买单。</p>
+            </article>
+            <article class="item">
+              <h3><a href="https://x.com/thsottiaux/status/2127630384460668973">2027 是 Codex cloud 之年</a><span class="when">12/1 13:06</span></h3>
+              <p>Tibo（thsottiaux）说，花 5 分钟配好云端的团队，明显比本地开发更高效。</p>
+            </article>
+            <article class="item">
+              <h3><a href="https://x.com/trq212/status/2127804889002566007">不把想法拆开，就不懂自己在做什么</a><span class="when">12/2 00:39</span></h3>
+              <p>Thariq 认为，要坐下来拆解想法里的矛盾、弄清不同人想要什么，写代码也一样。</p>
+            </article>
+            <article class="item">
+              <h3><a href="https://x.com/dhh/status/2127321090460381201">Agent 已比普通程序员犯错更少</a><span class="when">11/30 16:37</span></h3>
+              <p>dhh：代码更好维护、文档也写得更好。</p>
+            </article>
+            <article class="item">
+              <h3><a href="https://x.com/YTkexue/status/2127689092532216047">视频生成模型会退化成神经渲染引擎</a><span class="when">12/1 16:59</span></h3>
+              <p>大模型负责构建世界，视频模型负责渲染世界。</p>
+            </article>
+          </div>
+        </section>
+
+        <footer class="colophon">
+          <strong>推特机器人</strong> · 12 月 3 日 08:30 前后整理（台北时间）<br>
+          发微信可用配套的两张长图。趋势与要闻只作背景，不压过奇技淫巧、福利和认知。福利类信息来自博主分享，领取前请自行核实规则与风险。
+          <br>
+          刊于 <a href="/">Clark Lu's Blog</a> · 标签 <a href="/tags/X-%E6%97%A5%E6%8A%A5/">X 日报</a>
+        </footer>
+      </div>
+    </article>
+  </div>
+  <div class="listen-dock" id="listen-dock" hidden>
+    <div class="listen-dock-inner">
+      <button type="button" class="listen-btn" data-listen-toggle aria-pressed="false">暂停</button>
+      <span class="listen-status" data-listen-status></span>
+      <button type="button" class="listen-stop" id="listen-stop">停止</button>
+    </div>
+  </div>
+  <script type="application/json" id="digest-speech">[{"text": "今天是十二月三日星期四，推特机器人的 X 日报来了。时间都是台北时间。这一期最近一天，是从十二月二日早上八点，接到十二月三日早上八点十五分。时间线来自你首页的抽样，十二段、一千一百六十一条原帖，不含转推和回复，不是读完每一条。福利的价格、规则和领取入口，请到阅读版里核对后再动手。", "label": "开场"}, {"text": "先说今天最值得看的几件事。OpenAI 的模型进入了 Grok Build。OpenAI 与 SpaceX 达成新协议，GPT-6 全系，包括 Astra 和 Sol 六点二，都可以在 Grok Build，也就是原来的 Cursor 里直接选用。", "label": "第 1 段"}, {"text": "ChatGPT 的 dots 开放给了 Plus 和欧盟用户。dots 是会主动干活的个人 Agent，现在已经包含在 Plus 套餐里。奥尔特曼说，ChatGPT 应用也同时改版。", "label": "第 2 段"}, {"text": "Google 发布了 Gemini 四 Live 和 Live Translate。首个音频响应是零点三九秒，比三点八 Live 快三倍以上；翻译支持七十多种语言，开发者可以在 AI Studio 试用。", "label": "第 3 段"}, {"text": "黄仁勋接受了国会大约十一小时的闭门质询。焦点是芯片流入中国，以及一笔两千五百万美元的白宫捐款。据众议员米克斯说，黄仁勋承认有部分芯片流入了中国。本周他还将在参议院公开作证。", "label": "第 4 段"}, {"text": "再看你时间线上的技巧。宝玉已经不让 AI 审代码了，他改用先审设计、再实测验收的办法：复杂功能先让 Agent 写设计文档，审方向；做完以后，新开会话用 Computer Use 实际跑一遍，并交截图。", "label": "第 5 段"}, {"text": "有人用 Antigravity 订阅驱动 Hermes 多 Agent。装上 antigravity-agy 插件后，可以用看板集群并行派活。这会占用 AGY 额度，最多常驻四个大约四百兆的进程。", "label": "第 6 段"}, {"text": "一个分流策略是：国内直连，海外 AI 各配固定节点。代理可以一直开着，每个海外 AI Agent 走固定出口，减少 IP 频繁变化带来的封号风险。", "label": "第 7 段"}, {"text": "Claude Code 和 Codex 改同一个仓库，怎么不打架？推荐先做 ACP 驱动、worktree 隔离和流程关卡，沙箱等团队大了再加。", "label": "第 8 段"}, {"text": "高质量字幕翻译有六步做法：词级时间戳，纠错断句，带术语表整篇翻译，句内拆分，人工校对，最后烧录。附带开源工具 Baocut。", "label": "第 9 段"}, {"text": "有博主读了代码，解读 X 推荐算法十二月二日的调整。他称「不感兴趣」的权重加大了；对非关注者来说，转赞比超过百分之七、并且点赞满五十以后，或者外链点击预估过高，都会被降权七成。", "label": "第 10 段"}, {"text": "Find Skills 是 Vercel 出品的技能，让 AI 自己找、自己装 Skill，一行 npx skills add 就能安装。Claude Code、Codex、Antigravity 等支持 Skill 的 Agent 都能用。", "label": "第 11 段"}, {"text": "还有人建议，定期让 AI 用极端标准列出可以删掉的代码。先让它列清单，自己判断哪些真能删，再一点点处理。", "label": "第 12 段"}, {"text": "小众软件推荐了一个开源工具，让 Windows 原生收发苹果隔空投送，也能和安卓等设备互传。", "label": "第 13 段"}, {"text": "另外提醒，Gemini 四 Argon 将在十二月十五日下线，届时 API 请求会自动转到 Carbon，建议提前改用 Carbon 或 Neon。", "label": "第 14 段"}, {"text": "福利方面。Ultra Mobile 紫卡每月三美元，在国内可以开 WiFi Calling。博主说官方似乎已经停售，需要蹲货。", "label": "第 15 段"}, {"text": "日本 ANA Pay Visa 重新开放申请，零开卡费、零年费，可以用 JCB 或港卡充值。需要日本手机号和 ANA 账号，工作日北京时间早上八点到下午四点放号。", "label": "第 16 段"}, {"text": "AWS Quick 可以免费试用三十天 Plus。博主称用普通邮箱注册、不用绑卡，内置 Claude Opus 五点五等模型，试用含十小时智能体额度。", "label": "第 17 段"}, {"text": "Gemini Tasks 免费扩展到一百九十个国家和地区，让 Gemini 在后台替你办事，新增覆盖数亿合格用户。", "label": "第 18 段"}, {"text": "Nodaroo 的免费 VPS 升级了，两核、四 G 内存、五十 G NVMe，洛杉矶机房，送 IPv6。用 Discord 登录，不用绑卡。", "label": "第 19 段"}, {"text": "Bright Data MCP 每月有五千次免费抓取，注册不用绑卡，每月一号重置，可以接 Claude Code、Cursor、Codex。", "label": "第 20 段"}, {"text": "Learn Buffett 是一个免费的巴菲特股东信中文知识库，收录一九五六年到二零二六年的一百零二篇文献，以及概念和公司档案，支持搜索、知识图谱和 AI 问答。", "label": "第 21 段"}, {"text": "阿里 QBot 给新用户送两周专业版云电脑，是四核八 G 的云电脑，做任务还能另领小额卡券，活动到十二月二十一日。", "label": "第 22 段"}, {"text": "认知方面。DHH 认为，给 Agent 用的 Web 框架会和过去完全不同，应该追求大规模并行和极少抽象。DRY 是人的习惯，Agent 需要的是小而底层的库。", "label": "第 23 段"}, {"text": "有人说，AI 友好的架构，人可能看不懂。核心是把约束做成可以测量的指标，用评估、修复、再评估的循环，对抗代码腐化。", "label": "第 24 段"}, {"text": "傅盛更正了测算，认为国产卡做推理第一次算得过账：昇腾单卡租金大约每小时十五块六，DeepSeek 公布的收入是每卡时一百一十七块九。", "label": "第 25 段"}, {"text": "郭宇认为，云环境会成为 AI 原生公司的基准。他已经删掉了本地和服务器上的代码仓库，开发全部迁到 coding agent 的云环境。", "label": "第 26 段"}, {"text": "waylybaye 做了同题对比，连测数日，Opus 五点五全部胜出，Neon 的 PR 合并率是零。Neon 做设计图一次成型还可以，多轮修改不及格。", "label": "第 27 段"}, {"text": "geniusvczh 认为，vibe coding 该靠 CI，而不是看 AI 怎么说。测试自动化建好以后，过了测试才算做对。", "label": "第 28 段"}, {"text": "热门趋势这边，Spotify 大约二百三十四万五千条。Spotify Wrapped 二零二六上线，新增了把听歌习惯比作恋爱状态的声音状态；Bad Bunny 第五年成为全球播放最多的艺人。美国最高法院、AR-15 等相关话题，大约十一万二千、七万四千和两万一千条。最高法院听取了康涅狄格州与伊利诺伊州库克县 AR-15 类步枪禁令的口头辩论，预计二零二七年六月前裁决。胡德堡和 Nidal Hasan 大约一万三千条和六千多条，联邦法官暂停了二零零九年胡德堡枪击案凶手的死刑执行，延到二零二七年六月一日，司法部已经上诉。全球榜其余多为英超、西甲比赛和日本节日标签，榜单上暂时没有 AI 相关趋势。", "label": "第 29 段"}, {"text": "要闻补充。OpenAI 的模型可以跑进客户自有机房，通过 AWS AI Factories 和 Bedrock，推理留在客户的安全边界内，API 与云上一致。AWS 推出了 Bedrock Gateway 预览和 Trainium3SR，前者统一管控 AI 请求、模型权限和预算；后者是解码专用服务器，称在 Ergo 上最高每秒两千二百个 token。DeepMind 用 AlphaGenome 定位罕见病突变，人类 DNA 大约有九十亿种单字母突变，模型帮助找出致病的那一个。PyTorch 的 TorchCodec 一点零发布，可以解码和编码视频、音频、图片，支持 GPU 解码，Hugging Face、vLLM、SGLang 已经在用。还有转述路透社的消息称，腾讯、阿里、字节将部分英伟达预算转向国产，腾讯考虑把多至一半的英伟达相关预算转给国内供应商。", "label": "第 30 段"}, {"text": "接下来是近三天补漏，时间是十一月三十日早上八点，到十二月二日早上八点，已经去掉最近一天和十二月二日那期发过的条目。", "label": "第 31 段"}, {"text": "技巧方面，有人整理了把谷歌账号关联地区从中国改到美国的流程：先关掉旧地区的付款资料，用干净的节点正常用一两周，再以经常旅行为由提交申请，被拒可以重复提交。这不保证成功。", "label": "第 32 段"}, {"text": "乔木 UI 学习等四个插件改成了 Antigravity 插件，有一万三千五百六十一套 UI 参考，复制就可以发给 Agent 复刻，全部开源。", "label": "第 33 段"}, {"text": "有人分享了一句让 Agent 极限优化的提示词：举一反三，继续从本质出发，遍历项目里可以极限优化和节省的地方。作者称包体积降了一半，启动快了九十三倍。", "label": "第 34 段"}, {"text": "万维钢的用法是，每天让 Claude 写一篇你可能不知道的事，结果常常让他意外。", "label": "第 35 段"}, {"text": "Hermes 可以接本地的 Firecrawl，抓网页不花额度。用 cargo 安装 firecrawl-local 之后，把 web extract 指向本机就可以，部分页面仍然抓不到。", "label": "第 36 段"}, {"text": "Agent 调度方面，数字生命卡兹克调研一圈后认为，预设职位、直接艾特，最符合普通人的直觉，人回头看也容易。", "label": "第 37 段"}, {"text": "Docker VMM 正式可用，常见任务大约快一倍，容器结束后会把内存还给机器，需要 Docker Desktop 四点一零一。", "label": "第 38 段"}, {"text": "补漏的福利。万里汇可以开土耳其区的万事达卡，用身份证注册，可以直接付 iOS 土区订阅，不必再买礼品卡。", "label": "第 39 段"}, {"text": "百度文心开源了 Unlimited SVG，大约零点五 B 激活参数，能把图片临摹成可编辑的 SVG，普通电脑也可能跑得动。", "label": "第 40 段"}, {"text": "一份开源免费的投资入门指南，在 GitHub 上已经有五千六百颗星，作者另做了网站持续更新。", "label": "第 41 段"}, {"text": "Raschka 放出了完整的蒸馏代码，用 DeepSeek-R1 教零点六 B 的 Qwen3 做数学题，从造数据到训练验收的全流程都有。", "label": "第 42 段"}, {"text": "补漏的认知。Claude 找到了攻击后量子标准的量子算法，但现实中跑不动。它理论上削弱了 ML-KEM 的根基，实际成本大到算不过来，现有加密依然安全。", "label": "第 43 段"}, {"text": "皮查伊说，算力基建有两年的滞后，今天用上的算力，都是在为两年前的决定买单。", "label": "第 44 段"}, {"text": "Tibo 说，二零二七年是 Codex cloud 之年，花五分钟配好云端的团队，明显比本地开发更高效。", "label": "第 45 段"}, {"text": "Thariq 认为，不把想法拆开，就不懂自己在做什么。要坐下来拆解想法里的矛盾，弄清不同的人想要什么，写代码也一样。", "label": "第 46 段"}, {"text": "DHH 说，Agent 已经比普通程序员犯错更少，代码更好维护，文档也写得更好。", "label": "第 47 段"}, {"text": "还有人认为，视频生成模型会退化成神经渲染引擎：大模型负责构建世界，视频模型负责渲染世界。", "label": "第 48 段"}, {"text": "以上就是这一期的日报。福利的价格、规则和领取入口，请到阅读版里核对。", "label": "结尾"}]</script>
+  <script>(function () {
+  var chunksEl = document.getElementById("digest-speech");
+  var buttons = document.querySelectorAll("[data-listen-toggle]");
+  var stopBtn = document.getElementById("listen-stop");
+  var statusEls = document.querySelectorAll("[data-listen-status]");
+  var dock = document.getElementById("listen-dock");
+  var mainBtn = document.getElementById("listen-btn");
+  if (!mainBtn || !chunksEl) return;
+
+  var chunks = [];
+  try { chunks = JSON.parse(chunksEl.textContent); } catch (err) { chunks = []; }
+
+  function setStatus(text, show) {
+    for (var i = 0; i < statusEls.length; i++) {
+      statusEls[i].textContent = text || "";
+      statusEls[i].hidden = !show;
+    }
+  }
+
+  if (!window.speechSynthesis || !chunks.length) {
+    mainBtn.addEventListener("click", function () {
+      setStatus("当前页面不支持朗读，请用 Safari 或 Chrome 打开后再试。", true);
+    });
+    return;
+  }
+
+  var synth = window.speechSynthesis;
+  var mode = "idle";
+  var index = 0;
+  var timer = null;
+
+  function preferredVoice() {
+    var voices = synth.getVoices() || [];
+    var zh = [];
+    for (var i = 0; i < voices.length; i++) {
+      var v = voices[i];
+      if (/^zh/i.test(v.lang) || /Chinese|Mandarin|Tingting|Ting-Ting|Meijia|Mei-Jia|Sinji/i.test(v.name)) {
+        zh.push(v);
+      }
+    }
+    var cn = [];
+    for (var j = 0; j < zh.length; j++) {
+      if (/zh(-|_)?(CN|Hans)/i.test(zh[j].lang) || /Ting/i.test(zh[j].name)) cn.push(zh[j]);
+    }
+    var pool = cn.length ? cn : zh;
+    pool.sort(function (a, b) {
+      function score(v) {
+        var n = (v.name || "") + " " + (v.lang || "");
+        var s = 0;
+        if (v.localService) s += 2;
+        if (/Enhanced|Premium|Neural|Compact/i.test(n)) s += 1;
+        if (/zh-CN|zh_CN|zh-Hans/i.test(v.lang)) s += 2;
+        return s;
+      }
+      return score(b) - score(a);
+    });
+    return pool[0] || null;
+  }
+
+  function render() {
+    var label = "朗读本期";
+    var pressed = "false";
+    if (mode === "playing") { label = "暂停"; pressed = "true"; }
+    else if (mode === "paused") { label = "继续朗读"; }
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].textContent = label;
+      buttons[i].setAttribute("aria-pressed", pressed);
+    }
+    if (stopBtn) stopBtn.hidden = mode === "idle";
+    if (dock) dock.hidden = mode === "idle";
+    if (mode === "idle") {
+      document.body.classList.remove("listening");
+      setStatus("", false);
+    } else {
+      document.body.classList.add("listening");
+    }
+    if (mode === "paused") setStatus("已暂停", true);
+  }
+
+  function stopWatch() {
+    if (timer) { clearInterval(timer); timer = null; }
+  }
+
+  function startWatch() {
+    stopWatch();
+    timer = setInterval(function () {
+      if (mode === "playing" && synth.paused) {
+        try { synth.resume(); } catch (err) {}
+      }
+    }, 4000);
+  }
+
+  function reset() {
+    mode = "idle";
+    index = 0;
+    stopWatch();
+    try { synth.cancel(); } catch (err) {}
+    render();
+  }
+
+  function speakAt(i) {
+    if (i >= chunks.length) { reset(); return; }
+    index = i;
+    var item = chunks[i];
+    var text = typeof item === "string" ? item : item.text;
+    var label = typeof item === "string" ? "" : (item.label || "");
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = "zh-CN";
+    u.rate = 1;
+    u.pitch = 1;
+    var voice = preferredVoice();
+    if (voice) {
+      u.voice = voice;
+      if (voice.lang) u.lang = voice.lang;
+    }
+    u.onend = function () {
+      if (mode !== "playing") return;
+      speakAt(index + 1);
+    };
+    u.onerror = function (ev) {
+      if (!ev || ev.error === "canceled" || ev.error === "interrupted") return;
+      mode = "idle";
+      stopWatch();
+      setStatus("朗读中断了，请再点一次。", true);
+      render();
+    };
+    setStatus(label ? ("正在朗读：" + label) : "正在朗读", true);
+    synth.speak(u);
+  }
+
+  function play() {
+    mode = "playing";
+    render();
+    startWatch();
+    try { synth.cancel(); } catch (err) {}
+    setTimeout(function () {
+      if (mode === "playing") speakAt(index);
+    }, 40);
+  }
+
+  function pause() {
+    mode = "paused";
+    stopWatch();
+    try { synth.cancel(); } catch (err) {}
+    render();
+  }
+
+  function onToggle() {
+    if (mode === "playing") pause();
+    else play();
+  }
+
+  for (var b = 0; b < buttons.length; b++) {
+    buttons[b].addEventListener("click", onToggle);
+  }
+  if (stopBtn) stopBtn.addEventListener("click", function () { reset(); });
+  window.addEventListener("pagehide", function () {
+    if (mode !== "idle") {
+      try { synth.cancel(); } catch (err) {}
+    }
+  });
+  render();
+})();
+</script>
+</body>
+</html>
