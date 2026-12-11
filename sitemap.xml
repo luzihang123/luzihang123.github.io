@@ -1,5 +1,28 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://clarklu.com/p/x-daily-2026-12-11.html</loc>
+    
+    <lastmod>2026-12-11</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://clarklu.com/tags/X-%E6%97%A5%E6%8A%A5/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://clarklu.com/tags/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
   
   <url>
     <loc>https://clarklu.com/p/ai-anxiety-dont-push-too-hard.html</loc>
@@ -193,7 +216,7 @@
 
   <url>
     <loc>https://clarklu.com/</loc>
-    <lastmod>2026-03-13</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
