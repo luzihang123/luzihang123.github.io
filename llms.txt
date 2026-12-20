@@ -14,5 +14,6 @@
 - V2EX 日报: https://clarklu.com/v2ex-daily/
 - B站日报: https://clarklu.com/bilibili-daily/
 - YouTube 日报: https://clarklu.com/youtube-daily/
+- GitHub 日报: https://clarklu.com/github-daily/
 
 English: https://clarklu.com/en/

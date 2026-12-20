@@ -1,0 +1,62 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>GitHub 日报 · 12 月 20 日 · 克拉克手记</title><meta property="og:site_name" content="克拉克手记"><meta name="description" content="过去约 48 小时（12 月 18 日早上到 12 月 20 日早上，北京时间），从 GitHub 上多位开发者的公开动态和一批开源仓库的更新中选出 19 条，优先 AI 编程、A"><meta property="og:title" content="GitHub 日报 · 12 月 20 日"><meta property="og:url" content="https://clarklu.com/p/github-daily-2026-12-20.html"><meta property="og:type" content="article"><meta property="og:description" content="过去约 48 小时（12 月 18 日早上到 12 月 20 日早上，北京时间），从 GitHub 上多位开发者的公开动态和一批开源仓库的更新中选出 19 条，优先 AI 编程、A"><meta property="og:audio" content="https://clarklu.com/uploads/github-daily-2026-12-20.mp3"><link rel="icon" type="image/svg+xml" href="/clark-wind.svg"><link rel="canonical" href="https://clarklu.com/p/github-daily-2026-12-20.html"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"GitHub 日报 · 12 月 20 日","datePublished":"2026-12-20","inLanguage":"zh-CN","author":{"@type":"Person","name":"克拉克","url":"https://clarklu.com/"},"mainEntityOfPage":"https://clarklu.com/p/github-daily-2026-12-20.html"}</script><link rel="alternate" type="application/atom+xml" title="克拉克手记" href="/atom.xml"><link rel="stylesheet" href="/_astro/_..D0bnndld.css"></head><body><header><div class="wrap top"><a class="brand" href="/"><img src="/clark-wind.svg" width="34" height="34" alt="">克拉克手记</a><nav><a href="/">首页</a><a href="/essays/">文章</a><details class="nav-daily"><summary aria-current="page">日报</summary><div class="nav-daily-menu"><a href="/daily/">X 日报</a><a href="/v2ex-daily/">V2EX 日报</a><a href="/bilibili-daily/">B站日报</a><a href="/youtube-daily/">YouTube 日报</a><a href="/github-daily/" aria-current="page">GitHub 日报</a></div></details><a href="/s/">说说</a><a href="/products/">产品</a><a href="/resume/">简历</a><a href="/archives/">归档</a><a href="/about/">关于</a></nav><a class="lang" href="/en/">EN 首页 ↗</a></div></header><main class="wrap"><article data-share-article data-share-title="GitHub 日报 · 12 月 20 日" data-share-meta="GitHub 日报 · 2026-12-20" data-share-type="github-daily" data-share-site="克拉克手记" data-share-canonical="https://clarklu.com/p/github-daily-2026-12-20.html"><div class="meta">GitHub 日报 / 2026-12-20  · 仅中文</div><p class="byline">克拉克手记 · 克拉克</p><h1>GitHub 日报 · 12 月 20 日</h1><audio controls preload="none" src="/uploads/github-daily-2026-12-20.mp3"></audio><div class="listen"><a href="/uploads/github-daily-2026-12-20.mp3" download>下载本期音频</a><button id="speak" hidden>朗读本期</button></div><div><p>过去约 48 小时（12 月 18 日早上到 12 月 20 日早上，北京时间），从 GitHub 上多位开发者的公开动态和一批开源仓库的更新中选出 19 条，优先 AI 编程、Agent 和开发工具。</p>
+</div><div class="filters"><button data-filter="all" aria-pressed="true">全部</button><button data-filter="ai" aria-pressed="false">AI</button><button data-filter="dev" aria-pressed="false">技术与开发</button><button data-filter="hot" aria-pressed="false">热门</button></div><section id="ai" data-part data-kind="cat" data-key="ai"><h4>AI</h4>
+<h3><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.353">Claude Code v2.1.352 / v2.1.353：来自 MCP 服务器的 Skills 正式可用</a></h3>
+<p>仓库更新 · anthropics/claude-code · 12 月 19 日 04:34（北京时间）</p>
+<p>v2.1.353 宣布由 MCP 服务器提供的 Skills 正式可用（GA），并在 <code>claude -p --output-format json</code> 中新增 <code>earlier_results</code>，返回后台任务触发新一轮对话之前各轮的回答；Ghostty、kitty 的全屏记录里可以直接看到图片缩略图。前一个版本 v2.1.352 新增 <code>/code-review --stack</code>，可一次审查一个分支及叠在它上面的分支，还支持针对 MCP 工具单个参数设置 deny / ask 规则。</p>
+<h3><a href="https://github.com/openai/codex/releases/tag/rust-v0.179.0">Codex 0.179.0：TUI 更顺手，沙箱审批更严格</a></h3>
+<p>仓库更新 · openai/codex · 12 月 18 日 06:54（北京时间）</p>
+<p>新增 Ctrl+X 再按 o 隐藏两侧边栏、专注对话且不丢失草稿，支持用 Vim 风格按键复制记录文本，并能从 TUI 侧栏在文件管理器中打开或定位文件。安全方面，重试一个去掉沙箱限制的命令时需要单独批准，通过符号链接访问目录时也会保留只读沙箱限制。</p>
+<h3><a href="https://github.com/anomalyco/opencode/releases/tag/v2.6.5">OpenCode v2.6.5：可自定义发送快捷键，Google 订阅默认改用 Gemini Helium</a></h3>
+<p>仓库更新 · anomalyco/opencode · 12 月 20 日 05:22（北京时间）</p>
+<p>可以在设置里重新绑定发送和换行的五个快捷键，例如改成 Mod+Enter 发送、Enter 换行；项目分组标题支持悬停新建会话和右键批量操作。使用 Google AI 订阅的新会话默认选用 Gemini Helium（高推理强度），已配置的默认模型不受影响。</p>
+<h3><a href="https://github.com/pingdotgg/t3code/releases/tag/v0.1.17">T3 Code v0.1.17：语音备注、广播模式与 /fork</a></h3>
+<p>仓库更新 · pingdotgg/t3code · 12 月 19 日 11:06（北京时间）</p>
+<p>T3 Code 是在电脑或手机上操控 Claude Code、Codex 等编程 Agent 的客户端。这一版支持在输入框录制语音备注交给支持的模型，终端命令打开的网页会在当前线程的浏览器中打开；新增 beta 版广播模式，共享屏幕时遮盖敏感信息，粘贴多个 API Key 时会先以标签形式列出并统一加密保存；还可用 <code>/fork</code> 从 Agent 上一条完成的回复分出新线程。</p>
+<h3><a href="https://github.com/SWE-agent/mini-swe-agent/releases/tag/v3.1.0">mini-swe-agent v3.0.0 / v3.1.0：默认开启上下文压缩</a></h3>
+<p>仓库更新 · SWE-agent/mini-swe-agent · 12 月 19 日 06:49（北京时间）</p>
+<p>v3.0.0 加入可配置的上下文管理，内置截断和压缩两种方式；紧接着的 v3.1.0 把上下文压缩设为默认，在用到上下文窗口 90% 时触发，并从模型本身读取上下文窗口大小。</p>
+<h3><a href="https://github.com/github/gh-aw/releases/tag/v1.5.0">GitHub Agentic Workflows v1.5.0：浏览器隔离环境和新连接器</a></h3>
+<p>仓库更新 · github/gh-aw · 12 月 19 日 06:58（北京时间）</p>
+<p>新增基于 Cloud Hypervisor 的浏览器隔离微虚拟机，可与 HTTP 服务隔离环境配合，并提供 <code>enclave_browser_*</code> 系列 MCP 工具；连接器目录加入实验性的 Splunk（只读）、Salesforce 等。升级前注意两处破坏性变更：分支通配符现在只匹配一级路径，<code>aw.json</code> 中设置的版本范围也会被强制检查。</p>
+<h3><a href="https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.7">Hermes Agent v1.0.7 与 OpenClaw v2026.12.16</a></h3>
+<p>仓库更新 · NousResearch/hermes-agent、openclaw/openclaw · 12 月 18–20 日（北京时间）</p>
+<p>Hermes Agent v1.0.7 是汇总上一版以来 148 个合并 PR 的补丁版本，覆盖桌面端、命令行、Docker 等全部渠道；桌面端输入框会以灰色提示文字给出下一条消息建议。OpenClaw 发布 v2026.12.16，包含 288 个提交、239 个 PR，发布说明同时提供给人阅读的版本和给 AI 工具读取的 Markdown 版本。<a href="https://github.com/openclaw/openclaw/releases/tag/v2026.12.16">OpenClaw 发布页</a></p>
+<h3><a href="https://github.com/farion1231/cc-switch/releases/tag/v4.0.59">CC Switch v4.0.59：内置预设更新到新一代模型</a></h3>
+<p>仓库更新 · farion1231/cc-switch · 12 月 19 日 22:20（北京时间）</p>
+<p>内置预设换上 GLM-5.4、Step 5、Qwen4 Max 和 GPT-6.3 Astra，修复 Claude Code 中几家 1M 上下文模型被当成 200K 的问题，DeepSeek 费用改为按高峰、空闲时段分别计算。使用阶跃星辰 Step Plan 的需要注意：step-5-preview 已于 12 月 18 日下线，需要手动把模型改成 step-5。</p>
+<h3><a href="https://github.com/makecindy/cindy/releases/tag/v0.1.192">Cindy v0.1.192：不同 Cindy 之间可以互发消息</a></h3>
+<p>仓库更新 · makecindy/cindy · 12 月 18 日 18:35（北京时间）</p>
+<p>开箱即用的开源 AI Agent Cindy 在侧栏新增「消息」页，收到其他 Cindy 发来的消息后可以像 IM 消息一样进入任务处理，并支持按人设置等待、定时或立即处理以及每小时上限。同一版本还改进了 IM 多附件发送、Windows 远程控制的中文输入和多屏切换。</p>
+<h3><a href="https://github.com/audreyt/tandem">Tandem：让编程 Agent 在桌面上“有监督地”操作窗口</a></h3>
+<p>新建项目 · audreyt · 12 月 20 日 08:43（北京时间）</p>
+<p>面向 Omarchy/Hyprland 桌面的编程 Agent 工作区层，用 TypeScript 和 Bun 写成，同时提供命令行和 MCP 服务。Agent 只能打开、查看和操作自己打开或由用户交给它的窗口，并受用户的批准和停止快捷键控制；需要鼠标的操作在单独的第二个 seat 上进行，不会占用用户自己的光标和键盘。以 CC0 发布。</p>
+<h3><a href="https://github.com/xiaolai/faber">Faber：给“出品人”用的界面评审工作台</a></h3>
+<p>新建项目 · xiaolai · 12 月 18 日 10:36（北京时间）</p>
+<p>可以持续查看不断变化的 PNG、在三个浏览器中对比同一页面，或在隔离的虚拟机里检查原生客户端，并把批注钉在当时看到的版本上。Agent 可以通过命令行或 MCP 读取批注并提交修订版；目前要求 Apple 芯片 Mac 和 macOS 26 及以上。</p>
+<h3><a href="https://github.com/sugarforever/monty-example">Monty 示例：给 Agent 用的 Python 沙箱</a></h3>
+<p>新建项目 · sugarforever · 12 月 18 日 02:14（北京时间）</p>
+<p>配套视频的示例代码，演示 Pydantic 团队用 Rust 写的 Python 解释器 Monty。它只实现 Python 的一个子集，默认不能读文件、联网或导入第三方库，Agent 写的代码只能调用宿主程序主动开放的函数，适合了解如何安全执行 Agent 生成的代码。</p>
+<h3><a href="https://github.com/DIYgod/pinky">Pinky：让 AI 在人监督下操作真实手机</a></h3>
+<p>项目更新 · DIYgod · 12 月 18 日（北京时间）</p>
+<p>Pinky 让 Claude Code、Codex、Cursor 等 Agent 通过 MCP 操作真实的 iPhone 或 Android 手机，用户可以在电脑上观看、批准高风险步骤并接管；审批由 Pinky 的网关强制执行。这两天发布了 2026.1218.2 至 2026.1218.4 等版本，主要是 Agent 相关修复和小改进。</p>
+</section><section id="dev" data-part data-kind="cat" data-key="dev"><h4>技术与开发</h4>
+<h3><a href="https://github.com/astral-sh/uv/releases/tag/0.14.0">uv 0.14.0：默认启用按内容寻址的缓存</a></h3>
+<p>仓库更新 · astral-sh/uv · 12 月 18 日 06:59（北京时间）</p>
+<p>uv 从不同索引安装同一个 wheel 时，以前会分别缓存多份，现在按 wheel 内容只保存一份，在支持硬链接的文件系统上还能在不同 wheel 之间共享相同文件，从而明显减少磁盘占用。升级不需要清空缓存；本次还有多项以正确性、安全和可复现为目标的变更。</p>
+<h3><a href="https://github.com/microsoft/playwright-cli/releases/tag/v0.1.27">Playwright CLI v0.1.27：看清跨域请求为什么失败</a></h3>
+<p>仓库更新 · microsoft/playwright-cli · 12 月 18 日 07:28（北京时间）</p>
+<p><code>playwright-cli requests</code> 现在会附带 Chromium 给出的 CORS 失败原因，例如 MissingAllowOriginHeader，录制的 trace 和 Trace Viewer 中也能看到。另外可以在配置里开启 WebKit 的 Tab 键在链接间导航，而不用改系统设置。</p>
+<h3><a href="https://github.com/kennethreitz/onyx/releases/tag/v0.1.26">Onyx：把 Obsidian 笔记库排成书一样的 Mac 阅读器</a></h3>
+<p>项目更新 · kennethreitz · 12 月 18 日（北京时间）</p>
+<p>原生 Mac 应用，以书籍排版方式阅读 Obsidian 笔记库，支持旁注、数学公式和 CriticMarkup 修改建议，Agent 可以提出修改而不直接改写文件。这两天发布 v0.1.25 和 v0.1.26，后者对索引、搜索、关系图谱、标签和编辑器高亮做了一轮性能优化。</p>
+<h3><a href="https://github.com/phith0n/FerryBeam">FerryBeam：在自己的设备之间传文字、照片和文件</a></h3>
+<p>新建项目 · phith0n · 12 月 19 日 21:16（北京时间）公开</p>
+<p>用 Rust 编写的跨设备传输工具，扫码配对一次后，会自动选择同一 Wi-Fi、互联网或蓝牙低功耗通道，传输中断网时附近两台设备可以改走蓝牙从断点继续。端到端加密，服务器只转发密文、不保存文件；提供 Mac、Windows、Linux、iPhone、Android 客户端和网页版。</p>
+</section><section id="hot" data-part data-kind="cat" data-key="hot"><h4>热门</h4>
+<h3><a href="https://github.com/anthropics/rattle">Anthropic 公开 Rattle：面向可验证程序的 Rust 风格语言</a></h3>
+<p>热门项目 · anthropics/rattle · 12 月 18–19 日（北京时间）</p>
+<p>Rattle 是一门类似 Rust、带依赖类型的语言，目标是对通用程序做端到端验证，一直验证到可执行文件在目标处理器上运行的字节，同时追求比 Rust 快约 10 倍的调试构建。项目说明它是研究预览，不做维护、不接受贡献，也未经安全审计。过去两天受到不少开发者关注，目前约 2.1 万星。</p>
+<h3><a href="https://github.com/wrong-nebula/sculta">Sculta：给 AI Agent 用的纯 Rust 无头 3D 建模引擎</a></h3>
+<p>热门项目 · wrong-nebula/sculta · 12 月 18–19 日（北京时间）</p>
+<p>一个约 1.7 MB 的纯 Rust 多面体建模引擎，提供命令行、WASM 和 MCP 服务，用声明式的管道语言和语义化的边、面选择器替代无头 Blender 的建模流程，并内置不需要 GPU 的渲染。项目自测称冷启动到导出 GLB 比 bpy 快数十倍；这两天受到一些开发者关注。</p>
+</section><div class="tags"><a href="/tags/GitHub-日报/">#GitHub 日报</a></div></article></main><footer class="wrap"><span>克拉克手记 · 克拉克</span><a href="/archives/">搜索与归档</a><a href="/atom.xml">RSS ↗</a></footer><script type="module" src="/_astro/_...route_.astro_astro_type_script_index_0_lang.CTw_Leh5.js"></script></body></html>
