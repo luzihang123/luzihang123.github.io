@@ -1,0 +1,9 @@
+.digest-video { margin: .65rem 0 1.25rem; }
+.digest-video-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .8rem; }
+.digest-video-actions > button { min-height: 44px; padding: .35rem .8rem; border: 1px solid currentColor; color: inherit; background: transparent; border-radius: .55rem; font: inherit; font-size: .88em; cursor: pointer; }
+.digest-video-actions > a { display: inline-flex; align-items: center; min-height: 44px; font-size: .85em; }
+.digest-video-actions > :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.digest-video-panel { margin: .5rem 0 0; }
+.digest-video-panel[hidden] { display: none; }
+.digest-video-panel > iframe { display: block; width: 100%; aspect-ratio: 16 / 9; min-height: 200px; border: 0; border-radius: .55rem; background: #161616; }
+.digest-video-panel > .digest-video-hint { margin: .35rem 0 0; font-size: .82em; }
