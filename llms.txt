@@ -1,0 +1,18 @@
+# 克拉克手记
+
+克拉克手记是克拉克的个人博客，记录 AI 应用开发、工程实践和日常阅读整理。
+作者：克拉克。克拉克也用克拉克说 AI 这个名字整理人工智能相关笔记。站点：https://clarklu.com/
+
+## 主要栏目
+- 首页: https://clarklu.com/
+- 文章: https://clarklu.com/essays/
+- 说说: https://clarklu.com/s/
+- 归档: https://clarklu.com/archives/
+- 关于: https://clarklu.com/about/
+- 简历: https://clarklu.com/resume/
+- X 日报: https://clarklu.com/daily/
+- V2EX 日报: https://clarklu.com/v2ex-daily/
+- B站日报: https://clarklu.com/bilibili-daily/
+- YouTube 日报: https://clarklu.com/youtube-daily/
+
+English: https://clarklu.com/en/
