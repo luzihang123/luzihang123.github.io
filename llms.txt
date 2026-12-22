@@ -16,5 +16,6 @@
 - B站日报: https://clarklu.com/bilibili-daily/
 - YouTube 日报: https://clarklu.com/youtube-daily/
 - GitHub 日报: https://clarklu.com/github-daily/
+- Hacker News 日报: https://clarklu.com/hn-daily/
 
 English: https://clarklu.com/en/
