@@ -212,6 +212,17 @@ const TEXT = {
     notSaved: '尚未填写 Key',
     clearKey: '一键清空 Key',
     cleared: '已清空 Key 与配置（sessionStorage 与 localStorage）',
+    testConn: '测试连通性',
+    testing: '测试中…',
+    saveCollapse: '保存并收起',
+    needKeyTest: '请先粘贴 API Key',
+    testOk: (ms, model) => '✓ 连接成功（' + ms + ' ms）' + (model ? ' · ' + model : ''),
+    testOkHint: '可以点击「保存并收起」',
+    unsaved: '有未保存的修改（点击下方保存生效）',
+    unsavedShort: '有未保存的修改',
+    savedFlash: '已保存',
+    autoSaved: '已自动保存当前配置并收起',
+    errTimeout: '连接超时（15 秒）：请检查网络或 API 地址后重试。',
     quick: [
       ['summary', '3 句话总结'],
       ['points', '提炼关键要点'],
@@ -278,6 +289,17 @@ const TEXT = {
     notSaved: 'No key yet',
     clearKey: 'Clear key now',
     cleared: 'Key and settings cleared (sessionStorage and localStorage)',
+    testConn: 'Test connection',
+    testing: 'Testing…',
+    saveCollapse: 'Save & collapse',
+    needKeyTest: 'Please paste your API key first.',
+    testOk: (ms, model) => '✓ Connected (' + ms + ' ms)' + (model ? ' · ' + model : ''),
+    testOkHint: 'You can click “Save & collapse”',
+    unsaved: 'Unsaved changes (click Save below to apply)',
+    unsavedShort: 'Unsaved changes',
+    savedFlash: 'Saved',
+    autoSaved: 'Current settings saved automatically and collapsed',
+    errTimeout: 'Connection timed out (15 s): check your network or the API URL and retry.',
     quick: [
       ['summary', '3-sentence summary'],
       ['points', 'Key points'],
@@ -704,7 +726,14 @@ export function initAiReader() {
 
   // 配置区
   const config = h('details', { class: 'ai-config', id: 'ai-config', open: '' });
-  config.appendChild(h('summary', {}, T.config));
+  const configSummary = h('summary', {});
+  configSummary.appendChild(h('span', { class: 'ai-config-summary-label' }, T.config));
+  const configBrief = h('span', { class: 'ai-config-brief', id: 'ai-config-brief' });
+  configSummary.appendChild(configBrief);
+  config.appendChild(configSummary);
+
+  // 收起状态下的短暂反馈条（例如「已保存」），位于抽屉顶部上下文区下方。
+  const flash = h('div', { class: 'ai-flash', id: 'ai-flash', role: 'status', 'aria-live': 'polite', hidden: '' });
   const privacy = h('div', { class: 'ai-privacy' });
   privacy.appendChild(h('p', {}, T.privacy));
   const privacyLinks = h('p', { class: 'ai-privacy-links' });
@@ -749,8 +778,15 @@ export function initAiReader() {
   rememberLabel.append(remember, h('span', {}, T.remember));
   const status = h('p', { class: 'ai-status', id: 'ai-config-status', role: 'status' });
   const clearKeyBtn = h('button', { type: 'button', class: 'ai-danger-btn', id: 'ai-clear-key' }, T.clearKey);
+  // 手动保存流程：「测试连通性」用表单里正在编辑的值试连（不必先保存），「保存并收起」才真正写入存储。
+  const testBtn = h('button', { type: 'button', class: 'ai-secondary-btn', id: 'ai-test-conn' }, T.testConn);
+  const saveBtn = h('button', { type: 'button', class: 'ai-primary-btn', id: 'ai-save-config' }, T.saveCollapse);
+  const configActions = h('div', { class: 'ai-config-actions' });
+  configActions.append(testBtn, saveBtn, clearKeyBtn);
+  // 测试结果独立显示在配置区，不写入对话区。
+  const testResult = h('p', { class: 'ai-test-result', id: 'ai-test-result', role: 'status', 'aria-live': 'polite', hidden: '' });
   const configFoot = h('div', { class: 'ai-config-foot' });
-  configFoot.append(status, clearKeyBtn);
+  configFoot.append(configActions, testResult, status);
   // 「获取 API Key」引导：随所选服务商实时切换链接与文案；本地 Ollama 改为文档链接。
   const keyGuide = h('p', { class: 'ai-key-guide', id: 'ai-key-guide' });
   const keyGuideLink = h('a', { id: 'ai-key-guide-link', target: '_blank', rel: 'noopener noreferrer' });
@@ -785,7 +821,7 @@ export function initAiReader() {
   form.append(input, sendBtn, stopBtn);
   foot.append(quick, form);
 
-  drawer.append(head, ctxBox, scroll, foot);
+  drawer.append(head, ctxBox, flash, scroll, foot);
   document.body.append(overlay, drawer);
 
   // ---------- 状态 ----------
@@ -814,7 +850,48 @@ export function initAiReader() {
     }
     keyGuideTag.textContent = (isEn && p.tagEn ? p.tagEn : p.tag) || '';
   }
-  const isLocal = () => cfg.provider === 'custom' || /^https?:\/\/(localhost|127\.0\.0\.1)/.test(cfg.base);
+  /**
+   * 配置模型：
+   * - cfg 是「已保存并生效」的配置，只在打开抽屉、点击「保存并收起」、自动保存或「一键清空 Key」时改变；
+   * - 表单里正在编辑的值称为「草稿」，输入 / 粘贴 / 切换时不会写入任何 storage；
+   * - 提问时若草稿与 cfg 不同且草稿可用，则自动保存草稿并收起配置，再继续发送。
+   */
+  const isLocalCfg = (c) => c.provider === 'custom' || /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?(\/|$)/.test(c.base || '');
+  const isLocal = () => isLocalCfg(cfg);
+  /** 配置是否可用：有 Key，或本地 Ollama 等无需 Key 且填了地址。 */
+  const isUsable = (c) => !!(c.key || (isLocalCfg(c) && c.base));
+
+  /** 读取表单当前草稿（不保存）。 */
+  function readDraft() {
+    return {
+      provider: providerSel.value,
+      base: baseInput.value.trim(),
+      model: modelInput.value.trim(),
+      key: keyInput.value.trim(),
+      remember: remember.checked,
+    };
+  }
+  const sameCfg = (a, b) =>
+    a.provider === b.provider && a.base === b.base && a.model === b.model && a.key === b.key && !!a.remember === !!b.remember;
+  const draftDirty = () => !sameCfg(readDraft(), cfg);
+
+  /** 服务商简短名称，用于收起态简讯，例如「DeepSeek」。 */
+  function shortProviderName(id) {
+    const p = providerOf(id);
+    return displayName(p).replace(/（.*?）|\(.*?\)/g, '').trim();
+  }
+
+  /** 更新收起态标题上的配置简讯：服务商 · 模型 · 存储位置；有未保存修改时优先提示。 */
+  function updateBrief() {
+    configBrief.classList.toggle('is-dirty', draftDirty());
+    if (draftDirty()) {
+      configBrief.textContent = T.unsavedShort;
+    } else if (isUsable(cfg)) {
+      configBrief.textContent = shortProviderName(cfg.provider) + ' · ' + cfg.model + ' · ' + (cfg.remember ? T.savedLocal : T.savedSession);
+    } else {
+      configBrief.textContent = T.notSaved;
+    }
+  }
 
   function fillConfigForm() {
     providerSel.value = providerOf(cfg.provider).id;
@@ -824,37 +901,151 @@ export function initAiReader() {
     keyInput.value = cfg.key;
     remember.checked = !!cfg.remember;
     keyLabelText.textContent = isLocal() ? T.keyOptional : T.key;
+    clearTestResult();
     updateStatus();
   }
   function updateStatus(msg) {
+    updateBrief();
     if (msg) {
       status.textContent = msg;
+      status.classList.remove('is-dirty');
       return;
     }
-    status.textContent = cfg.key || (isLocal() && cfg.base) ? (cfg.remember ? T.savedLocal : T.savedSession) : T.notSaved;
+    if (draftDirty()) {
+      status.textContent = T.unsaved;
+      status.classList.add('is-dirty');
+      return;
+    }
+    status.classList.remove('is-dirty');
+    status.textContent = isUsable(cfg) ? (cfg.remember ? T.savedLocal : T.savedSession) : T.notSaved;
   }
-  function readConfigForm() {
-    cfg = {
-      provider: providerSel.value,
-      base: baseInput.value.trim(),
-      model: modelInput.value.trim(),
-      key: keyInput.value.trim(),
-      remember: remember.checked,
-    };
-    saveConfig(cfg);
-    keyLabelText.textContent = isLocal() ? T.keyOptional : T.key;
+  /** 表单变化：只更新提示文字，绝不写入 storage。 */
+  function onDraftChange() {
+    keyLabelText.textContent = isLocalCfg(readDraft()) ? T.keyOptional : T.key;
+    clearTestResult();
     updateStatus();
   }
+
+  /** 校验一份配置，返回问题文案；无问题时返回空字符串。 */
+  function validateCfg(c, keyMsg = T.needKey) {
+    if (!c.base) return T.needBase;
+    try {
+      completionsUrl(c.base);
+    } catch {
+      return T.badBase;
+    }
+    if (!c.model) return T.needModel;
+    if (!c.key && !isLocalCfg(c)) return keyMsg;
+    return '';
+  }
+
+  /** 顶部短暂反馈（约 2.5 秒后自动隐藏）。 */
+  let flashTimer = null;
+  function showFlash(msg) {
+    flash.textContent = msg;
+    flash.hidden = false;
+    clearTimeout(flashTimer);
+    flashTimer = setTimeout(() => (flash.hidden = true), 2500);
+  }
+
+  /**
+   * 保存草稿：按既有安全规则持久化（默认 sessionStorage；勾选「记住」才写 localStorage 并清另一侧），
+   * 然后收起配置面板。校验不通过时保持展开并提示。返回是否保存成功。
+   */
+  function saveDraft({ collapse = true, flashMsg = T.savedFlash } = {}) {
+    const d = readDraft();
+    const problem = validateCfg(d);
+    if (problem) {
+      setConfigOpen(true);
+      updateStatus(problem);
+      (problem === T.needKey ? keyInput : !d.model && d.base ? modelInput : baseInput).focus();
+      return false;
+    }
+    cfg = d;
+    saveConfig(cfg);
+    updateStatus();
+    if (collapse) setConfigOpen(false);
+    if (flashMsg) showFlash(flashMsg);
+    return true;
+  }
+  saveBtn.addEventListener('click', () => {
+    if (saveDraft()) input.focus({ preventScroll: true });
+  });
+
+  // ---------- 测试连通性（不保存、不污染对话区） ----------
+  const TEST_TIMEOUT_MS = 15000;
+  let testing = false;
+  function clearTestResult() {
+    testResult.hidden = true;
+    testResult.textContent = '';
+    testResult.className = 'ai-test-result';
+  }
+  function showTestResult(kind, text) {
+    testResult.hidden = false;
+    testResult.className = 'ai-test-result is-' + kind;
+    testResult.textContent = text;
+  }
+  async function testConnection() {
+    if (testing) return;
+    const d = readDraft(); // 用表单里正在编辑的值，无需先保存
+    const problem = validateCfg(d, T.needKeyTest);
+    if (problem) {
+      showTestResult('err', problem);
+      return;
+    }
+    testing = true;
+    testBtn.disabled = true;
+    testBtn.textContent = T.testing;
+    showTestResult('pending', T.testing);
+    const ac = new AbortController();
+    let timedOut = false;
+    const timer = setTimeout(() => {
+      timedOut = true;
+      ac.abort();
+    }, TEST_TIMEOUT_MS);
+    const started = performance.now();
+    try {
+      const url = completionsUrl(d.base);
+      const headers = { 'Content-Type': 'application/json' };
+      if (d.key) headers.Authorization = 'Bearer ' + d.key;
+      if (d.provider === 'openrouter' || /openrouter\.ai/.test(url)) {
+        headers['HTTP-Referer'] = location.origin;
+        headers['X-Title'] = 'Clark Notes';
+      }
+      // 极小请求：只生成 1 个 token，非流式。
+      const res = await fetch(url, {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({ model: d.model, messages: [{ role: 'user', content: 'hi' }], max_tokens: 1, stream: false }),
+        signal: ac.signal,
+        credentials: 'omit',
+        referrerPolicy: 'strict-origin-when-cross-origin',
+      });
+      if (!res.ok) throw await httpError(res, T);
+      const ms = Math.round(performance.now() - started);
+      const hint = draftDirty() || !isUsable(cfg) ? '，' + T.testOkHint : '';
+      showTestResult('ok', T.testOk(ms, d.model) + (isEn ? (hint ? ' — ' + T.testOkHint : '') : hint));
+    } catch (e) {
+      if (timedOut) showTestResult('err', T.errTimeout);
+      else showTestResult('err', e instanceof ApiError ? e.message : T.errCors);
+    } finally {
+      clearTimeout(timer);
+      testing = false;
+      testBtn.disabled = false;
+      testBtn.textContent = T.testConn;
+    }
+  }
+  testBtn.addEventListener('click', testConnection);
 
   providerSel.addEventListener('change', () => {
     const p = providerOf(providerSel.value);
     baseInput.value = p.base;
     modelInput.value = p.model;
     updateKeyGuide();
-    readConfigForm();
+    onDraftChange();
   });
-  for (const el of [baseInput, modelInput, keyInput]) el.addEventListener('input', readConfigForm);
-  remember.addEventListener('change', readConfigForm);
+  for (const el of [baseInput, modelInput, keyInput]) el.addEventListener('input', onDraftChange);
+  remember.addEventListener('change', onDraftChange);
   keyToggle.addEventListener('click', () => {
     const show = keyInput.type === 'password';
     keyInput.type = show ? 'text' : 'password';
@@ -969,18 +1160,22 @@ export function initAiReader() {
       addMessage('assistant', '').querySelector('.ai-msg-body').textContent = T.noContext;
       return;
     }
-    readConfigForm();
-    let problem = '';
-    if (!cfg.base) problem = T.needBase;
-    else {
-      try {
-        completionsUrl(cfg.base);
-      } catch {
-        problem = T.badBase;
+    // 用户粘贴 Key 后忘了点「保存并收起」就直接提问：草稿可用则顺手自动保存并收起，避免卡住；
+    // 草稿不可用时再展开配置区并提示。
+    if (draftDirty()) {
+      const draft = readDraft();
+      if (!validateCfg(draft)) {
+        saveDraft({ flashMsg: T.autoSaved });
+      } else if (!isUsable(cfg)) {
+        setConfigOpen(true);
+        const p = validateCfg(draft);
+        updateStatus(p);
+        (p === T.needKey ? keyInput : baseInput).focus();
+        return;
       }
+      // 草稿不可用但已保存配置可用：沿用已保存配置（不覆盖）。
     }
-    if (!problem && !cfg.model) problem = T.needModel;
-    if (!problem && !cfg.key && !isLocal()) problem = T.needKey;
+    const problem = validateCfg(cfg);
     if (problem) {
       setConfigOpen(true);
       updateStatus(problem);
@@ -1070,7 +1265,8 @@ export function initAiReader() {
     lastFocus = document.activeElement;
     cfg = loadConfig();
     fillConfigForm();
-    setConfigOpen(!(cfg.key || (isLocal() && cfg.base)));
+    flash.hidden = true;
+    setConfigOpen(!isUsable(cfg));
     refreshContext();
     overlay.hidden = false;
     drawer.hidden = false;
