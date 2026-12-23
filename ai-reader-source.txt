@@ -30,20 +30,152 @@ const MAX_HISTORY_MESSAGES = 12;
 /** 前端源码直链，供访客自行核验。 */
 const SOURCE_URL = '/ai-reader-source.txt';
 
-/** 服务商预设：选择后自动填入 Base URL 与推荐模型，用户仍可自由修改。 */
+/**
+ * 服务商预设：选择后自动填入 Base URL 与推荐模型，用户仍可自由修改。
+ *
+ * 字段说明：
+ * - group：下拉框分组。'cn' = 中国大陆直连（排在最前），'intl' = 国际平台与本地。
+ * - base / model：OpenAI 兼容接口的 Base URL 与默认模型（均为各家官方文档当前列出的轻量 / 高性价比模型）。
+ * - keyUrl：该厂家官方「创建 / 管理 API Key」页面，用于「前往官网获取 ↗」引导链接（新标签页打开）。
+ * - docsUrl：没有 Key 概念的选项（本地 Ollama）改用文档链接。
+ * - tag / tagEn：一行客观的简短说明（不写具体赠送金额，避免与官方政策变动不一致）。
+ *
+ * 收录原则：只收录 2026-12-23 在 https://clarklu.com 页面里用真实浏览器 fetch 实测能跨域（CORS）直连的厂家。
+ * 实测被浏览器拦截、未收录的国内厂家：智谱 GLM（预检响应缺少 CORS 头）、火山方舟豆包（正式响应缺少 CORS 头）、
+ * 腾讯混元（预检返回 404）；零一万物 API 已于 2026 年 9 月停止服务。这些厂家如需使用，可经硅基流动等聚合平台调用。
+ */
 export const PROVIDERS = [
-  { id: 'openrouter', name: 'OpenRouter', base: 'https://openrouter.ai/api/v1', model: 'google/gemini-2.5-flash' },
-  { id: 'deepseek', name: 'DeepSeek', base: 'https://api.deepseek.com/v1', model: 'deepseek-chat' },
-  { id: 'openai', name: 'OpenAI', base: 'https://api.openai.com/v1', model: 'gpt-4o-mini' },
+  // ----- 中国大陆直连 -----
+  {
+    id: 'deepseek',
+    group: 'cn',
+    name: 'DeepSeek（深度求索）',
+    nameEn: 'DeepSeek',
+    base: 'https://api.deepseek.com/v1',
+    model: 'deepseek-flash',
+    keyUrl: 'https://platform.deepseek.com/api_keys',
+    tag: '国内直连',
+    tagEn: 'Direct from mainland China',
+  },
+  {
+    id: 'siliconflow',
+    group: 'cn',
+    name: '硅基流动 SiliconFlow',
+    nameEn: 'SiliconFlow',
+    base: 'https://api.siliconflow.cn/v1',
+    model: 'Qwen/Qwen3.6-27B',
+    keyUrl: 'https://cloud.siliconflow.cn/account/ak',
+    tag: '国内直连 · 聚合 Qwen / DeepSeek 等多家开源模型',
+    tagEn: 'Direct from mainland China · hosts Qwen, DeepSeek and other open models',
+  },
+  {
+    id: 'moonshot',
+    group: 'cn',
+    name: '月之暗面 Kimi',
+    nameEn: 'Moonshot Kimi',
+    base: 'https://api.moonshot.cn/v1',
+    model: 'kimi-k3.2-flash',
+    keyUrl: 'https://platform.kimi.com/console/api-keys',
+    tag: '国内直连',
+    tagEn: 'Direct from mainland China',
+  },
+  {
+    id: 'dashscope',
+    group: 'cn',
+    name: '阿里云百炼（通义千问 Qwen）',
+    nameEn: 'Alibaba Cloud Model Studio (Qwen)',
+    base: 'https://dashscope.aliyuncs.com/compatible-mode/v1',
+    model: 'qwen3.8-flash',
+    keyUrl: 'https://bailian.console.aliyun.com/cn-beijing/model/settings/api-key',
+    tag: '国内直连 · 北京地域',
+    tagEn: 'Direct from mainland China · Beijing region',
+  },
+  {
+    id: 'minimax',
+    group: 'cn',
+    name: 'MiniMax（稀宇科技）',
+    nameEn: 'MiniMax',
+    base: 'https://api.minimax.cn/v1',
+    model: 'MiniMax-M3.1-Flash',
+    keyUrl: 'https://platform.minimax.cn/console/keys',
+    tag: '国内直连',
+    tagEn: 'Direct from mainland China',
+  },
+  {
+    id: 'stepfun',
+    group: 'cn',
+    name: '阶跃星辰 StepFun',
+    nameEn: 'StepFun',
+    base: 'https://api.stepfun.com/v1',
+    model: 'step-3.5-flash',
+    keyUrl: 'https://platform.stepfun.com/interface-key',
+    tag: '国内直连',
+    tagEn: 'Direct from mainland China',
+  },
+  {
+    id: 'qianfan',
+    group: 'cn',
+    name: '百度千帆（文心 ERNIE）',
+    nameEn: 'Baidu Qianfan (ERNIE)',
+    base: 'https://qianfan.baidubce.com/v2',
+    model: 'ernie-5.5-flash-preview',
+    keyUrl: 'https://console.bce.baidu.com/iam/#/iam/apikey/list',
+    tag: '国内直连',
+    tagEn: 'Direct from mainland China',
+  },
+  // ----- 国际平台与本地 -----
+  {
+    id: 'openrouter',
+    group: 'intl',
+    name: 'OpenRouter',
+    base: 'https://openrouter.ai/api/v1',
+    model: 'google/gemini-2.5-flash',
+    keyUrl: 'https://openrouter.ai/settings/keys',
+    tag: '国际平台 · 一个 Key 可调用多家模型',
+    tagEn: 'International · one key for many models',
+  },
   {
     id: 'gemini',
+    group: 'intl',
     name: 'Google Gemini（OpenAI 兼容）',
     nameEn: 'Google Gemini (OpenAI-compatible)',
     base: 'https://generativelanguage.googleapis.com/v1beta/openai',
     model: 'gemini-2.5-flash',
+    keyUrl: 'https://aistudio.google.com/apikey',
+    tag: '国际平台',
+    tagEn: 'International',
   },
-  { id: 'siliconflow', name: '硅基流动 SiliconFlow', nameEn: 'SiliconFlow', base: 'https://api.siliconflow.cn/v1', model: 'Qwen/Qwen2.5-7B-Instruct' },
-  { id: 'custom', name: '自定义 / 本地 Ollama', nameEn: 'Custom / local Ollama', base: 'http://localhost:11434/v1', model: '' },
+  {
+    id: 'openai',
+    group: 'intl',
+    name: 'OpenAI',
+    base: 'https://api.openai.com/v1',
+    model: 'gpt-4o-mini',
+    keyUrl: 'https://platform.openai.com/api-keys',
+    tag: '国际平台 · 浏览器直连可能受跨域限制',
+    tagEn: 'International · browser CORS may be restricted',
+  },
+  {
+    id: 'custom',
+    group: 'intl',
+    name: '自定义 / 本地 Ollama',
+    nameEn: 'Custom / local Ollama',
+    base: 'http://localhost:11434/v1',
+    model: '',
+    docsUrl: 'https://docs.ollama.com/api/openai-compatibility',
+    tag: '本地 Ollama 无需 API Key，留空即可',
+    tagEn: 'Local Ollama needs no API key — leave it empty',
+  },
+];
+
+/** 未保存过配置时的默认服务商（保持原有默认 OpenRouter 不变）。 */
+const DEFAULT_PROVIDER_ID = 'openrouter';
+const DEFAULT_PROVIDER = PROVIDERS.find((p) => p.id === DEFAULT_PROVIDER_ID);
+
+/** 下拉框分组标题（中 / 英）。 */
+const PROVIDER_GROUPS = [
+  ['cn', '中国大陆直连', 'Mainland China (direct)'],
+  ['intl', '国际平台与本地', 'International & local'],
 ];
 
 // ---------- 界面文案（中 / 英） ----------
@@ -65,6 +197,8 @@ const TEXT = {
     source: '查看前端源码 ↗',
     tip: '建议使用可设额度上限的子 Key / 临时 Key。',
     provider: '服务商',
+    getKey: (name) => '还没有 ' + name + ' 的 Key？前往官网获取 ↗',
+    ollamaDocs: '查看 Ollama 的 OpenAI 兼容接口说明 ↗',
     base: 'API 地址（Base URL）',
     model: '模型',
     key: 'API Key',
@@ -129,6 +263,8 @@ const TEXT = {
     source: 'View front-end source ↗',
     tip: 'Tip: use a sub-key or temporary key with a spending limit.',
     provider: 'Provider',
+    getKey: (name) => 'No ' + name + ' key yet? Get one from the official site ↗',
+    ollamaDocs: 'Ollama OpenAI-compatibility docs ↗',
     base: 'API Base URL',
     model: 'Model',
     key: 'API Key',
@@ -219,7 +355,7 @@ function safeRemove(storage, key) {
  * 返回 { provider, base, model, key, remember }。
  */
 function loadConfig() {
-  const fallback = { provider: 'openrouter', base: PROVIDERS[0].base, model: PROVIDERS[0].model, key: '', remember: false };
+  const fallback = { provider: DEFAULT_PROVIDER_ID, base: DEFAULT_PROVIDER.base, model: DEFAULT_PROVIDER.model, key: '', remember: false };
   for (const [storage, remember] of [
     [localStorage, true],
     [sessionStorage, false],
@@ -585,7 +721,13 @@ export function initAiReader() {
     return l;
   };
   const providerSel = h('select', { id: 'ai-provider' });
-  for (const p of PROVIDERS) providerSel.appendChild(h('option', { value: p.id }, isEn && p.nameEn ? p.nameEn : p.name));
+  // 按分组渲染 <optgroup>：中国大陆直连在前，国际平台与本地在后。
+  const displayName = (p) => (isEn && p.nameEn ? p.nameEn : p.name);
+  for (const [gid, zh, en] of PROVIDER_GROUPS) {
+    const grp = h('optgroup', { label: isEn ? en : zh });
+    for (const p of PROVIDERS.filter((x) => x.group === gid)) grp.appendChild(h('option', { value: p.id }, displayName(p)));
+    providerSel.appendChild(grp);
+  }
   const baseInput = h('input', { id: 'ai-base', type: 'url', spellcheck: 'false', autocomplete: 'off', inputmode: 'url' });
   const modelInput = h('input', { id: 'ai-model', type: 'text', spellcheck: 'false', autocomplete: 'off' });
   const keyInput = h('input', {
@@ -609,8 +751,15 @@ export function initAiReader() {
   const clearKeyBtn = h('button', { type: 'button', class: 'ai-danger-btn', id: 'ai-clear-key' }, T.clearKey);
   const configFoot = h('div', { class: 'ai-config-foot' });
   configFoot.append(status, clearKeyBtn);
+  // 「获取 API Key」引导：随所选服务商实时切换链接与文案；本地 Ollama 改为文档链接。
+  const keyGuide = h('p', { class: 'ai-key-guide', id: 'ai-key-guide' });
+  const keyGuideLink = h('a', { id: 'ai-key-guide-link', target: '_blank', rel: 'noopener noreferrer' });
+  const keyGuideTag = h('span', { class: 'ai-key-guide-tag', id: 'ai-key-guide-tag' });
+  keyGuide.append(keyGuideLink, keyGuideTag);
+
   config.append(
     field(T.provider, providerSel),
+    keyGuide,
     field(T.base, baseInput),
     field(T.model, modelInput),
     keyLabel,
@@ -647,11 +796,29 @@ export function initAiReader() {
   let controller = null; // 当前请求的 AbortController
   let lastFocus = null;
 
-  const providerOf = (id) => PROVIDERS.find((p) => p.id === id) || PROVIDERS[0];
+  const providerOf = (id) => PROVIDERS.find((p) => p.id === id) || DEFAULT_PROVIDER;
+  /** 根据当前选中的服务商更新「获取 API Key ↗」引导链接与简短说明。 */
+  function updateKeyGuide() {
+    const p = providerOf(providerSel.value);
+    if (p.keyUrl) {
+      keyGuideLink.hidden = false;
+      keyGuideLink.href = p.keyUrl;
+      keyGuideLink.textContent = T.getKey(displayName(p));
+    } else if (p.docsUrl) {
+      keyGuideLink.hidden = false;
+      keyGuideLink.href = p.docsUrl;
+      keyGuideLink.textContent = T.ollamaDocs;
+    } else {
+      keyGuideLink.hidden = true;
+      keyGuideLink.removeAttribute('href');
+    }
+    keyGuideTag.textContent = (isEn && p.tagEn ? p.tagEn : p.tag) || '';
+  }
   const isLocal = () => cfg.provider === 'custom' || /^https?:\/\/(localhost|127\.0\.0\.1)/.test(cfg.base);
 
   function fillConfigForm() {
-    providerSel.value = cfg.provider;
+    providerSel.value = providerOf(cfg.provider).id;
+    updateKeyGuide();
     baseInput.value = cfg.base;
     modelInput.value = cfg.model;
     keyInput.value = cfg.key;
@@ -683,6 +850,7 @@ export function initAiReader() {
     const p = providerOf(providerSel.value);
     baseInput.value = p.base;
     modelInput.value = p.model;
+    updateKeyGuide();
     readConfigForm();
   });
   for (const el of [baseInput, modelInput, keyInput]) el.addEventListener('input', readConfigForm);
@@ -694,7 +862,7 @@ export function initAiReader() {
   });
   clearKeyBtn.addEventListener('click', () => {
     clearStoredConfig();
-    cfg = { provider: 'openrouter', base: PROVIDERS[0].base, model: PROVIDERS[0].model, key: '', remember: false };
+    cfg = { provider: DEFAULT_PROVIDER_ID, base: DEFAULT_PROVIDER.base, model: DEFAULT_PROVIDER.model, key: '', remember: false };
     keyInput.type = 'password';
     keyToggle.textContent = T.show;
     fillConfigForm();
