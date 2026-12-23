@@ -1,0 +1,113 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script>
+      // 首屏绘制前应用已保存的主题（light / dark），避免深浅色闪烁；未保存则跟随系统。
+      (() => {
+        try {
+          const t = localStorage.getItem('theme');
+          if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+        } catch {}
+      })();
+    </script><title>X 日报 · 12 月 24 日：Cybercab 首交与星舰回收 · 克拉克手记</title><meta property="og:site_name" content="克拉克手记"><meta name="description" content="今天的科技与 AI 讨论高度聚焦在“能力落地”与“安全边界”两头：特斯拉完成首台 Cybercab 外部客户交付，SpaceX 披露星舰早期量产飞行入轨载荷已超过除猎鹰外所有火箭；"><meta property="og:title" content="X 日报 · 12 月 24 日：Cybercab 首交与星舰回收"><meta property="og:url" content="https://clarklu.com/p/x-daily-2026-12-24.html"><meta property="og:type" content="article"><meta property="og:description" content="今天的科技与 AI 讨论高度聚焦在“能力落地”与“安全边界”两头：特斯拉完成首台 Cybercab 外部客户交付，SpaceX 披露星舰早期量产飞行入轨载荷已超过除猎鹰外所有火箭；"><meta property="og:image" content="https://clarklu.com/share/cover-x-daily.png"><meta property="og:image:secure_url" content="https://clarklu.com/share/cover-x-daily.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta property="og:image:alt" content="X 日报 · 12 月 24 日：Cybercab 首交与星舰回收"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://clarklu.com/share/cover-x-daily.png"><meta property="og:audio" content="https://clarklu.com/uploads/x-daily-2026-12-24.mp3"><link rel="icon" type="image/svg+xml" href="/clark-wind.svg"><link rel="canonical" href="https://clarklu.com/p/x-daily-2026-12-24.html"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"X 日报 · 12 月 24 日：Cybercab 首交与星舰回收","datePublished":"2026-12-24","inLanguage":"zh-CN","author":{"@type":"Person","name":"克拉克","url":"https://clarklu.com/"},"mainEntityOfPage":"https://clarklu.com/p/x-daily-2026-12-24.html"}</script><link rel="alternate" type="application/atom+xml" title="克拉克手记" href="/atom.xml"><link rel="stylesheet" href="/_astro/_..BGeWgeu9.css"></head><body><header><div class="wrap top"><a class="brand" href="/"><img src="/clark-wind.svg" width="34" height="34" alt="">克拉克手记</a><nav><a href="/">首页</a><a href="/essays/">博客</a><details class="nav-daily"><summary aria-current="page">日报</summary><div class="nav-daily-menu"><a href="/daily/" aria-current="page">X 日报</a><a href="/v2ex-daily/">V2EX 日报</a><a href="/bilibili-daily/">B站日报</a><a href="/youtube-daily/">YouTube 日报</a><a href="/github-daily/">GitHub 日报</a><a href="/hn-daily/">Hacker News 日报</a><a href="/listen/">连续收听</a></div></details><a href="/s/">说说</a><a href="/album/">相册</a><a href="/video/">视频</a><a href="/products/">产品</a><a href="/resume/">简历</a><a href="/archives/">归档</a><a href="/about/">关于</a></nav><a class="lang" href="/en/">EN 首页 ↗</a><button type="button" class="theme-toggle" data-theme-toggle data-label-system="跟随系统" data-label-light="浅色" data-label-dark="深色" data-prefix="主题" data-next-prefix="点击切换为" title="主题：跟随系统（点击切换为浅色）" aria-label="主题：跟随系统，点击切换为浅色"><span class="theme-system"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg><span>自动</span></span><span class="theme-light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg><span>浅色</span></span><span class="theme-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg><span>深色</span></span></button><button type="button" class="search-toggle" data-search-open aria-haspopup="dialog" aria-expanded="false" aria-controls="site-search" aria-label="搜索（快捷键 Ctrl+K 或 /）" title="搜索（Ctrl+K 或 /）"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><kbd data-search-kbd aria-hidden="true">Ctrl K</kbd></button></div></header><script>
+      (() => {
+        const btn = document.querySelector('[data-theme-toggle]');
+        if (!btn) return;
+        const order = ['system', 'light', 'dark'];
+        const html = document.documentElement;
+        const current = () =>
+          html.dataset.theme === 'light' || html.dataset.theme === 'dark'
+            ? html.dataset.theme
+            : 'system';
+        const label = (k) => btn.dataset['label' + k[0].toUpperCase() + k.slice(1)];
+        const sync = () => {
+          const cur = current();
+          const next = order[(order.indexOf(cur) + 1) % order.length];
+          const text =
+            btn.dataset.prefix + '：' + label(cur) + '，' + btn.dataset.nextPrefix + label(next);
+          btn.setAttribute(
+            'aria-label',
+            text
+              .replace('：', html.lang === 'en' ? ': ' : '：')
+              .replace('，', html.lang === 'en' ? ', ' : '，'),
+          );
+          btn.title =
+            text
+              .replace('：', html.lang === 'en' ? ': ' : '：')
+              .replace('，', html.lang === 'en' ? ' (' : '（') + (html.lang === 'en' ? ')' : '）');
+          btn.dataset.mode = cur;
+        };
+        const apply = (mode) => {
+          if (mode === 'light' || mode === 'dark') html.dataset.theme = mode;
+          else delete html.dataset.theme;
+          try {
+            if (mode === 'system') localStorage.removeItem('theme');
+            else localStorage.setItem('theme', mode);
+          } catch {}
+          sync();
+        };
+        btn.addEventListener('click', () =>
+          apply(order[(order.indexOf(current()) + 1) % order.length]),
+        );
+        addEventListener('storage', (e) => {
+          if (e.key !== 'theme' && e.key !== null) return;
+          const t = e.key === null ? null : e.newValue;
+          if (t === 'light' || t === 'dark') html.dataset.theme = t;
+          else delete html.dataset.theme;
+          sync();
+        });
+        sync();
+      })();
+    </script><main class="wrap"><article data-share-article data-share-title="X 日报 · 12 月 24 日：Cybercab 首交与星舰回收" data-share-meta="X 日报 · 2026-12-24" data-share-type="x-daily" data-share-site="克拉克手记" data-share-canonical="https://clarklu.com/p/x-daily-2026-12-24.html"><div class="meta">X 日报 / 2026-12-24  · 仅中文</div><p class="byline">克拉克手记 · 克拉克</p><h1>X 日报 · 12 月 24 日：Cybercab 首交与星舰回收</h1><audio controls preload="none" src="/uploads/x-daily-2026-12-24.mp3"></audio><div class="listen"><a href="/uploads/x-daily-2026-12-24.mp3" download>下载本期音频</a><button id="speak" hidden>朗读本期</button></div><div><p>今天的科技与 AI 讨论高度聚焦在“能力落地”与“安全边界”两头：特斯拉完成首台 Cybercab 外部客户交付，SpaceX 披露星舰早期量产飞行入轨载荷已超过除猎鹰外所有火箭；另一边，OpenAI 称已主动放缓能力迭代速度以聚焦安全，Claude Code Projects 开放跨项目通信，量化研究、短视频生成与游戏开发三个方向的 AI 工具链也在加速成型。</p>
+</div><div class="filters"><button data-filter="all" aria-pressed="true">全部</button><button data-filter="focus" aria-pressed="false">今日焦点</button><button data-filter="tricks" aria-pressed="false">奇技淫巧</button><button data-filter="perks" aria-pressed="false">福利</button><button data-filter="ideas" aria-pressed="false">认知</button><button data-filter="biz" aria-pressed="false">创业/副业思路</button><button data-filter="trends" aria-pressed="false">热门趋势</button></div><section id="focus" data-part data-kind="cat" data-key="focus"><h4>今日焦点</h4>
+<h3><a href="https://x.com/elonmusk/status/2135784277367533998">特斯拉完成首台 Cybercab 外部客户交付</a> 12/24 01:07</h3>
+<p>特斯拉正式向外部客户交付首台无人驾驶出租车 Cybercab，标志着该车型从发布与测试阶段迈入实际交付环节。点赞 43,866。</p>
+<h3><a href="https://x.com/sama/status/2135841878721589325">OpenAI 称主动放缓能力迭代以聚焦 AI 安全</a> 12/24 04:56</h3>
+<p>OpenAI 方面表示，当前模型在部分重要方面已经超过人类，属于需要联邦政府关注的质变时刻，公司已主动大幅放缓能力提升速度，优先保障安全与稳健。点赞 11,291。</p>
+<h3><a href="https://x.com/OpenAI/status/2135793003688288338">OpenAI 展示与 GPT-Ada 协作创作的新成果</a> 12/24 01:41</h3>
+<p>OpenAI 公开了人类与旗下 Voyager 系列模型 GPT-Ada 协作完成的展示内容，进一步呈现多模态创作能力在实际工作流中的配合方式。点赞 10,489。</p>
+<h3><a href="https://x.com/elonmusk/status/2135805341401329983">星舰三次早期量产飞行入轨载荷超越除猎鹰外所有火箭</a> 12/24 02:30</h3>
+<p>仅凭借三次约半载运行的星舰早期量产飞行，其累计入轨有效载荷就已超过除猎鹰系列之外的所有其他火箭，凸显重型可复用运力的代差。点赞 8,216。</p>
+<h3><a href="https://x.com/ClaudeDevs/status/2135828462955081861">Claude Code Projects 支持跨项目直接通信</a> 12/24 04:02</h3>
+<p>每个 Claude Code Project 仍保留独立上下文，但现在可以直接向其他项目发消息获取所需信息并返回当前对话，目前已向 Pro、Max 和 Ultra 用户开放。点赞 6,758。</p>
+<h3><a href="https://x.com/Stanleysobest/status/2135657567456018906">用 Claude Opus 5.6 搭建五角色多 Agent 量化研究体系</a> 12/23 16:43</h3>
+<p>这篇 14 分钟长文参考微软研究院 NeurIPS 2025 多 Agent 量化论文（特定回测条件下，沪深 300 相关实验年化收益从 5.7% 升至 14.2%、因子数减少约 70%），尝试用 Claude Opus 5.6 将系统拆分为研究员、量化工程师、审计员等五角色全天候迭代策略。点赞 152。</p>
+<h3><a href="https://x.com/tutukeke22/status/2135461904713961884">清华开源金融 K 线基础模型 Kronos，支持零样本预测与回测</a> 12/23 03:46</h3>
+<p>Kronos 基于全球 45 家交易所、120 多亿条 K 线数据预训练，最小版本仅 410 万参数、以 MIT 协议开放权重并入选 AAAI 2026；基准测试中价格预测 RankIC 较领先时序基础模型高出 93%。点赞 291。</p>
+<h3><a href="https://x.com/AbelAIx/status/2135832666989568478">Seedance 2.6 与 Flash 登陆 CapCut Web 及 ChatGPT 插件</a> 12/24 04:19</h3>
+<p>CapCut Web 和 ChatGPT 的 CapCut 插件现已支持 Seedance 2.6 与 Flash，可配合 Nano Banana 3 生成统一角色风格并用 Seedance 2.6 制作无缝转场，提升视频一致性与创意控制力。点赞 136。</p>
+<h3><a href="https://x.com/Xiaojiu_ai/status/2135435292920135929">10 个 AI 游戏开发开源项目汇总，打通 Blender 与主流引擎</a> 12/23 02:00</h3>
+<p>精选整理了 10 个面向 AI 做游戏的 GitHub 项目，涵盖为智能体装载游戏开发技能，以及直接驱动 Blender、Unity 与 Godot 从零构建可玩原型的工具链。点赞 323。</p>
+</section><section id="tricks" data-part data-kind="cat" data-key="tricks"><h4>奇技淫巧</h4>
+<h3><a href="https://x.com/claudeai/status/2135828725987987575">Claude 手机端小组件上线：按风格生成并支持锁屏操作</a> 12/24 04:03</h3>
+<p>更新 iPhone 与 Android 版 Claude 应用后，可让 Claude Opus 5.6 按指定风格生成小组件，添加到锁屏、控制中心或操作按钮，并可自定义城市和温标等参数。点赞 3,801。</p>
+<h3><a href="https://x.com/bot/status/2135787538702860373">Grok Bot 更新：跨工具主动发现待办并在行动前确认</a> 12/24 01:20</h3>
+<p>Grok Bot 推出多项体验优化，变得更为主动：它会跨已连接的工具寻找可以代劳的任务，并在真正执行前先向用户确认。点赞 3,314。</p>
+<h3><a href="https://x.com/build/status/2135786803621687596">Cloud agents 支持任务中途拉取其他仓库并启动远端 subagent</a> 12/24 01:17</h3>
+<p>现在云端智能体在单一仓库作业时，若涉及跨仓需求，可直接在中途克隆其他仓库或在新的目标机器上拉起子智能体协同完成。点赞 1,125。</p>
+<h3><a href="https://x.com/Google/status/2135778244125249909">Google 用 Gemini Helium 打造真实行走的 Chrome 小恐龙机器人</a> 12/24 00:43</h3>
+<p>Google 借助 Antigravity 中的全新 Gemini Helium 模型完成 3D 零件设计、布线规划和行走仿真训练，让 Chrome 小恐龙在现实世界迈出第一步。点赞 732。</p>
+<h3><a href="https://x.com/evilcos/status/2135744160011596198">安全提醒：iOS 27.3.1 修复高风险无感 TLS 中间人漏洞</a> 12/23 22:27</h3>
+<p>最新发布的 iOS 27.3.1 修复了一处可能导致无感 TLS 中间人攻击、进而拦截甚至篡改 HTTPS 流量的高风险漏洞，建议 iPhone 用户尽快升级。点赞 102。</p>
+</section><section id="perks" data-part data-kind="cat" data-key="perks"><h4>福利</h4>
+<h3><a href="https://x.com/jackluos3lpo/status/2135744758740099266">Claude 免费培训课开放申请，参会有机会获赠一个月 Claude Max</a> 12/23 22:30</h3>
+<p>Claude 官方免费培训课程介绍末尾附带“赠送一个月 Claude Max（价值 100 美元）”的福利说明，使用工作邮箱即可提交报名申请，两场时间分别为北京时间 1 月 8 日凌晨 3 点和 1 月 31 日凌晨 1 点 45 分。点赞 334。</p>
+<h3><a href="https://x.com/jackluos3lpo/status/2135788554940768304">AI 电影大赛联合 CapCut 发放 30,000 积分，可用于 Seedance 2.5</a> 12/24 01:24</h3>
+<p>ADC 第 106 届 AI Filmmaking 大赛与 CapCut AI 推出免费报名活动，总奖金 36,000 美元；申请通过后可获 30,000 积分用于 Seedance 2.5/2.0/1.5 Pro 等模型生成 4K 视频，积分申请截止 2027 年 2 月 20 日。点赞 105。</p>
+</section><section id="ideas" data-part data-kind="cat" data-key="ideas"><h4>认知</h4>
+<h3><a href="https://x.com/AnthropicAI/status/2135847190467641383">Anthropic 与数学家合作在 Lean 中形式化量子拓扑学</a> 12/24 05:17</h3>
+<p>数学家 David Jordan 与 Anthropic 合作，将此前在 Lean 中几乎空白的量子拓扑学领域构建出高质量形式化数学库，并分享了具体协作方法。点赞 1,043。</p>
+<h3><a href="https://x.com/zengying1107/status/2135806765908525105">Anthropic 平台工程负责人谈 AI 时代工程师的四大命题</a> 12/24 02:36</h3>
+<p>Katelyn Lesse 认为软件工程的价值正从“写代码”转向“构建、管理与驾驭大规模智能系统”，核心围绕新一代基础设施、智能体身份与权限、安全隔离以及监控与紧急终止机制四大难题。点赞 49。</p>
+<h3><a href="https://x.com/AYi_AInotes/status/2135769904225652949">杨立昆谈 AGI 进度条：实验室现实与资本叙事并不同步</a> 12/24 00:10</h3>
+<p>杨立昆在 MAIN Conference 上指出，机器最终会超越人类，但绝不会在明年或五年后发生，距离真正的人类水平 AI 仍差多项底层概念突破；信息流里看到的往往是“慢推进的学术进度”和“高估值驱动的商业时间表”两套叙事。点赞 17。</p>
+</section><section id="biz" data-part data-kind="cat" data-key="biz"><h4>创业/副业思路</h4>
+<h3><a href="https://x.com/AYi_AInotes/status/2135724115046867450">AI 带货短视频成本压到几十元，实操需守住五条省钱规矩</a> 12/23 21:08</h3>
+<p>结合开源操盘经验来看，低客单、强情绪日用标品更适合 AI 带货；工作流上建议先拍商品实拍图配固定角色表锁外观，按 6 至 15 秒先跑 480p 草稿再升高清，避免把成片喂回模型反复修改烧穿预算。点赞 71。</p>
+<h3><a href="https://x.com/PolymarketMoney/status/2135808658323730801">华尔街日报实测 AI Agent 炒股：1,000 美元组合亏掉三分之一</a> 12/24 02:44</h3>
+<p>在华尔街日报组织的股票交易实测中，AI 智能体亏损了 1,000 美元初始组合的三分之一；这一结果也为热炒“全自动 AI 交易”的思路敲响警钟，规则约束与风控仍是实盘前无法绕过的环节。点赞 51。</p>
+</section><section id="trends" data-part data-kind="cat" data-key="trends"><h4>热门趋势</h4>
+<h3><a href="https://x.com/NASA/status/2135802354599448944">NASA 计划 2028 年底前向月球南极发送三台三足无人机</a> 12/24 02:18</h3>
+<p>NASA 公布了 MoonFall 任务最新进展，计划在 2028 年底前发射三台三足无人机前往月球南极，勘探宇航员和月球车难以抵达的复杂地形。点赞 1,951。</p>
+<h3><a href="https://x.com/BitcoinMagazine/status/2135756957021573570">摩根士丹利：量子与 AI 威胁暂不动摇比特币投资逻辑</a> 12/23 23:18</h3>
+<p>资产规模达 10.5 万亿美元的摩根士丹利策略师 Felix Stratmann 表示，能够破解现有加密的量子计算机尚未问世且仍需时日，AI 与量子担忧暂不否定比特币的投资逻辑。点赞 749。</p>
+<h3><a href="https://x.com/TheBlockCo/status/2135741335735013485">以太坊基金会发布 EthBench，评测 17 个 AI 模型协议实现能力</a> 12/23 22:16</h3>
+<p>以太坊基金会使用 195 份自定义协议规范，在五个以太坊客户端上测试了 17 个 AI 编程模型；首批基准聚焦协议变更实现，后续还将扩展到形式化验证、协议安全与后量子密码学。点赞 73。</p>
+</section><div class="tags"><a href="/tags/X-日报/">#X 日报</a></div></article><section class="wx-share-entry wrap" data-wx-share-entry data-card-title="X 日报 · 12 月 24 日：Cybercab 首交与星舰回收" data-card-desc="今天的科技与 AI 讨论高度聚焦在“能力落地”与“安全边界”两头：特斯拉完成首台 Cybercab 外部客户交付，SpaceX 披露星舰早期量产飞行入轨载荷已超过除猎鹰外所有火箭；" data-card-kicker="X 日报 · 2026-12-24" data-card-url="https://clarklu.com/p/x-daily-2026-12-24.html" data-card-file="p-x-daily-2026-12-24"><img class="wx-share-cover" src="/share/cover-x-daily.png" width="56" height="56" alt="X 日报 · 12 月 24 日：Cybercab 首交与星舰回收 分享缩略图" loading="eager"><div class="wx-share-text"><strong>分享本页</strong><span>生成图片卡片，长按保存或转发到微信</span></div><button type="button" class="wx-share-btn" data-wx-share-open>微信分享</button></section></main><footer class="wrap"><span>克拉克手记 · 克拉克</span><a href="/archives/">搜索与归档</a><a href="/atom.xml">RSS ↗</a></footer><script type="module" src="/_astro/_...route_.astro_astro_type_script_index_0_lang.De3E7S02.js"></script><dialog class="site-search" id="site-search" data-site-search aria-label="全站搜索"><div class="site-search-panel"><div class="site-search-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><input type="text" data-search-input placeholder="搜索标题或正文，多个关键词用空格分隔…" aria-label="搜索关键词" role="combobox" aria-expanded="true" aria-controls="site-search-results" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"><button type="button" class="site-search-close" data-search-close aria-label="关闭搜索"><kbd aria-hidden="true">Esc</kbd></button></div><div class="site-search-status-row"><div class="site-search-status" data-search-status aria-live="polite"></div><button type="button" class="site-search-share" data-search-share hidden>复制搜索链接</button></div><ul class="site-search-results" id="site-search-results" data-search-results role="listbox" aria-label="搜索结果"></ul><div class="site-search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span><a href="/archives/">搜索与归档 →</a></div></div></dialog><script defer src="/site-search.js"></script></body></html>
