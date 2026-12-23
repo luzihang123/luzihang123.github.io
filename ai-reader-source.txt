@@ -2487,6 +2487,12 @@ export function initAiReader() {
   let currentSel = null; // { text, ctx }
   let selTimer = null;
   let selBarPointerDown = false; // 指针按在划词工具条上时，忽略因选区折叠触发的自动隐藏
+  // 划词分享卡片弹窗（.qs-modal）打开期间隐藏 AI 工具条；关闭后同一段选区不再立刻重新弹出，直到选区变化或重新选择
+  let selBarSuppressedText = null;
+  const shareModalOpen = () => {
+    const m = document.querySelector('.qs-modal');
+    return !!m && !m.hidden;
+  };
   let selBarResetTimer = null;
 
   function hideSelBar() {
@@ -2568,6 +2574,20 @@ export function initAiReader() {
       return;
     }
     const sel = window.getSelection();
+    // 分享卡片弹窗打开时不显示 AI 工具条，并记下当前选区，关闭后不立刻重新弹出
+    if (shareModalOpen()) {
+      selBarSuppressedText = sel && !sel.isCollapsed ? sel.toString() : '';
+      hideSelBar();
+      return;
+    }
+    if (selBarSuppressedText !== null) {
+      const nowText = sel && !sel.isCollapsed ? sel.toString() : '';
+      if (nowText && nowText === selBarSuppressedText) {
+        hideSelBar();
+        return;
+      }
+      selBarSuppressedText = null; // 选区已变化或清空，恢复正常显示
+    }
     if (!sel || sel.isCollapsed || !sel.rangeCount) {
       if (!selBarPointerDown) hideSelBar();
       return;
@@ -2617,6 +2637,50 @@ export function initAiReader() {
       clearTimeout(selTimer);
       selTimer = setTimeout(updateSelBar, 140);
     };
+    // 监听分享卡片弹窗的打开/关闭：打开时立刻隐藏 AI 工具条，关闭时记录当时选区避免立刻重新弹出
+    // 注意：initAiReader() 先于 initQuoteShare() 执行，此时 .qs-modal 还不存在，
+    // 所以改为观察 body 子树，等弹窗插入后再监听它的 hidden 属性变化。
+    const watchedModals = new WeakSet();
+    const onShareModalToggle = (m) => {
+      const sel = window.getSelection();
+      if (!m.hidden) {
+        selBarSuppressedText = sel && !sel.isCollapsed ? sel.toString() : '';
+        hideSelBar();
+      } else if (sel && !sel.isCollapsed) {
+        selBarSuppressedText = sel.toString();
+        hideSelBar();
+      }
+    };
+    const modalAttrObserver = new MutationObserver((records) => {
+      for (const rec of records) {
+        const el = rec.target;
+        if (el instanceof Element && el.classList.contains('qs-modal')) onShareModalToggle(el);
+      }
+    });
+    const watchModalEl = (m) => {
+      if (watchedModals.has(m)) return;
+      watchedModals.add(m);
+      modalAttrObserver.observe(m, { attributes: true, attributeFilter: ['hidden'] });
+    };
+    const existingModal = document.querySelector('.qs-modal');
+    if (existingModal) watchModalEl(existingModal);
+    new MutationObserver((records) => {
+      for (const rec of records) {
+        for (const node of rec.addedNodes) {
+          if (!(node instanceof Element)) continue;
+          if (node.classList.contains('qs-modal')) watchModalEl(node);
+          else node.querySelectorAll?.('.qs-modal').forEach(watchModalEl);
+        }
+      }
+    }).observe(document.body, { childList: true, subtree: true });
+    // 用户重新用鼠标或触屏选择文字时，解除「关闭分享卡片后不弹出」的抑制
+    const clearSuppressOnReselect = (e) => {
+      if (e.target?.closest?.('.qs-modal, .qs-dock, #ai-sel-bar')) return;
+      if (shareModalOpen()) return;
+      selBarSuppressedText = null;
+    };
+    document.addEventListener('mousedown', clearSuppressOnReselect, true);
+    document.addEventListener('touchstart', clearSuppressOnReselect, { passive: true, capture: true });
     document.addEventListener('mouseup', scheduleSel);
     document.addEventListener('touchend', scheduleSel, { passive: true });
     document.addEventListener('selectionchange', () => {
