@@ -14,21 +14,66 @@
  * 4. AI 返回的 Markdown 先整体做 HTML 转义，再做极简渲染，避免 XSS。
  *
  * 入口：
- * - 文章页（/p/... 与 /en/p/...）：文章标题下方出现「AI 问答」按钮，上下文 = 当前文章。
- * - 连播页（/listen/ 与 /en/listen/）：文稿区工具栏出现「AI 问答」按钮，上下文 = 当前正在播放 / 展示的那一期文稿；
- *   抽屉打开期间切期时自动感知并提示，不会打断音频。
+ * - 文章页（/p/... 与 /en/p/...）：文章标题下方出现「AI 问答」按钮，上下文 = 当前文章；支持划词即问。
+ * - 连播页（/listen/ 与 /en/listen/）：文稿区工具栏出现「AI 问答」「挑今天最值得听的 3 条」「多期日报」按钮；支持划词即问与语音追问。
+ * - 首页（/ 与 /en/）：布局切换栏出现「AI 问答」（默认整座博客范围）与「多期日报」入口。
  */
 
 // ---------- 常量 ----------
 
 /** 浏览器存储使用的键名（sessionStorage 与 localStorage 共用同一个键名）。 */
 const STORE_KEY = 'clarklu-ai-reader';
+/** 站点绝对域名：用于拼出原文链接，供 AI 引用与导出笔记。 */
+const SITE_ORIGIN = 'https://clarklu.com';
 /** 正文字符上限：超长文章截断，避免超出模型上下文或产生过高费用。 */
 const MAX_CONTEXT_CHARS = 18000;
+/** 整座博客召回与多期日报汇总的总字符上限。 */
+const MAX_RAG_CHARS = 24000;
+/** 多期日报汇总的总字符上限。 */
+const MAX_DIGEST_CHARS = 24000;
+/** 划词即问允许的选中文字长度范围。 */
+const MIN_SEL_CHARS = 1;
+const MAX_SEL_CHARS = 600;
+/** 划词即问附带的前后上下文长度。 */
+const SEL_CTX_CHARS = 300;
 /** 多轮对话最多带上的历史消息条数（不含系统提示）。 */
 const MAX_HISTORY_MESSAGES = 12;
 /** 前端源码直链，供访客自行核验。 */
 const SOURCE_URL = '/ai-reader-source.txt';
+
+/** 日报渠道定义：用于整座博客加权/过滤与多期日报面板筛选。 */
+const DIGEST_CHANNELS = [
+  { id: 'all', zh: '全部', en: 'All', match: () => true },
+  { id: 'x', zh: 'X', en: 'X', match: (it) => /^x\s*(日报|daily)/i.test(it.type) || /\/x-daily-/.test(it.path) },
+  { id: 'v2ex', zh: 'V2EX', en: 'V2EX', match: (it) => /v2ex/i.test(it.type) || /\/v2ex-daily-/.test(it.path) },
+  { id: 'bilibili', zh: 'B站', en: 'Bilibili', match: (it) => /b站|bilibili/i.test(it.type) || /\/bilibili-daily-/.test(it.path) },
+  { id: 'youtube', zh: 'YouTube', en: 'YouTube', match: (it) => /youtube/i.test(it.type) || /\/youtube-daily-/.test(it.path) },
+  { id: 'github', zh: 'GitHub', en: 'GitHub', match: (it) => /github/i.test(it.type) || /\/github-daily-/.test(it.path) },
+  { id: 'hn', zh: 'HN', en: 'HN', match: (it) => /hacker\s*news|\bhn\b/i.test(it.type) || /\/hn-daily-/.test(it.path) },
+];
+
+/** 常见停用词（中 / 英），用于整座博客检索分词降噪（不含内容关键词）。 */
+const STOP_WORDS = new Set([
+  'the', 'a', 'an', 'is', 'are', 'was', 'were', 'be', 'been', 'being',
+  'of', 'in', 'on', 'at', 'to', 'for', 'from', 'by', 'with', 'about',
+  'and', 'or', 'but', 'if', 'as', 'it', 'its', 'this', 'that', 'these',
+  'those', 'what', 'which', 'who', 'whom', 'how', 'why', 'when', 'where',
+  'can', 'could', 'would', 'should', 'will', 'do', 'does', 'did', 'has',
+  'have', 'had', 'any', 'some', 'all', 'more', 'most', 'very', 'just',
+  'today', 'yesterday', 'week', 'weeks', 'day', 'days', 'month', 'months',
+  'recent', 'recently', 'latest', 'last', 'past', 'new', 'news', 'blog',
+  'daily', 'essay', 'essays', 'worth', 'try', 'trying', 'mention', 'mentioned',
+  'article', 'articles', 'post', 'posts', 'summary', 'summarize', 'tell',
+  'me', 'please', 'find', 'show', 'list',
+  '的', '了', '和', '是', '在', '有', '我', '你', '他', '她', '它', '这',
+  '那', '些', '个', '中', '与', '或', '也', '都', '就', '对', '把', '被',
+  '让', '给', '到', '从', '为', '以', '及', '并', '而', '但', '因为', '所以',
+  '什么', '哪些', '哪里', '怎么', '如何', '为什么', '有没有', '是不是', '一下',
+  '一篇', '文章', '博客', '日报', '原创', '内容', '总结', '介绍', '说说', '讲了', '提到', '提过', '相关',
+  '值得', '推荐', '试', '试试', '过', '周', '天', '近', '期', '日', '报',
+  '最近', '今天', '今日', '昨天', '昨日', '本周', '这周', '上周', '一周', '几天', '过去', '最新',
+  '请问', '帮我', '找找', '列出', '关于', '这个', '那个', '可以', '吗', '呢', '吧', '啊',
+]);
 
 /**
  * 服务商预设：选择后自动填入 Base URL 与推荐模型，用户仍可自由修改。
@@ -257,6 +302,82 @@ const TEXT = {
     errEmpty: 'AI 没有返回内容，请重试或更换模型。',
     you: '你',
     ai: 'AI',
+    // ---- 新增：划词即问 ----
+    selExplain: '解释',
+    selTranslate: '翻译',
+    selAsk: '追问',
+    selPromptExplain: (q, ctx) =>
+      '请解释下面这段内容的含义，并结合上下文说明：\n> ' +
+      q.replace(/\n/g, '\n> ') +
+      (ctx ? '\n\n【前后上下文参考】\n' + ctx : ''),
+    selPromptTranslate: (q, ctx) =>
+      '请把下面这段内容翻译成英文，并简要说明其中的关键术语：\n> ' +
+      q.replace(/\n/g, '\n> ') +
+      (ctx ? '\n\n【前后上下文参考】\n' + ctx : ''),
+    // ---- 新增：整座博客 RAG ----
+    scopeArticle: '当前文章',
+    scopeBlog: '整座博客',
+    scopeLabel: '问答范围',
+    modeChat: '问答',
+    modeDigest: '多期日报',
+    blogContextTitle: '整座博客（按问题本地检索）',
+    blogIndexLoading: '正在加载全站搜索索引…',
+    blogIndexError: '全站搜索索引加载失败，请稍后重试。',
+    blogIndexRetry: '重试加载',
+    blogPlaceholder: '问整座博客，例如「最近一周 AI 编程有哪些新工具？」…',
+    blogNoMatch: '在本地检索索引中没有找到与问题直接相关的文章片段。',
+    blogRefsLabel: (n) => '本次参考了 ' + n + ' 篇',
+    blogSearching: '正在本地检索相关文章…',
+    // ---- 新增：多期日报 ----
+    digestBtn: '多期日报',
+    digestQuick3: '最近 3 天',
+    digestQuick7: '最近 7 天',
+    digestSelected: (n, chars, truncated) =>
+      '已选 ' + n + ' 期 · 约 ' + chars + ' 字' + (truncated ? '（超出上限，生成时将按比例截断）' : ''),
+    digestGenerate: '生成周报 / 趋势对比',
+    digestEmpty: '当前筛选条件下没有日报。',
+    digestNeedOne: '请至少勾选 1 期日报。',
+    digestTruncNotice: '所选日报总长度超出上限，已对每期正文按比例截断。',
+    digestResultTitle: (n) => '多期日报 · 已选 ' + n + ' 期',
+    digestBackBtn: '← 重选期数',
+    digestPlaceholder: '针对已选多期日报继续追问…（Enter 发送，Shift+Enter 换行）',
+    digestPrompt: (n) =>
+      '请基于所提供的 ' +
+      n +
+      ' 期日报正文，生成一份简洁清晰的周报与趋势对比，包含：\n1. 反复出现的主线热点\n2. 值得关注的工具清单\n3. 变化趋势\n每个要点后用 [标题](链接) 附上原文链接，末尾列出「参考原文」。',
+    // ---- 新增：连播今日导览 & 语音追问 ----
+    todayGuideBtn: '挑今天最值得听的 3 条',
+    todayGuideTitle: (date) => '今日导览 · ' + date,
+    todayGuidePrompt: (date, n) =>
+      '下面是最新一天（' +
+      date +
+      '）的全部 ' +
+      n +
+      ' 期日报内容。请从中挑出今天最值得听的 3 条，逐条说明推荐理由，并附上原文链接 [标题](链接)。',
+    todayGuideEmpty: '索引里暂时没有找到最新一天的日报内容。',
+    micTitle: '语音输入',
+    micStart: '语音输入',
+    micStop: '停止语音',
+    micListening: '正在聆听…再次点击停止。识别结果填入输入框后，请确认再发送。',
+    micDisclosure:
+      '语音识别由浏览器提供，部分浏览器（如 Chrome）会把录音发送到浏览器厂商的服务器处理。',
+    micUnsupported: '当前浏览器不支持原生语音识别（Web Speech API）。',
+    micErrDenied: '未获得麦克风权限，请在浏览器设置中允许后重试。',
+    micErrNoSpeech: '没有检测到语音，请再试一次。',
+    micErrAudio: '无法访问麦克风设备，请检查连接与权限。',
+    micErrGeneric: (code) => '语音识别出错' + (code ? '（' + code + '）' : '') + '，请重试。',
+    // ---- 新增：一键存笔记 ----
+    copyNote: '复制为笔记',
+    noteCopied: '已复制',
+    noteTitle: (t) => '# AI 问文章笔记：' + t,
+    noteDate: '日期',
+    noteLinks: '原文链接',
+    noteQ: '## 问',
+    noteA: '## 答',
+    noteFooter: '由克拉克手记 AI 问文章生成',
+    noteFallbackHint: '浏览器阻止了自动写入剪贴板，请复制下方文本框中的内容：',
+    noteFallbackClose: '收起',
+    noteEmpty: '暂无对话可导出。',
   },
   en: {
     button: '✦ Ask AI',
@@ -334,6 +455,86 @@ const TEXT = {
     errEmpty: 'The AI returned no content. Retry or switch models.',
     you: 'You',
     ai: 'AI',
+    // ---- Added: selection-to-ask ----
+    selExplain: 'Explain',
+    selTranslate: 'Translate',
+    selAsk: 'Ask',
+    selPromptExplain: (q, ctx) =>
+      'Please explain the meaning of the following passage in context:\n> ' +
+      q.replace(/\n/g, '\n> ') +
+      (ctx ? '\n\n[Surrounding context]\n' + ctx : ''),
+    selPromptTranslate: (q, ctx) =>
+      'Please translate the following passage into Simplified Chinese and briefly explain key terms:\n> ' +
+      q.replace(/\n/g, '\n> ') +
+      (ctx ? '\n\n[Surrounding context]\n' + ctx : ''),
+    // ---- Added: whole-blog RAG ----
+    scopeArticle: 'This article',
+    scopeBlog: 'Whole blog',
+    scopeLabel: 'Scope',
+    modeChat: 'Ask',
+    modeDigest: 'Multi-issue digest',
+    blogContextTitle: 'Whole blog (local index search)',
+    blogIndexLoading: 'Loading site search index…',
+    blogIndexError: 'Failed to load the site search index. Please retry.',
+    blogIndexRetry: 'Retry',
+    blogPlaceholder: 'Ask across the whole blog, e.g. “What AI coding tools appeared last week?”…',
+    blogNoMatch: 'No directly relevant excerpts were found in the local search index.',
+    blogRefsLabel: (n) => 'Referenced ' + n + (n === 1 ? ' source' : ' sources'),
+    blogSearching: 'Searching local index…',
+    // ---- Added: multi-issue digest ----
+    digestBtn: 'Multi-issue digest',
+    digestQuick3: 'Last 3 days',
+    digestQuick7: 'Last 7 days',
+    digestSelected: (n, chars, truncated) =>
+      n +
+      ' selected · ~' +
+      chars +
+      ' chars' +
+      (truncated ? ' (exceeds limit; will be trimmed proportionally)' : ''),
+    digestGenerate: 'Generate weekly / trend report',
+    digestEmpty: 'No daily issues match this filter.',
+    digestNeedOne: 'Select at least one daily issue.',
+    digestTruncNotice: 'Total length exceeded the limit; each issue was trimmed proportionally.',
+    digestResultTitle: (n) => 'Multi-issue digest · ' + n + (n === 1 ? ' issue' : ' issues'),
+    digestBackBtn: '← Reselect issues',
+    digestPlaceholder: 'Ask a follow-up about the selected daily issues… (Enter to send, Shift+Enter for newline)',
+    digestPrompt: (n) =>
+      'Based on the ' +
+      n +
+      ' daily issues provided, generate a concise weekly & trend report covering:\n1. Recurring themes and hotspots\n2. Noteworthy tools list\n3. Trends and shifts\nAttach [Title](URL) after each point and end with a "Sources" list.',
+    // ---- Added: listen today guide & voice follow-up ----
+    todayGuideBtn: 'Top 3 to listen today',
+    todayGuideTitle: (date) => 'Today’s guide · ' + date,
+    todayGuidePrompt: (date, n) =>
+      'Below are all ' +
+      n +
+      ' daily issues from the latest date (' +
+      date +
+      '). Pick the 3 items most worth listening to today, explain why briefly, and include [Title](URL) links.',
+    todayGuideEmpty: 'No daily issues were found for the latest date in the index.',
+    micTitle: 'Voice input',
+    micStart: 'Voice input',
+    micStop: 'Stop voice',
+    micListening: 'Listening… click again to stop. Text is placed in the input box for you to confirm and send.',
+    micDisclosure:
+      'Speech recognition is provided by your browser; some browsers (such as Chrome) send audio to the browser vendor’s servers.',
+    micUnsupported: 'Speech recognition (Web Speech API) is not supported in this browser.',
+    micErrDenied: 'Microphone permission denied. Allow access in browser settings and retry.',
+    micErrNoSpeech: 'No speech detected. Please try again.',
+    micErrAudio: 'Could not access a microphone. Check your device and permissions.',
+    micErrGeneric: (code) => 'Speech recognition error' + (code ? ' (' + code + ')' : '') + '. Please retry.',
+    // ---- Added: copy as note ----
+    copyNote: 'Copy as note',
+    noteCopied: 'Copied',
+    noteTitle: (t) => '# AI Reader Notes: ' + t,
+    noteDate: 'Date',
+    noteLinks: 'Sources',
+    noteQ: '## Question',
+    noteA: '## Answer',
+    noteFooter: 'Generated by Clark Notes — Ask AI',
+    noteFallbackHint: 'Clipboard write was blocked. Copy the Markdown from the box below:',
+    noteFallbackClose: 'Hide',
+    noteEmpty: 'No conversation to export yet.',
   },
 };
 
@@ -666,6 +867,403 @@ async function chatCompletion({ cfg, messages, signal, onDelta, T }) {
   return full;
 }
 
+// ---------- 纯前端检索索引与轻量 RAG ----------
+
+/** 缓存已加载的同源搜索索引（key = 索引 URL，仅请求一次）。 */
+const indexCache = new Map();
+
+/** 拼出本站绝对链接（供 AI 引用和笔记导出）。 */
+function absUrl(path) {
+  if (!path) return SITE_ORIGIN + '/';
+  if (/^https?:\/\//i.test(path)) return path;
+  return SITE_ORIGIN + (path.startsWith('/') ? path : '/' + path);
+}
+
+/** 今天的本地日期字符串 YYYY-MM-DD。 */
+function localDateStr() {
+  const d = new Date();
+  const pad = (n) => String(n).padStart(2, '0');
+  return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+}
+
+/** 日期字符串 YYYY-MM-DD 往前/往后偏移 days 天。 */
+function shiftDate(dateStr, days) {
+  const [y, m, d] = dateStr.split('-').map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, d + days));
+  const pad = (n) => String(n).padStart(2, '0');
+  return dt.getUTCFullYear() + '-' + pad(dt.getUTCMonth() + 1) + '-' + pad(dt.getUTCDate());
+}
+
+/**
+ * 同源 GET 加载搜索索引（中文 /search-index.json，英文 /en/search-index.json）。
+ * 不携带任何 API Key、Authorization 或 Cookie。
+ */
+async function loadSearchIndex(isEn) {
+  const url = isEn ? '/en/search-index.json' : '/search-index.json';
+  if (indexCache.has(url)) return indexCache.get(url);
+  const p = fetch(url, { credentials: 'omit' })
+    .then((r) => {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    })
+    .then((data) => (Array.isArray(data) ? data : []))
+    .catch((err) => {
+      indexCache.delete(url); // 失败时清掉缓存，允许用户重试
+      throw err;
+    });
+  indexCache.set(url, p);
+  return p;
+}
+
+/** 判断条目所属日报渠道 id；非日报返回空字符串。 */
+function getDailyChannelId(item) {
+  for (const ch of DIGEST_CHANNELS) {
+    if (ch.id !== 'all' && ch.match(item)) return ch.id;
+  }
+  return '';
+}
+
+/** 从索引中提取全部日报条目（按日期倒序）。 */
+function getDailyItems(items) {
+  return items
+    .filter((it) => it && it.date && getDailyChannelId(it))
+    .slice()
+    .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : (a.type || '').localeCompare(b.type || '')));
+}
+
+/** 从问题中识别时间范围（以索引中最新日期为基准），返回 { minDate, maxDate } 或 null。 */
+function parseDateRange(query, latestDate) {
+  if (!latestDate) return null;
+  const q = query.toLowerCase();
+  const nMatch =
+    q.match(/(?:最近|过去|近)\s*(\d{1,3})\s*天/) ||
+    q.match(/(?:last|past|recent)\s+(\d{1,3})\s+days?/);
+  if (nMatch) {
+    const n = Math.max(1, Math.min(365, Number(nMatch[1])));
+    return { minDate: shiftDate(latestDate, -(n - 1)), maxDate: latestDate };
+  }
+  if (/今天|今日|\btoday\b/.test(q)) {
+    return { minDate: latestDate, maxDate: latestDate };
+  }
+  if (/昨天|昨日|\byesterday\b/.test(q)) {
+    const y = shiftDate(latestDate, -1);
+    return { minDate: y, maxDate: y };
+  }
+  if (/最近一周|这周|本周|上周|过去一周|一周内|this week|last week|past week/.test(q)) {
+    return { minDate: shiftDate(latestDate, -6), maxDate: latestDate };
+  }
+  if (/最近一个月|最近一月|本月|这月|过去一个月|过去一月|this month|last month|past month/.test(q)) {
+    return { minDate: shiftDate(latestDate, -29), maxDate: latestDate };
+  }
+  if (/最近三天|近三天|过去三天|last 3 days|past 3 days/.test(q)) {
+    return { minDate: shiftDate(latestDate, -2), maxDate: latestDate };
+  }
+  return null;
+}
+
+/** 从问题中识别栏目 / 渠道关键词，返回匹配到的 channel id 列表与是否提及「日报」。 */
+function parseChannels(query) {
+  const q = query.toLowerCase();
+  const channels = [];
+  if (/\bx\s*日报|\bx\s*daily\b|\btwitter\b|\b推文\b|(?:^|[\s，,。？?])x(?:$|[\s，,。？?])/.test(q))
+    channels.push('x');
+  if (/\bv2ex\b/.test(q)) channels.push('v2ex');
+  if (/b站|bilibili|b 站/.test(q)) channels.push('bilibili');
+  if (/youtube|\byt\b/.test(q)) channels.push('youtube');
+  if (/github|\bgh\b/.test(q)) channels.push('github');
+  if (/hacker\s*news|hackernews|\bhn\b/.test(q)) channels.push('hn');
+  const wantsDaily = /日报|daily/.test(q);
+  const wantsBlog = /博客|原创|essay/.test(q);
+  return { channels, wantsDaily, wantsBlog };
+}
+
+/**
+ * 分词：英文按单词（小写），中文按单字 + 相邻双字（bigram），过滤常见停用词。
+ * 返回 { enTerms, zhBigrams, zhUnigrams }。
+ */
+function tokenizeQuery(query) {
+  const lower = query.toLowerCase();
+  const enTerms = [];
+  const zhBigrams = [];
+  const zhUnigrams = [];
+  const seen = new Set();
+  const push = (arr, tok) => {
+    if (!tok || seen.has(tok) || STOP_WORDS.has(tok)) return;
+    seen.add(tok);
+    arr.push(tok);
+  };
+  for (const m of lower.matchAll(/[a-z0-9][a-z0-9._+-]*/g)) {
+    const w = m[0];
+    if (w.length >= 2 || w === 'x' || w === 'c' || w === 'r') push(enTerms, w);
+  }
+  for (const m of lower.matchAll(/[\u4e00-\u9fff]+/g)) {
+    const seg = m[0];
+    for (let i = 0; i < seg.length; i++) {
+      push(zhUnigrams, seg[i]);
+      if (i + 1 < seg.length) push(zhBigrams, seg.slice(i, i + 2));
+    }
+  }
+  return { enTerms, zhBigrams, zhUnigrams };
+}
+
+/**
+ * 去掉问题中的时间词、渠道词与「日报 / daily / 博客 / 原创」等过滤词，
+ * 确保它们只用于筛选，不参与相关性打分和片段定位。
+ */
+function stripFilterTerms(query) {
+  return String(query || '')
+    .replace(/(?:最近|过去|近)\s*\d{1,3}\s*天/gi, ' ')
+    .replace(/\b(?:last|past|recent)\s+\d{1,3}\s+days?\b/gi, ' ')
+    .replace(/今天|今日|\btoday\b|昨天|昨日|\byesterday\b/gi, ' ')
+    .replace(/最近一周|这周|本周|上周|过去一周|一周内|\b(?:this|last|past)\s+week\b/gi, ' ')
+    .replace(/最近一个月|最近一月|本月|这月|过去一个月|过去一月|\b(?:this|last|past)\s+month\b/gi, ' ')
+    .replace(/最近三天|近三天|过去三天|\b(?:last|past)\s+3\s+days\b/gi, ' ')
+    .replace(/\bx\s*日报|\bx\s*daily\b|\btwitter\b|推文/gi, ' ')
+    .replace(/(?:^|[\s，,。？?])x(?=$|[\s，,。？?])/gi, ' ')
+    .replace(/\bv2ex\b|b\s*站|\bbilibili\b|\byoutube\b|\byt\b|\bgithub\b|\bgh\b|hacker\s*news|\bhackernews\b|\bhn\b/gi, ' ')
+    .replace(/日报|\bdaily\b|博客|原创|\bessay\b/gi, ' ');
+}
+
+/** 转义正则表达式元字符。 */
+function escapeRegExp(s) {
+  return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+/** 统计 term 在文本中出现次数（上限 cap，防止长文刷分）。 */
+function countHits(hay, needle, cap = 6) {
+  if (!hay || !needle) return 0;
+  let n = 0;
+  let idx = 0;
+  while (n < cap) {
+    const found = hay.indexOf(needle, idx);
+    if (found === -1) break;
+    n++;
+    idx = found + needle.length;
+  }
+  return n;
+}
+
+/** 统计英文关键词按单词边界在文本中出现的次数（避免 ai 命中 daily / email）。 */
+function countWordHits(hay, needle, cap = 6) {
+  if (!hay || !needle) return 0;
+  const re = new RegExp('(?<![a-z0-9])' + escapeRegExp(needle) + '(?![a-z0-9])', 'gi');
+  let n = 0;
+  while (n < cap && re.exec(hay)) n++;
+  return n;
+}
+
+/** 按命中的关键词位置截取最相关片段，总长不超过 budget。 */
+function extractSnippets(text, tokens, budget) {
+  const src = String(text || '').trim();
+  if (!src) return '';
+  if (src.length <= budget) return src;
+  const winSize = Math.min(500, Math.max(260, Math.floor(budget / 3)));
+  const step = Math.floor(winSize * 0.65);
+  const allTerms = [...tokens.zhBigrams, ...tokens.enTerms, ...tokens.zhUnigrams];
+  const windows = [];
+  for (let start = 0; start < src.length; start += step) {
+    const end = Math.min(src.length, start + winSize);
+    const slice = src.slice(start, end).toLowerCase();
+    let score = 0;
+    for (const t of tokens.zhBigrams) score += countHits(slice, t, 3) * 3;
+    for (const t of tokens.enTerms) score += countWordHits(slice, t, 3) * 3;
+    for (const t of tokens.zhUnigrams) score += countHits(slice, t, 2) * 0.4;
+    windows.push({ start, end, score });
+    if (end === src.length) break;
+  }
+  // 没有明显关键词命中时，直接取开头片段。
+  if (!allTerms.length || !windows.some((w) => w.score > 0)) {
+    return src.slice(0, budget);
+  }
+  windows.sort((a, b) => b.score - a.score || a.start - b.start);
+  const picked = [];
+  let used = 0;
+  for (const w of windows) {
+    if (w.score <= 0 && picked.length > 0) break;
+    if (picked.some((p) => w.start < p.end && w.end > p.start)) continue;
+    const len = w.end - w.start;
+    if (used + len > budget && picked.length > 0) continue;
+    picked.push(w);
+    used += len;
+    if (used >= budget) break;
+  }
+  picked.sort((a, b) => a.start - b.start);
+  return picked
+    .map((w) => (w.start > 0 ? '…' : '') + src.slice(w.start, w.end) + (w.end < src.length ? '…' : ''))
+    .join('\n\n')
+    .slice(0, budget);
+}
+
+/**
+ * 纯前端本地召回：返回最相关的 3～5 篇文档及其截取片段，总长度控制在 MAX_RAG_CHARS 以内。
+ * - 时间词、渠道词、「日报 / daily」只用于过滤，不参与打分。
+ * - 英文关键词按单词边界匹配，避免 ai 命中 daily / email。
+ * - 明确提到某渠道时硬过滤到该渠道；跨渠道问题优先覆盖多个渠道和多个日期。
+ */
+export function retrieveDocs(items, query, maxDocs = 5) {
+  if (!items.length) return { docs: [], totalChars: 0, dateRange: null };
+  const dates = items.map((x) => x.date).filter(Boolean).sort();
+  const latestDate = dates[dates.length - 1] || '';
+  const dateRange = parseDateRange(query, latestDate);
+  const { channels, wantsDaily, wantsBlog } = parseChannels(query);
+  // 去掉时间词、渠道词与日报/博客类型词后再分词打分
+  const tokens = tokenizeQuery(stripFilterTerms(query));
+  const hasStrongKeywords = tokens.enTerms.length + tokens.zhBigrams.length > 0;
+  const hasKeywords = hasStrongKeywords || tokens.zhUnigrams.length > 0;
+
+  // 1) 时间范围硬过滤（范围为空时回退全量）
+  let pool = items;
+  if (dateRange) {
+    const ranged = items.filter((it) => it.date >= dateRange.minDate && it.date <= dateRange.maxDate);
+    if (ranged.length) pool = ranged;
+  }
+
+  // 2) 渠道 / 栏目硬过滤
+  if (channels.length > 0) {
+    const byCh = pool.filter((it) => channels.includes(getDailyChannelId(it)));
+    if (byCh.length) pool = byCh;
+  } else if (wantsDaily && !wantsBlog) {
+    const onlyDaily = pool.filter((it) => !!getDailyChannelId(it));
+    if (onlyDaily.length) pool = onlyDaily;
+  } else if (wantsBlog && !wantsDaily) {
+    const onlyBlog = pool.filter((it) => !getDailyChannelId(it));
+    if (onlyBlog.length) pool = onlyBlog;
+  }
+
+  const scored = [];
+  for (const it of pool) {
+    const titleL = (it.title || '').toLowerCase();
+    const typeL = (it.type || '').toLowerCase();
+    const textL = (it.text || '').toLowerCase();
+    const chId = getDailyChannelId(it);
+    let score = 0;
+
+    // 标题命中权重高于正文；英文按单词边界匹配
+    for (const t of tokens.enTerms) {
+      score += countWordHits(titleL, t, 3) * 6;
+      score += countWordHits(typeL, t, 2) * 3;
+      score += countWordHits(textL, t, 6) * 2.0;
+    }
+    for (const t of tokens.zhBigrams) {
+      score += countHits(titleL, t, 3) * 6;
+      score += countHits(typeL, t, 2) * 3;
+      score += countHits(textL, t, 6) * 2.4;
+    }
+    // 单字仅作弱辅助，避免长文普遍命中把分数拉平
+    for (const t of tokens.zhUnigrams) {
+      const wTitle = hasStrongKeywords ? 0.5 : 1.5;
+      const wText = hasStrongKeywords ? 0.1 : 0.35;
+      score += countHits(titleL, t, 2) * wTitle;
+      score += countHits(textL, t, 3) * wText;
+    }
+
+    // 时间范围内若没有强关键词，允许按日期倒序兜底召回
+    const allowFallback = !!dateRange || channels.length > 0 || wantsDaily || wantsBlog || !hasKeywords;
+    if (score > 0 || allowFallback) {
+      scored.push({ it, score, date: it.date || '', chId: chId || 'blog' });
+    }
+  }
+
+  scored.sort((a, b) => b.score - a.score || (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
+
+  // 3) 跨渠道问题（未指定具体渠道）做渠道 + 日期多样性选择
+  let picked;
+  if (channels.length === 0 && (wantsDaily || dateRange) && scored.length > maxDocs) {
+    picked = [];
+    const pickedSet = new Set();
+    const chCounts = new Map();
+    const dateCounts = new Map();
+    // 第一轮：尽量每渠道先选 1 篇，并优先覆盖不同日期
+    for (const entry of scored) {
+      if (picked.length >= maxDocs) break;
+      if ((chCounts.get(entry.chId) || 0) >= 1) continue;
+      if (dateCounts.get(entry.date) >= 2) continue;
+      picked.push(entry);
+      pickedSet.add(entry);
+      chCounts.set(entry.chId, (chCounts.get(entry.chId) || 0) + 1);
+      dateCounts.set(entry.date, (dateCounts.get(entry.date) || 0) + 1);
+    }
+    // 第二轮：同一渠道放宽到最多 2 篇（放宽日期限制）
+    for (const entry of scored) {
+      if (picked.length >= maxDocs) break;
+      if (pickedSet.has(entry)) continue;
+      if ((chCounts.get(entry.chId) || 0) >= 2) continue;
+      picked.push(entry);
+      pickedSet.add(entry);
+      chCounts.set(entry.chId, (chCounts.get(entry.chId) || 0) + 1);
+    }
+    // 第三轮：仍不足 maxDocs 时按原排序补齐
+    for (const entry of scored) {
+      if (picked.length >= maxDocs) break;
+      if (pickedSet.has(entry)) continue;
+      picked.push(entry);
+      pickedSet.add(entry);
+    }
+  } else {
+    picked = scored.slice(0, maxDocs);
+  }
+  if (!picked.length) return { docs: [], totalChars: 0, dateRange };
+
+  const perDocBudget = Math.max(1200, Math.floor(MAX_RAG_CHARS / picked.length));
+  let totalChars = 0;
+  const docs = picked.map(({ it, score }) => {
+    const snippet = extractSnippets(it.text || '', tokens, perDocBudget);
+    totalChars += snippet.length;
+    return {
+      title: it.title || it.path,
+      date: it.date || '',
+      type: it.type || '',
+      path: it.path || '/',
+      url: absUrl(it.path),
+      snippet,
+      score,
+    };
+  });
+  return { docs, totalChars, dateRange };
+}
+
+/** 按总字数预算比例截断一组多期日报文档，返回 { docs, truncated, totalChars }。 */
+function trimIssuesToBudget(issues, maxTotal = MAX_DIGEST_CHARS) {
+  const rawTotal = issues.reduce((s, it) => s + (it.text || '').length, 0);
+  const truncated = rawTotal > maxTotal;
+  const perLimit = truncated ? Math.max(600, Math.floor(maxTotal / Math.max(1, issues.length))) : maxTotal;
+  let totalChars = 0;
+  const docs = issues.map((it) => {
+    const raw = (it.text || '').trim();
+    const snippet = raw.length > perLimit ? raw.slice(0, perLimit) + '…' : raw;
+    totalChars += snippet.length;
+    return {
+      title: it.title || it.path,
+      date: it.date || '',
+      type: it.type || '',
+      path: it.path || '/',
+      url: absUrl(it.path),
+      snippet,
+    };
+  });
+  return { docs, truncated, totalChars };
+}
+
+/** 提取选区前后各约 SEL_CTX_CHARS 字的上下文，辅助划词解释 / 翻译。 */
+function getSelectionContext(range, root) {
+  try {
+    const block =
+      (range.startContainer.nodeType === 1 ? range.startContainer : range.startContainer.parentElement)?.closest(
+        'p, li, blockquote, section, article',
+      ) || root;
+    const text = (block?.textContent || '').replace(/\s+/g, ' ').trim();
+    const sel = range.toString().replace(/\s+/g, ' ').trim();
+    if (!text || !sel) return '';
+    const idx = text.indexOf(sel.slice(0, 40));
+    if (idx === -1) return text.slice(0, SEL_CTX_CHARS * 2);
+    const start = Math.max(0, idx - SEL_CTX_CHARS);
+    const end = Math.min(text.length, idx + sel.length + SEL_CTX_CHARS);
+    return (start > 0 ? '…' : '') + text.slice(start, end) + (end < text.length ? '…' : '');
+  } catch {
+    return '';
+  }
+}
+
 // ---------- 抽屉界面 ----------
 
 export function initAiReader() {
@@ -673,16 +1271,29 @@ export function initAiReader() {
   const T = isEn ? TEXT.en : TEXT.zh;
   const isListen = !!$('#listen-reader');
   const article = $('article[data-share-article]');
-  if (!isListen && !article) return;
+  const homeBar = $('.home-view-bar');
+  const isHome = !isListen && !article && !!homeBar;
+  if (!isListen && !article && !isHome) return;
   if ($('#ai-drawer')) return;
 
   const getContext = isListen ? listenContext : articleContext;
 
   // 1) 入口按钮
   const openBtn = h('button', { type: 'button', class: 'ai-open', 'aria-haspopup': 'dialog', 'aria-controls': 'ai-drawer' }, T.button);
+  let digestEntryBtn = null;
+  let todayGuideBtn = null;
   if (isListen) {
-    const tools = $('#listen-reader .reader-tools');
-    (tools || $('#listen-reader .reader-head'))?.appendChild(openBtn);
+    const tools = $('#listen-reader .reader-tools') || $('#listen-reader .reader-head');
+    todayGuideBtn = h('button', { type: 'button', class: 'ai-open ai-open-subtle', id: 'ai-today-guide-btn' }, T.todayGuideBtn);
+    digestEntryBtn = h('button', { type: 'button', class: 'ai-open ai-open-subtle', id: 'ai-digest-entry' }, T.digestBtn);
+    tools?.append(openBtn, todayGuideBtn, digestEntryBtn);
+  } else if (isHome) {
+    const group = h('div', { class: 'ai-home-actions' });
+    digestEntryBtn = h('button', { type: 'button', class: 'ai-open ai-open-subtle', id: 'ai-digest-entry' }, T.digestBtn);
+    group.append(openBtn, digestEntryBtn);
+    const meta = homeBar.querySelector('.home-view-meta');
+    if (meta) meta.before(group);
+    else homeBar.appendChild(group);
   } else {
     const row = h('div', { class: 'ai-entry' });
     row.appendChild(openBtn);
@@ -705,22 +1316,45 @@ export function initAiReader() {
 
   const head = h('div', { class: 'ai-head' });
   head.append(h('h2', { id: 'ai-drawer-title' }, T.title));
+  const headActions = h('div', { class: 'ai-head-actions' });
+  const copyNoteBtn = h('button', { type: 'button', class: 'ai-link-btn', id: 'ai-copy-note', disabled: '' }, T.copyNote);
   const clearChatBtn = h('button', { type: 'button', class: 'ai-link-btn', id: 'ai-clear-chat' }, T.clearChat);
   const configToggle = h('button', { type: 'button', class: 'ai-link-btn', id: 'ai-config-toggle', 'aria-expanded': 'true', 'aria-controls': 'ai-config' }, T.config);
+  headActions.append(copyNoteBtn, clearChatBtn, configToggle);
   const closeBtn = h('button', { type: 'button', class: 'ai-close', 'aria-label': T.close }, '×');
-  head.append(clearChatBtn, configToggle, closeBtn);
+  head.append(headActions, closeBtn);
+
+  // 范围 / 模式切换栏：文章页 / 连播页支持「当前文章 / 整座博客 / 多期日报」；首页默认「整座博客」并可切到「多期日报」
+  const scopeBar = h('div', { class: 'ai-scope-bar', role: 'tablist', 'aria-label': T.scopeLabel });
+  const scopeArticleBtn = !isHome
+    ? h('button', { type: 'button', role: 'tab', class: 'ai-scope-btn', 'data-ai-mode': 'article', 'aria-selected': 'true' }, T.scopeArticle)
+    : null;
+  const scopeBlogBtn = h('button', { type: 'button', role: 'tab', class: 'ai-scope-btn', 'data-ai-mode': 'blog', 'aria-selected': String(isHome) }, T.scopeBlog);
+  const scopeDigestBtn = h('button', { type: 'button', role: 'tab', class: 'ai-scope-btn', 'data-ai-mode': 'digest', 'aria-selected': 'false' }, T.modeDigest);
+  if (scopeArticleBtn) scopeBar.appendChild(scopeArticleBtn);
+  scopeBar.append(scopeBlogBtn, scopeDigestBtn);
 
   // 当前上下文
   const ctxBox = h('div', { class: 'ai-context' });
   const ctxLabel = h('span', { class: 'ai-context-label' }, T.context);
   const ctxTitle = h('strong', { id: 'ai-context-title' });
   const ctxInfo = h('small', { id: 'ai-context-info' });
-  ctxBox.append(ctxLabel, ctxTitle, ctxInfo);
+  const digestBackBtn = h('button', { type: 'button', class: 'ai-link-btn', id: 'ai-digest-back', hidden: '' }, T.digestBackBtn);
+  ctxBox.append(ctxLabel, ctxTitle, ctxInfo, digestBackBtn);
   const ctxNotice = h('div', { class: 'ai-notice', id: 'ai-context-notice', hidden: '' });
   const ctxNoticeText = h('span', {}, T.changed);
   const ctxResetBtn = h('button', { type: 'button', class: 'ai-link-btn' }, T.resetForNew);
   ctxNotice.append(ctxNoticeText, ctxResetBtn);
   ctxBox.appendChild(ctxNotice);
+
+  // 复制笔记失败时的手动复制回退框
+  const noteFallback = h('div', { class: 'ai-note-fallback', id: 'ai-note-fallback', hidden: '' });
+  const noteFallbackHead = h('div', { class: 'ai-note-fallback-head' });
+  const noteFallbackClose = h('button', { type: 'button', class: 'ai-link-btn' }, T.noteFallbackClose);
+  noteFallbackHead.append(h('span', {}, T.noteFallbackHint), noteFallbackClose);
+  const noteFallbackArea = h('textarea', { rows: '6', readonly: '', 'aria-label': T.copyNote });
+  noteFallback.append(noteFallbackHead, noteFallbackArea);
+  noteFallbackClose.addEventListener('click', () => (noteFallback.hidden = true));
 
   const scroll = h('div', { class: 'ai-scroll' });
 
@@ -804,33 +1438,110 @@ export function initAiReader() {
     configFoot,
   );
 
-  // 对话区
-  const messagesEl = h('div', { class: 'ai-messages', id: 'ai-messages', 'aria-live': 'polite' });
-  const emptyHint = h('p', { class: 'ai-empty' }, T.empty);
-  messagesEl.appendChild(emptyHint);
-  scroll.append(config, messagesEl);
+  // 多期日报面板（位于抽屉滚动区内，切到「多期日报」标签时显示）
+  const digestPanel = h('section', { class: 'ai-digest-panel', id: 'ai-digest-panel', hidden: '' });
+  const digestChannelsBar = h('div', { class: 'ai-digest-channels', role: 'group' });
+  for (const ch of DIGEST_CHANNELS) {
+    digestChannelsBar.appendChild(
+      h('button', { type: 'button', class: 'ai-chip-btn', 'data-digest-ch': ch.id, 'aria-pressed': String(ch.id === 'all') }, isEn ? ch.en : ch.zh),
+    );
+  }
+  const digestQuickBar = h('div', { class: 'ai-digest-quick' });
+  const digestQ3Btn = h('button', { type: 'button', class: 'ai-secondary-btn', id: 'ai-digest-q3' }, T.digestQuick3);
+  const digestQ7Btn = h('button', { type: 'button', class: 'ai-secondary-btn', id: 'ai-digest-q7' }, T.digestQuick7);
+  digestQuickBar.append(digestQ3Btn, digestQ7Btn);
+  const digestList = h('div', { class: 'ai-digest-list', id: 'ai-digest-list' });
+  digestPanel.append(digestChannelsBar, digestQuickBar, digestList);
 
-  // 底部：快捷按钮 + 输入框
+  // 多期日报固定底部操作栏（独立于 .ai-scroll，390px 手机与配置展开时都直接可见可点）
+  const digestFooter = h('div', { class: 'ai-digest-footer', id: 'ai-digest-footer', hidden: '' });
+  const digestMeta = h('p', { class: 'ai-digest-meta', id: 'ai-digest-meta' });
+  const digestGenBtn = h('button', { type: 'button', class: 'ai-primary-btn ai-digest-gen', id: 'ai-digest-gen' }, T.digestGenerate);
+  digestFooter.append(digestMeta, digestGenBtn);
+
+  // 对话区：每个模式拥有独立的消息容器与空状态提示，避免请求未结束时切换模式导致气泡串写或丢失
+  const createMessagesContainer = (m) => {
+    const container = h('div', { class: 'ai-messages', id: 'ai-messages-' + m, 'aria-live': 'polite', hidden: '' });
+    const emptyEl = h('p', { class: 'ai-empty' }, T.empty);
+    container.appendChild(emptyEl);
+    return { container, emptyEl };
+  };
+  const articleMsgs = createMessagesContainer('article');
+  const blogMsgs = createMessagesContainer('blog');
+  const digestMsgs = createMessagesContainer('digest');
+  scroll.append(config, digestPanel, articleMsgs.container, blogMsgs.container, digestMsgs.container);
+
+  // 底部：快捷按钮 + 输入框 + 语音追问按钮
   const foot = h('div', { class: 'ai-foot' });
   const quick = h('div', { class: 'ai-quick' });
   for (const [id, label] of T.quick) quick.appendChild(h('button', { type: 'button', 'data-ai-quick': id }, label));
   const form = h('form', { class: 'ai-form' });
-  const input = h('textarea', { id: 'ai-input', rows: '2', placeholder: T.placeholder });
+  const input = h('textarea', { id: 'ai-input', rows: '2', placeholder: isHome ? T.blogPlaceholder : T.placeholder });
+  const SpeechCtor = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+  const micBtn = h(
+    'button',
+    {
+      type: 'button',
+      class: 'ai-mic-btn',
+      id: 'ai-mic-btn',
+      title: T.micTitle,
+      'aria-label': T.micStart,
+      'aria-pressed': 'false',
+      hidden: SpeechCtor ? undefined : '',
+    },
+    '🎤',
+  );
   const sendBtn = h('button', { type: 'submit', class: 'ai-send', id: 'ai-send' }, T.send);
   const stopBtn = h('button', { type: 'button', class: 'ai-stop', id: 'ai-stop', hidden: '' }, T.stop);
-  form.append(input, sendBtn, stopBtn);
-  foot.append(quick, form);
+  form.append(input, micBtn, sendBtn, stopBtn);
+  const micNote = h('p', { class: 'ai-mic-note', id: 'ai-mic-note' }, SpeechCtor ? T.micDisclosure : T.micUnsupported);
+  const micStatus = h('p', { class: 'ai-mic-status', id: 'ai-mic-status', role: 'status', 'aria-live': 'polite', hidden: '' });
+  foot.append(quick, form, micStatus, micNote);
 
-  drawer.append(head, ctxBox, flash, scroll, foot);
+  drawer.append(head, scopeBar, ctxBox, flash, noteFallback, scroll, digestFooter, foot);
   document.body.append(overlay, drawer);
 
   // ---------- 状态 ----------
   let cfg = loadConfig();
-  let history = []; // [{role:'user'|'assistant', content, contextId}]
-  let context = null; // 当前上下文
-  let contextForChat = null; // 本轮对话开始时使用的上下文 id
+  let mode = isHome ? 'blog' : 'article'; // 'article' | 'blog' | 'digest'
+  let digestView = 'picker'; // 'picker' | 'results'（在多期日报模式内切换选择期数 / 查看生成结果）
+  let digestResultCount = 0; // 最近一次多期日报生成使用的期数
+  let digestResultDocs = []; // 最近一次多期日报生成所选的文档快照，供结果视图追问复用
+  let digestResultTruncated = false;
+  /** 按模式隔离保存对话历史、笔记记录、引用链接、独立消息容器与请求作废代数，避免跨模式串用与清空后竞态回写。 */
+  const makeModeState = ({ container, emptyEl }) => ({
+    history: [],
+    transcript: [],
+    noteRefs: [],
+    contextForChat: null,
+    container,
+    emptyEl,
+    gen: 0, // 每次清空对话自增，用于作废正在进行中的过期请求
+    hasContent: false,
+  });
+  const modeStates = {
+    article: makeModeState(articleMsgs),
+    blog: makeModeState(blogMsgs),
+    digest: makeModeState(digestMsgs),
+  };
+  modeStates[mode].container.hidden = false;
+  let context = null; // 当前上下文（文章 / 连播文稿）
   let controller = null; // 当前请求的 AbortController
+  let busyLoading = false; // 检索索引加载占位锁，防止快速连点重复发请求
   let lastFocus = null;
+  // 多期日报面板状态
+  let digestChannel = 'all';
+  let digestIssues = [];
+  let digestSelected = new Set();
+  let digestLoaded = false;
+  let digestInitedSelection = false;
+  // 语音识别状态
+  let speechRec = null;
+  let speechActive = false;
+  let speechBaseText = '';
+
+  const currentState = () => modeStates[mode];
+  const isBusy = () => !!controller || busyLoading;
 
   const providerOf = (id) => PROVIDERS.find((p) => p.id === id) || DEFAULT_PROVIDER;
   /** 根据当前选中的服务商更新「获取 API Key ↗」引导链接与简短说明。 */
@@ -1067,26 +1778,90 @@ export function initAiReader() {
   config.addEventListener('toggle', () => configToggle.setAttribute('aria-expanded', String(config.open)));
   configToggle.addEventListener('click', () => setConfigOpen(!config.open));
 
-  // ---------- 上下文 ----------
+  // ---------- 上下文与模式切换 ----------
+  function addNoteRefs(list, st = currentState()) {
+    const seen = new Set(st.noteRefs.map((r) => r.url));
+    for (const r of list || []) {
+      if (!r || !r.url || seen.has(r.url)) continue;
+      seen.add(r.url);
+      st.noteRefs.push({ title: r.title || r.url, url: r.url, date: r.date || '' });
+    }
+  }
+
+  function updateCopyNoteState() {
+    copyNoteBtn.disabled = currentState().transcript.length === 0;
+  }
+
   function refreshContext() {
+    digestBackBtn.hidden = !(mode === 'digest' && digestView === 'results');
+    if (mode === 'blog') {
+      ctxTitle.textContent = T.blogContextTitle;
+      ctxInfo.textContent = '';
+      ctxNotice.hidden = true;
+      input.placeholder = T.blogPlaceholder;
+      return;
+    }
+    if (mode === 'digest') {
+      ctxTitle.textContent = digestView === 'results' ? T.digestResultTitle(digestResultCount) : T.modeDigest;
+      ctxInfo.textContent = '';
+      ctxNotice.hidden = true;
+      input.placeholder = T.digestPlaceholder;
+      return;
+    }
+    input.placeholder = T.placeholder;
     const next = getContext();
     if (!next) return;
-    const prev = context;
     context = next;
     ctxTitle.textContent = next.title || '—';
     ctxInfo.textContent = next.loading
       ? T.contextLoading
       : T.chars(next.text.length) + (next.truncated ? T.truncated : '');
     drawer.dataset.contextId = next.id || '';
-    // 连播切期：若对话已经开始且上下文变了，提示用户（不打断音频、不清空对话）。
-    if (isListen && prev && prev.id !== next.id && history.length) ctxNotice.hidden = false;
-    if (contextForChat === null || !history.length) contextForChat = next.id;
+    const artState = modeStates.article;
+    // 连播切期：只要文章模式已有对话且当前期号与对话所基于的期号不同，就显示提示（含从其他模式切回时）。
+    if (artState.contextForChat === null || !artState.history.length) {
+      artState.contextForChat = next.id;
+      ctxNotice.hidden = true;
+    } else if (isListen && artState.contextForChat !== next.id) {
+      ctxNotice.hidden = false;
+    } else {
+      ctxNotice.hidden = true;
+    }
+  }
+
+  /** 切换抽屉范围模式（可选指定 digestView = 'picker' | 'results'）：只切换显示哪个模式容器。 */
+  function setMode(nextMode, nextDigestView) {
+    mode = nextMode;
+    if (mode === 'digest') {
+      digestView = nextDigestView || (modeStates.digest.hasContent ? 'results' : 'picker');
+    }
+    for (const btn of scopeBar.querySelectorAll('.ai-scope-btn')) {
+      btn.setAttribute('aria-selected', String(btn.dataset.aiMode === mode));
+    }
+    const showDigestPicker = mode === 'digest' && digestView === 'picker';
+    digestPanel.hidden = !showDigestPicker;
+    digestFooter.hidden = !showDigestPicker;
+    for (const [m, st] of Object.entries(modeStates)) {
+      st.container.hidden = showDigestPicker || m !== mode;
+    }
+    foot.hidden = showDigestPicker;
+    quick.hidden = mode !== 'article';
+    noteFallback.hidden = true;
+    updateCopyNoteState();
+    refreshContext();
+    if (showDigestPicker) ensureDigestListLoaded();
+  }
+
+  digestBackBtn.addEventListener('click', () => setMode('digest', 'picker'));
+
+  for (const btn of scopeBar.querySelectorAll('.ai-scope-btn')) {
+    btn.addEventListener('click', () => setMode(btn.dataset.aiMode));
   }
 
   if (isListen) {
     const reader = $('#listen-reader');
     const mo = new MutationObserver(() => {
-      if (!drawer.hidden) refreshContext();
+      if (!drawer.hidden && mode === 'article') refreshContext();
     });
     mo.observe(reader, { attributes: true, childList: true, subtree: true, characterData: true });
   }
@@ -1097,18 +1872,166 @@ export function initAiReader() {
     refreshContext();
   });
 
-  // ---------- 对话渲染 ----------
-  function clearChat() {
-    stopGeneration();
-    history = [];
-    messagesEl.replaceChildren(emptyHint);
-    ctxNotice.hidden = true;
-    contextForChat = context?.id ?? null;
+  // ---------- 多期日报面板 ----------
+  function renderDigestList() {
+    digestList.replaceChildren();
+    const filtered = digestIssues.filter((it) => digestChannel === 'all' || getDailyChannelId(it) === digestChannel);
+    if (!filtered.length) {
+      digestList.appendChild(h('p', { class: 'ai-empty ai-digest-empty' }, T.digestEmpty));
+    } else {
+      for (const it of filtered) {
+        const label = h('label', { class: 'ai-digest-item' });
+        const cb = h('input', { type: 'checkbox' });
+        cb.checked = digestSelected.has(it.path);
+        cb.addEventListener('change', () => {
+          if (cb.checked) digestSelected.add(it.path);
+          else digestSelected.delete(it.path);
+          updateDigestMeta();
+        });
+        const info = h('span', { class: 'ai-digest-item-info' });
+        const ch = DIGEST_CHANNELS.find((c) => c.id === getDailyChannelId(it));
+        const badge = h('span', { class: 'ai-digest-badge' }, ch ? (isEn ? ch.en : ch.zh) : it.type);
+        const titleEl = h('span', { class: 'ai-digest-item-title' }, it.title || it.path);
+        const dateEl = h('small', { class: 'ai-digest-item-date' }, it.date || '');
+        info.append(badge, dateEl, titleEl);
+        label.append(cb, info);
+        digestList.appendChild(label);
+      }
+    }
+    updateDigestMeta();
   }
-  clearChatBtn.addEventListener('click', clearChat);
 
-  function addMessage(role, text) {
-    emptyHint.remove();
+  /** 返回当前渠道筛选下「可见且已勾选」的日报，确保统计文案与生成提交集合完全一致。 */
+  function getVisibleSelectedIssues() {
+    return digestIssues.filter(
+      (it) => digestSelected.has(it.path) && (digestChannel === 'all' || getDailyChannelId(it) === digestChannel),
+    );
+  }
+
+  function updateDigestMeta() {
+    const chosen = getVisibleSelectedIssues();
+    const totalChars = chosen.reduce((s, it) => s + (it.text || '').length, 0);
+    digestMeta.textContent = T.digestSelected(chosen.length, totalChars, totalChars > MAX_DIGEST_CHARS);
+    digestGenBtn.disabled = chosen.length === 0;
+  }
+
+  function selectRecentDays(nDays) {
+    const dates = [...new Set(digestIssues.map((it) => it.date))].sort().reverse().slice(0, nDays);
+    const keep = new Set(dates);
+    digestSelected = new Set(
+      digestIssues
+        .filter((it) => keep.has(it.date) && (digestChannel === 'all' || getDailyChannelId(it) === digestChannel))
+        .map((it) => it.path),
+    );
+    renderDigestList();
+  }
+
+  async function ensureDigestListLoaded() {
+    if (digestLoaded) {
+      if (!digestInitedSelection) {
+        digestInitedSelection = true;
+        selectRecentDays(7);
+      } else {
+        renderDigestList();
+      }
+      return;
+    }
+    digestList.replaceChildren(h('p', { class: 'ai-empty' }, T.blogIndexLoading));
+    try {
+      const items = await loadSearchIndex(isEn);
+      digestIssues = getDailyItems(items);
+      digestLoaded = true;
+      digestInitedSelection = true;
+      selectRecentDays(7); // 默认勾选最近 7 个有日报的日期
+    } catch {
+      const errBox = h('div', { class: 'ai-index-err' });
+      errBox.appendChild(h('p', { class: 'ai-error' }, T.blogIndexError));
+      const retry = h('button', { type: 'button', class: 'ai-secondary-btn' }, T.blogIndexRetry);
+      retry.addEventListener('click', ensureDigestListLoaded);
+      errBox.appendChild(retry);
+      digestList.replaceChildren(errBox);
+    }
+  }
+
+  for (const b of digestChannelsBar.querySelectorAll('button')) {
+    b.addEventListener('click', () => {
+      digestChannel = b.dataset.digestCh;
+      for (const x of digestChannelsBar.querySelectorAll('button'))
+        x.setAttribute('aria-pressed', String(x.dataset.digestCh === digestChannel));
+      renderDigestList();
+    });
+  }
+  digestQ3Btn.addEventListener('click', () => selectRecentDays(3));
+  digestQ7Btn.addEventListener('click', () => selectRecentDays(7));
+
+  digestGenBtn.addEventListener('click', () => {
+    if (isBusy()) return;
+    const chosen = getVisibleSelectedIssues();
+    if (!chosen.length) {
+      digestMeta.textContent = T.digestNeedOne;
+      return;
+    }
+    // 先校验 API 配置；未配置 Key 时留在多期日报面板，不提前切走
+    if (!ensureReadyCfg()) return;
+    const { docs, truncated } = trimIssuesToBudget(chosen, MAX_DIGEST_CHARS);
+    const prompt = T.digestPrompt(docs.length);
+    const sys = buildMultiDocSystemPrompt(docs, truncated ? T.digestTruncNotice : '');
+    // 多期日报生成是一次新任务：清空 digest 模式的旧消息、历史与笔记引用，并保存本次所选文档供追问复用
+    clearChat('digest');
+    digestResultCount = docs.length;
+    digestResultDocs = docs;
+    digestResultTruncated = truncated;
+    setMode('digest', 'results');
+    runPromptRequest({
+      question: prompt,
+      system: sys,
+      refs: docs,
+      notice: truncated ? T.digestTruncNotice : '',
+      resetHistory: true,
+      targetMode: 'digest',
+    });
+  });
+
+  // ---------- 对话渲染 ----------
+  function clearChat(targetMode = mode) {
+    if (targetMode === mode) stopGeneration();
+    const st = modeStates[targetMode];
+    st.gen += 1; // 作废该模式正在进行的过期请求，避免 abort 回调回写 history / transcript
+    st.history = [];
+    st.transcript = [];
+    st.noteRefs = [];
+    st.hasContent = false;
+    st.contextForChat = targetMode === 'article' ? context?.id ?? null : null;
+    st.container.replaceChildren(st.emptyEl);
+    if (targetMode === mode) {
+      noteFallback.hidden = true;
+      ctxNotice.hidden = true;
+      updateCopyNoteState();
+    }
+  }
+  clearChatBtn.addEventListener('click', () => clearChat(mode));
+
+  /** 用 DOM API 渲染回答下方的「本次参考了 N 篇」原文链接列表（文本一律 textContent）。 */
+  function appendRefsBox(item, refs) {
+    if (!refs || !refs.length) return;
+    const box = h('div', { class: 'ai-refs' });
+    box.appendChild(h('p', { class: 'ai-refs-label' }, T.blogRefsLabel(refs.length)));
+    const ul = h('ul', { class: 'ai-refs-list' });
+    for (const r of refs) {
+      const li = h('li');
+      const a = h('a', { href: r.url, target: '_blank', rel: 'noopener noreferrer' }, (r.date ? r.date + ' · ' : '') + r.title);
+      li.appendChild(a);
+      ul.appendChild(li);
+    }
+    box.appendChild(ul);
+    item.appendChild(box);
+  }
+
+  /** 向指定模式的独立消息容器追加一条气泡，避免切换模式时串写。 */
+  function addMessage(role, text, targetMode = mode) {
+    const st = modeStates[targetMode];
+    st.emptyEl.remove();
+    st.hasContent = true;
     const item = h('div', { class: 'ai-msg ai-msg-' + role });
     const meta = h('div', { class: 'ai-msg-meta' });
     meta.appendChild(h('span', {}, role === 'user' ? T.you : T.ai));
@@ -1128,8 +2051,8 @@ export function initAiReader() {
       copy.hidden = true;
       item._copy = copy;
     }
-    messagesEl.appendChild(item);
-    scroll.scrollTop = scroll.scrollHeight;
+    st.container.appendChild(item);
+    if (targetMode === mode) scroll.scrollTop = scroll.scrollHeight;
     return item;
   }
 
@@ -1137,6 +2060,13 @@ export function initAiReader() {
     stopBtn.hidden = !on;
     sendBtn.hidden = on;
     for (const b of quick.querySelectorAll('button')) b.disabled = on;
+    if (todayGuideBtn) todayGuideBtn.disabled = on || busyLoading;
+  }
+  function setLoadingLock(on) {
+    busyLoading = on;
+    sendBtn.disabled = on;
+    digestGenBtn.disabled = on || getVisibleSelectedIssues().length === 0;
+    if (todayGuideBtn) todayGuideBtn.disabled = on || !!controller;
   }
   function stopGeneration() {
     if (controller) controller.abort();
@@ -1152,16 +2082,36 @@ export function initAiReader() {
     );
   }
 
-  async function ask(question) {
-    if (controller) return;
-    refreshContext();
-    if (!context || !context.text) {
-      if (context?.loading) return;
-      addMessage('assistant', '').querySelector('.ai-msg-body').textContent = T.noContext;
-      return;
-    }
-    // 用户粘贴 Key 后忘了点「保存并收起」就直接提问：草稿可用则顺手自动保存并收起，避免卡住；
-    // 草稿不可用时再展开配置区并提示。
+  /** 构建整座博客 / 多期日报 / 今日导览的通用多文档系统提示词。 */
+  function buildMultiDocSystemPrompt(docs, extraNote = '') {
+    const lang = isEn ? 'English' : '简体中文';
+    const docText = docs
+      .map(
+        (d, i) =>
+          '--- 文档 ' +
+          (i + 1) +
+          ' ---\n【标题】' +
+          d.title +
+          '\n【日期】' +
+          d.date +
+          (d.type ? '\n【栏目】' + d.type : '') +
+          '\n【链接】' +
+          d.url +
+          '\n【内容片段】\n' +
+          d.snippet,
+      )
+      .join('\n\n');
+    return (
+      '你是「克拉克手记」博客的阅读助手。请只根据下面提供的原文片段回答问题；找不到相关信息时请如实说明，不要编造。' +
+      '回答使用' + lang + '与 Markdown 格式。每个要点后请用 [标题](链接) 附上原文链接，最后列出「参考原文」链接列表。' +
+      (extraNote ? '\n说明：' + extraNote : '') +
+      '\n\n' +
+      docText
+    );
+  }
+
+  /** 确保 API 配置已校验通过（必要时自动保存可用的草稿）。 */
+  function ensureReadyCfg() {
     if (draftDirty()) {
       const draft = readDraft();
       if (!validateCfg(draft)) {
@@ -1171,86 +2121,357 @@ export function initAiReader() {
         const p = validateCfg(draft);
         updateStatus(p);
         (p === T.needKey ? keyInput : baseInput).focus();
-        return;
+        return false;
       }
-      // 草稿不可用但已保存配置可用：沿用已保存配置（不覆盖）。
     }
     const problem = validateCfg(cfg);
     if (problem) {
       setConfigOpen(true);
       updateStatus(problem);
       (problem === T.needKey ? keyInput : baseInput).focus();
-      return;
+      return false;
     }
+    return true;
+  }
 
-    // 上下文切换后，新问题只携带新上下文；旧回答仍保留在界面上，但不再作为历史发送。
-    if (contextForChat !== null && contextForChat !== context.id) {
-      history = [];
-      contextForChat = context.id;
-      ctxNotice.hidden = true;
-    }
-    const ctx = { ...context };
-    addMessage('user', question);
-    history.push({ role: 'user', content: question });
-    const item = addMessage('assistant', '');
+  /** 统一的流式请求执行器，供单篇问答、整座博客 RAG、多期日报与今日导览共用。 */
+  async function runPromptRequest({ question, system, refs = null, notice = '', resetHistory = false, targetMode = mode }) {
+    if (controller) return;
+    if (!ensureReadyCfg()) return;
+    const st = modeStates[targetMode];
+    const reqGen = st.gen;
+    const isStale = () => reqGen !== st.gen;
+    if (resetHistory) st.history = [];
+    if (refs && refs.length) addNoteRefs(refs, st);
+
+    addMessage('user', question, targetMode);
+    st.transcript.push({ role: 'user', content: question });
+    st.history.push({ role: 'user', content: question });
+    updateCopyNoteState();
+
+    const item = addMessage('assistant', '', targetMode);
     const body = item.querySelector('.ai-msg-body');
+    if (notice) {
+      item.insertBefore(h('p', { class: 'ai-inline-notice' }, notice), body);
+    }
     body.classList.add('ai-typing');
     setGenerating(true);
-    controller = new AbortController();
+    const ac = new AbortController();
+    controller = ac;
     let answer = '';
     let stopped = false;
     const render = () => {
+      if (isStale()) return;
       body.innerHTML = renderMarkdown(answer);
       item.dataset.raw = answer;
-      scroll.scrollTop = scroll.scrollHeight;
+      if (targetMode === mode) scroll.scrollTop = scroll.scrollHeight;
     };
     try {
-      const past = history.slice(0, -1).slice(-MAX_HISTORY_MESSAGES);
-      const messages = [{ role: 'system', content: systemPrompt(ctx) }, ...past, { role: 'user', content: question }];
+      const past = st.history.slice(0, -1).slice(-MAX_HISTORY_MESSAGES);
+      const messages = [{ role: 'system', content: system }, ...past, { role: 'user', content: question }];
       answer = await chatCompletion({
         cfg,
         messages,
-        signal: controller.signal,
+        signal: ac.signal,
         T,
         onDelta: (d) => {
+          if (isStale()) return;
           answer += d;
           render();
         },
       });
+      if (isStale()) return;
       if (!answer) {
         body.textContent = T.errEmpty;
       } else {
         render();
-        history.push({ role: 'assistant', content: answer });
+        st.history.push({ role: 'assistant', content: answer });
+        st.transcript.push({ role: 'assistant', content: answer });
+        if (refs && refs.length) appendRefsBox(item, refs);
       }
     } catch (e) {
+      if (isStale()) return;
       if (e?.name === 'AbortError') {
         stopped = true;
         if (answer) {
           render();
-          history.push({ role: 'assistant', content: answer });
+          st.history.push({ role: 'assistant', content: answer });
+          st.transcript.push({ role: 'assistant', content: answer });
+          if (refs && refs.length) appendRefsBox(item, refs);
         }
         body.appendChild(h('p', { class: 'ai-stopped' }, T.stopped));
       } else {
         const msg = e instanceof ApiError ? e.message : T.errCors;
         body.replaceChildren(h('p', { class: 'ai-error' }, msg));
-        history.pop(); // 失败的提问不计入历史
+        st.history.pop(); // 失败的提问不计入历史
+        st.transcript.pop(); // 失败的提问不写入笔记
       }
     } finally {
-      controller = null;
-      body.classList.remove('ai-typing');
-      setGenerating(false);
-      if (item._copy && (answer || stopped)) item._copy.hidden = !answer;
-      scroll.scrollTop = scroll.scrollHeight;
+      if (controller === ac) {
+        controller = null;
+        setGenerating(false);
+      }
+      if (!isStale()) {
+        body.classList.remove('ai-typing');
+        updateCopyNoteState();
+        if (item._copy && (answer || stopped)) item._copy.hidden = !answer;
+        if (targetMode === mode) scroll.scrollTop = scroll.scrollHeight;
+      }
     }
+  }
+
+  async function askBlog(question, targetMode = mode) {
+    if (isBusy()) return;
+    if (!ensureReadyCfg()) return;
+    const st = modeStates[targetMode];
+    const reqGen = st.gen;
+    const statusMsg = addMessage('assistant', '', targetMode);
+    const statusBody = statusMsg.querySelector('.ai-msg-body');
+    statusBody.textContent = T.blogSearching;
+    setLoadingLock(true);
+    let items;
+    try {
+      items = await loadSearchIndex(isEn);
+    } catch {
+      if (reqGen === st.gen) statusBody.replaceChildren(h('p', { class: 'ai-error' }, T.blogIndexError));
+      return;
+    } finally {
+      setLoadingLock(false);
+    }
+    if (reqGen !== st.gen) return;
+    const { docs } = retrieveDocs(items, question, 5);
+    statusMsg.remove();
+    if (!docs.length) {
+      addMessage('assistant', '', targetMode).querySelector('.ai-msg-body').textContent = T.blogNoMatch;
+      return;
+    }
+    await runPromptRequest({
+      question,
+      system: buildMultiDocSystemPrompt(docs),
+      refs: docs,
+      targetMode,
+    });
+  }
+
+  async function ask(question) {
+    if (isBusy()) return;
+    if (mode === 'blog') {
+      await askBlog(question, 'blog');
+      return;
+    }
+    if (mode === 'digest' && digestView === 'results') {
+      if (!digestResultDocs.length) {
+        setMode('digest', 'picker');
+        return;
+      }
+      await runPromptRequest({
+        question,
+        system: buildMultiDocSystemPrompt(digestResultDocs, digestResultTruncated ? T.digestTruncNotice : ''),
+        refs: digestResultDocs,
+        targetMode: 'digest',
+      });
+      return;
+    }
+    refreshContext();
+    if (!context || !context.text) {
+      if (context?.loading) return;
+      addMessage('assistant', '', 'article').querySelector('.ai-msg-body').textContent = T.noContext;
+      return;
+    }
+    if (!ensureReadyCfg()) return;
+    const artState = modeStates.article;
+    // 上下文切换后，新问题只携带新上下文；旧回答仍保留在界面上，但不再作为历史发送。
+    let reset = false;
+    if (artState.contextForChat !== null && artState.contextForChat !== context.id) {
+      reset = true;
+      artState.contextForChat = context.id;
+      ctxNotice.hidden = true;
+    }
+    const ctx = { ...context };
+    if (ctx.id) addNoteRefs([{ title: ctx.title, url: absUrl(ctx.id) }], artState);
+    await runPromptRequest({
+      question,
+      system: systemPrompt(ctx),
+      resetHistory: reset,
+      targetMode: 'article',
+    });
+  }
+
+  // ---------- 连播页「挑今天最值得听的 3 条」 ----------
+  async function runTodayGuide() {
+    if (isBusy()) return;
+    open('blog');
+    if (!ensureReadyCfg()) return;
+    // 今日导览属于一次新任务：清空 blog 模式的旧消息、历史与笔记引用
+    clearChat('blog');
+    const st = modeStates.blog;
+    const reqGen = st.gen;
+    const loadingMsg = addMessage('assistant', '', 'blog');
+    loadingMsg.querySelector('.ai-msg-body').textContent = T.blogIndexLoading;
+    setLoadingLock(true);
+    let items;
+    try {
+      items = await loadSearchIndex(isEn);
+    } catch {
+      if (reqGen === st.gen) loadingMsg.querySelector('.ai-msg-body').replaceChildren(h('p', { class: 'ai-error' }, T.blogIndexError));
+      return;
+    } finally {
+      setLoadingLock(false);
+    }
+    if (reqGen !== st.gen) return;
+    loadingMsg.remove();
+    const dailies = getDailyItems(items);
+    if (!dailies.length) {
+      addMessage('assistant', '', 'blog').querySelector('.ai-msg-body').textContent = T.todayGuideEmpty;
+      return;
+    }
+    const latestDate = dailies[0].date;
+    const latestIssues = dailies.filter((it) => it.date === latestDate);
+    const { docs, truncated } = trimIssuesToBudget(latestIssues, MAX_DIGEST_CHARS);
+    await runPromptRequest({
+      question: T.todayGuidePrompt(latestDate, docs.length),
+      system: buildMultiDocSystemPrompt(docs, truncated ? T.digestTruncNotice : ''),
+      refs: docs,
+      notice: truncated ? T.digestTruncNotice : '',
+      resetHistory: true,
+      targetMode: 'blog',
+    });
+  }
+
+  // ---------- 一键复制为笔记（Markdown） ----------
+  function buildNoteMarkdown() {
+    const st = currentState();
+    const title =
+      mode === 'article' && context?.title
+        ? context.title
+        : mode === 'digest'
+          ? T.digestResultTitle(digestResultCount)
+          : isEn
+            ? 'Clark Notes'
+            : '克拉克手记';
+    const lines = [T.noteTitle(title), '', '- ' + T.noteDate + '：' + localDateStr()];
+    const links = [...st.noteRefs];
+    if (!links.length && mode === 'article' && context?.id) {
+      links.push({ title: context.title || context.id, url: absUrl(context.id) });
+    }
+    if (links.length) {
+      lines.push('- ' + T.noteLinks + '：');
+      for (const r of links) lines.push('  - [' + r.title + '](' + r.url + ')');
+    }
+    lines.push('');
+    for (const msg of st.transcript) {
+      lines.push(msg.role === 'user' ? T.noteQ : T.noteA);
+      lines.push('');
+      lines.push(msg.content);
+      lines.push('');
+    }
+    lines.push('---', '', '*' + T.noteFooter + '*');
+    return lines.join('\n');
+  }
+
+  copyNoteBtn.addEventListener('click', async () => {
+    if (!currentState().transcript.length) {
+      showFlash(T.noteEmpty);
+      return;
+    }
+    const md = buildNoteMarkdown();
+    try {
+      await navigator.clipboard.writeText(md);
+      const old = copyNoteBtn.textContent;
+      copyNoteBtn.textContent = T.noteCopied;
+      setTimeout(() => (copyNoteBtn.textContent = old), 1600);
+    } catch {
+      noteFallbackArea.value = md;
+      noteFallback.hidden = false;
+      noteFallbackArea.focus();
+      noteFallbackArea.select();
+    }
+  });
+
+  // ---------- 语音追问（Web Speech API，不打断正在播放的音频） ----------
+  function setMicStatus(msg, isErr = false) {
+    if (!msg) {
+      micStatus.hidden = true;
+      micStatus.textContent = '';
+      micStatus.classList.remove('is-err');
+      return;
+    }
+    micStatus.hidden = false;
+    micStatus.textContent = msg;
+    micStatus.classList.toggle('is-err', isErr);
+  }
+  function stopSpeech() {
+    if (speechRec && speechActive) {
+      try {
+        speechRec.stop();
+      } catch {}
+    }
+    speechActive = false;
+    micBtn.classList.remove('is-listening');
+    micBtn.setAttribute('aria-pressed', 'false');
+    micBtn.setAttribute('aria-label', T.micStart);
+  }
+  if (SpeechCtor) {
+    micBtn.addEventListener('click', () => {
+      if (speechActive) {
+        stopSpeech();
+        return;
+      }
+      // 注意：不调用 audio.pause()，不打断正在播放的音频。
+      try {
+        speechRec = new SpeechCtor();
+        speechRec.lang = isEn ? 'en-US' : 'zh-CN';
+        speechRec.interimResults = true;
+        speechRec.continuous = false;
+        speechBaseText = input.value ? input.value.trimEnd() + ' ' : '';
+        speechRec.onresult = (ev) => {
+          let finalText = '';
+          let interimText = '';
+          for (let i = 0; i < ev.results.length; i++) {
+            const res = ev.results[i];
+            if (res.isFinal) finalText += res[0].transcript;
+            else interimText += res[0].transcript;
+          }
+          input.value = speechBaseText + finalText + interimText;
+        };
+        speechRec.onerror = (ev) => {
+          const code = ev?.error || '';
+          const msg =
+            code === 'not-allowed' || code === 'service-not-allowed'
+              ? T.micErrDenied
+              : code === 'no-speech'
+                ? T.micErrNoSpeech
+                : code === 'audio-capture'
+                  ? T.micErrAudio
+                  : T.micErrGeneric(code);
+          setMicStatus(msg, true);
+          stopSpeech();
+        };
+        speechRec.onend = () => {
+          stopSpeech();
+          input.focus({ preventScroll: true });
+        };
+        speechActive = true;
+        micBtn.classList.add('is-listening');
+        micBtn.setAttribute('aria-pressed', 'true');
+        micBtn.setAttribute('aria-label', T.micStop);
+        setMicStatus(T.micListening);
+        speechRec.start();
+      } catch {
+        setMicStatus(T.micErrGeneric('start'), true);
+        stopSpeech();
+      }
+    });
   }
 
   for (const b of quick.querySelectorAll('button')) b.addEventListener('click', () => ask(T.prompts[b.dataset.aiQuick]));
   form.addEventListener('submit', (e) => {
     e.preventDefault();
+    if (speechActive) stopSpeech();
     const q = input.value.trim();
-    if (!q || controller) return;
+    if (!q || isBusy()) return;
     input.value = '';
+    setMicStatus('');
     ask(q);
   });
   input.addEventListener('keydown', (e) => {
@@ -1260,14 +2481,171 @@ export function initAiReader() {
     }
   });
 
+  // ---------- 划词即问（文章页正文 / 连播页文稿） ----------
+  const selRoot = isListen ? $('#reader-body') : article;
+  let selBar = null;
+  let currentSel = null; // { text, ctx }
+  let selTimer = null;
+  let selBarPointerDown = false; // 指针按在划词工具条上时，忽略因选区折叠触发的自动隐藏
+  let selBarResetTimer = null;
+
+  function hideSelBar() {
+    if (selBar) selBar.hidden = true;
+    currentSel = null;
+    selBarPointerDown = false;
+  }
+
+  function validSelNode(node) {
+    if (!node || !selRoot) return false;
+    const el = node.nodeType === 1 ? node : node.parentElement;
+    if (!el || !selRoot.contains(el)) return false;
+    if (el.closest('#ai-drawer, #ai-sel-bar, input, textarea, select, [contenteditable="true"], .meta, .byline, .listen, .filters, .tags, .ai-entry, .reader-tools, button, [data-qs-ui]'))
+      return false;
+    if (!isListen) {
+      const h1 = article.querySelector(':scope > h1');
+      if (h1 && (el === h1 || h1.contains(el))) return false;
+    }
+    return true;
+  }
+
+  function ensureSelBar() {
+    if (selBar) return selBar;
+    selBar = h('div', { id: 'ai-sel-bar', class: 'ai-sel-bar', role: 'toolbar', 'aria-label': T.title, hidden: '' });
+    let pendingSel = null; // 在 pointerdown 阶段提前保存选区，防止 iOS 在 click 前折叠选区
+    const releasePointerFlag = () => {
+      clearTimeout(selBarResetTimer);
+      selBarResetTimer = setTimeout(() => {
+        selBarPointerDown = false;
+      }, 80);
+    };
+    selBar.addEventListener('pointerdown', () => {
+      selBarPointerDown = true;
+      clearTimeout(selBarResetTimer);
+    });
+    window.addEventListener('pointerup', releasePointerFlag, { passive: true });
+    window.addEventListener('pointercancel', releasePointerFlag, { passive: true });
+    const mkBtn = (action, label) => {
+      const btn = h('button', { type: 'button', class: 'ai-sel-btn', 'data-sel-action': action }, label);
+      // 在 pointerdown / mousedown 阶段立即保存选区与上下文，并阻止默认折叠
+      const keep = (e) => {
+        selBarPointerDown = true;
+        clearTimeout(selBarResetTimer);
+        if (currentSel) pendingSel = { ...currentSel };
+        e.preventDefault();
+        e.stopPropagation();
+      };
+      btn.addEventListener('pointerdown', keep);
+      btn.addEventListener('mousedown', keep);
+      btn.addEventListener('click', () => {
+        const picked = pendingSel || currentSel;
+        pendingSel = null;
+        hideSelBar();
+        if (!picked) return;
+        if (action === 'ask') {
+          open('article');
+          const quote = '> ' + picked.text.replace(/\n/g, '\n> ') + '\n\n';
+          input.value = quote;
+          input.focus({ preventScroll: true });
+          input.setSelectionRange(quote.length, quote.length);
+        } else if (action === 'explain') {
+          open('article');
+          ask(T.selPromptExplain(picked.text, picked.ctx));
+        } else if (action === 'translate') {
+          open('article');
+          ask(T.selPromptTranslate(picked.text, picked.ctx));
+        }
+      });
+      return btn;
+    };
+    selBar.append(mkBtn('explain', T.selExplain), mkBtn('translate', T.selTranslate), mkBtn('ask', T.selAsk));
+    document.body.appendChild(selBar);
+    return selBar;
+  }
+
+  function updateSelBar() {
+    if (!selRoot || !drawer.hidden) {
+      hideSelBar();
+      return;
+    }
+    const sel = window.getSelection();
+    if (!sel || sel.isCollapsed || !sel.rangeCount) {
+      if (!selBarPointerDown) hideSelBar();
+      return;
+    }
+    const active = document.activeElement;
+    if (active && (active.matches('input, textarea, select, [contenteditable="true"]') || drawer.contains(active))) {
+      hideSelBar();
+      return;
+    }
+    const range = sel.getRangeAt(0);
+    if (!validSelNode(range.startContainer) || !validSelNode(range.endContainer)) {
+      hideSelBar();
+      return;
+    }
+    const text = sel.toString().replace(/\s+/g, ' ').trim();
+    if (text.length < MIN_SEL_CHARS || text.length > MAX_SEL_CHARS) {
+      hideSelBar();
+      return;
+    }
+    const rect = range.getBoundingClientRect();
+    if (!rect || (rect.width === 0 && rect.height === 0)) {
+      hideSelBar();
+      return;
+    }
+    currentSel = { text, ctx: getSelectionContext(range, selRoot) };
+    const bar = ensureSelBar();
+    bar.hidden = false;
+    const bw = bar.offsetWidth || 210;
+    const bh = bar.offsetHeight || 40;
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    // 若文章页底部划词分享浮层 .qs-dock 可见，动态留出底部空间避免遮挡
+    const qsDock = $('.qs-dock');
+    const qsRect = qsDock && !qsDock.hidden ? qsDock.getBoundingClientRect() : null;
+    const bottomReserve = qsRect && qsRect.height > 0 ? Math.max(88, Math.ceil(vh - qsRect.top + 8)) : 8;
+    let left = rect.left + rect.width / 2 - bw / 2;
+    left = Math.max(8, Math.min(vw - bw - 8, left));
+    let top = rect.top - bh - 10;
+    if (top < 8) top = rect.bottom + 10;
+    top = Math.max(8, Math.min(vh - bh - bottomReserve, top));
+    bar.style.left = Math.round(left) + 'px';
+    bar.style.top = Math.round(top) + 'px';
+  }
+
+  if (selRoot) {
+    const scheduleSel = () => {
+      clearTimeout(selTimer);
+      selTimer = setTimeout(updateSelBar, 140);
+    };
+    document.addEventListener('mouseup', scheduleSel);
+    document.addEventListener('touchend', scheduleSel, { passive: true });
+    document.addEventListener('selectionchange', () => {
+      const sel = window.getSelection();
+      if (!sel || sel.isCollapsed) {
+        if (!selBarPointerDown) hideSelBar();
+      } else {
+        scheduleSel();
+      }
+    });
+    // 使用 capture: true 以捕获内部滚动容器（如连播文稿区）的 scroll 事件
+    window.addEventListener('scroll', hideSelBar, { passive: true, capture: true });
+    window.addEventListener('resize', hideSelBar, { passive: true });
+    document.addEventListener('pointerdown', (e) => {
+      const target = e.target;
+      if (target?.closest?.('[data-qs-ui]')) return;
+      if (selBar && !selBar.hidden && !selBar.contains(target)) hideSelBar();
+    });
+  }
+
   // ---------- 打开 / 关闭 ----------
-  function open() {
+  function open(targetMode) {
+    hideSelBar();
     lastFocus = document.activeElement;
     cfg = loadConfig();
     fillConfigForm();
     flash.hidden = true;
     setConfigOpen(!isUsable(cfg));
-    refreshContext();
+    setMode(targetMode || (isHome ? 'blog' : mode === 'digest' ? 'blog' : mode));
     overlay.hidden = false;
     drawer.hidden = false;
     document.documentElement.classList.add('ai-open-lock');
@@ -1275,9 +2653,10 @@ export function initAiReader() {
       overlay.classList.add('is-open');
       drawer.classList.add('is-open');
     });
-    (config.open && !cfg.key ? keyInput : input).focus({ preventScroll: true });
+    if (mode !== 'digest') (config.open && !cfg.key ? keyInput : input).focus({ preventScroll: true });
   }
   function close() {
+    if (speechActive) stopSpeech();
     overlay.classList.remove('is-open');
     drawer.classList.remove('is-open');
     overlay.hidden = true;
@@ -1285,10 +2664,15 @@ export function initAiReader() {
     document.documentElement.classList.remove('ai-open-lock');
     (lastFocus || openBtn).focus?.({ preventScroll: true });
   }
-  openBtn.addEventListener('click', open);
+  openBtn.addEventListener('click', () => open(isHome ? 'blog' : 'article'));
+  if (digestEntryBtn) digestEntryBtn.addEventListener('click', () => open('digest'));
+  if (todayGuideBtn) todayGuideBtn.addEventListener('click', runTodayGuide);
   closeBtn.addEventListener('click', close);
   overlay.addEventListener('click', close);
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && !drawer.hidden) close();
+    if (e.key === 'Escape') {
+      if (selBar && !selBar.hidden) hideSelBar();
+      else if (!drawer.hidden) close();
+    }
   });
 }
