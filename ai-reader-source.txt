@@ -2482,228 +2482,48 @@ export function initAiReader() {
   });
 
   // ---------- 划词即问（文章页正文 / 连播页文稿） ----------
+  // 原来选区旁边有一条独立的 AI 浮条（#ai-sel-bar，解释 / 翻译 / 追问）。
+  // 现在「解释、翻译、追问」已并入底部合并横条 .qs-dock（由 quote-share.mjs 创建，文章页和连播页都有），
+  // 这里不再创建浮条，只监听横条发出的 clark-ai-selection 事件，并保持原来的三种行为：
+  // - 解释 / 翻译：打开抽屉并立刻带着上下文提问；
+  // - 追问：打开抽屉，把选中文字作为引用填进输入框，等用户自己补充问题。
+  // 事件只在本页面内传递选中的文字与上下文，不涉及 API Key；Key 仍然只保存在访客自己的浏览器里。
   const selRoot = isListen ? $('#reader-body') : article;
-  let selBar = null;
-  let currentSel = null; // { text, ctx }
-  let selTimer = null;
-  let selBarPointerDown = false; // 指针按在划词工具条上时，忽略因选区折叠触发的自动隐藏
-  // 划词分享卡片弹窗（.qs-modal）打开期间隐藏 AI 工具条；关闭后同一段选区不再立刻重新弹出，直到选区变化或重新选择
-  let selBarSuppressedText = null;
-  const shareModalOpen = () => {
-    const m = document.querySelector('.qs-modal');
-    return !!m && !m.hidden;
-  };
-  let selBarResetTimer = null;
 
-  function hideSelBar() {
-    if (selBar) selBar.hidden = true;
-    currentSel = null;
-    selBarPointerDown = false;
-  }
-
-  function validSelNode(node) {
-    if (!node || !selRoot) return false;
-    const el = node.nodeType === 1 ? node : node.parentElement;
-    if (!el || !selRoot.contains(el)) return false;
-    if (el.closest('#ai-drawer, #ai-sel-bar, input, textarea, select, [contenteditable="true"], .meta, .byline, .listen, .filters, .tags, .ai-entry, .reader-tools, button, [data-qs-ui]'))
-      return false;
-    if (!isListen) {
-      const h1 = article.querySelector(':scope > h1');
-      if (h1 && (el === h1 || h1.contains(el))) return false;
+  function runSelectionAction(action, picked) {
+    if (!picked || !picked.text) return;
+    if (action === 'ask') {
+      open('article');
+      const quote = '> ' + picked.text.replace(/\n/g, '\n> ') + '\n\n';
+      input.value = quote;
+      input.focus({ preventScroll: true });
+      input.setSelectionRange(quote.length, quote.length);
+    } else if (action === 'explain') {
+      open('article');
+      ask(T.selPromptExplain(picked.text, picked.ctx));
+    } else if (action === 'translate') {
+      open('article');
+      ask(T.selPromptTranslate(picked.text, picked.ctx));
     }
-    return true;
-  }
-
-  function ensureSelBar() {
-    if (selBar) return selBar;
-    selBar = h('div', { id: 'ai-sel-bar', class: 'ai-sel-bar', role: 'toolbar', 'aria-label': T.title, hidden: '' });
-    let pendingSel = null; // 在 pointerdown 阶段提前保存选区，防止 iOS 在 click 前折叠选区
-    const releasePointerFlag = () => {
-      clearTimeout(selBarResetTimer);
-      selBarResetTimer = setTimeout(() => {
-        selBarPointerDown = false;
-      }, 80);
-    };
-    selBar.addEventListener('pointerdown', () => {
-      selBarPointerDown = true;
-      clearTimeout(selBarResetTimer);
-    });
-    window.addEventListener('pointerup', releasePointerFlag, { passive: true });
-    window.addEventListener('pointercancel', releasePointerFlag, { passive: true });
-    const mkBtn = (action, label) => {
-      const btn = h('button', { type: 'button', class: 'ai-sel-btn', 'data-sel-action': action }, label);
-      // 在 pointerdown / mousedown 阶段立即保存选区与上下文，并阻止默认折叠
-      const keep = (e) => {
-        selBarPointerDown = true;
-        clearTimeout(selBarResetTimer);
-        if (currentSel) pendingSel = { ...currentSel };
-        e.preventDefault();
-        e.stopPropagation();
-      };
-      btn.addEventListener('pointerdown', keep);
-      btn.addEventListener('mousedown', keep);
-      btn.addEventListener('click', () => {
-        const picked = pendingSel || currentSel;
-        pendingSel = null;
-        hideSelBar();
-        if (!picked) return;
-        if (action === 'ask') {
-          open('article');
-          const quote = '> ' + picked.text.replace(/\n/g, '\n> ') + '\n\n';
-          input.value = quote;
-          input.focus({ preventScroll: true });
-          input.setSelectionRange(quote.length, quote.length);
-        } else if (action === 'explain') {
-          open('article');
-          ask(T.selPromptExplain(picked.text, picked.ctx));
-        } else if (action === 'translate') {
-          open('article');
-          ask(T.selPromptTranslate(picked.text, picked.ctx));
-        }
-      });
-      return btn;
-    };
-    selBar.append(mkBtn('explain', T.selExplain), mkBtn('translate', T.selTranslate), mkBtn('ask', T.selAsk));
-    document.body.appendChild(selBar);
-    return selBar;
-  }
-
-  function updateSelBar() {
-    if (!selRoot || !drawer.hidden) {
-      hideSelBar();
-      return;
-    }
-    const sel = window.getSelection();
-    // 分享卡片弹窗打开时不显示 AI 工具条，并记下当前选区，关闭后不立刻重新弹出
-    if (shareModalOpen()) {
-      selBarSuppressedText = sel && !sel.isCollapsed ? sel.toString() : '';
-      hideSelBar();
-      return;
-    }
-    if (selBarSuppressedText !== null) {
-      const nowText = sel && !sel.isCollapsed ? sel.toString() : '';
-      if (nowText && nowText === selBarSuppressedText) {
-        hideSelBar();
-        return;
-      }
-      selBarSuppressedText = null; // 选区已变化或清空，恢复正常显示
-    }
-    if (!sel || sel.isCollapsed || !sel.rangeCount) {
-      if (!selBarPointerDown) hideSelBar();
-      return;
-    }
-    const active = document.activeElement;
-    if (active && (active.matches('input, textarea, select, [contenteditable="true"]') || drawer.contains(active))) {
-      hideSelBar();
-      return;
-    }
-    const range = sel.getRangeAt(0);
-    if (!validSelNode(range.startContainer) || !validSelNode(range.endContainer)) {
-      hideSelBar();
-      return;
-    }
-    const text = sel.toString().replace(/\s+/g, ' ').trim();
-    if (text.length < MIN_SEL_CHARS || text.length > MAX_SEL_CHARS) {
-      hideSelBar();
-      return;
-    }
-    const rect = range.getBoundingClientRect();
-    if (!rect || (rect.width === 0 && rect.height === 0)) {
-      hideSelBar();
-      return;
-    }
-    currentSel = { text, ctx: getSelectionContext(range, selRoot) };
-    const bar = ensureSelBar();
-    bar.hidden = false;
-    const bw = bar.offsetWidth || 210;
-    const bh = bar.offsetHeight || 40;
-    const vw = window.innerWidth;
-    const vh = window.innerHeight;
-    // 若文章页底部划词分享浮层 .qs-dock 可见，动态留出底部空间避免遮挡
-    const qsDock = $('.qs-dock');
-    const qsRect = qsDock && !qsDock.hidden ? qsDock.getBoundingClientRect() : null;
-    const bottomReserve = qsRect && qsRect.height > 0 ? Math.max(88, Math.ceil(vh - qsRect.top + 8)) : 8;
-    let left = rect.left + rect.width / 2 - bw / 2;
-    left = Math.max(8, Math.min(vw - bw - 8, left));
-    let top = rect.top - bh - 10;
-    if (top < 8) top = rect.bottom + 10;
-    top = Math.max(8, Math.min(vh - bh - bottomReserve, top));
-    bar.style.left = Math.round(left) + 'px';
-    bar.style.top = Math.round(top) + 'px';
   }
 
   if (selRoot) {
-    const scheduleSel = () => {
-      clearTimeout(selTimer);
-      selTimer = setTimeout(updateSelBar, 140);
-    };
-    // 监听分享卡片弹窗的打开/关闭：打开时立刻隐藏 AI 工具条，关闭时记录当时选区避免立刻重新弹出
-    // 注意：initAiReader() 先于 initQuoteShare() 执行，此时 .qs-modal 还不存在，
-    // 所以改为观察 body 子树，等弹窗插入后再监听它的 hidden 属性变化。
-    const watchedModals = new WeakSet();
-    const onShareModalToggle = (m) => {
-      const sel = window.getSelection();
-      if (!m.hidden) {
-        selBarSuppressedText = sel && !sel.isCollapsed ? sel.toString() : '';
-        hideSelBar();
-      } else if (sel && !sel.isCollapsed) {
-        selBarSuppressedText = sel.toString();
-        hideSelBar();
-      }
-    };
-    const modalAttrObserver = new MutationObserver((records) => {
-      for (const rec of records) {
-        const el = rec.target;
-        if (el instanceof Element && el.classList.contains('qs-modal')) onShareModalToggle(el);
-      }
-    });
-    const watchModalEl = (m) => {
-      if (watchedModals.has(m)) return;
-      watchedModals.add(m);
-      modalAttrObserver.observe(m, { attributes: true, attributeFilter: ['hidden'] });
-    };
-    const existingModal = document.querySelector('.qs-modal');
-    if (existingModal) watchModalEl(existingModal);
-    new MutationObserver((records) => {
-      for (const rec of records) {
-        for (const node of rec.addedNodes) {
-          if (!(node instanceof Element)) continue;
-          if (node.classList.contains('qs-modal')) watchModalEl(node);
-          else node.querySelectorAll?.('.qs-modal').forEach(watchModalEl);
-        }
-      }
-    }).observe(document.body, { childList: true, subtree: true });
-    // 用户重新用鼠标或触屏选择文字时，解除「关闭分享卡片后不弹出」的抑制
-    const clearSuppressOnReselect = (e) => {
-      if (e.target?.closest?.('.qs-modal, .qs-dock, #ai-sel-bar')) return;
-      if (shareModalOpen()) return;
-      selBarSuppressedText = null;
-    };
-    document.addEventListener('mousedown', clearSuppressOnReselect, true);
-    document.addEventListener('touchstart', clearSuppressOnReselect, { passive: true, capture: true });
-    document.addEventListener('mouseup', scheduleSel);
-    document.addEventListener('touchend', scheduleSel, { passive: true });
-    document.addEventListener('selectionchange', () => {
-      const sel = window.getSelection();
-      if (!sel || sel.isCollapsed) {
-        if (!selBarPointerDown) hideSelBar();
-      } else {
-        scheduleSel();
-      }
-    });
-    // 使用 capture: true 以捕获内部滚动容器（如连播文稿区）的 scroll 事件
-    window.addEventListener('scroll', hideSelBar, { passive: true, capture: true });
-    window.addEventListener('resize', hideSelBar, { passive: true });
-    document.addEventListener('pointerdown', (e) => {
-      const target = e.target;
-      if (target?.closest?.('[data-qs-ui]')) return;
-      if (selBar && !selBar.hidden && !selBar.contains(target)) hideSelBar();
+    document.addEventListener('clark-ai-selection', (e) => {
+      const d = e.detail || {};
+      runSelectionAction(d.action, { text: String(d.text || ''), ctx: String(d.ctx || '') });
     });
   }
 
   // ---------- 打开 / 关闭 ----------
+  /** 抽屉打开时立即收起底部合并横条（.qs-dock），避免叠在抽屉上；quote-share.mjs 也会监听抽屉状态。 */
+  function hideSelectionDock() {
+    const dock = $('.qs-dock');
+    if (dock) dock.hidden = true;
+    document.body.classList.remove('qs-dock-open', 'qs-dock-two-rows');
+  }
+
   function open(targetMode) {
-    hideSelBar();
+    hideSelectionDock(); // 抽屉打开时收起底部合并横条，避免叠在抽屉上
     lastFocus = document.activeElement;
     cfg = loadConfig();
     fillConfigForm();
@@ -2735,8 +2555,7 @@ export function initAiReader() {
   overlay.addEventListener('click', close);
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
-      if (selBar && !selBar.hidden) hideSelBar();
-      else if (!drawer.hidden) close();
+      if (!drawer.hidden) close();
     }
   });
 }
