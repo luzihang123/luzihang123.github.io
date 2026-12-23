@@ -1,4 +1,45 @@
-<feed xmlns="http://www.w3.org/2005/Atom"><title>克拉克手记</title><id>https://clarklu.com/</id><author><name>克拉克</name></author><link href="https://clarklu.com/atom.xml" rel="self"/><updated>2026-12-24T00:00:00Z</updated><entry><title>GitHub 日报 · 12 月 24 日：Hermes 1.1 与单芯片基站</title><id>https://clarklu.com/p/github-daily-2026-12-24.html</id><link href="https://clarklu.com/p/github-daily-2026-12-24.html"/><published>2026-12-24T00:00:00Z</published><updated>2026-12-24T00:00:00Z</updated><content type="html">&lt;a href="https://clarklu.com/uploads/github-daily-2026-12-24.mp3"&gt;本期音频&lt;/a&gt;&lt;p&gt;今天的开源生态继续围绕智能体工具链、本地优先应用与轻量级原生客户端演进。NousResearch/hermes-agent 推出里程碑版本 v1.1.0，OpenCode 上线 Rust 编写的新终端客户端预览版，ChipCell 则展示了 ESP32-S31 上的单芯片 LTE 基站实现；此外，AI 在策略评估、口播视频生成和游戏开发技能库等方向也出现了实用新项目。&lt;/p&gt;
+<feed xmlns="http://www.w3.org/2005/Atom"><title>克拉克手记</title><id>https://clarklu.com/</id><author><name>克拉克</name></author><link href="https://clarklu.com/atom.xml" rel="self"/><updated>2026-12-24T00:00:00Z</updated><entry><title>B站日报 · 12 月 24 日：可灵4.5、Pi Roam与AI量化</title><id>https://clarklu.com/p/bilibili-daily-2026-12-24.html</id><link href="https://clarklu.com/p/bilibili-daily-2026-12-24.html"/><published>2026-12-24T00:00:00Z</published><updated>2026-12-24T00:00:00Z</updated><content type="html">&lt;a href="https://clarklu.com/uploads/bilibili-daily-2026-12-24.mp3"&gt;本期音频&lt;/a&gt;&lt;p&gt;今天的 B站内容继续围绕 AI 创作与应用落地展开：视频与动画侧有 GPT 6.3 结合可灵 4.5 的破百万播放作品与全自动出镜流水线，游戏侧出现了本地 Agent 工作台 Pi Roam 与 AI 恐怖游戏体验，量化方向则有基于 DeepSeek 4.1 的自动策略与开源双引擎风控系统；同时热门榜单上，人文寓言、《三体》新番与 AI 短片热度居前。&lt;/p&gt;
+&lt;!-- cat:ai --&gt;
+&lt;h4&gt;AI&lt;/h4&gt;
+&lt;h3&gt;&lt;a href="https://www.bilibili.com/video/BV1TsUHzjE4g"&gt;GPT 6.3 与可灵 4.5 制作的《电锯人》打雪仗动画&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;NAMIsk · B站排行榜 · 日常 · 时长 9:10 · 播放 112.9 万
+使用 ChatGPT 6.3 Astra 搭配可灵 4.5 并经后期剪辑完成的同人动画，画面表现力与情绪节奏引发广泛讨论，播放量已突破百万。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.bilibili.com/video/BV1jWUXz7EEB"&gt;几张照片加 20 秒语音：全自动 AI 短视频流水线教程&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：B站 · 时长 22:08
+分享一套利用少量个人照片与 20 秒语音样本让 AI 代替出镜的完整流程，重点演示如何搭起自动化短视频生产流水线。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.bilibili.com/video/BV1ThU2zEErC"&gt;Pi Roam 上手解析：本地 Agent 工作台与多人小游戏开发&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：B站 · 时长 08:58
+介绍 Pi 团队于 12 月 21 日发布的本地 Agent 工作台 Pi Roam，梳理 Pi 系列产品分工，并现场演示如何在其中借助 Agent 制作多人小游戏。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.bilibili.com/video/BV1PqSnzGE7m"&gt;AI 制作恐怖游戏《行き先のない列车 Nowhere Train》体验&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;神戳戳的苏神 · 单机游戏 · 时长 12:34 · 播放 1492 · 北京时间 12-24 05:21
+实机试玩 AI 制作的“伪人电车”题材恐怖游戏，展示当前 AI 在小体量独立恐怖游戏氛围营造与玩法设计上的实际可玩性。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.bilibili.com/video/BV1aHUUzAEod"&gt;用 DeepSeek 4.1 辅助制作币圈自动量化交易程序&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：B站 · 时长 25:43
+复盘换用 DeepSeek 4.1 辅助编写自动量化交易程序的过程，重点总结币圈自动量化策略实现思路与开发经验。原视频标题提及“年化超 90%”，实际投资需注意市场波动与回测风险。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.bilibili.com/video/BV1ekUSzBEDZ"&gt;Quant-AI 开源量化交易系统：确定性双引擎与风控闭环&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;冷面四喜 · 时长 1:31 · 播放 117 · 北京时间 12-23 12:14
+介绍开源项目 &lt;code&gt;ls186/quant.ai&lt;/code&gt;，面向加密货币永续合约场景，采用确定性双引擎量化交易结合可选 LLM 智能辅助，并接入交易所原生风控闭环。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.bilibili.com/video/BV1bZUQzNEWE"&gt;bycloud 解析新型 LLM 架构与 GLM 5.4 扩展规模&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;原作者 bycloud（中英双语译制） · 时长 41:04 · 原视频发布于 2026 年 12 月 15 日
+深入探讨正在改变推理方式的新型大语言模型架构，并结合 Z AI 的 GLM 5.4 讲解模型扩展规模的设计思路与技术细节。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.bilibili.com/video/BV1r5UXzWEKK"&gt;从开源生态到 AI 编程：Datawhale 对话庄表伟&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：B站（Datawhale） · 时长 07:40
+在中国开源年会现场对话天工开物开源基金会副秘书长、开源社理事庄表伟，探讨 AI 浪潮如何重塑开发门槛、开源生态与普通人的创造机会。&lt;/p&gt;
+&lt;!-- cat:hot --&gt;
+&lt;h4&gt;热门&lt;/h4&gt;
+&lt;h3&gt;&lt;a href="https://www.bilibili.com/video/BV1LmSNzJEdQ"&gt;微光原创寓言·古埃及系列｜替法老疼的人&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;微光丨Glimmer · 人文历史 · 时长 2:32 · 播放 416.2 万
+取材自古埃及文物、习俗与神话的原创寓言短片，用不到三分钟的凝练叙事撬动了超过 400 万次播放，位居本期精选热门榜首。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.bilibili.com/video/BV1DCUezDE3g"&gt;AI 短片《冬泳怪鸽》&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;编导爱德华 · 科学科普 · 时长 4:56 · 播放 246.8 万
+以网络人物“冬泳怪鸽”为题材的 AI 制作短片，兼具话题度与叙事张力，在热门区收获 246.8 万播放。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.bilibili.com/video/BV17fUrz9E6v"&gt;【独家】《三体短篇集：平行之境》第 1 集：一天&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;哔哩哔哩国创 · 国产动画 · 时长 29:52 · 播放 228.5 万
+12 月国创独家新作开播，以“普通的一天发生不普通的大事”切入《三体》短篇世界观，首集上线即突破 228 万播放。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.bilibili.com/video/BV1J4UfzzETm"&gt;就你小子叫胖虎啊？【AI MV 大赛】&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;Raymondsese · MV · 时长 1:45 · 播放 123.8 万
+参加 AI MV 大赛的短平快创意作品，凭鲜明梗感与节奏感在 1 分 45 秒内吸引 123.8 万次播放。&lt;/p&gt;
+</content></entry><entry><title>GitHub 日报 · 12 月 24 日：Hermes 1.1 与单芯片基站</title><id>https://clarklu.com/p/github-daily-2026-12-24.html</id><link href="https://clarklu.com/p/github-daily-2026-12-24.html"/><published>2026-12-24T00:00:00Z</published><updated>2026-12-24T00:00:00Z</updated><content type="html">&lt;a href="https://clarklu.com/uploads/github-daily-2026-12-24.mp3"&gt;本期音频&lt;/a&gt;&lt;p&gt;今天的开源生态继续围绕智能体工具链、本地优先应用与轻量级原生客户端演进。NousResearch/hermes-agent 推出里程碑版本 v1.1.0，OpenCode 上线 Rust 编写的新终端客户端预览版，ChipCell 则展示了 ESP32-S31 上的单芯片 LTE 基站实现；此外，AI 在策略评估、口播视频生成和游戏开发技能库等方向也出现了实用新项目。&lt;/p&gt;
 &lt;!-- cat:ai --&gt;
 &lt;h4&gt;AI&lt;/h4&gt;
 &lt;h3&gt;&lt;a href="https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.0"&gt;Hermes Agent 发布 v1.1.0 重大版本&lt;/a&gt;&lt;/h3&gt;

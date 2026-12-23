@@ -1,0 +1,97 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script>
+      // 首屏绘制前应用已保存的主题（light / dark），避免深浅色闪烁；未保存则跟随系统。
+      (() => {
+        try {
+          const t = localStorage.getItem('theme');
+          if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+        } catch {}
+      })();
+    </script><title>B站日报 · 12 月 24 日：可灵4.5、Pi Roam与AI量化 · 克拉克手记</title><meta property="og:site_name" content="克拉克手记"><meta name="description" content="今天的 B站内容继续围绕 AI 创作与应用落地展开：视频与动画侧有 GPT 6.3 结合可灵 4.5 的破百万播放作品与全自动出镜流水线，游戏侧出现了本地 Agent 工作台 Pi"><meta property="og:title" content="B站日报 · 12 月 24 日：可灵4.5、Pi Roam与AI量化"><meta property="og:url" content="https://clarklu.com/p/bilibili-daily-2026-12-24.html"><meta property="og:type" content="article"><meta property="og:description" content="今天的 B站内容继续围绕 AI 创作与应用落地展开：视频与动画侧有 GPT 6.3 结合可灵 4.5 的破百万播放作品与全自动出镜流水线，游戏侧出现了本地 Agent 工作台 Pi"><meta property="og:image" content="https://clarklu.com/share/cover-bilibili-daily.png"><meta property="og:image:secure_url" content="https://clarklu.com/share/cover-bilibili-daily.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta property="og:image:alt" content="B站日报 · 12 月 24 日：可灵4.5、Pi Roam与AI量化"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://clarklu.com/share/cover-bilibili-daily.png"><meta property="og:audio" content="https://clarklu.com/uploads/bilibili-daily-2026-12-24.mp3"><link rel="icon" type="image/svg+xml" href="/clark-wind.svg"><link rel="canonical" href="https://clarklu.com/p/bilibili-daily-2026-12-24.html"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"B站日报 · 12 月 24 日：可灵4.5、Pi Roam与AI量化","datePublished":"2026-12-24","inLanguage":"zh-CN","author":{"@type":"Person","name":"克拉克","url":"https://clarklu.com/"},"mainEntityOfPage":"https://clarklu.com/p/bilibili-daily-2026-12-24.html"}</script><link rel="alternate" type="application/atom+xml" title="克拉克手记" href="/atom.xml"><link rel="stylesheet" href="/digest-video.css"><script defer src="/digest-video.js"></script><link rel="stylesheet" href="/_astro/_..BGeWgeu9.css"></head><body><header><div class="wrap top"><a class="brand" href="/"><img src="/clark-wind.svg" width="34" height="34" alt="">克拉克手记</a><nav><a href="/">首页</a><a href="/essays/">博客</a><details class="nav-daily"><summary aria-current="page">日报</summary><div class="nav-daily-menu"><a href="/daily/">X 日报</a><a href="/v2ex-daily/">V2EX 日报</a><a href="/bilibili-daily/" aria-current="page">B站日报</a><a href="/youtube-daily/">YouTube 日报</a><a href="/github-daily/">GitHub 日报</a><a href="/hn-daily/">Hacker News 日报</a><a href="/listen/">连续收听</a></div></details><a href="/s/">说说</a><a href="/album/">相册</a><a href="/video/">视频</a><a href="/products/">产品</a><a href="/resume/">简历</a><a href="/archives/">归档</a><a href="/about/">关于</a></nav><a class="lang" href="/en/">EN 首页 ↗</a><button type="button" class="theme-toggle" data-theme-toggle data-label-system="跟随系统" data-label-light="浅色" data-label-dark="深色" data-prefix="主题" data-next-prefix="点击切换为" title="主题：跟随系统（点击切换为浅色）" aria-label="主题：跟随系统，点击切换为浅色"><span class="theme-system"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg><span>自动</span></span><span class="theme-light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg><span>浅色</span></span><span class="theme-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg><span>深色</span></span></button><button type="button" class="search-toggle" data-search-open aria-haspopup="dialog" aria-expanded="false" aria-controls="site-search" aria-label="搜索（快捷键 Ctrl+K 或 /）" title="搜索（Ctrl+K 或 /）"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><kbd data-search-kbd aria-hidden="true">Ctrl K</kbd></button></div></header><script>
+      (() => {
+        const btn = document.querySelector('[data-theme-toggle]');
+        if (!btn) return;
+        const order = ['system', 'light', 'dark'];
+        const html = document.documentElement;
+        const current = () =>
+          html.dataset.theme === 'light' || html.dataset.theme === 'dark'
+            ? html.dataset.theme
+            : 'system';
+        const label = (k) => btn.dataset['label' + k[0].toUpperCase() + k.slice(1)];
+        const sync = () => {
+          const cur = current();
+          const next = order[(order.indexOf(cur) + 1) % order.length];
+          const text =
+            btn.dataset.prefix + '：' + label(cur) + '，' + btn.dataset.nextPrefix + label(next);
+          btn.setAttribute(
+            'aria-label',
+            text
+              .replace('：', html.lang === 'en' ? ': ' : '：')
+              .replace('，', html.lang === 'en' ? ', ' : '，'),
+          );
+          btn.title =
+            text
+              .replace('：', html.lang === 'en' ? ': ' : '：')
+              .replace('，', html.lang === 'en' ? ' (' : '（') + (html.lang === 'en' ? ')' : '）');
+          btn.dataset.mode = cur;
+        };
+        const apply = (mode) => {
+          if (mode === 'light' || mode === 'dark') html.dataset.theme = mode;
+          else delete html.dataset.theme;
+          try {
+            if (mode === 'system') localStorage.removeItem('theme');
+            else localStorage.setItem('theme', mode);
+          } catch {}
+          sync();
+        };
+        btn.addEventListener('click', () =>
+          apply(order[(order.indexOf(current()) + 1) % order.length]),
+        );
+        addEventListener('storage', (e) => {
+          if (e.key !== 'theme' && e.key !== null) return;
+          const t = e.key === null ? null : e.newValue;
+          if (t === 'light' || t === 'dark') html.dataset.theme = t;
+          else delete html.dataset.theme;
+          sync();
+        });
+        sync();
+      })();
+    </script><main class="wrap"><article data-share-article data-share-title="B站日报 · 12 月 24 日：可灵4.5、Pi Roam与AI量化" data-share-meta="B站日报 · 2026-12-24" data-share-type="bilibili-daily" data-share-site="克拉克手记" data-share-canonical="https://clarklu.com/p/bilibili-daily-2026-12-24.html"><div class="meta">B站日报 / 2026-12-24  · 仅中文</div><p class="byline">克拉克手记 · 克拉克</p><h1>B站日报 · 12 月 24 日：可灵4.5、Pi Roam与AI量化</h1><audio controls preload="none" src="/uploads/bilibili-daily-2026-12-24.mp3"></audio><div class="listen"><a href="/uploads/bilibili-daily-2026-12-24.mp3" download>下载本期音频</a><button id="speak" hidden>朗读本期</button></div><div><p>今天的 B站内容继续围绕 AI 创作与应用落地展开：视频与动画侧有 GPT 6.3 结合可灵 4.5 的破百万播放作品与全自动出镜流水线，游戏侧出现了本地 Agent 工作台 Pi Roam 与 AI 恐怖游戏体验，量化方向则有基于 DeepSeek 4.1 的自动策略与开源双引擎风控系统；同时热门榜单上，人文寓言、《三体》新番与 AI 短片热度居前。</p>
+</div><div class="filters"><button data-filter="all" aria-pressed="true">全部</button><button data-filter="ai" aria-pressed="false">AI</button><button data-filter="hot" aria-pressed="false">热门</button></div><section id="ai" data-part data-kind="cat" data-key="ai"><h4>AI</h4>
+<h3><a href="https://www.bilibili.com/video/BV1TsUHzjE4g">GPT 6.3 与可灵 4.5 制作的《电锯人》打雪仗动画</a></h3>
+<p>NAMIsk · B站排行榜 · 日常 · 时长 9:10 · 播放 112.9 万
+使用 ChatGPT 6.3 Astra 搭配可灵 4.5 并经后期剪辑完成的同人动画，画面表现力与情绪节奏引发广泛讨论，播放量已突破百万。</p>
+<h3><a href="https://www.bilibili.com/video/BV1jWUXz7EEB">几张照片加 20 秒语音：全自动 AI 短视频流水线教程</a></h3>
+<p>来源：B站 · 时长 22:08
+分享一套利用少量个人照片与 20 秒语音样本让 AI 代替出镜的完整流程，重点演示如何搭起自动化短视频生产流水线。</p>
+<h3><a href="https://www.bilibili.com/video/BV1ThU2zEErC">Pi Roam 上手解析：本地 Agent 工作台与多人小游戏开发</a></h3>
+<p>来源：B站 · 时长 08:58
+介绍 Pi 团队于 12 月 21 日发布的本地 Agent 工作台 Pi Roam，梳理 Pi 系列产品分工，并现场演示如何在其中借助 Agent 制作多人小游戏。</p>
+<h3><a href="https://www.bilibili.com/video/BV1PqSnzGE7m">AI 制作恐怖游戏《行き先のない列车 Nowhere Train》体验</a></h3>
+<p>神戳戳的苏神 · 单机游戏 · 时长 12:34 · 播放 1492 · 北京时间 12-24 05:21
+实机试玩 AI 制作的“伪人电车”题材恐怖游戏，展示当前 AI 在小体量独立恐怖游戏氛围营造与玩法设计上的实际可玩性。</p>
+<h3><a href="https://www.bilibili.com/video/BV1aHUUzAEod">用 DeepSeek 4.1 辅助制作币圈自动量化交易程序</a></h3>
+<p>来源：B站 · 时长 25:43
+复盘换用 DeepSeek 4.1 辅助编写自动量化交易程序的过程，重点总结币圈自动量化策略实现思路与开发经验。原视频标题提及“年化超 90%”，实际投资需注意市场波动与回测风险。</p>
+<h3><a href="https://www.bilibili.com/video/BV1ekUSzBEDZ">Quant-AI 开源量化交易系统：确定性双引擎与风控闭环</a></h3>
+<p>冷面四喜 · 时长 1:31 · 播放 117 · 北京时间 12-23 12:14
+介绍开源项目 <code>ls186/quant.ai</code>，面向加密货币永续合约场景，采用确定性双引擎量化交易结合可选 LLM 智能辅助，并接入交易所原生风控闭环。</p>
+<h3><a href="https://www.bilibili.com/video/BV1bZUQzNEWE">bycloud 解析新型 LLM 架构与 GLM 5.4 扩展规模</a></h3>
+<p>原作者 bycloud（中英双语译制） · 时长 41:04 · 原视频发布于 2026 年 12 月 15 日
+深入探讨正在改变推理方式的新型大语言模型架构，并结合 Z AI 的 GLM 5.4 讲解模型扩展规模的设计思路与技术细节。</p>
+<h3><a href="https://www.bilibili.com/video/BV1r5UXzWEKK">从开源生态到 AI 编程：Datawhale 对话庄表伟</a></h3>
+<p>来源：B站（Datawhale） · 时长 07:40
+在中国开源年会现场对话天工开物开源基金会副秘书长、开源社理事庄表伟，探讨 AI 浪潮如何重塑开发门槛、开源生态与普通人的创造机会。</p>
+</section><section id="hot" data-part data-kind="cat" data-key="hot"><h4>热门</h4>
+<h3><a href="https://www.bilibili.com/video/BV1LmSNzJEdQ">微光原创寓言·古埃及系列｜替法老疼的人</a></h3>
+<p>微光丨Glimmer · 人文历史 · 时长 2:32 · 播放 416.2 万
+取材自古埃及文物、习俗与神话的原创寓言短片，用不到三分钟的凝练叙事撬动了超过 400 万次播放，位居本期精选热门榜首。</p>
+<h3><a href="https://www.bilibili.com/video/BV1DCUezDE3g">AI 短片《冬泳怪鸽》</a></h3>
+<p>编导爱德华 · 科学科普 · 时长 4:56 · 播放 246.8 万
+以网络人物“冬泳怪鸽”为题材的 AI 制作短片，兼具话题度与叙事张力，在热门区收获 246.8 万播放。</p>
+<h3><a href="https://www.bilibili.com/video/BV17fUrz9E6v">【独家】《三体短篇集：平行之境》第 1 集：一天</a></h3>
+<p>哔哩哔哩国创 · 国产动画 · 时长 29:52 · 播放 228.5 万
+12 月国创独家新作开播，以“普通的一天发生不普通的大事”切入《三体》短篇世界观，首集上线即突破 228 万播放。</p>
+<h3><a href="https://www.bilibili.com/video/BV1J4UfzzETm">就你小子叫胖虎啊？【AI MV 大赛】</a></h3>
+<p>Raymondsese · MV · 时长 1:45 · 播放 123.8 万
+参加 AI MV 大赛的短平快创意作品，凭鲜明梗感与节奏感在 1 分 45 秒内吸引 123.8 万次播放。</p>
+</section><div class="tags"><a href="/tags/B站日报/">#B站日报</a></div></article><section class="wx-share-entry wrap" data-wx-share-entry data-card-title="B站日报 · 12 月 24 日：可灵4.5、Pi Roam与AI量化" data-card-desc="今天的 B站内容继续围绕 AI 创作与应用落地展开：视频与动画侧有 GPT 6.3 结合可灵 4.5 的破百万播放作品与全自动出镜流水线，游戏侧出现了本地 Agent 工作台 Pi" data-card-kicker="B站日报 · 2026-12-24" data-card-url="https://clarklu.com/p/bilibili-daily-2026-12-24.html" data-card-file="p-bilibili-daily-2026-12-24"><img class="wx-share-cover" src="/share/cover-bilibili-daily.png" width="56" height="56" alt="B站日报 · 12 月 24 日：可灵4.5、Pi Roam与AI量化 分享缩略图" loading="eager"><div class="wx-share-text"><strong>分享本页</strong><span>生成图片卡片，长按保存或转发到微信</span></div><button type="button" class="wx-share-btn" data-wx-share-open>微信分享</button></section></main><footer class="wrap"><span>克拉克手记 · 克拉克</span><a href="/archives/">搜索与归档</a><a href="/atom.xml">RSS ↗</a></footer><script type="module" src="/_astro/_...route_.astro_astro_type_script_index_0_lang.De3E7S02.js"></script><dialog class="site-search" id="site-search" data-site-search aria-label="全站搜索"><div class="site-search-panel"><div class="site-search-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><input type="text" data-search-input placeholder="搜索标题或正文，多个关键词用空格分隔…" aria-label="搜索关键词" role="combobox" aria-expanded="true" aria-controls="site-search-results" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"><button type="button" class="site-search-close" data-search-close aria-label="关闭搜索"><kbd aria-hidden="true">Esc</kbd></button></div><div class="site-search-status-row"><div class="site-search-status" data-search-status aria-live="polite"></div><button type="button" class="site-search-share" data-search-share hidden>复制搜索链接</button></div><ul class="site-search-results" id="site-search-results" data-search-results role="listbox" aria-label="搜索结果"></ul><div class="site-search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span><a href="/archives/">搜索与归档 →</a></div></div></dialog><script defer src="/site-search.js"></script></body></html>
