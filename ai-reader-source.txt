@@ -1,0 +1,930 @@
+/**
+ * 「AI 问文章」——纯前端 BYOK（自带 API Key）侧边抽屉。
+ *
+ * 设计目标：让访客放心地用自己的 AI Key 总结、追问当前正在读 / 听的文章。
+ *
+ * 安全原则（可直接核对本文件源码）：
+ * 1. 本站是 GitHub Pages 纯静态站点，没有后端；这里发出的 AI 请求只发往用户自己填写的 API 地址，
+ *    绝不发往 clarklu.com。
+ * 2. API Key 默认只存在 sessionStorage（关闭标签页即销毁）；只有用户主动勾选
+ *    「记住在本机浏览器」才写入 localStorage。
+ * 3. Key 只出现在输入框的 value 属性和发往所选 API 的 Authorization 请求头里；
+ *    不写入 URL、不写进任何 DOM 属性（如 data-*）、不打印到控制台、不发给任何统计服务。
+ * 5. 源码仓为私有仓库，因此本文件以 /ai-reader-source.txt 公开随站点发布，方便访客自行核验以上几点。
+ * 4. AI 返回的 Markdown 先整体做 HTML 转义，再做极简渲染，避免 XSS。
+ *
+ * 入口：
+ * - 文章页（/p/... 与 /en/p/...）：文章标题下方出现「AI 问答」按钮，上下文 = 当前文章。
+ * - 连播页（/listen/ 与 /en/listen/）：文稿区工具栏出现「AI 问答」按钮，上下文 = 当前正在播放 / 展示的那一期文稿；
+ *   抽屉打开期间切期时自动感知并提示，不会打断音频。
+ */
+
+// ---------- 常量 ----------
+
+/** 浏览器存储使用的键名（sessionStorage 与 localStorage 共用同一个键名）。 */
+const STORE_KEY = 'clarklu-ai-reader';
+/** 正文字符上限：超长文章截断，避免超出模型上下文或产生过高费用。 */
+const MAX_CONTEXT_CHARS = 18000;
+/** 多轮对话最多带上的历史消息条数（不含系统提示）。 */
+const MAX_HISTORY_MESSAGES = 12;
+/** 前端源码直链，供访客自行核验。 */
+const SOURCE_URL = '/ai-reader-source.txt';
+
+/** 服务商预设：选择后自动填入 Base URL 与推荐模型，用户仍可自由修改。 */
+export const PROVIDERS = [
+  { id: 'openrouter', name: 'OpenRouter', base: 'https://openrouter.ai/api/v1', model: 'google/gemini-2.5-flash' },
+  { id: 'deepseek', name: 'DeepSeek', base: 'https://api.deepseek.com/v1', model: 'deepseek-chat' },
+  { id: 'openai', name: 'OpenAI', base: 'https://api.openai.com/v1', model: 'gpt-4o-mini' },
+  {
+    id: 'gemini',
+    name: 'Google Gemini（OpenAI 兼容）',
+    nameEn: 'Google Gemini (OpenAI-compatible)',
+    base: 'https://generativelanguage.googleapis.com/v1beta/openai',
+    model: 'gemini-2.5-flash',
+  },
+  { id: 'siliconflow', name: '硅基流动 SiliconFlow', nameEn: 'SiliconFlow', base: 'https://api.siliconflow.cn/v1', model: 'Qwen/Qwen2.5-7B-Instruct' },
+  { id: 'custom', name: '自定义 / 本地 Ollama', nameEn: 'Custom / local Ollama', base: 'http://localhost:11434/v1', model: '' },
+];
+
+// ---------- 界面文案（中 / 英） ----------
+
+const TEXT = {
+  zh: {
+    button: '✦ AI 问答',
+    title: 'AI 问文章',
+    close: '关闭',
+    context: '当前上下文',
+    contextLoading: '正在读取文稿…',
+    chars: (n) => n + ' 字',
+    truncated: '（已截断）',
+    changed: '连播已切换到新的一期，后续提问将基于新文稿。',
+    resetForNew: '用新文稿重新开始',
+    config: 'API 配置',
+    privacy:
+      '本站为 GitHub Pages 纯静态页面，没有后端服务器。你的 API Key 仅保存在当前浏览器，请求直接由你的浏览器发往所填 API 地址，不经过本站、不进任何统计或日志。',
+    source: '查看前端源码 ↗',
+    tip: '建议使用可设额度上限的子 Key / 临时 Key。',
+    provider: '服务商',
+    base: 'API 地址（Base URL）',
+    model: '模型',
+    key: 'API Key',
+    keyOptional: 'API Key（本地 Ollama 可留空）',
+    show: '显示',
+    hide: '隐藏',
+    remember: '记住在本机浏览器（localStorage）',
+    sessionNote: '默认仅本次会话（sessionStorage）：关闭当前标签页后自动销毁。',
+    savedSession: '已保存：仅本次会话',
+    savedLocal: '已保存：本机浏览器',
+    notSaved: '尚未填写 Key',
+    clearKey: '一键清空 Key',
+    cleared: '已清空 Key 与配置（sessionStorage 与 localStorage）',
+    quick: [
+      ['summary', '3 句话总结'],
+      ['points', '提炼关键要点'],
+      ['terms', '大白话解释术语'],
+    ],
+    prompts: {
+      summary: '请用 3 句话总结这篇文章的核心内容。',
+      points: '请提炼这篇文章的关键要点，用简洁的列表列出，并尽量保留原文中的重要名称与链接。',
+      terms: '请找出这篇文章里可能让普通读者困惑的专业术语、缩写或背景概念，逐个用大白话解释。',
+    },
+    placeholder: '针对这篇文章提问…（Enter 发送，Shift+Enter 换行）',
+    send: '发送',
+    stop: '停止生成',
+    clearChat: '清空对话',
+    copy: '复制',
+    copied: '已复制',
+    stopped: '（已停止）',
+    empty: '选一个快捷操作，或直接输入问题。回答由你自己配置的 AI 服务生成。',
+    needKey: '请先在上方「API 配置」中填写 API Key。',
+    needBase: '请先填写 API 地址（Base URL）。',
+    needModel: '请先填写模型名称。',
+    badBase: 'API 地址格式不正确，请填写以 http:// 或 https:// 开头的完整地址。',
+    noContext: '当前还没有可用的文稿内容，请稍后再试。',
+    err401: 'Key 无效或未授权（401）：请检查 API Key 是否正确、是否已过期。',
+    err403: '访问被拒绝（403）：该 Key 可能没有此模型的权限。',
+    err404: '接口或模型不存在（404）：请检查 API 地址和模型名称。',
+    err429: '额度不足或请求过于频繁（429）：请检查账户余额 / 额度上限，稍后再试。',
+    err5xx: (s) => 'AI 服务暂时出错（' + s + '），请稍后再试。',
+    errHttp: (s, m) => '请求失败（' + s + '）' + (m ? '：' + m : ''),
+    errCors:
+      '无法连接该接口：可能是接口的跨域（CORS）限制，也可能是网络不通或地址有误。建议换用 OpenRouter、Gemini 等支持浏览器直连的接口。',
+    errEmpty: 'AI 没有返回内容，请重试或更换模型。',
+    you: '你',
+    ai: 'AI',
+  },
+  en: {
+    button: '✦ Ask AI',
+    title: 'Ask AI about this article',
+    close: 'Close',
+    context: 'Current context',
+    contextLoading: 'Loading transcript…',
+    chars: (n) => n + ' chars',
+    truncated: ' (truncated)',
+    changed: 'Playback moved to a new episode. Later questions will use the new transcript.',
+    resetForNew: 'Restart with new transcript',
+    config: 'API settings',
+    privacy:
+      'This site is a purely static GitHub Pages site with no backend server. Your API key stays in this browser only, and requests go straight from your browser to the API URL you enter — never through this site, analytics or logs.',
+    source: 'View front-end source ↗',
+    tip: 'Tip: use a sub-key or temporary key with a spending limit.',
+    provider: 'Provider',
+    base: 'API Base URL',
+    model: 'Model',
+    key: 'API Key',
+    keyOptional: 'API Key (optional for local Ollama)',
+    show: 'Show',
+    hide: 'Hide',
+    remember: 'Remember in this browser (localStorage)',
+    sessionNote: 'Default: this session only (sessionStorage) — cleared when the tab closes.',
+    savedSession: 'Saved: this session only',
+    savedLocal: 'Saved: this browser',
+    notSaved: 'No key yet',
+    clearKey: 'Clear key now',
+    cleared: 'Key and settings cleared (sessionStorage and localStorage)',
+    quick: [
+      ['summary', '3-sentence summary'],
+      ['points', 'Key points'],
+      ['terms', 'Explain jargon simply'],
+    ],
+    prompts: {
+      summary: 'Summarize the core content of this article in 3 sentences.',
+      points: 'List the key points of this article concisely, keeping important names and links.',
+      terms: 'Find technical terms, abbreviations or background concepts that may confuse general readers, and explain each in plain language.',
+    },
+    placeholder: 'Ask about this article… (Enter to send, Shift+Enter for newline)',
+    send: 'Send',
+    stop: 'Stop',
+    clearChat: 'Clear chat',
+    copy: 'Copy',
+    copied: 'Copied',
+    stopped: '(stopped)',
+    empty: 'Pick a quick action or type a question. Answers come from the AI service you configure.',
+    needKey: 'Please enter your API key in “API settings” above.',
+    needBase: 'Please enter the API Base URL.',
+    needModel: 'Please enter a model name.',
+    badBase: 'The API URL looks invalid. Use a full URL starting with http:// or https://.',
+    noContext: 'No transcript content is available yet. Please try again shortly.',
+    err401: 'Invalid or unauthorized key (401): check that the API key is correct and not expired.',
+    err403: 'Access denied (403): this key may not have access to the selected model.',
+    err404: 'Endpoint or model not found (404): check the API URL and model name.',
+    err429: 'Quota exceeded or too many requests (429): check your balance / spending limit and retry later.',
+    err5xx: (s) => 'The AI service had an error (' + s + '). Please retry later.',
+    errHttp: (s, m) => 'Request failed (' + s + ')' + (m ? ': ' + m : ''),
+    errCors:
+      'Could not reach this endpoint: it may block browser cross-origin (CORS) requests, or the network / URL is wrong. Try OpenRouter, Gemini or another CORS-enabled endpoint.',
+    errEmpty: 'The AI returned no content. Retry or switch models.',
+    you: 'You',
+    ai: 'AI',
+  },
+};
+
+// ---------- 小工具 ----------
+
+const $ = (sel, root = document) => root.querySelector(sel);
+
+/** 创建一个元素；文本一律通过 textContent 写入，避免注入。 */
+function h(tag, attrs = {}, text) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === 'class') el.className = v;
+    else if (v !== undefined && v !== null) el.setAttribute(k, v);
+  }
+  if (text !== undefined) el.textContent = text;
+  return el;
+}
+
+function safeGet(storage, key) {
+  try {
+    return storage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+function safeSet(storage, key, value) {
+  try {
+    storage.setItem(key, value);
+  } catch {}
+}
+function safeRemove(storage, key) {
+  try {
+    storage.removeItem(key);
+  } catch {}
+}
+
+// ---------- 配置存储（Key 的唯一落点） ----------
+
+/**
+ * 读取配置：优先 localStorage（用户曾勾选「记住」），否则读 sessionStorage。
+ * 返回 { provider, base, model, key, remember }。
+ */
+function loadConfig() {
+  const fallback = { provider: 'openrouter', base: PROVIDERS[0].base, model: PROVIDERS[0].model, key: '', remember: false };
+  for (const [storage, remember] of [
+    [localStorage, true],
+    [sessionStorage, false],
+  ]) {
+    const raw = safeGet(storage, STORE_KEY);
+    if (!raw) continue;
+    try {
+      const obj = JSON.parse(raw);
+      return { ...fallback, ...obj, remember };
+    } catch {}
+  }
+  return fallback;
+}
+
+/**
+ * 保存配置：
+ * - remember = true  → 写入 localStorage，并清掉 sessionStorage 的副本；
+ * - remember = false → 只写 sessionStorage，并确保 localStorage 中没有残留。
+ */
+function saveConfig(cfg) {
+  const data = JSON.stringify({ provider: cfg.provider, base: cfg.base, model: cfg.model, key: cfg.key });
+  if (cfg.remember) {
+    safeSet(localStorage, STORE_KEY, data);
+    safeRemove(sessionStorage, STORE_KEY);
+  } else {
+    safeSet(sessionStorage, STORE_KEY, data);
+    safeRemove(localStorage, STORE_KEY);
+  }
+}
+
+/** 一键清空：两处存储都删除。 */
+function clearStoredConfig() {
+  safeRemove(sessionStorage, STORE_KEY);
+  safeRemove(localStorage, STORE_KEY);
+}
+
+// ---------- 上下文提取 ----------
+
+/** 去掉播放器、按钮、脚本等噪音后，取元素的纯文本。 */
+function plainText(root) {
+  if (!root) return '';
+  const clone = root.cloneNode(true);
+  for (const el of clone.querySelectorAll(
+    'script, style, noscript, audio, video, iframe, button, .listen, .ai-open, .reader-tools, svg',
+  ))
+    el.remove();
+  // 用块级元素换行，保证列表 / 段落之间有分隔。
+  for (const el of clone.querySelectorAll('p, li, h1, h2, h3, h4, h5, h6, blockquote, pre, tr, section, div, br'))
+    el.append('\n');
+  return (clone.textContent || '')
+    .split('\n')
+    .map((s) => s.replace(/\s+/g, ' ').trim())
+    .filter(Boolean)
+    .join('\n');
+}
+
+function limitText(text) {
+  if (text.length <= MAX_CONTEXT_CHARS) return { text, truncated: false };
+  return { text: text.slice(0, MAX_CONTEXT_CHARS), truncated: true };
+}
+
+/** 文章页上下文：标题 + 正文。 */
+function articleContext() {
+  const article = $('article[data-share-article]');
+  if (!article) return null;
+  const title = (article.querySelector('h1')?.textContent || document.title).trim();
+  const body = article.cloneNode(true);
+  for (const el of [...body.children]) if (el.matches('.meta, .byline, h1')) el.remove();
+  const { text, truncated } = limitText(plainText(body));
+  return { id: location.pathname, title, text, truncated, loading: false };
+}
+
+/** 连播页上下文：当前文稿区正在展示的那一期。 */
+function listenContext() {
+  const reader = $('#listen-reader');
+  if (!reader) return null;
+  const title = ($('#reader-title')?.textContent || '').trim();
+  const url = reader.dataset.readerUrl || $('#reader-open')?.getAttribute('href') || '';
+  const state = reader.dataset.readerState || '';
+  const loading = state === 'loading' || (!state && !$('#reader-body')?.childNodes.length);
+  const { text, truncated } = limitText(plainText($('#reader-body')));
+  return { id: url || title, title, text, truncated, loading: loading && !text };
+}
+
+// ---------- Markdown 极简渲染（先转义，防 XSS） ----------
+
+function escapeHtml(s) {
+  return String(s)
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&#39;');
+}
+
+/** 行内格式：行内代码、链接、加粗、斜体。输入必须已转义。 */
+function inlineMd(s) {
+  const codes = [];
+  s = s.replace(/\`([^\`\n]+)\`/g, (_, c) => {
+    codes.push(c);
+    return '\u0000' + (codes.length - 1) + '\u0000';
+  });
+  s = s.replace(/\[([^\]\n]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer nofollow">$1</a>');
+  s = s.replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>');
+  s = s.replace(/(^|[^*\w])\*([^*\n]+)\*(?!\w)/g, '$1<em>$2</em>');
+  return s.replace(/\u0000(\d+)\u0000/g, (_, i) => '<code>' + codes[Number(i)] + '</code>');
+}
+
+/** 把 Markdown 文本渲染为安全 HTML：支持代码块、标题、列表、引用、段落、加粗、行内代码、链接。 */
+export function renderMarkdown(src) {
+  const lines = escapeHtml(src).replace(/\r\n?/g, '\n').split('\n');
+  const out = [];
+  let list = null; // 'ul' | 'ol'
+  let para = [];
+  let code = null;
+  const closeList = () => {
+    if (list) out.push('</' + list + '>');
+    list = null;
+  };
+  const flushPara = () => {
+    if (para.length) out.push('<p>' + para.map(inlineMd).join('<br>') + '</p>');
+    para = [];
+  };
+  for (const line of lines) {
+    if (/^\s*\`\`\`/.test(line)) {
+      if (code) {
+        out.push('<pre><code>' + code.join('\n') + '</code></pre>');
+        code = null;
+      } else {
+        flushPara();
+        closeList();
+        code = [];
+      }
+      continue;
+    }
+    if (code) {
+      code.push(line);
+      continue;
+    }
+    const li = line.match(/^\s*(?:([-*+])|(\d+)[.)])\s+(.*)$/);
+    if (li) {
+      flushPara();
+      const kind = li[1] ? 'ul' : 'ol';
+      if (list !== kind) {
+        closeList();
+        out.push('<' + kind + '>');
+        list = kind;
+      }
+      out.push('<li>' + inlineMd(li[3]) + '</li>');
+      continue;
+    }
+    closeList();
+    const head = line.match(/^\s*#{1,6}\s+(.*)$/);
+    if (head) {
+      flushPara();
+      out.push('<p class="ai-md-h"><strong>' + inlineMd(head[1]) + '</strong></p>');
+      continue;
+    }
+    const quote = line.match(/^\s*&gt;\s?(.*)$/);
+    if (quote) {
+      flushPara();
+      out.push('<blockquote>' + inlineMd(quote[1]) + '</blockquote>');
+      continue;
+    }
+    if (!line.trim()) {
+      flushPara();
+      continue;
+    }
+    para.push(line.trim());
+  }
+  if (code) out.push('<pre><code>' + code.join('\n') + '</code></pre>');
+  flushPara();
+  return out.join('');
+}
+
+// ---------- 调用 AI 接口（OpenAI 兼容 /chat/completions，支持流式 SSE） ----------
+
+/** 规范化 Base URL，拼出 /chat/completions 地址。 */
+function completionsUrl(base) {
+  const u = new URL(base.trim());
+  if (!/^https?:$/.test(u.protocol)) throw new Error('bad protocol');
+  let path = u.pathname.replace(/\/+$/, '');
+  if (!/\/chat\/completions$/.test(path)) path += '/chat/completions';
+  u.pathname = path;
+  return u.toString();
+}
+
+class ApiError extends Error {
+  constructor(message) {
+    super(message);
+    this.name = 'ApiError';
+  }
+}
+
+async function httpError(res, T) {
+  let detail = '';
+  try {
+    const data = await res.json();
+    detail = data?.error?.message || data?.message || '';
+  } catch {}
+  if (res.status === 401) return new ApiError(T.err401);
+  if (res.status === 403) return new ApiError(T.err403);
+  if (res.status === 404) return new ApiError(T.err404);
+  if (res.status === 429) return new ApiError(T.err429);
+  if (res.status >= 500) return new ApiError(T.err5xx(res.status));
+  return new ApiError(T.errHttp(res.status, String(detail).slice(0, 160)));
+}
+
+/**
+ * 发起对话请求。onDelta 在每收到一段增量文本时回调（流式打字机效果）。
+ * 返回完整回答文本。
+ */
+async function chatCompletion({ cfg, messages, signal, onDelta, T }) {
+  const url = completionsUrl(cfg.base);
+  const headers = { 'Content-Type': 'application/json' };
+  if (cfg.key) headers.Authorization = 'Bearer ' + cfg.key;
+  // OpenRouter 官方建议附带的来源标识头（只含站点域名与名称，不含任何 Key）。
+  if (cfg.provider === 'openrouter' || /openrouter\.ai/.test(url)) {
+    headers['HTTP-Referer'] = location.origin;
+    headers['X-Title'] = 'Clark Notes';
+  }
+  let res;
+  try {
+    res = await fetch(url, {
+      method: 'POST',
+      headers,
+      body: JSON.stringify({ model: cfg.model, messages, stream: true }),
+      signal,
+      credentials: 'omit', // 不携带任何 Cookie
+      referrerPolicy: 'strict-origin-when-cross-origin',
+    });
+  } catch (e) {
+    if (e?.name === 'AbortError') throw e;
+    throw new ApiError(T.errCors);
+  }
+  if (!res.ok) throw await httpError(res, T);
+
+  const type = res.headers.get('content-type') || '';
+  // 非流式兜底：接口直接返回整段 JSON。
+  if (!res.body || /application\/json/i.test(type)) {
+    const data = await res.json();
+    const text = data?.choices?.[0]?.message?.content ?? data?.choices?.[0]?.text ?? '';
+    if (text) onDelta(text);
+    return text;
+  }
+
+  const reader = res.body.getReader();
+  const decoder = new TextDecoder();
+  let buffer = '';
+  let full = '';
+  let raw = '';
+  const handleLine = (line) => {
+    line = line.trim();
+    if (!line.startsWith('data:')) return;
+    const payload = line.slice(5).trim();
+    if (!payload || payload === '[DONE]') return;
+    try {
+      const json = JSON.parse(payload);
+      const delta = json?.choices?.[0]?.delta?.content ?? json?.choices?.[0]?.message?.content ?? '';
+      if (delta) {
+        full += delta;
+        onDelta(delta);
+      }
+    } catch {}
+  };
+  for (;;) {
+    const { value, done } = await reader.read();
+    if (done) break;
+    const chunk = decoder.decode(value, { stream: true });
+    raw += chunk;
+    buffer += chunk;
+    const lines = buffer.split('\n');
+    buffer = lines.pop();
+    for (const line of lines) handleLine(line);
+  }
+  buffer += decoder.decode();
+  if (buffer) handleLine(buffer);
+  // 某些接口忽略 stream: true，直接返回 JSON 文本。
+  if (!full && raw.trim().startsWith('{')) {
+    try {
+      const data = JSON.parse(raw);
+      full = data?.choices?.[0]?.message?.content ?? '';
+      if (full) onDelta(full);
+    } catch {}
+  }
+  return full;
+}
+
+// ---------- 抽屉界面 ----------
+
+export function initAiReader() {
+  const isEn = document.documentElement.lang === 'en';
+  const T = isEn ? TEXT.en : TEXT.zh;
+  const isListen = !!$('#listen-reader');
+  const article = $('article[data-share-article]');
+  if (!isListen && !article) return;
+  if ($('#ai-drawer')) return;
+
+  const getContext = isListen ? listenContext : articleContext;
+
+  // 1) 入口按钮
+  const openBtn = h('button', { type: 'button', class: 'ai-open', 'aria-haspopup': 'dialog', 'aria-controls': 'ai-drawer' }, T.button);
+  if (isListen) {
+    const tools = $('#listen-reader .reader-tools');
+    (tools || $('#listen-reader .reader-head'))?.appendChild(openBtn);
+  } else {
+    const row = h('div', { class: 'ai-entry' });
+    row.appendChild(openBtn);
+    const h1 = article.querySelector('h1');
+    if (h1) h1.after(row);
+    else article.prepend(row);
+  }
+  if (!openBtn.isConnected) return;
+
+  // 2) 抽屉骨架
+  const overlay = h('div', { class: 'ai-overlay', hidden: '' });
+  const drawer = h('aside', {
+    id: 'ai-drawer',
+    class: 'ai-drawer',
+    role: 'dialog',
+    'aria-modal': 'true',
+    'aria-labelledby': 'ai-drawer-title',
+    hidden: '',
+  });
+
+  const head = h('div', { class: 'ai-head' });
+  head.append(h('h2', { id: 'ai-drawer-title' }, T.title));
+  const clearChatBtn = h('button', { type: 'button', class: 'ai-link-btn', id: 'ai-clear-chat' }, T.clearChat);
+  const configToggle = h('button', { type: 'button', class: 'ai-link-btn', id: 'ai-config-toggle', 'aria-expanded': 'true', 'aria-controls': 'ai-config' }, T.config);
+  const closeBtn = h('button', { type: 'button', class: 'ai-close', 'aria-label': T.close }, '×');
+  head.append(clearChatBtn, configToggle, closeBtn);
+
+  // 当前上下文
+  const ctxBox = h('div', { class: 'ai-context' });
+  const ctxLabel = h('span', { class: 'ai-context-label' }, T.context);
+  const ctxTitle = h('strong', { id: 'ai-context-title' });
+  const ctxInfo = h('small', { id: 'ai-context-info' });
+  ctxBox.append(ctxLabel, ctxTitle, ctxInfo);
+  const ctxNotice = h('div', { class: 'ai-notice', id: 'ai-context-notice', hidden: '' });
+  const ctxNoticeText = h('span', {}, T.changed);
+  const ctxResetBtn = h('button', { type: 'button', class: 'ai-link-btn' }, T.resetForNew);
+  ctxNotice.append(ctxNoticeText, ctxResetBtn);
+  ctxBox.appendChild(ctxNotice);
+
+  const scroll = h('div', { class: 'ai-scroll' });
+
+  // 配置区
+  const config = h('details', { class: 'ai-config', id: 'ai-config', open: '' });
+  config.appendChild(h('summary', {}, T.config));
+  const privacy = h('div', { class: 'ai-privacy' });
+  privacy.appendChild(h('p', {}, T.privacy));
+  const privacyLinks = h('p', { class: 'ai-privacy-links' });
+  privacyLinks.append(
+    h('a', { href: SOURCE_URL, target: '_blank', rel: 'noopener noreferrer' }, T.source),
+    h('span', {}, T.tip),
+  );
+  privacy.appendChild(privacyLinks);
+  config.appendChild(privacy);
+
+  const field = (labelText, input) => {
+    const l = h('label', { class: 'ai-field' });
+    l.append(h('span', {}, labelText), input);
+    return l;
+  };
+  const providerSel = h('select', { id: 'ai-provider' });
+  for (const p of PROVIDERS) providerSel.appendChild(h('option', { value: p.id }, isEn && p.nameEn ? p.nameEn : p.name));
+  const baseInput = h('input', { id: 'ai-base', type: 'url', spellcheck: 'false', autocomplete: 'off', inputmode: 'url' });
+  const modelInput = h('input', { id: 'ai-model', type: 'text', spellcheck: 'false', autocomplete: 'off' });
+  const keyInput = h('input', {
+    id: 'ai-key',
+    type: 'password',
+    autocomplete: 'off',
+    spellcheck: 'false',
+    autocapitalize: 'off',
+    'data-lpignore': 'true',
+  });
+  const keyToggle = h('button', { type: 'button', class: 'ai-link-btn', id: 'ai-key-toggle' }, T.show);
+  const keyWrap = h('div', { class: 'ai-key-wrap' });
+  keyWrap.append(keyInput, keyToggle);
+  const keyLabel = h('label', { class: 'ai-field' });
+  const keyLabelText = h('span', {}, T.key);
+  keyLabel.append(keyLabelText, keyWrap);
+  const remember = h('input', { id: 'ai-remember', type: 'checkbox' });
+  const rememberLabel = h('label', { class: 'ai-check' });
+  rememberLabel.append(remember, h('span', {}, T.remember));
+  const status = h('p', { class: 'ai-status', id: 'ai-config-status', role: 'status' });
+  const clearKeyBtn = h('button', { type: 'button', class: 'ai-danger-btn', id: 'ai-clear-key' }, T.clearKey);
+  const configFoot = h('div', { class: 'ai-config-foot' });
+  configFoot.append(status, clearKeyBtn);
+  config.append(
+    field(T.provider, providerSel),
+    field(T.base, baseInput),
+    field(T.model, modelInput),
+    keyLabel,
+    rememberLabel,
+    h('p', { class: 'ai-hint' }, T.sessionNote),
+    configFoot,
+  );
+
+  // 对话区
+  const messagesEl = h('div', { class: 'ai-messages', id: 'ai-messages', 'aria-live': 'polite' });
+  const emptyHint = h('p', { class: 'ai-empty' }, T.empty);
+  messagesEl.appendChild(emptyHint);
+  scroll.append(config, messagesEl);
+
+  // 底部：快捷按钮 + 输入框
+  const foot = h('div', { class: 'ai-foot' });
+  const quick = h('div', { class: 'ai-quick' });
+  for (const [id, label] of T.quick) quick.appendChild(h('button', { type: 'button', 'data-ai-quick': id }, label));
+  const form = h('form', { class: 'ai-form' });
+  const input = h('textarea', { id: 'ai-input', rows: '2', placeholder: T.placeholder });
+  const sendBtn = h('button', { type: 'submit', class: 'ai-send', id: 'ai-send' }, T.send);
+  const stopBtn = h('button', { type: 'button', class: 'ai-stop', id: 'ai-stop', hidden: '' }, T.stop);
+  form.append(input, sendBtn, stopBtn);
+  foot.append(quick, form);
+
+  drawer.append(head, ctxBox, scroll, foot);
+  document.body.append(overlay, drawer);
+
+  // ---------- 状态 ----------
+  let cfg = loadConfig();
+  let history = []; // [{role:'user'|'assistant', content, contextId}]
+  let context = null; // 当前上下文
+  let contextForChat = null; // 本轮对话开始时使用的上下文 id
+  let controller = null; // 当前请求的 AbortController
+  let lastFocus = null;
+
+  const providerOf = (id) => PROVIDERS.find((p) => p.id === id) || PROVIDERS[0];
+  const isLocal = () => cfg.provider === 'custom' || /^https?:\/\/(localhost|127\.0\.0\.1)/.test(cfg.base);
+
+  function fillConfigForm() {
+    providerSel.value = cfg.provider;
+    baseInput.value = cfg.base;
+    modelInput.value = cfg.model;
+    keyInput.value = cfg.key;
+    remember.checked = !!cfg.remember;
+    keyLabelText.textContent = isLocal() ? T.keyOptional : T.key;
+    updateStatus();
+  }
+  function updateStatus(msg) {
+    if (msg) {
+      status.textContent = msg;
+      return;
+    }
+    status.textContent = cfg.key || (isLocal() && cfg.base) ? (cfg.remember ? T.savedLocal : T.savedSession) : T.notSaved;
+  }
+  function readConfigForm() {
+    cfg = {
+      provider: providerSel.value,
+      base: baseInput.value.trim(),
+      model: modelInput.value.trim(),
+      key: keyInput.value.trim(),
+      remember: remember.checked,
+    };
+    saveConfig(cfg);
+    keyLabelText.textContent = isLocal() ? T.keyOptional : T.key;
+    updateStatus();
+  }
+
+  providerSel.addEventListener('change', () => {
+    const p = providerOf(providerSel.value);
+    baseInput.value = p.base;
+    modelInput.value = p.model;
+    readConfigForm();
+  });
+  for (const el of [baseInput, modelInput, keyInput]) el.addEventListener('input', readConfigForm);
+  remember.addEventListener('change', readConfigForm);
+  keyToggle.addEventListener('click', () => {
+    const show = keyInput.type === 'password';
+    keyInput.type = show ? 'text' : 'password';
+    keyToggle.textContent = show ? T.hide : T.show;
+  });
+  clearKeyBtn.addEventListener('click', () => {
+    clearStoredConfig();
+    cfg = { provider: 'openrouter', base: PROVIDERS[0].base, model: PROVIDERS[0].model, key: '', remember: false };
+    keyInput.type = 'password';
+    keyToggle.textContent = T.show;
+    fillConfigForm();
+    updateStatus(T.cleared);
+  });
+
+  function setConfigOpen(open) {
+    config.open = open;
+    configToggle.setAttribute('aria-expanded', String(open));
+  }
+  config.addEventListener('toggle', () => configToggle.setAttribute('aria-expanded', String(config.open)));
+  configToggle.addEventListener('click', () => setConfigOpen(!config.open));
+
+  // ---------- 上下文 ----------
+  function refreshContext() {
+    const next = getContext();
+    if (!next) return;
+    const prev = context;
+    context = next;
+    ctxTitle.textContent = next.title || '—';
+    ctxInfo.textContent = next.loading
+      ? T.contextLoading
+      : T.chars(next.text.length) + (next.truncated ? T.truncated : '');
+    drawer.dataset.contextId = next.id || '';
+    // 连播切期：若对话已经开始且上下文变了，提示用户（不打断音频、不清空对话）。
+    if (isListen && prev && prev.id !== next.id && history.length) ctxNotice.hidden = false;
+    if (contextForChat === null || !history.length) contextForChat = next.id;
+  }
+
+  if (isListen) {
+    const reader = $('#listen-reader');
+    const mo = new MutationObserver(() => {
+      if (!drawer.hidden) refreshContext();
+    });
+    mo.observe(reader, { attributes: true, childList: true, subtree: true, characterData: true });
+  }
+
+  ctxResetBtn.addEventListener('click', () => {
+    clearChat();
+    ctxNotice.hidden = true;
+    refreshContext();
+  });
+
+  // ---------- 对话渲染 ----------
+  function clearChat() {
+    stopGeneration();
+    history = [];
+    messagesEl.replaceChildren(emptyHint);
+    ctxNotice.hidden = true;
+    contextForChat = context?.id ?? null;
+  }
+  clearChatBtn.addEventListener('click', clearChat);
+
+  function addMessage(role, text) {
+    emptyHint.remove();
+    const item = h('div', { class: 'ai-msg ai-msg-' + role });
+    const meta = h('div', { class: 'ai-msg-meta' });
+    meta.appendChild(h('span', {}, role === 'user' ? T.you : T.ai));
+    const body = h('div', { class: 'ai-msg-body' });
+    if (role === 'user') body.textContent = text;
+    item.append(meta, body);
+    if (role === 'assistant') {
+      const copy = h('button', { type: 'button', class: 'ai-link-btn ai-copy' }, T.copy);
+      copy.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(item.dataset.raw || '');
+          copy.textContent = T.copied;
+          setTimeout(() => (copy.textContent = T.copy), 1500);
+        } catch {}
+      });
+      meta.appendChild(copy);
+      copy.hidden = true;
+      item._copy = copy;
+    }
+    messagesEl.appendChild(item);
+    scroll.scrollTop = scroll.scrollHeight;
+    return item;
+  }
+
+  function setGenerating(on) {
+    stopBtn.hidden = !on;
+    sendBtn.hidden = on;
+    for (const b of quick.querySelectorAll('button')) b.disabled = on;
+  }
+  function stopGeneration() {
+    if (controller) controller.abort();
+  }
+  stopBtn.addEventListener('click', stopGeneration);
+
+  function systemPrompt(ctx) {
+    const lang = isEn ? 'English' : '简体中文';
+    return (
+      '你是博客文章的阅读助手。请只依据下面提供的文章内容回答用户问题；文章没有提到的内容请如实说明。' +
+      '回答使用' + lang + '，简洁清晰，可使用 Markdown（加粗、列表、行内代码）。\n\n' +
+      '【文章标题】' + ctx.title + '\n【文章正文】\n' + ctx.text
+    );
+  }
+
+  async function ask(question) {
+    if (controller) return;
+    refreshContext();
+    if (!context || !context.text) {
+      if (context?.loading) return;
+      addMessage('assistant', '').querySelector('.ai-msg-body').textContent = T.noContext;
+      return;
+    }
+    readConfigForm();
+    let problem = '';
+    if (!cfg.base) problem = T.needBase;
+    else {
+      try {
+        completionsUrl(cfg.base);
+      } catch {
+        problem = T.badBase;
+      }
+    }
+    if (!problem && !cfg.model) problem = T.needModel;
+    if (!problem && !cfg.key && !isLocal()) problem = T.needKey;
+    if (problem) {
+      setConfigOpen(true);
+      updateStatus(problem);
+      (problem === T.needKey ? keyInput : baseInput).focus();
+      return;
+    }
+
+    // 上下文切换后，新问题只携带新上下文；旧回答仍保留在界面上，但不再作为历史发送。
+    if (contextForChat !== null && contextForChat !== context.id) {
+      history = [];
+      contextForChat = context.id;
+      ctxNotice.hidden = true;
+    }
+    const ctx = { ...context };
+    addMessage('user', question);
+    history.push({ role: 'user', content: question });
+    const item = addMessage('assistant', '');
+    const body = item.querySelector('.ai-msg-body');
+    body.classList.add('ai-typing');
+    setGenerating(true);
+    controller = new AbortController();
+    let answer = '';
+    let stopped = false;
+    const render = () => {
+      body.innerHTML = renderMarkdown(answer);
+      item.dataset.raw = answer;
+      scroll.scrollTop = scroll.scrollHeight;
+    };
+    try {
+      const past = history.slice(0, -1).slice(-MAX_HISTORY_MESSAGES);
+      const messages = [{ role: 'system', content: systemPrompt(ctx) }, ...past, { role: 'user', content: question }];
+      answer = await chatCompletion({
+        cfg,
+        messages,
+        signal: controller.signal,
+        T,
+        onDelta: (d) => {
+          answer += d;
+          render();
+        },
+      });
+      if (!answer) {
+        body.textContent = T.errEmpty;
+      } else {
+        render();
+        history.push({ role: 'assistant', content: answer });
+      }
+    } catch (e) {
+      if (e?.name === 'AbortError') {
+        stopped = true;
+        if (answer) {
+          render();
+          history.push({ role: 'assistant', content: answer });
+        }
+        body.appendChild(h('p', { class: 'ai-stopped' }, T.stopped));
+      } else {
+        const msg = e instanceof ApiError ? e.message : T.errCors;
+        body.replaceChildren(h('p', { class: 'ai-error' }, msg));
+        history.pop(); // 失败的提问不计入历史
+      }
+    } finally {
+      controller = null;
+      body.classList.remove('ai-typing');
+      setGenerating(false);
+      if (item._copy && (answer || stopped)) item._copy.hidden = !answer;
+      scroll.scrollTop = scroll.scrollHeight;
+    }
+  }
+
+  for (const b of quick.querySelectorAll('button')) b.addEventListener('click', () => ask(T.prompts[b.dataset.aiQuick]));
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const q = input.value.trim();
+    if (!q || controller) return;
+    input.value = '';
+    ask(q);
+  });
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) {
+      e.preventDefault();
+      form.requestSubmit();
+    }
+  });
+
+  // ---------- 打开 / 关闭 ----------
+  function open() {
+    lastFocus = document.activeElement;
+    cfg = loadConfig();
+    fillConfigForm();
+    setConfigOpen(!(cfg.key || (isLocal() && cfg.base)));
+    refreshContext();
+    overlay.hidden = false;
+    drawer.hidden = false;
+    document.documentElement.classList.add('ai-open-lock');
+    requestAnimationFrame(() => {
+      overlay.classList.add('is-open');
+      drawer.classList.add('is-open');
+    });
+    (config.open && !cfg.key ? keyInput : input).focus({ preventScroll: true });
+  }
+  function close() {
+    overlay.classList.remove('is-open');
+    drawer.classList.remove('is-open');
+    overlay.hidden = true;
+    drawer.hidden = true;
+    document.documentElement.classList.remove('ai-open-lock');
+    (lastFocus || openBtn).focus?.({ preventScroll: true });
+  }
+  openBtn.addEventListener('click', open);
+  closeBtn.addEventListener('click', close);
+  overlay.addEventListener('click', close);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !drawer.hidden) close();
+  });
+}
