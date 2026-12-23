@@ -1,0 +1,110 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script>
+      // 首屏绘制前应用已保存的主题（light / dark），避免深浅色闪烁；未保存则跟随系统。
+      (() => {
+        try {
+          const t = localStorage.getItem('theme');
+          if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+        } catch {}
+      })();
+    </script><title>YouTube 日报 · 12 月 23 日 · 克拉克手记</title><meta property="og:site_name" content="克拉克手记"><meta name="description" content="12 月 23 日（北京时间），从追踪频道过去 40 小时的 662 条更新（含 263 条 Shorts，长视频 399 条）中精选 15 条可落地实操与评测内容，覆盖 AI 工"><meta property="og:title" content="YouTube 日报 · 12 月 23 日"><meta property="og:url" content="https://clarklu.com/p/youtube-daily-2026-12-23.html"><meta property="og:type" content="article"><meta property="og:description" content="12 月 23 日（北京时间），从追踪频道过去 40 小时的 662 条更新（含 263 条 Shorts，长视频 399 条）中精选 15 条可落地实操与评测内容，覆盖 AI 工"><meta property="og:audio" content="https://clarklu.com/uploads/youtube-daily-2026-12-23.mp3"><link rel="icon" type="image/svg+xml" href="/clark-wind.svg"><link rel="canonical" href="https://clarklu.com/p/youtube-daily-2026-12-23.html"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"YouTube 日报 · 12 月 23 日","datePublished":"2026-12-23","inLanguage":"zh-CN","author":{"@type":"Person","name":"克拉克","url":"https://clarklu.com/"},"mainEntityOfPage":"https://clarklu.com/p/youtube-daily-2026-12-23.html"}</script><link rel="alternate" type="application/atom+xml" title="克拉克手记" href="/atom.xml"><link rel="stylesheet" href="/digest-video.css"><script defer src="/digest-video.js"></script><link rel="stylesheet" href="/_astro/_..jxiRQEkX.css"></head><body><header><div class="wrap top"><a class="brand" href="/"><img src="/clark-wind.svg" width="34" height="34" alt="">克拉克手记</a><nav><a href="/">首页</a><a href="/essays/">博客</a><details class="nav-daily"><summary aria-current="page">日报</summary><div class="nav-daily-menu"><a href="/daily/">X 日报</a><a href="/v2ex-daily/">V2EX 日报</a><a href="/bilibili-daily/">B站日报</a><a href="/youtube-daily/" aria-current="page">YouTube 日报</a><a href="/github-daily/">GitHub 日报</a><a href="/hn-daily/">Hacker News 日报</a><a href="/listen/">连续收听</a></div></details><a href="/s/">说说</a><a href="/album/">相册</a><a href="/products/">产品</a><a href="/resume/">简历</a><a href="/archives/">归档</a><a href="/about/">关于</a></nav><a class="lang" href="/en/">EN 首页 ↗</a><button type="button" class="theme-toggle" data-theme-toggle data-label-system="跟随系统" data-label-light="浅色" data-label-dark="深色" data-prefix="主题" data-next-prefix="点击切换为" title="主题：跟随系统（点击切换为浅色）" aria-label="主题：跟随系统，点击切换为浅色"><span class="theme-system"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg><span>自动</span></span><span class="theme-light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg><span>浅色</span></span><span class="theme-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg><span>深色</span></span></button><button type="button" class="search-toggle" data-search-open aria-haspopup="dialog" aria-expanded="false" aria-controls="site-search" aria-label="搜索（快捷键 Ctrl+K 或 /）" title="搜索（Ctrl+K 或 /）"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><kbd data-search-kbd aria-hidden="true">Ctrl K</kbd></button></div></header><script>
+      (() => {
+        const btn = document.querySelector('[data-theme-toggle]');
+        if (!btn) return;
+        const order = ['system', 'light', 'dark'];
+        const html = document.documentElement;
+        const current = () =>
+          html.dataset.theme === 'light' || html.dataset.theme === 'dark'
+            ? html.dataset.theme
+            : 'system';
+        const label = (k) => btn.dataset['label' + k[0].toUpperCase() + k.slice(1)];
+        const sync = () => {
+          const cur = current();
+          const next = order[(order.indexOf(cur) + 1) % order.length];
+          const text =
+            btn.dataset.prefix + '：' + label(cur) + '，' + btn.dataset.nextPrefix + label(next);
+          btn.setAttribute(
+            'aria-label',
+            text
+              .replace('：', html.lang === 'en' ? ': ' : '：')
+              .replace('，', html.lang === 'en' ? ', ' : '，'),
+          );
+          btn.title =
+            text
+              .replace('：', html.lang === 'en' ? ': ' : '：')
+              .replace('，', html.lang === 'en' ? ' (' : '（') + (html.lang === 'en' ? ')' : '）');
+          btn.dataset.mode = cur;
+        };
+        const apply = (mode) => {
+          if (mode === 'light' || mode === 'dark') html.dataset.theme = mode;
+          else delete html.dataset.theme;
+          try {
+            if (mode === 'system') localStorage.removeItem('theme');
+            else localStorage.setItem('theme', mode);
+          } catch {}
+          sync();
+        };
+        btn.addEventListener('click', () =>
+          apply(order[(order.indexOf(current()) + 1) % order.length]),
+        );
+        addEventListener('storage', (e) => {
+          if (e.key !== 'theme' && e.key !== null) return;
+          const t = e.key === null ? null : e.newValue;
+          if (t === 'light' || t === 'dark') html.dataset.theme = t;
+          else delete html.dataset.theme;
+          sync();
+        });
+        sync();
+      })();
+    </script><main class="wrap"><article data-share-article data-share-title="YouTube 日报 · 12 月 23 日" data-share-meta="YouTube 日报 · 2026-12-23" data-share-type="youtube-daily" data-share-site="克拉克手记" data-share-canonical="https://clarklu.com/p/youtube-daily-2026-12-23.html"><div class="meta">YouTube 日报 / 2026-12-23  · 仅中文</div><p class="byline">克拉克手记 · 克拉克</p><h1>YouTube 日报 · 12 月 23 日</h1><audio controls preload="none" src="/uploads/youtube-daily-2026-12-23.mp3"></audio><div class="listen"><a href="/uploads/youtube-daily-2026-12-23.mp3" download>下载本期音频</a><button id="speak" hidden>朗读本期</button></div><div><p>12 月 23 日（北京时间），从追踪频道过去 40 小时的 662 条更新（含 263 条 Shorts，长视频 399 条）中精选 15 条可落地实操与评测内容，覆盖 AI 工作流与本地推理、数字货币防骗、Agent 架构与权限隔离、头显远程操机、跨境出金与海外 eSIM 实测。创业/副业思路候选已放宽至过去 72 小时复核，仍无值得收录的可复制长视频，今日从缺。以下说明根据标题与简介整理，视频未逐条完整观看；数字货币板块仅介绍视频涵盖内容，不构成投资建议。</p>
+</div><div class="filters"><button data-filter="all" aria-pressed="true">全部</button><button data-filter="ai" aria-pressed="false">AI</button><button data-filter="crypto" aria-pressed="false">数字货币</button><button data-filter="tech" aria-pressed="false">技术与开发</button><button data-filter="hardware" aria-pressed="false">数码硬件</button><button data-filter="tools" aria-pressed="false">跨境与工具</button><button data-filter="perks" aria-pressed="false">福利</button></div><section id="ai" data-part data-kind="cat" data-key="ai"><h4>AI</h4>
+<h3><a href="https://www.youtube.com/watch?v=hpnsGbbGdXs">從入門到精通的 Muse 教學！避開隱私地雷加上進階實戰技巧，讓你安心把 Muse 用到極致！</a></h3>
+<p>PAPAYA 電腦教室 · 18:31 · 播放 9.9 万</p>
+<p>跟着时间轴走完 Muse 的注册、记忆文件编辑、隐私安全开关、Gmail/日历连接及云端浏览器比价配置，能直接避开隐私权限地雷并把常用效率功能配齐。</p>
+<h3><a href="https://www.youtube.com/watch?v=3VqQi_80mng">去掉提示词管理，生态才是真降维打击! Antigravity是如何让Claude站如喽啰的</a></h3>
+<p>可乐AI实验室 · 28:50 · 播放 5355</p>
+<p>照着演示用 Antigravity 配合 Gemini 任务模式从定需求、连 GitHub、一行初始化到 Plan 模式出 MVP 和局部微调控 Token，能直接跑通一套从本地建目录到公网部署的 Vibe Coding 闭环。</p>
+<h3><a href="https://www.youtube.com/watch?v=H422-dPEJjw">怎么用GPT6.3Astra剪视频？这套提示词直接复制就能用！</a></h3>
+<p>Vic TALK · 14:05 · 播放 1581</p>
+<p>直接复用作者打磨的 7 段 AI 剪辑提示词，并学着用 AGENTS.md 固化修改规则，涵盖删口误、字幕、素材、封面与排期发布，避免 AI 把原话意思剪反。</p>
+<h3><a href="https://www.youtube.com/watch?v=pV0JoBSQiiA">模型变强后，该拆掉的九种 harness 补丁| Claude Code | Agent harness | Anthropic | 上下文工程 | token成本 | 费马大</a></h3>
+<p>最佳拍档 · 13:27 · 播放 1.1 万</p>
+<p>对照 Anthropic 总结的 9 种过时 Agent harness 反模式（如过度中间审查、写死流程、过小 token 预算），给自己的提示词和 Agent 编排做减法，直接省下 token 成本并提高任务完成率。</p>
+<h3><a href="https://www.youtube.com/watch?v=HN6tiNIg5iQ">給我 35 分鐘，我給你 1 萬小時 Gemini 的精通實力</a></h3>
+<p>腦哥 Chill塊鏈 · 35:16 · 播放 3.5 万</p>
+<p>用 35 分钟系统补齐 Gemini 的进阶操作与 Canvas 实操技巧，简介里附了可直接复制的提示词文档与试玩链接，适合把已有 Gemini 工具用得更透。</p>
+<h3><a href="https://www.youtube.com/watch?v=gS0F1Hw3u2c">Muse Glimmer 1.5 30B多卡本地测试对比：7900XTX vs 4090D 48G vs 5060Ti + 4060Ti，大显存很重要！</a></h3>
+<p>抡锤者 · 9:38 · 播放 5613</p>
+<p>打算折腾本地大模型或升级显卡前先看这组多卡实测，直接对比 7900XTX、4090D 48G 与双卡方案在 llama.cpp、SGLang 及 256K–1M 上下文下的速度和显存瓶颈，方便按预算避坑。</p>
+</section><section id="crypto" data-part data-kind="cat" data-key="crypto"><h4>数字货币</h4>
+<h3><a href="https://www.youtube.com/watch?v=weBAn6QLKSI">防范地址投毒：保护你的USDT资产免遭“狸猫换太子”式骗局</a></h3>
+<p>BTV_华语频道_币链何在 · 10:57 · 播放 1938</p>
+<p>借真实 USDT 地址投毒与跨链桥误转案例，对照自查平时从历史记录复制收款地址和小额试转的习惯，减少链上转错账的风险。</p>
+<h3><a href="https://www.youtube.com/watch?v=6eX-cFJ5rrs">你上你也行，揭开币圈月入几十万的秘密！币安永久封禁30个带单老师！</a></h3>
+<p>笑笑 · 8:50 · 播放 3826</p>
+<p>拆解币安封禁 30 个带单账号背后的返佣分成逻辑，以后遇到“免费带单但要求走专属链接注册”的群组能一眼识破利益动机；注意简介含作者个人有偿咨询联系方式，按需自行甄别。</p>
+</section><section id="tech" data-part data-kind="cat" data-key="tech"><h4>技术与开发</h4>
+<h3><a href="https://www.youtube.com/watch?v=NA2RAuZ3rZU">How to Build Persistent Agents with LangSmith</a></h3>
+<p>LangChain · 18:44 · 播放 3006</p>
+<p>跟着从零分层搭建一套基于 LangSmith 的持久型 Agent，掌握跨轮次记忆、评测与治理的落地结构，写需要长期运行并持续学习的 Agent 时可直接参考。</p>
+<h3><a href="https://www.youtube.com/watch?v=lkYyZvOUFUo">NVIDIA/NOCA 怕 AI 亂動檔案？看懂工具核准與權限設定</a></h3>
+<p>GitCovery · 6:02 · 播放 340</p>
+<p>拆解 NVIDIA 开源实验项目 NOCA 如何用隔离环境、工具核准机制与文件/网络权限策略管住操作电脑的 AI，给本地 Agent 放权前可直接借鉴这套安全边界设计。</p>
+</section><section id="hardware" data-part data-kind="cat" data-key="hardware"><h4>数码硬件</h4>
+<h3><a href="https://www.youtube.com/watch?v=o46swkL9bGA">PICO Space Pro + Skydive + Astra 6.3 + iPhone Mirroring，解锁这些超酷玩法！</a></h3>
+<p>电丸科技AK · 44:30 · 播放 4.3 万</p>
+<p>实测头显搭配 Skydive 屏幕操控、GPT-6.3 Astra 与 iPhone 镜像远程操作电脑和手机的完整玩法，顺带看清让 AI 接管桌面和社交软件时的权限顾虑与实操边界。</p>
+</section><section id="tools" data-part data-kind="cat" data-key="tools"><h4>跨境与工具</h4>
+<h3><a href="https://www.youtube.com/watch?v=rqfjzb4dhPE">C2C出金翻车了！手把手教你曲线出金：Kraken+iFAST全攻略，1万U实测</a></h3>
+<p>洋拉图 · 8:43 · 播放 2642</p>
+<p>照着 1 万 U 实测流程走通 Kraken 加 iFAST 曲线出金的开户与转账环节，适合需要备用合规通道时参考；风险提示：简介含交易所与银行邀请返佣链接，涉及加密出金与跨境资金流动需自行评估外汇及合规风险。</p>
+<h3><a href="https://www.youtube.com/watch?v=bp-P8UjaszM">Bitget Wallet U卡（Fiat24）里的钱取不出来怎么办？Fiat24怎么把钱转到Kraken，实测走欧元IBAN隔天到账</a></h3>
+<p>狗狗币大师兄 · 4:43 · 播放 1542</p>
+<p>解决 Fiat24 U 卡余额取不出来的卡点，实测经欧元 IBAN 转到 Kraken 隔天到账的具体操作步骤；风险提示：简介含交易所返佣链接，使用前需留意账户风控、手续费与合规要求。</p>
+<h3><a href="https://www.youtube.com/watch?v=1ajgLLBVksw">国行 iPhone 也能用海外 eSIM？蓝牙版 Xesim X7 实测｜日本乐天手机号、香港 CSL手机号、菲律宾 DITO 纯净家宽IP</a></h3>
+<p>币行天下 · 7:49 · 播放 303</p>
+<p>实测蓝牙可擦写 eSIM 卡 Xesim X7 在国行 iPhone 上写入日本乐天、香港 CSL、菲律宾 DITO 号码与保号接码的完整步骤，选海外接码卡时可直接对比成本与稳定性；风险提示：简介含多条返佣与折扣链接，入手前需核实运营商条款与实名规则。</p>
+</section><section id="perks" data-part data-kind="cat" data-key="perks"><h4>福利</h4>
+<h3><a href="https://www.youtube.com/watch?v=-HBgbWt6yoA">免费白嫖 Gemini Team 高级版！无限开 5X Business，Antigravity 模型全解锁爽蹬 Gemini Helium</a></h3>
+<p>Teyir科技 · 16:11 · 播放 5542</p>
+<p>演示利用接码平台与企业试用入口开通 Gemini Team / Business 体验 Antigravity 和 Gemini Helium 额度的完整步骤；风险提示：属明显违反服务条款的灰色白嫖路径，存在随时封号、收回额度风险，且简介含接码平台与 U 卡邀请链接，切勿绑定主力账号或存放重要数据。</p>
+</section><div class="tags"><a href="/tags/YouTube-日报/">#YouTube 日报</a></div></article></main><footer class="wrap"><span>克拉克手记 · 克拉克</span><a href="/archives/">搜索与归档</a><a href="/atom.xml">RSS ↗</a></footer><script type="module" src="/_astro/_...route_.astro_astro_type_script_index_0_lang.WaWo6OB5.js"></script><dialog class="site-search" id="site-search" data-site-search aria-label="全站搜索"><div class="site-search-panel"><div class="site-search-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><input type="text" data-search-input placeholder="搜索标题或正文，多个关键词用空格分隔…" aria-label="搜索关键词" role="combobox" aria-expanded="true" aria-controls="site-search-results" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"><button type="button" class="site-search-close" data-search-close aria-label="关闭搜索"><kbd aria-hidden="true">Esc</kbd></button></div><div class="site-search-status-row"><div class="site-search-status" data-search-status aria-live="polite"></div><button type="button" class="site-search-share" data-search-share hidden>复制搜索链接</button></div><ul class="site-search-results" id="site-search-results" data-search-results role="listbox" aria-label="搜索结果"></ul><div class="site-search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span><a href="/archives/">搜索与归档 →</a></div></div></dialog><script defer src="/site-search.js"></script></body></html>
