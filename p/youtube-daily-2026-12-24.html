@@ -1,0 +1,108 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script>
+      // 首屏绘制前应用已保存的主题（light / dark），避免深浅色闪烁；未保存则跟随系统。
+      (() => {
+        try {
+          const t = localStorage.getItem('theme');
+          if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+        } catch {}
+      })();
+    </script><title>YouTube 日报 · 12 月 24 日：GPT-Ada 与星舰双回收 · 克拉克手记</title><meta property="og:site_name" content="克拉克手记"><meta name="description" content="过去 40 小时，AI 大模型圈迎来正面交锋：OpenAI 发布仅限邀请制的 GPT-Ada 与面向金融场景的 GPT-6.3 Astra，Anthropic 紧随其后上线 Cla"><meta property="og:title" content="YouTube 日报 · 12 月 24 日：GPT-Ada 与星舰双回收"><meta property="og:url" content="https://clarklu.com/p/youtube-daily-2026-12-24.html"><meta property="og:type" content="article"><meta property="og:description" content="过去 40 小时，AI 大模型圈迎来正面交锋：OpenAI 发布仅限邀请制的 GPT-Ada 与面向金融场景的 GPT-6.3 Astra，Anthropic 紧随其后上线 Cla"><meta property="og:image" content="https://clarklu.com/share/cover-youtube-daily.png"><meta property="og:image:secure_url" content="https://clarklu.com/share/cover-youtube-daily.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta property="og:image:alt" content="YouTube 日报 · 12 月 24 日：GPT-Ada 与星舰双回收"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://clarklu.com/share/cover-youtube-daily.png"><meta property="og:audio" content="https://clarklu.com/uploads/youtube-daily-2026-12-24.mp3"><link rel="icon" type="image/svg+xml" href="/clark-wind.svg"><link rel="canonical" href="https://clarklu.com/p/youtube-daily-2026-12-24.html"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"YouTube 日报 · 12 月 24 日：GPT-Ada 与星舰双回收","datePublished":"2026-12-24","inLanguage":"zh-CN","author":{"@type":"Person","name":"克拉克","url":"https://clarklu.com/"},"mainEntityOfPage":"https://clarklu.com/p/youtube-daily-2026-12-24.html"}</script><link rel="alternate" type="application/atom+xml" title="克拉克手记" href="/atom.xml"><link rel="stylesheet" href="/digest-video.css"><script defer src="/digest-video.js"></script><link rel="stylesheet" href="/_astro/_..BGeWgeu9.css"></head><body><header><div class="wrap top"><a class="brand" href="/"><img src="/clark-wind.svg" width="34" height="34" alt="">克拉克手记</a><nav><a href="/">首页</a><a href="/essays/">博客</a><details class="nav-daily"><summary aria-current="page">日报</summary><div class="nav-daily-menu"><a href="/daily/">X 日报</a><a href="/v2ex-daily/">V2EX 日报</a><a href="/bilibili-daily/">B站日报</a><a href="/youtube-daily/" aria-current="page">YouTube 日报</a><a href="/github-daily/">GitHub 日报</a><a href="/hn-daily/">Hacker News 日报</a><a href="/listen/">连续收听</a></div></details><a href="/s/">说说</a><a href="/album/">相册</a><a href="/video/">视频</a><a href="/products/">产品</a><a href="/resume/">简历</a><a href="/archives/">归档</a><a href="/about/">关于</a></nav><a class="lang" href="/en/">EN 首页 ↗</a><button type="button" class="theme-toggle" data-theme-toggle data-label-system="跟随系统" data-label-light="浅色" data-label-dark="深色" data-prefix="主题" data-next-prefix="点击切换为" title="主题：跟随系统（点击切换为浅色）" aria-label="主题：跟随系统，点击切换为浅色"><span class="theme-system"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg><span>自动</span></span><span class="theme-light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg><span>浅色</span></span><span class="theme-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg><span>深色</span></span></button><button type="button" class="search-toggle" data-search-open aria-haspopup="dialog" aria-expanded="false" aria-controls="site-search" aria-label="搜索（快捷键 Ctrl+K 或 /）" title="搜索（Ctrl+K 或 /）"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><kbd data-search-kbd aria-hidden="true">Ctrl K</kbd></button></div></header><script>
+      (() => {
+        const btn = document.querySelector('[data-theme-toggle]');
+        if (!btn) return;
+        const order = ['system', 'light', 'dark'];
+        const html = document.documentElement;
+        const current = () =>
+          html.dataset.theme === 'light' || html.dataset.theme === 'dark'
+            ? html.dataset.theme
+            : 'system';
+        const label = (k) => btn.dataset['label' + k[0].toUpperCase() + k.slice(1)];
+        const sync = () => {
+          const cur = current();
+          const next = order[(order.indexOf(cur) + 1) % order.length];
+          const text =
+            btn.dataset.prefix + '：' + label(cur) + '，' + btn.dataset.nextPrefix + label(next);
+          btn.setAttribute(
+            'aria-label',
+            text
+              .replace('：', html.lang === 'en' ? ': ' : '：')
+              .replace('，', html.lang === 'en' ? ', ' : '，'),
+          );
+          btn.title =
+            text
+              .replace('：', html.lang === 'en' ? ': ' : '：')
+              .replace('，', html.lang === 'en' ? ' (' : '（') + (html.lang === 'en' ? ')' : '）');
+          btn.dataset.mode = cur;
+        };
+        const apply = (mode) => {
+          if (mode === 'light' || mode === 'dark') html.dataset.theme = mode;
+          else delete html.dataset.theme;
+          try {
+            if (mode === 'system') localStorage.removeItem('theme');
+            else localStorage.setItem('theme', mode);
+          } catch {}
+          sync();
+        };
+        btn.addEventListener('click', () =>
+          apply(order[(order.indexOf(current()) + 1) % order.length]),
+        );
+        addEventListener('storage', (e) => {
+          if (e.key !== 'theme' && e.key !== null) return;
+          const t = e.key === null ? null : e.newValue;
+          if (t === 'light' || t === 'dark') html.dataset.theme = t;
+          else delete html.dataset.theme;
+          sync();
+        });
+        sync();
+      })();
+    </script><main class="wrap"><article data-share-article data-share-title="YouTube 日报 · 12 月 24 日：GPT-Ada 与星舰双回收" data-share-meta="YouTube 日报 · 2026-12-24" data-share-type="youtube-daily" data-share-site="克拉克手记" data-share-canonical="https://clarklu.com/p/youtube-daily-2026-12-24.html"><div class="meta">YouTube 日报 / 2026-12-24  · 仅中文</div><p class="byline">克拉克手记 · 克拉克</p><h1>YouTube 日报 · 12 月 24 日：GPT-Ada 与星舰双回收</h1><audio controls preload="none" src="/uploads/youtube-daily-2026-12-24.mp3"></audio><div class="listen"><a href="/uploads/youtube-daily-2026-12-24.mp3" download>下载本期音频</a><button id="speak" hidden>朗读本期</button></div><div><p>过去 40 小时，AI 大模型圈迎来正面交锋：OpenAI 发布仅限邀请制的 GPT-Ada 与面向金融场景的 GPT-6.3 Astra，Anthropic 紧随其后上线 Claude Opus 5.6 与 Sonnet 5.6；视频生成与多模态玩法也继续加速，量化交易、AI 短剧与游戏开发等垂直方向涌现出不少实测与复盘。与此同时，SpaceX 星舰第 16 次发射完成双回收，成为航天领域最受瞩目的节点。以下精选 15 条值得一看的长视频，供快速了解今日动态。</p>
+</div><div class="filters"><button data-filter="all" aria-pressed="true">全部</button><button data-filter="ai" aria-pressed="false">AI</button><button data-filter="crypto" aria-pressed="false">数字货币</button><button data-filter="tech" aria-pressed="false">技术与开发</button><button data-filter="hardware" aria-pressed="false">数码硬件</button></div><section id="ai" data-part data-kind="cat" data-key="ai"><h4>AI</h4>
+<h3><a href="https://www.youtube.com/watch?v=ir0gf7lutg4">Claude Opus 5.6 + Blender 实测硬刚 GPT-Ada</a></h3>
+<p>氪学家｜北京时间 12-23 18:25｜播放 4633
+OpenAI 放出 GPT-Ada 雨林拉力赛演示同日，Claude Opus 5.6 正式上线。由于 GPT-Ada 仍为邀请制，本期直接用 Opus 5.6 配合 Blender 复现赛车截图，实测制作可玩的 3D 网页赛车游戏与一小时角色建模。</p>
+<h3><a href="https://www.youtube.com/watch?v=fCCUx5uxbGY">Claude Opus 5.6 对决 GPT-Ada：五个半小时后的贴脸对轰</a></h3>
+<p>最佳拍档｜北京时间 12-23 08:00｜播放 2.3 万
+复盘 12 月 21 日晚两大模型厂商的接连发布：OpenAI 的 GPT-Ada 可从零设计 RISC-V 处理器核并将 Kimi 的 GPU 硬件采购成本省下 72%，五个半小时后 Anthropic 连发 Claude Opus 5.6 与 Sonnet 5.6，在 8 项基准测试中打出 8 比 0。</p>
+<h3><a href="https://www.youtube.com/watch?v=3Zat8CbqKqw">OpenAI 发布新一代金融服务版 ChatGPT</a></h3>
+<p>OpenAI｜北京时间 12-23 03:47｜播放 19.3 万
+官方演示新一代 ChatGPT for Financial Services，底层由 GPT-6.3 Astra 驱动，重点升级了金融推理、精准检索与专业分析能力。</p>
+<h3><a href="https://www.youtube.com/watch?v=GTEV9X9Fo2k">GPT-6.3 真的能猜密码？零隐私时代的边界探讨</a></h3>
+<p>TODAY 看世界｜北京时间 12-23 00:00｜播放 9.3 万
+针对网络上关于 GPT-6.3 Astra 通过唇语识别无声视频、依据手部动作猜密码甚至还原碎纸机文件的说法，节目梳理了相关能力争议与背后的隐私风险。</p>
+<h3><a href="https://www.youtube.com/watch?v=RjYnfLAHGb8">Muse Video 2 视频模型实测与开源替代方案</a></h3>
+<p>零度解说｜北京时间 12-22 20:52｜播放 13.5 万
+实测视频生成模型 Muse Video 2 的一键复刻效果，并汇总其每周 10 亿 Tokens 免费额度信息以及最新的开源替代部署工具。</p>
+<h3><a href="https://www.youtube.com/watch?v=Ja10jidCRf8">OpenAI 推出 Skydive：实时编辑动态音乐可视化</a></h3>
+<p>OpenAI｜北京时间 12-23 05:00｜播放 4.0 万
+官方介绍 ChatGPT 中的 Skydive 功能，支持创作者在音频播放过程中实时编辑并生成动态音乐视频可视化效果。</p>
+<h3><a href="https://www.youtube.com/watch?v=JHQu9swwLDc">GPT-6.3 Astra 进阶玩法：打造双耳沉浸声体验</a></h3>
+<p>小天fotos｜北京时间 12-22 18:00｜播放 2.4 万
+分享如何借助 GPT-6.3 Astra 降低沉浸式音频制作门槛，将过去依赖复杂设备与技巧的双耳沉浸声变成更易上手的 AI 创作流程。</p>
+<h3><a href="https://www.youtube.com/watch?v=nk70wezZfPs">SPY/QQQ 每日 AI 量化交易复盘：现金防守与止损纪律</a></h3>
+<p>Samuel's Bigcoin AI Quant | S&amp;P 500 Day Trading｜北京时间 12-24 凌晨（素材标注 17 分钟前）｜时长 4:02
+这是一条<strong>量化交易</strong>方向的 AI 实盘复盘，记录 2026 年 12 月 23 日标普 500 与纳指 ETF（SPY/QQQ）的日内策略执行结果，重点展示 0.0% 现金防守与 -2% 止损纪律。</p>
+<h3><a href="https://www.youtube.com/watch?v=PK5JB99GJxM">Muse Video 2 AI 短剧制作完整上手教程</a></h3>
+<p>三少科技｜北京时间 12-23（素材标注 9 小时前）｜时长 10:22
+这是一条<strong>短视频制作</strong>方向的 AI 教程，手把手演示如何利用 Muse Video 2 完成 AI 短剧制作，并搭配 HitPaw VikPea 将成片画质一键升级至 4K 高清。</p>
+<h3><a href="https://www.youtube.com/watch?v=ZFkpsbsfaHM">3A 游戏开发者锐评 OpenAI 新游戏与开发未来</a></h3>
+<p>Dennis Makes Games｜北京时间 12-22 至 12-23（素材标注 1 天前）｜时长 15:29
+这是一条<strong>游戏制作</strong>方向的 AI 观察，从业者视角剖析 OpenAI 关于游戏开发未来的演示视频，并现场试玩其新公开的游戏案例。</p>
+</section><section id="crypto" data-part data-kind="cat" data-key="crypto"><h4>数字货币</h4>
+<h3><a href="https://www.youtube.com/watch?v=G3msnbAvcfQ">2026 比特币市场复盘与年末观察</a></h3>
+<p>區塊鏈日報 Blockchain Daily｜北京时间 12-23 08:00｜播放 2.8 万
+梳理 2026 年比特币市场的关键走势变化，并结合年底行情节点分享对后续市场节奏的判断。</p>
+</section><section id="tech" data-part data-kind="cat" data-key="tech"><h4>技术与开发</h4>
+<h3><a href="https://www.youtube.com/watch?v=MqooY-_c1Zw">SpaceX 星舰第 16 次发射双回收全记录</a></h3>
+<p>王志安｜北京时间 12-23 15:58｜播放 8.4 万
+完整记录 SpaceX 星舰第 16 次发射实现双回收的过程，呈现航天史上首次将整枚火箭完整接回来的关键瞬间。</p>
+<h3><a href="https://www.youtube.com/watch?v=QtqM8g6kbTo">为什么你的飞行汽车会是电动的？</a></h3>
+<p>TED｜北京时间 12-23 00:00｜播放 4.8 万
+TED 科学策展人 David Biello 从电动化技术演进的角度出发，探讨未来飞行汽车为什么更有可能采用纯电方案以及背后的工程现实。</p>
+<h3><a href="https://www.youtube.com/watch?v=vuKev1H6jSA">AI 爆发与资源大短缺：谁能突破供应链瓶颈</a></h3>
+<p>游庭皓的財經皓角｜北京时间 12-23 09:10｜播放 17.4 万
+从资本市场与宏观供需视角分析 AI 算力爆发引发的资源短缺问题，探讨产业链各环节面临的瓶颈与破局方向。</p>
+</section><section id="hardware" data-part data-kind="cat" data-key="hardware"><h4>数码硬件</h4>
+<h3><a href="https://www.youtube.com/watch?v=0ovvFPVDMj4">手机伪装成饭卡？盘点脑洞大开的数码伪装设备</a></h3>
+<p>大狸子切切里 Cherry OFFICIAL CHANNEL｜北京时间 12-23 18:31｜播放 4.0 万
+盘点市面上将手机伪装成饭卡等极具脑洞的数码小设备，展示消费电子周边在形态定制上的另类玩法。</p>
+</section><div class="tags"><a href="/tags/YouTube-日报/">#YouTube 日报</a></div></article><section class="wx-share-entry wrap" data-wx-share-entry data-card-title="YouTube 日报 · 12 月 24 日：GPT-Ada 与星舰双回收" data-card-desc="过去 40 小时，AI 大模型圈迎来正面交锋：OpenAI 发布仅限邀请制的 GPT-Ada 与面向金融场景的 GPT-6.3 Astra，Anthropic 紧随其后上线 Cla" data-card-kicker="YouTube 日报 · 2026-12-24" data-card-url="https://clarklu.com/p/youtube-daily-2026-12-24.html" data-card-file="p-youtube-daily-2026-12-24"><img class="wx-share-cover" src="/share/cover-youtube-daily.png" width="56" height="56" alt="YouTube 日报 · 12 月 24 日：GPT-Ada 与星舰双回收 分享缩略图" loading="eager"><div class="wx-share-text"><strong>分享本页</strong><span>生成图片卡片，长按保存或转发到微信</span></div><button type="button" class="wx-share-btn" data-wx-share-open>微信分享</button></section></main><footer class="wrap"><span>克拉克手记 · 克拉克</span><a href="/archives/">搜索与归档</a><a href="/atom.xml">RSS ↗</a></footer><script type="module" src="/_astro/_...route_.astro_astro_type_script_index_0_lang.De3E7S02.js"></script><dialog class="site-search" id="site-search" data-site-search aria-label="全站搜索"><div class="site-search-panel"><div class="site-search-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><input type="text" data-search-input placeholder="搜索标题或正文，多个关键词用空格分隔…" aria-label="搜索关键词" role="combobox" aria-expanded="true" aria-controls="site-search-results" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"><button type="button" class="site-search-close" data-search-close aria-label="关闭搜索"><kbd aria-hidden="true">Esc</kbd></button></div><div class="site-search-status-row"><div class="site-search-status" data-search-status aria-live="polite"></div><button type="button" class="site-search-share" data-search-share hidden>复制搜索链接</button></div><ul class="site-search-results" id="site-search-results" data-search-results role="listbox" aria-label="搜索结果"></ul><div class="site-search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span><a href="/archives/">搜索与归档 →</a></div></div></dialog><script defer src="/site-search.js"></script></body></html>

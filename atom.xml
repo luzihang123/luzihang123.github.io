@@ -1,4 +1,58 @@
-<feed xmlns="http://www.w3.org/2005/Atom"><title>克拉克手记</title><id>https://clarklu.com/</id><author><name>克拉克</name></author><link href="https://clarklu.com/atom.xml" rel="self"/><updated>2026-12-23T00:00:00Z</updated><entry><title>B站日报 · 12 月 23 日</title><id>https://clarklu.com/p/bilibili-daily-2026-12-23.html</id><link href="https://clarklu.com/p/bilibili-daily-2026-12-23.html"/><published>2026-12-23T00:00:00Z</published><updated>2026-12-23T00:00:00Z</updated><content type="html">&lt;a href="https://clarklu.com/uploads/bilibili-daily-2026-12-23.mp3"&gt;本期音频&lt;/a&gt;&lt;p&gt;12 月 22 日早上 6:20 左右到 12 月 23 日早上 6:20 左右（北京时间），公开更新里一共有 301 条视频，从中选出 8 条。说明是根据标题和视频简介整理的，视频本身没有逐条完整看过。&lt;/p&gt;
+<feed xmlns="http://www.w3.org/2005/Atom"><title>克拉克手记</title><id>https://clarklu.com/</id><author><name>克拉克</name></author><link href="https://clarklu.com/atom.xml" rel="self"/><updated>2026-12-24T00:00:00Z</updated><entry><title>YouTube 日报 · 12 月 24 日：GPT-Ada 与星舰双回收</title><id>https://clarklu.com/p/youtube-daily-2026-12-24.html</id><link href="https://clarklu.com/p/youtube-daily-2026-12-24.html"/><published>2026-12-24T00:00:00Z</published><updated>2026-12-24T00:00:00Z</updated><content type="html">&lt;a href="https://clarklu.com/uploads/youtube-daily-2026-12-24.mp3"&gt;本期音频&lt;/a&gt;&lt;p&gt;过去 40 小时，AI 大模型圈迎来正面交锋：OpenAI 发布仅限邀请制的 GPT-Ada 与面向金融场景的 GPT-6.3 Astra，Anthropic 紧随其后上线 Claude Opus 5.6 与 Sonnet 5.6；视频生成与多模态玩法也继续加速，量化交易、AI 短剧与游戏开发等垂直方向涌现出不少实测与复盘。与此同时，SpaceX 星舰第 16 次发射完成双回收，成为航天领域最受瞩目的节点。以下精选 15 条值得一看的长视频，供快速了解今日动态。&lt;/p&gt;
+&lt;!-- cat:ai --&gt;
+&lt;h4&gt;AI&lt;/h4&gt;
+&lt;h3&gt;&lt;a href="https://www.youtube.com/watch?v=ir0gf7lutg4"&gt;Claude Opus 5.6 + Blender 实测硬刚 GPT-Ada&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;氪学家｜北京时间 12-23 18:25｜播放 4633
+OpenAI 放出 GPT-Ada 雨林拉力赛演示同日，Claude Opus 5.6 正式上线。由于 GPT-Ada 仍为邀请制，本期直接用 Opus 5.6 配合 Blender 复现赛车截图，实测制作可玩的 3D 网页赛车游戏与一小时角色建模。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.youtube.com/watch?v=fCCUx5uxbGY"&gt;Claude Opus 5.6 对决 GPT-Ada：五个半小时后的贴脸对轰&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;最佳拍档｜北京时间 12-23 08:00｜播放 2.3 万
+复盘 12 月 21 日晚两大模型厂商的接连发布：OpenAI 的 GPT-Ada 可从零设计 RISC-V 处理器核并将 Kimi 的 GPU 硬件采购成本省下 72%，五个半小时后 Anthropic 连发 Claude Opus 5.6 与 Sonnet 5.6，在 8 项基准测试中打出 8 比 0。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.youtube.com/watch?v=3Zat8CbqKqw"&gt;OpenAI 发布新一代金融服务版 ChatGPT&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;OpenAI｜北京时间 12-23 03:47｜播放 19.3 万
+官方演示新一代 ChatGPT for Financial Services，底层由 GPT-6.3 Astra 驱动，重点升级了金融推理、精准检索与专业分析能力。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.youtube.com/watch?v=GTEV9X9Fo2k"&gt;GPT-6.3 真的能猜密码？零隐私时代的边界探讨&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;TODAY 看世界｜北京时间 12-23 00:00｜播放 9.3 万
+针对网络上关于 GPT-6.3 Astra 通过唇语识别无声视频、依据手部动作猜密码甚至还原碎纸机文件的说法，节目梳理了相关能力争议与背后的隐私风险。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.youtube.com/watch?v=RjYnfLAHGb8"&gt;Muse Video 2 视频模型实测与开源替代方案&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;零度解说｜北京时间 12-22 20:52｜播放 13.5 万
+实测视频生成模型 Muse Video 2 的一键复刻效果，并汇总其每周 10 亿 Tokens 免费额度信息以及最新的开源替代部署工具。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.youtube.com/watch?v=Ja10jidCRf8"&gt;OpenAI 推出 Skydive：实时编辑动态音乐可视化&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;OpenAI｜北京时间 12-23 05:00｜播放 4.0 万
+官方介绍 ChatGPT 中的 Skydive 功能，支持创作者在音频播放过程中实时编辑并生成动态音乐视频可视化效果。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.youtube.com/watch?v=JHQu9swwLDc"&gt;GPT-6.3 Astra 进阶玩法：打造双耳沉浸声体验&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;小天fotos｜北京时间 12-22 18:00｜播放 2.4 万
+分享如何借助 GPT-6.3 Astra 降低沉浸式音频制作门槛，将过去依赖复杂设备与技巧的双耳沉浸声变成更易上手的 AI 创作流程。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.youtube.com/watch?v=nk70wezZfPs"&gt;SPY/QQQ 每日 AI 量化交易复盘：现金防守与止损纪律&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;Samuel's Bigcoin AI Quant | S&amp;amp;P 500 Day Trading｜北京时间 12-24 凌晨（素材标注 17 分钟前）｜时长 4:02
+这是一条&lt;strong&gt;量化交易&lt;/strong&gt;方向的 AI 实盘复盘，记录 2026 年 12 月 23 日标普 500 与纳指 ETF（SPY/QQQ）的日内策略执行结果，重点展示 0.0% 现金防守与 -2% 止损纪律。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.youtube.com/watch?v=PK5JB99GJxM"&gt;Muse Video 2 AI 短剧制作完整上手教程&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;三少科技｜北京时间 12-23（素材标注 9 小时前）｜时长 10:22
+这是一条&lt;strong&gt;短视频制作&lt;/strong&gt;方向的 AI 教程，手把手演示如何利用 Muse Video 2 完成 AI 短剧制作，并搭配 HitPaw VikPea 将成片画质一键升级至 4K 高清。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.youtube.com/watch?v=ZFkpsbsfaHM"&gt;3A 游戏开发者锐评 OpenAI 新游戏与开发未来&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;Dennis Makes Games｜北京时间 12-22 至 12-23（素材标注 1 天前）｜时长 15:29
+这是一条&lt;strong&gt;游戏制作&lt;/strong&gt;方向的 AI 观察，从业者视角剖析 OpenAI 关于游戏开发未来的演示视频，并现场试玩其新公开的游戏案例。&lt;/p&gt;
+&lt;!-- cat:crypto --&gt;
+&lt;h4&gt;数字货币&lt;/h4&gt;
+&lt;h3&gt;&lt;a href="https://www.youtube.com/watch?v=G3msnbAvcfQ"&gt;2026 比特币市场复盘与年末观察&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;區塊鏈日報 Blockchain Daily｜北京时间 12-23 08:00｜播放 2.8 万
+梳理 2026 年比特币市场的关键走势变化，并结合年底行情节点分享对后续市场节奏的判断。&lt;/p&gt;
+&lt;!-- cat:tech --&gt;
+&lt;h4&gt;技术与开发&lt;/h4&gt;
+&lt;h3&gt;&lt;a href="https://www.youtube.com/watch?v=MqooY-_c1Zw"&gt;SpaceX 星舰第 16 次发射双回收全记录&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;王志安｜北京时间 12-23 15:58｜播放 8.4 万
+完整记录 SpaceX 星舰第 16 次发射实现双回收的过程，呈现航天史上首次将整枚火箭完整接回来的关键瞬间。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.youtube.com/watch?v=QtqM8g6kbTo"&gt;为什么你的飞行汽车会是电动的？&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;TED｜北京时间 12-23 00:00｜播放 4.8 万
+TED 科学策展人 David Biello 从电动化技术演进的角度出发，探讨未来飞行汽车为什么更有可能采用纯电方案以及背后的工程现实。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.youtube.com/watch?v=vuKev1H6jSA"&gt;AI 爆发与资源大短缺：谁能突破供应链瓶颈&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;游庭皓的財經皓角｜北京时间 12-23 09:10｜播放 17.4 万
+从资本市场与宏观供需视角分析 AI 算力爆发引发的资源短缺问题，探讨产业链各环节面临的瓶颈与破局方向。&lt;/p&gt;
+&lt;!-- cat:hardware --&gt;
+&lt;h4&gt;数码硬件&lt;/h4&gt;
+&lt;h3&gt;&lt;a href="https://www.youtube.com/watch?v=0ovvFPVDMj4"&gt;手机伪装成饭卡？盘点脑洞大开的数码伪装设备&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;大狸子切切里 Cherry OFFICIAL CHANNEL｜北京时间 12-23 18:31｜播放 4.0 万
+盘点市面上将手机伪装成饭卡等极具脑洞的数码小设备，展示消费电子周边在形态定制上的另类玩法。&lt;/p&gt;
+</content></entry><entry><title>B站日报 · 12 月 23 日</title><id>https://clarklu.com/p/bilibili-daily-2026-12-23.html</id><link href="https://clarklu.com/p/bilibili-daily-2026-12-23.html"/><published>2026-12-23T00:00:00Z</published><updated>2026-12-23T00:00:00Z</updated><content type="html">&lt;a href="https://clarklu.com/uploads/bilibili-daily-2026-12-23.mp3"&gt;本期音频&lt;/a&gt;&lt;p&gt;12 月 22 日早上 6:20 左右到 12 月 23 日早上 6:20 左右（北京时间），公开更新里一共有 301 条视频，从中选出 8 条。说明是根据标题和视频简介整理的，视频本身没有逐条完整看过。&lt;/p&gt;
 &lt;!-- cat:ai --&gt;&lt;h4&gt;AI&lt;/h4&gt;
 &lt;h3&gt;&lt;a href="https://www.bilibili.com/video/BV1CVUCzAEvc"&gt;关于全新的 Gemini Agent，你想知道的都在这里&lt;/a&gt;&lt;/h3&gt;
 &lt;p&gt;Google中国 · 5 分 58 秒 · 播放 5.9 万&lt;/p&gt;
