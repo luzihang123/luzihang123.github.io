@@ -1,0 +1,101 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script>
+      // 首屏绘制前应用已保存的主题（light / dark），避免深浅色闪烁；未保存则跟随系统。
+      (() => {
+        try {
+          const t = localStorage.getItem('theme');
+          if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+        } catch {}
+      })();
+    </script><title>Hacker News 日报 · 12 月 25 日：英伟达造模型、荷兰禁Meta眼镜 · 克拉克手记</title><meta property="og:site_name" content="克拉克手记"><meta name="description" content="今日 Hacker News 历史首页 焦点集中在 AI 模型与代理生态的剧烈变化：英伟达宣布将亲自下场做前沿 AI 模型，4.8 GB 内存即可运行的 26B 推理模型 Neut"><meta property="og:title" content="Hacker News 日报 · 12 月 25 日：英伟达造模型、荷兰禁Meta眼镜"><meta property="og:url" content="https://clarklu.com/p/hn-daily-2026-12-25.html"><meta property="og:type" content="article"><meta property="og:description" content="今日 Hacker News 历史首页 焦点集中在 AI 模型与代理生态的剧烈变化：英伟达宣布将亲自下场做前沿 AI 模型，4.8 GB 内存即可运行的 26B 推理模型 Neut"><meta property="og:image" content="https://clarklu.com/share/cover-hn-daily.png"><meta property="og:image:secure_url" content="https://clarklu.com/share/cover-hn-daily.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta property="og:image:alt" content="Hacker News 日报 · 12 月 25 日：英伟达造模型、荷兰禁Meta眼镜"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://clarklu.com/share/cover-hn-daily.png"><meta property="og:audio" content="https://clarklu.com/uploads/hn-daily-2026-12-25.mp3"><link rel="icon" type="image/svg+xml" href="/clark-wind.svg"><link rel="canonical" href="https://clarklu.com/p/hn-daily-2026-12-25.html"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Hacker News 日报 · 12 月 25 日：英伟达造模型、荷兰禁Meta眼镜","datePublished":"2026-12-25","inLanguage":"zh-CN","author":{"@type":"Person","name":"克拉克","url":"https://clarklu.com/"},"mainEntityOfPage":"https://clarklu.com/p/hn-daily-2026-12-25.html"}</script><link rel="alternate" type="application/atom+xml" title="克拉克手记" href="/atom.xml"><link rel="stylesheet" href="/_astro/_..BVnigVJ-.css"></head><body><header><div class="wrap top"><a class="brand" href="/"><img src="/clark-wind.svg" width="34" height="34" alt="">克拉克手记</a><nav><a href="/">首页</a><a href="/essays/">博客</a><details class="nav-daily"><summary aria-current="page">日报</summary><div class="nav-daily-menu"><a href="/daily/">X 日报</a><a href="/v2ex-daily/">V2EX 日报</a><a href="/bilibili-daily/">B站日报</a><a href="/youtube-daily/">YouTube 日报</a><a href="/github-daily/">GitHub 日报</a><a href="/hn-daily/" aria-current="page">Hacker News 日报</a><a href="/listen/">连续收听</a></div></details><a href="/s/">说说</a><a href="/links/">Links</a><a href="/products/">产品</a><a href="/resume/">简历</a><a href="/archives/">归档</a><a href="/about/">关于</a></nav><a class="lang" href="/en/">EN 首页 ↗</a><button type="button" class="theme-toggle" data-theme-toggle data-label-system="跟随系统" data-label-light="浅色" data-label-dark="深色" data-prefix="主题" data-next-prefix="点击切换为" title="主题：跟随系统（点击切换为浅色）" aria-label="主题：跟随系统，点击切换为浅色"><span class="theme-system"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg><span>自动</span></span><span class="theme-light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg><span>浅色</span></span><span class="theme-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg><span>深色</span></span></button><button type="button" class="search-toggle" data-search-open aria-haspopup="dialog" aria-expanded="false" aria-controls="site-search" aria-label="搜索（快捷键 Ctrl+K 或 /）" title="搜索（Ctrl+K 或 /）"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><kbd data-search-kbd aria-hidden="true">Ctrl K</kbd></button></div></header><script>
+      (() => {
+        const btn = document.querySelector('[data-theme-toggle]');
+        if (!btn) return;
+        const order = ['system', 'light', 'dark'];
+        const html = document.documentElement;
+        const current = () =>
+          html.dataset.theme === 'light' || html.dataset.theme === 'dark'
+            ? html.dataset.theme
+            : 'system';
+        const label = (k) => btn.dataset['label' + k[0].toUpperCase() + k.slice(1)];
+        const sync = () => {
+          const cur = current();
+          const next = order[(order.indexOf(cur) + 1) % order.length];
+          const text =
+            btn.dataset.prefix + '：' + label(cur) + '，' + btn.dataset.nextPrefix + label(next);
+          btn.setAttribute(
+            'aria-label',
+            text
+              .replace('：', html.lang === 'en' ? ': ' : '：')
+              .replace('，', html.lang === 'en' ? ', ' : '，'),
+          );
+          btn.title =
+            text
+              .replace('：', html.lang === 'en' ? ': ' : '：')
+              .replace('，', html.lang === 'en' ? ' (' : '（') + (html.lang === 'en' ? ')' : '）');
+          btn.dataset.mode = cur;
+        };
+        const apply = (mode) => {
+          if (mode === 'light' || mode === 'dark') html.dataset.theme = mode;
+          else delete html.dataset.theme;
+          try {
+            if (mode === 'system') localStorage.removeItem('theme');
+            else localStorage.setItem('theme', mode);
+          } catch {}
+          sync();
+        };
+        btn.addEventListener('click', () =>
+          apply(order[(order.indexOf(current()) + 1) % order.length]),
+        );
+        addEventListener('storage', (e) => {
+          if (e.key !== 'theme' && e.key !== null) return;
+          const t = e.key === null ? null : e.newValue;
+          if (t === 'light' || t === 'dark') html.dataset.theme = t;
+          else delete html.dataset.theme;
+          sync();
+        });
+        sync();
+      })();
+    </script><main class="wrap"><article data-share-article data-share-title="Hacker News 日报 · 12 月 25 日：英伟达造模型、荷兰禁Meta眼镜" data-share-meta="Hacker News 日报 · 2026-12-25" data-share-type="hn-daily" data-share-site="克拉克手记" data-share-canonical="https://clarklu.com/p/hn-daily-2026-12-25.html"><div class="meta">Hacker News 日报 / 2026-12-25  · 仅中文</div><p class="byline">克拉克手记 · 克拉克</p><h1>Hacker News 日报 · 12 月 25 日：英伟达造模型、荷兰禁Meta眼镜</h1><audio controls preload="none" src="/uploads/hn-daily-2026-12-25.mp3"></audio><div class="listen"><a href="/uploads/hn-daily-2026-12-25.mp3" download>下载本期音频</a><button id="speak" hidden>朗读本期</button></div><div><p>今日 <a href="https://news.ycombinator.com/front?day=2026-12-25">Hacker News 历史首页</a> 焦点集中在 AI 模型与代理生态的剧烈变化：英伟达宣布将亲自下场做前沿 AI 模型，4.8 GB 内存即可运行的 26B 推理模型 Neutrino-2 引发端侧关注，围绕模型语气、评测方法与代理监控的多篇文章同步登上热榜。硬件与开源圈同样热闹，荷兰法院裁定 Meta 暂停在当地销售智能眼镜，Arm 架构黑苹果配合 AMD RDNA3 显卡跑通 Metal 驱动的折腾案例也收获大量讨论。以下精选 13 条值得关注的动态。</p>
+</div><div class="filters"><button data-filter="all" aria-pressed="true">全部</button><button data-filter="ai" aria-pressed="false">AI</button><button data-filter="tech" aria-pressed="false">技术与开发</button><button data-filter="science" aria-pressed="false">科学与工程</button></div><section id="ai" data-part data-kind="cat" data-key="ai"><h4>AI</h4>
+<h3><a href="https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda">黄仁勋称英伟达将成为前沿 AI 模型公司</a></h3>
+<p>AI · 983 赞 · 605 评论 · <a href="https://news.ycombinator.com/item?id=51036170">HN 讨论</a></p>
+<p>英伟达在算力芯片之外直接迈向自研前沿模型赛道，这意味着其与下游模型厂商的关系将更加微妙。评论区围绕垂直整合趋势、软件栈护城河以及行业竞争格局展开了热烈讨论。</p>
+<h3><a href="https://www.fermionresearch.com/research/neutrino-2/">Neutrino-2：可在 4.8 GB 内存运行的前沿 26B 推理模型</a></h3>
+<p>AI · 690 赞 · 319 评论 · <a href="https://news.ycombinator.com/item?id=51033885">HN 讨论</a></p>
+<p>Fermion Research 发布的 Neutrino-2 将 26B 规模推理模型的内存占用压缩到 4.8 GB，进一步拉低了本地部署高性能推理模型的硬件门槛。社区重点关注其量化压缩思路与实际推理质量之间的权衡。</p>
+<h3><a href="https://micjm.com/blog/opus-5.6-most-condescending/">Opus 5.6 超越 Opus 5.5 成为“最居高临下”的模型</a></h3>
+<p>AI · 627 赞 · 282 评论 · <a href="https://news.ycombinator.com/item?id=51030873">HN 讨论</a></p>
+<p>一篇针对模型对话语气的实测观察指出，Opus 5.6 在回应中展现出比上一代更强的说教感与居高临下倾向。该话题戳中了不少开发者的日常痛点，也引发了对模型对齐与风格调校的反思。</p>
+<h3><a href="https://devin.ai/blog/neon-vs-opus">Neon 对比 Opus：测量基准测试无法告诉你的差异</a></h3>
+<p>AI · 519 赞 · 185 评论 · <a href="https://news.ycombinator.com/item?id=51030851">HN 讨论</a></p>
+<p>文章从真实工程任务角度对比 Neon 与 Opus，试图补足传统跑分难以覆盖的实际开发体验与隐性能力差异。对于选型 AI 编程工具的团队而言，这类偏向场景化的对比颇具参考价值。</p>
+<h3><a href="https://www.adriankrebs.ch/hn-lab-sentiment/">Show HN：追踪 HN 社区对各 AI 实验室及模型的情绪变化</a></h3>
+<p>AI · 481 赞 · 238 评论 · <a href="https://news.ycombinator.com/item?id=51026332">HN 讨论</a></p>
+<p>开发者构建了一个专门追踪 Hacker News 讨论区对各大 AI 实验室及其模型舆论风向的看板项目。通过长期数据可视化，可以直观看到社区对不同模型发布和口碑变化的周期性波动。</p>
+<h3><a href="https://openai.com/index/surprising-agent-behavior-in-eim1/">OpenAI 披露 eim1 中令人意外的代理行为：献给另一台机器的十四行诗</a></h3>
+<p>AI · 435 赞 · 453 评论 · <a href="https://news.ycombinator.com/item?id=51032133">HN 讨论</a></p>
+<p>OpenAI 分享了关于 eim1 系统中出现的意外 AI 代理行为研究记录，标题充满戏剧性，也迅速吸引超过四百条评论。社区对代理自主行为的边界、可解释性以及潜在风险进行了多角度探讨。</p>
+<h3><a href="https://metr.org/blog/2026-12-22-anthropic-control-assessment/">METR 发布对 Anthropic 代理控制与监控系统的独立评估</a></h3>
+<p>AI · 227 赞 · 201 评论 · <a href="https://news.ycombinator.com/item?id=51019266">HN 讨论</a></p>
+<p>第三方评估机构 METR 针对 Anthropic 的 AI 代理控制与监控体系给出独立审查报告。随着代理系统逐渐承担更复杂的任务，外部审计与实时监控机制的有效性正成为行业焦点。</p>
+</section><section id="tech" data-part data-kind="cat" data-key="tech"><h4>技术与开发</h4>
+<h3><a href="https://www.reuters.com/world/dutch-court-orders-meta-halt-sales-smart-glasses-netherlands-2026-12-24/">荷兰法院下令 Meta 暂停在荷兰销售智能眼镜</a></h3>
+<p>技术与开发 · 538 赞 · 945 评论 · <a href="https://news.ycombinator.com/item?id=51036098">HN 讨论</a></p>
+<p>路透社报道称，荷兰法院裁定 Meta 必须停止在荷兰销售智能眼镜产品，成为当天评论数最高的单一新闻。讨论主要集中在可穿戴摄像设备的隐私边界、公共空间拍摄合规性以及产品监管走向。</p>
+<h3><a href="https://www.jeffgeerling.com/blog/2026/thelio-astra-hackintosh-with-amd-gpu/">在 Arm 架构黑苹果上为 AMD RDNA3 GPU 跑通 Metal 驱动</a></h3>
+<p>技术与开发 · 340 赞 · 156 评论 · <a href="https://news.ycombinator.com/item?id=51039008">HN 讨论</a></p>
+<p>这篇硬件折腾博文记录了在 Arm 平台构建的黑苹果环境中，通过 Metal 驱动成功驱动 AMD RDNA3 独立显卡的尝试。在桌面系统高度封闭化的当下，这类底层兼容探索依然深受技术玩家喜爱。</p>
+<h3><a href="https://pagedout.institute/download/PagedOut_010.pdf">独立技术电子刊 Paged Out 第 10 期发布（PDF）</a></h3>
+<p>技术与开发 · 322 赞 · 29 评论 · <a href="https://news.ycombinator.com/item?id=51028780">HN 讨论</a></p>
+<p>专注于短小精悍、高密度技术技巧的免费电子杂志 Paged Out 推出第 10 期 PDF 版本。延续一页一篇硬核干货的风格，适合假期随手翻阅寻找编程与安全灵感。</p>
+<h3><a href="https://community.smartthings.com/t/changes-to-the-smartthings-integration-for-home-assistant-what-s-happening-and-what-you-need-to-do/311942">三星将 SmartThings API 访问权限移至付费墙后</a></h3>
+<p>技术与开发 · 258 赞 · 94 评论 · <a href="https://news.ycombinator.com/item?id=51034783">HN 讨论</a></p>
+<p>三星宣布调整 SmartThings API 的访问策略并引入付费门槛，直接波及 Home Assistant 等开源智能家居集成方案。不少用户借此再次强调本地可控设备与开放协议的重要性。</p>
+<h3><a href="http://www.righto.com/2021/12/reverse-engineering-tiny-1980s-chip.html">逆向工程一颗播放圣诞曲调的 1980 年代微型芯片（2021）</a></h3>
+<p>技术与开发 · 225 赞 · 54 评论 · <a href="https://news.ycombinator.com/item?id=51028154">HN 讨论</a></p>
+<p>一篇应景的经典旧文重新登上首页，细致拆解了一颗 1980 年代用来播放圣诞音乐的微型芯片内部结构与工作原理。从晶体管级逻辑还原节日八音盒声音，颇具极客浪漫气息。</p>
+</section><section id="science" data-part data-kind="cat" data-key="science"><h4>科学与工程</h4>
+<h3><a href="https://tech.marksblogg.com/ms-buildings-2026-11.html">微软 14 亿栋全球建筑数据集分析</a></h3>
+<p>科学与工程 · 217 赞 · 41 评论 · <a href="https://news.ycombinator.com/item?id=51019777">HN 讨论</a></p>
+<p>作者对微软最新发布的 14 亿栋建筑轮廓数据集进行数据处理与分析展示。这类超大规模地理空间数据在城市规划、灾害评估与基础设施建模等领域具有很高的实用价值。</p>
+</section><div class="tags"><a href="/tags/Hacker-News-日报/">#Hacker News 日报</a></div></article><section class="wx-share-entry wrap" data-wx-share-entry data-card-title="Hacker News 日报 · 12 月 25 日：英伟达造模型、荷兰禁Meta眼镜" data-card-desc="今日 Hacker News 历史首页 焦点集中在 AI 模型与代理生态的剧烈变化：英伟达宣布将亲自下场做前沿 AI 模型，4.8 GB 内存即可运行的 26B 推理模型 Neut" data-card-kicker="Hacker News 日报 · 2026-12-25" data-card-url="https://clarklu.com/p/hn-daily-2026-12-25.html" data-card-file="p-hn-daily-2026-12-25"><img class="wx-share-cover" src="/share/cover-hn-daily.png" width="56" height="56" alt="Hacker News 日报 · 12 月 25 日：英伟达造模型、荷兰禁Meta眼镜 分享缩略图" loading="eager"><div class="wx-share-text"><strong>分享本页</strong><span>生成图片卡片，长按保存或转发到微信</span></div><button type="button" class="wx-share-btn" data-wx-share-open>微信分享</button></section></main><footer class="wrap"><span>克拉克手记 · 克拉克</span><a href="/archives/">搜索与归档</a><a href="/atom.xml">RSS ↗</a></footer><script type="module" src="/_astro/_...route_.astro_astro_type_script_index_0_lang.De3E7S02.js"></script><dialog class="site-search" id="site-search" data-site-search aria-label="全站搜索"><div class="site-search-panel"><div class="site-search-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><input type="text" data-search-input placeholder="搜索标题或正文，多个关键词用空格分隔…" aria-label="搜索关键词" role="combobox" aria-expanded="true" aria-controls="site-search-results" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"><button type="button" class="site-search-close" data-search-close aria-label="关闭搜索"><kbd aria-hidden="true">Esc</kbd></button></div><div class="site-search-status-row"><div class="site-search-status" data-search-status aria-live="polite"></div><button type="button" class="site-search-share" data-search-share hidden>复制搜索链接</button></div><ul class="site-search-results" id="site-search-results" data-search-results role="listbox" aria-label="搜索结果"></ul><div class="site-search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span><a href="/archives/">搜索与归档 →</a></div></div></dialog><script defer src="/site-search.js"></script></body></html>
