@@ -7,8 +7,7 @@
 - 首页: https://clarklu.com/
 - 博客: https://clarklu.com/essays/
 - 说说: https://clarklu.com/s/
-- 相册: https://clarklu.com/album/
-- 视频: https://clarklu.com/video/
+- Links: https://clarklu.com/links/
 - 归档: https://clarklu.com/archives/
 - 关于: https://clarklu.com/about/
 - 简历: https://clarklu.com/resume/
