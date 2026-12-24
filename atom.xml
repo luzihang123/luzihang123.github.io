@@ -1,4 +1,45 @@
-<feed xmlns="http://www.w3.org/2005/Atom"><title>克拉克手记</title><id>https://clarklu.com/</id><author><name>克拉克</name></author><link href="https://clarklu.com/atom.xml" rel="self"/><updated>2026-12-25T00:00:00Z</updated><entry><title>GitHub 日报 · 12 月 25 日：Codex、Hermes 与万物入画</title><id>https://clarklu.com/p/github-daily-2026-12-25.html</id><link href="https://clarklu.com/p/github-daily-2026-12-25.html"/><published>2026-12-25T00:00:00Z</published><updated>2026-12-25T00:00:00Z</updated><content type="html">&lt;a href="https://clarklu.com/uploads/github-daily-2026-12-25.mp3"&gt;本期音频&lt;/a&gt;&lt;p&gt;今天的 GitHub 开源动态依然围绕 AI 智能体、端侧推理与垂直创作工具展开。Codex 与 Claude Code 继续推进高频迭代，Hermes Agent 推出补丁版修复移动端登录问题；同时，面向多模态具身行动、AI 量化交易、微距工艺短片与游戏美术资产的开源项目也带来了值得关注的新进展。&lt;/p&gt;
+<feed xmlns="http://www.w3.org/2005/Atom"><title>克拉克手记</title><id>https://clarklu.com/</id><author><name>克拉克</name></author><link href="https://clarklu.com/atom.xml" rel="self"/><updated>2026-12-25T00:00:00Z</updated><entry><title>B站日报 · 12 月 25 日：可灵4.5、Seed3D与AI量化</title><id>https://clarklu.com/p/bilibili-daily-2026-12-25.html</id><link href="https://clarklu.com/p/bilibili-daily-2026-12-25.html"/><published>2026-12-25T00:00:00Z</published><updated>2026-12-25T00:00:00Z</updated><content type="html">&lt;a href="https://clarklu.com/uploads/bilibili-daily-2026-12-25.mp3"&gt;本期音频&lt;/a&gt;&lt;p&gt;今日 B 站内容聚焦在 AI 生成与智能体工程的实操落地：多款视频围绕可灵 4.5 提示词拆解、WorkBuddy 加 ComfyUI 漫剧工作流以及 AI 动画展开；游戏创作端出现 119 个智能体协作开发、即梦 Seed3D 3.0 搭配 Codex 等新尝试；量化领域则有开源期货系统与自然语言下单演示。热门分区里，影视飓风的美食电影拉片、破骨细胞科普与《三体短篇集》动画新作保持高热度。&lt;/p&gt;
+&lt;!-- cat:ai --&gt;
+&lt;h4&gt;AI&lt;/h4&gt;
+&lt;h3&gt;&lt;a href="https://www.bilibili.com/video/BV1h5SxzYEik"&gt;全部开源！全自动期货量化系统：PA Agent + 自研因子 + 硬风控&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;B站 · 时长 01:12&lt;/p&gt;
+&lt;p&gt;展示一套已开源的全自动期货量化系统，组合了 PA Agent、自研因子与硬风控模块，呈现智能体接入量化交易框架的整体结构。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.bilibili.com/video/BV1pASpzVENw"&gt;0 行代码：一句话让 AI 在 QMT 里写完策略并下单&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;B站 · 时长 06:57&lt;/p&gt;
+&lt;p&gt;演示如何不手写代码，直接通过自然语言指令让 AI 在 QMT 量化平台中完成策略编写并执行下单流程。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.bilibili.com/video/BV1j1SxzGExk"&gt;可灵 4.5 Preview｜第 2 集：12 支新爆款提示词拆解&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;B站 · 时长 04:51&lt;/p&gt;
+&lt;p&gt;在 5 分钟内拆解 12 支热门 AI 视频提示词，重点总结「选择性配色 / 冲击帧 / 空间动线」三项技巧，案例涵盖暗黑水墨剑士、异世界剑斗、中式神话国漫等题材。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.bilibili.com/video/BV1F6StzWE1q"&gt;零基础也能做 AI 漫剧！WorkBuddy + ComfyUI 从剧本到成片全流程教学&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;B站 · 时长 47:53&lt;/p&gt;
+&lt;p&gt;以长篇教学梳理 WorkBuddy 与 ComfyUI 的联动流程，覆盖从剧本创作到最终成片的完整步骤，并附带学习资料。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.bilibili.com/video/BV1MwUCzrEnp"&gt;【炎拳/AI动画】再次见到仇人 应该露出什么表情 ep6&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;半吊子Bill_ · 小剧场 · 时长 11:01 · 播放 51.8 万&lt;/p&gt;
+&lt;p&gt;基于漫画《炎拳》的二创动画第六集。简介说明该片使用 AI 补图、上色与对口型等技术，约占工程量 60%，部分配音、后期、分镜演出与画面由人工完成。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.bilibili.com/video/BV1TQShzkERy"&gt;119 个 AI 智能体，做出了这款尸潮游戏《破潮：围城》&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;布偶吉吉 · 单机游戏 · 时长 1:31 · 播放 47 · 北京时间 12-25 05:59&lt;/p&gt;
+&lt;p&gt;用一句话作为起点，历时约 55 小时，由 119 个 AI 智能体（最多 19 个同时工作）开发出俯视角尸潮射击游戏，包含 24 把主枪、5 张地图、5 个 Boss，支持最多 4 人联机，配乐与剪辑也由 AI 完成。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.bilibili.com/video/BV1CqS8zAEeC"&gt;即梦 Seed3D 3.0 配合 Codex 许愿式做出 3A 质感游戏&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;情报马ai · 日常 · 时长 4:10 · 播放 301 · 北京时间 12-25 01:48&lt;/p&gt;
+&lt;p&gt;实测即梦 Seed3D 3.0 生成 3D 模型的能力并配合 Codex 进行游戏制作。简介反馈其模型边缘清晰、精细度较高，上传参考图即可快速生成。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.bilibili.com/video/BV1coS4zXEgh"&gt;我让 Opus 5.6 连轴运行 24 小时，做出了我最难的游戏创意&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;B站 · 时长 14:17&lt;/p&gt;
+&lt;p&gt;记录让 Opus 5.6 连续运行 24 小时推进高难度游戏创意的实践过程，展现长时程自主编程在独立游戏原型中的潜力。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.bilibili.com/video/BV1FPS8zdEgw"&gt;DoRA 与 LoRA：权重分解低秩适应指南&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;原作者 MartinHanderPhD · 时长 52:12 · 原视频发布于 2026 年 12 月 22 日&lt;/p&gt;
+&lt;p&gt;系统讲解权重分解低秩适应方法 DoRA 与 LoRA 的差异及基准测试结论，提供英语原声与中文配音两个分 P，均附中英文字幕。&lt;/p&gt;
+&lt;!-- cat:hot --&gt;
+&lt;h4&gt;热门&lt;/h4&gt;
+&lt;h3&gt;&lt;a href="https://www.bilibili.com/video/BV1ocUQzVEa3"&gt;电影里的菜都是真的吗？国宴大厨点评美食电影&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;影视飓风 · 数码 · 时长 15:52 · 播放 293.5 万&lt;/p&gt;
+&lt;p&gt;邀请国宴主厨林大厨一起拉片美食电影，从专业厨师视角点评镜头里的刀工、出品与后厨场面在现实中的还原度。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.bilibili.com/video/BV1ypUSznEju"&gt;《假如你是一个破骨细胞》你身上有个细胞，专门啃老？&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;未知坐标- · 科学科普 · 时长 3:55 · 播放 184.5 万&lt;/p&gt;
+&lt;p&gt;以拟人化视角科普人体破骨细胞的作用，用轻快通俗的短片节奏解读骨骼更新机制。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.bilibili.com/video/BV1ZfUrz9EsW"&gt;【独家】《三体短篇集：平行之境》第 2 集 火鸡科学家&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;哔哩哔哩国创 · 国产动画 · 时长 25:58 · 播放 149.0 万&lt;/p&gt;
+&lt;p&gt;《三体短篇集：平行之境》更新第二集，演绎「火鸡科学家」通过精密观察总结自然规律的经典科幻寓言。&lt;/p&gt;
+</content></entry><entry><title>GitHub 日报 · 12 月 25 日：Codex、Hermes 与万物入画</title><id>https://clarklu.com/p/github-daily-2026-12-25.html</id><link href="https://clarklu.com/p/github-daily-2026-12-25.html"/><published>2026-12-25T00:00:00Z</published><updated>2026-12-25T00:00:00Z</updated><content type="html">&lt;a href="https://clarklu.com/uploads/github-daily-2026-12-25.mp3"&gt;本期音频&lt;/a&gt;&lt;p&gt;今天的 GitHub 开源动态依然围绕 AI 智能体、端侧推理与垂直创作工具展开。Codex 与 Claude Code 继续推进高频迭代，Hermes Agent 推出补丁版修复移动端登录问题；同时，面向多模态具身行动、AI 量化交易、微距工艺短片与游戏美术资产的开源项目也带来了值得关注的新进展。&lt;/p&gt;
 &lt;!-- cat:ai --&gt;
 &lt;h4&gt;AI&lt;/h4&gt;
 &lt;h3&gt;&lt;a href="https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.18"&gt;Codex 发布 rust-v0.181.0-alpha.18&lt;/a&gt;&lt;/h3&gt;
@@ -87,6 +128,58 @@
 &lt;h3&gt;&lt;a href="https://tech.marksblogg.com/ms-buildings-2026-11.html"&gt;微软 14 亿栋全球建筑数据集分析&lt;/a&gt;&lt;/h3&gt;
 &lt;p&gt;科学与工程 · 217 赞 · 41 评论 · &lt;a href="https://news.ycombinator.com/item?id=51019777"&gt;HN 讨论&lt;/a&gt;&lt;/p&gt;
 &lt;p&gt;作者对微软最新发布的 14 亿栋建筑轮廓数据集进行数据处理与分析展示。这类超大规模地理空间数据在城市规划、灾害评估与基础设施建模等领域具有很高的实用价值。&lt;/p&gt;
+</content></entry><entry><title>V2EX 日报 · 12 月 25 日：6.3Astra、Baton、火花</title><id>https://clarklu.com/p/v2ex-daily-2026-12-25.html</id><link href="https://clarklu.com/p/v2ex-daily-2026-12-25.html"/><published>2026-12-25T00:00:00Z</published><updated>2026-12-25T00:00:00Z</updated><content type="html">&lt;a href="https://clarklu.com/uploads/v2ex-daily-2026-12-25.mp3"&gt;本期音频&lt;/a&gt;&lt;p&gt;圣诞节当天，V2EX 社区的讨论重心依然围绕大模型实战、开源效率工具与年底消费盘点展开。热门帖中，油电车选购、年度最值消费清单以及苹果 CVE-2026-114015 漏洞引发的账密安全讨论热度居前；AI 板块里，6.3Astra 推理档位与 Gemini4 Neon 的编程能力对比持续升温，一批覆盖多模型协作与小游戏开发的新项目也陆续亮相；奇技淫巧部分则集中了 IPTV 播放器、Windows 网络防火墙工具与多屏窗口辅助等实用作品。&lt;/p&gt;
+&lt;!-- cat:hot --&gt;
+&lt;h4&gt;热门&lt;/h4&gt;
+&lt;h3&gt;&lt;a href="https://www.v2ex.com/t/1267195"&gt;纠结油车还是电车？比亚迪元 plus 第三代与海狮 05EV 引发选购热议&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：V2EX · 问与答 | 149 条回复 | 2026-12-25（北京时间）
+发帖者权衡油车大幅降价与后期高用车成本、保值率下滑的矛盾，同时在比亚迪元 plus 第三代与海狮 05EV 之间比较。该话题成为当日回复量最高的讨论，反映出消费者在价格战背景下的务实考量。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.v2ex.com/t/1267197"&gt;2026 年度最值消费盘点：AI 订阅与 Mac mini 领跑清单&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：V2EX · 问与答 | 83 条回复 | 2026-12-25（北京时间）
+年终岁尾，社区集中晒出全年最具性价比的购入物品，开篇列举了 3 个月 13 元的 Gemini Pro、月费 70 元的 ChatGPT 订阅，以及 4300 元入手的 Mac mini M6。订阅制 AI 工具和桌面算力硬件依然是开发者最在意的年度支出。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.v2ex.com/t/1267231"&gt;苹果 CVE-2026-114015 漏洞引发讨论：账密字段多层加密再被提及&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：V2EX · 程序员 | 66 条回复 | 2026-12-25（北京时间）
+受苹果 CVE-2026-114015 漏洞消息触发，社区重新审视传输层之外的客户端加密习惯，不少开发者回顾了此前因在 HTTPS 之外叠加账密字段加密而被质疑“套娃”的经历。这一话题再次提醒工程团队关注纵深防御与边界假设。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.v2ex.com/t/1267163"&gt;白天力量训练后半夜易醒，健身人群集中交流恢复经验&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：V2EX · 健身 | 63 条回复 | 2026-12-25（北京时间）
+有开发者反映跟随 Apple Fitness+ 做力量训练后，一旦强度稍高便会在半夜惊醒且难以再次入睡。评论区围绕训练时段、强度与睡眠恢复展开了经验交流。&lt;/p&gt;
+&lt;!-- cat:ai --&gt;
+&lt;h4&gt;AI&lt;/h4&gt;
+&lt;h3&gt;&lt;a href="https://www.v2ex.com/t/1267137"&gt;6.3Astra 推理档位怎么选？高档额度消耗过快成焦点&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：V2EX · OpenAI | 102 条回复 | 2026-12-25（北京时间）
+多位用户反馈在 6.3Astra 中持续使用高推理档位后额度吃紧，有人使用重置卡后单日便消耗了 30% 以上配额。如何在输出质量与额度续航之间切换档位，成为近期最实际的使用痛点。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.v2ex.com/t/1267144"&gt;Gemini4 Neon 与 GPT6.3Astra 谁写代码更强？&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：V2EX · OpenAI | 85 条回复 | 2026-12-25（北京时间）
+发帖者分享从 Codex 转向 Antigravity 的 Gemini4 Neon 后，体验稳定、需求基本一遍过，并向同时用过两款模型的开发者询问其与 GPT6.3Astra 在编程场景下的对比表现。高热度回复折射出社区对主力编程模型的持续横向评测。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.v2ex.com/t/1267403"&gt;开源 Mac 应用 Baton：让 Claude Code 和 Codex 接力完成任务&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：V2EX · 分享创造 | 0 条回复 | 2026-12-25（北京时间）
+一款名为 Baton 的开源 Mac 应用亮相，可将多个 AI 助手纳入同一工作流协作，例如由一个角色检索原文、另一个角色定位修改，再统一交由人类验收最终文件。它直击多 AI 工具之间反复复制粘贴上下文的效率损耗。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.v2ex.com/t/1267415"&gt;开源 AI 订阅比价与 API 中转站监测网站发布&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：V2EX · 分享创造 | 0 条回复 | 2026-12-25（北京时间）
+针对 ChatGPT、Claude、Gemini、Cursor 等渠道分散、账号类型混杂以及中转站稳定性难以核验的痛点，社区新开源了一款比价与监测站点。该工具试图用统一维度降低用户选购订阅与 API 服务的试错成本。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.v2ex.com/t/1267240"&gt;网页小游戏平台「火花」上线：用 Claude 额度一天半搭成&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：V2EX · 分享创造 | 0 条回复 | 2026-12-25（北京时间）
+开发者趁 Claude 两倍额度期间，从动手到上线仅用一天半、耗费 Ultra 一周额度的约 10%，便搭建起免登录的网页小游戏平台「火花」。目前平台已上线《坠星》三维弹球、《玩具滑雪队》等三款作品，展现了 AI 辅助原型开发的极高迭代速度。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.v2ex.com/t/1267238"&gt;收录 1k+ 开源小游戏的站点转型为新模型测试场&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：V2EX · 分享创造 | 0 条回复 | 2026-12-25（北京时间）
+一个此前跟风搭建、已汇聚上千款开源小游戏的网站，如今被站长 repurposed 为大模型实战评测平台，用于检验新模型的智商与美学素养、生图质量，以及网页搜索等工具调用能力和成本。这种将存量内容站转化为模型基准测试场的思路颇具参考价值。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.v2ex.com/t/1266929"&gt;AI 辅助做成微信小游戏，开发者复盘 35 天备案周期&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：V2EX · 分享创造 | 0 条回复 | 2026-12-25（北京时间）
+借助 AI 补齐开发技能后，一位开发者完成了首款微信小游戏，但提交后台后发现认证（11/11 通过）、小游戏备案（11/26 通过）到小程序备案（12/16 通过）前后历时 35 天。帖文为计划用 AI 独立上线小游戏的开发者提供了真实的时间预期参考。&lt;/p&gt;
+&lt;!-- cat:tricks --&gt;
+&lt;h4&gt;奇技淫巧&lt;/h4&gt;
+&lt;h3&gt;&lt;a href="https://www.v2ex.com/t/1267376"&gt;自制 IPTV 组播播放器 tivinbplus：支持 FCC 快速换台与 1080i 反交错&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：V2EX · Apple | 6 条回复 | 2026-12-25（北京时间）
+针对家庭宽带 IPTV 组播经 rtp2httpd 转 HTTP 单播后常见换台慢的问题，开发者打造了支持运营商 FCC 快速换台和 1080i 反交错的播放器 tivinbplus。目前 Android TV 与 macOS 版本已可下载，tvOS 版本正在筹备上架。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.v2ex.com/t/1267410"&gt;Windows 开源小工具：一键把不听话软件关进“网络小黑屋”&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：V2EX · 分享创造 | 2 条回复 | 2026-12-25（北京时间）
+这款以 C++ 编写、采用 MIT 协议开源的小工具直接调用 Windows 自带防火墙，无驱动、无后台且自身不联网，选中软件文件夹即可批量阻断或放行联网权限。虽然它无法拦截注入其他进程的 DLL 组件，但已能高效应对弹窗广告和后台静默升级。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.v2ex.com/t/1267402"&gt;开源工具 WinD-Plus：让多屏模式下的 Win + D 只最小化当前屏幕&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：V2EX · 程序员 | 1 条回复 | 2026-12-25（北京时间）
+多显示器用户按 Win + D 回桌面时常误伤副屏正在查看的文档或会议，WinD-Plus 用不到 300KB 的 C++ 原生可执行文件解决了这一痛点。它让快捷键仅作用于当前屏幕，保护多屏工作流不被打断。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.v2ex.com/t/1267416"&gt;iOS 独立开发「藏阁 · Kura」：直连 SMB/WebDAV 的四合一 NAS 媒体中心&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：V2EX · 分享创造 | 0 条回复 | 2026-12-25（北京时间）
+为了避免手机上同时维护 Infuse、Navidrome、Immich 和 Komga/Kavita 等多套应用与 Docker 服务，该应用只需连接一个 SMB 或 WebDAV 即可原生整合影视、音乐、相册与电子书漫画。项目主打降低家庭成员的使用门槛，并释放了 30 枚首月体验码。&lt;/p&gt;
 </content></entry><entry><title>X 日报 · 12 月 25 日：Grok4.8与FSD及Alma开源</title><id>https://clarklu.com/p/x-daily-2026-12-25.html</id><link href="https://clarklu.com/p/x-daily-2026-12-25.html"/><published>2026-12-25T00:00:00Z</published><updated>2026-12-25T00:00:00Z</updated><content type="html">&lt;a href="https://clarklu.com/uploads/x-daily-2026-12-25.mp3"&gt;本期音频&lt;/a&gt;&lt;p&gt;圣诞档期的科技圈依然热闹非凡。大模型方面，Grok 4.8 敲定 1.8T 循环架构并预告节后测试，Alma 全面开源多端代码，Qwen4-35B-A3B 继续推动端侧算力普及；自动驾驶领域，特斯拉预告 FSD v15.2 的点选泊车新交互；与此同时，开源量化投研、AI 视频工作流与游戏开发工具链持续升温，多家 AI 厂商与云平台也密集放出圣诞免费额度与限免活动。&lt;/p&gt;
 &lt;!-- cat:focus --&gt;
 &lt;h4&gt;今日焦点&lt;/h4&gt;
