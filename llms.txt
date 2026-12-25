@@ -18,5 +18,6 @@
 - YouTube 日报: https://clarklu.com/youtube-daily/
 - GitHub 日报: https://clarklu.com/github-daily/
 - Hacker News 日报: https://clarklu.com/hn-daily/
+- Linux.do 日报: https://clarklu.com/linuxdo/
 
 English: https://clarklu.com/en/

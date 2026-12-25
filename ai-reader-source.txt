@@ -50,6 +50,7 @@ const DIGEST_CHANNELS = [
   { id: 'youtube', zh: 'YouTube', en: 'YouTube', match: (it) => /youtube/i.test(it.type) || /\/youtube-daily-/.test(it.path) },
   { id: 'github', zh: 'GitHub', en: 'GitHub', match: (it) => /github/i.test(it.type) || /\/github-daily-/.test(it.path) },
   { id: 'hn', zh: 'HN', en: 'HN', match: (it) => /hacker\s*news|\bhn\b/i.test(it.type) || /\/hn-daily-/.test(it.path) },
+  { id: 'linuxdo', zh: 'Linux.do', en: 'Linux.do', match: (it) => /linux\.?do/i.test(it.type) || /\/linuxdo-daily-/.test(it.path) },
 ];
 
 /** 常见停用词（中 / 英），用于整座博客检索分词降噪（不含内容关键词）。 */
@@ -972,6 +973,7 @@ function parseChannels(query) {
   if (/youtube|\byt\b/.test(q)) channels.push('youtube');
   if (/github|\bgh\b/.test(q)) channels.push('github');
   if (/hacker\s*news|hackernews|\bhn\b/.test(q)) channels.push('hn');
+  if (/linux\s*\.?\s*do/.test(q)) channels.push('linuxdo');
   const wantsDaily = /日报|daily/.test(q);
   const wantsBlog = /博客|原创|essay/.test(q);
   return { channels, wantsDaily, wantsBlog };
@@ -1020,7 +1022,7 @@ function stripFilterTerms(query) {
     .replace(/最近三天|近三天|过去三天|\b(?:last|past)\s+3\s+days\b/gi, ' ')
     .replace(/\bx\s*日报|\bx\s*daily\b|\btwitter\b|推文/gi, ' ')
     .replace(/(?:^|[\s，,。？?])x(?=$|[\s，,。？?])/gi, ' ')
-    .replace(/\bv2ex\b|b\s*站|\bbilibili\b|\byoutube\b|\byt\b|\bgithub\b|\bgh\b|hacker\s*news|\bhackernews\b|\bhn\b/gi, ' ')
+    .replace(/\bv2ex\b|b\s*站|\bbilibili\b|\byoutube\b|\byt\b|\bgithub\b|\bgh\b|hacker\s*news|\bhackernews\b|\bhn\b|linux\s*\.?\s*do/gi, ' ')
     .replace(/日报|\bdaily\b|博客|原创|\bessay\b/gi, ' ');
 }
 

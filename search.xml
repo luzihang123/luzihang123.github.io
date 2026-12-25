@@ -128,6 +128,55 @@
 &lt;h3&gt;&lt;a href="https://tech.marksblogg.com/ms-buildings-2026-11.html"&gt;微软 14 亿栋全球建筑数据集分析&lt;/a&gt;&lt;/h3&gt;
 &lt;p&gt;科学与工程 · 217 赞 · 41 评论 · &lt;a href="https://news.ycombinator.com/item?id=51019777"&gt;HN 讨论&lt;/a&gt;&lt;/p&gt;
 &lt;p&gt;作者对微软最新发布的 14 亿栋建筑轮廓数据集进行数据处理与分析展示。这类超大规模地理空间数据在城市规划、灾害评估与基础设施建模等领域具有很高的实用价值。&lt;/p&gt;
+</content></entry><entry><title>Linux.do 日报 · 12 月 25 日：全栈盲测、中兴路由开源与桌面美化</title><url>/p/linuxdo-daily-2026-12-25.html</url><content type="html">&lt;p&gt;今天的 Linux.do 社区围绕开源工具、大模型实测与 AI 编程工作流展开了密集讨论。一方面，Rust 编写的 Windows 11 桌面美化工具 DeskGlaze 与中兴路由器开源方案 zteplus 先后亮相；另一方面，多模型全栈盲测报告、Gemini 额度重置机制变化以及 AI 辅助编程提示词经验也引发了广泛关注。以下精选 14 条值得一看的技术与 AI 动态。&lt;/p&gt;
+&lt;!-- cat:hot --&gt;
+&lt;h4&gt;今日热门&lt;/h4&gt;
+&lt;h3&gt;&lt;a href="https://linux.do/t/topic/3424093"&gt;DeskGlaze：用 Rust 编写的 Windows 11 桌面美化工具&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;资源荟萃 · 119 个帖子 · 82 位参与者 | 发布 12-24 21:36（北京时间）
+社区开源项目 DeskGlaze 使用 Rust 为 Windows 11 带来了类 macOS 的 Dock、顶栏和灵动岛体验，并内置 12 种布局供切换，项目完整开源并已提供社区讨论支持。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://linux.do/t/topic/3422823"&gt;中兴路由开源方案 zteplus：开 SSH、不刷机插件市场并内置 AI MCP&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;开发调优 · 97 个帖子 · 53 位参与者 | 发布 12-24 17:34（北京时间）
+开源项目 zteplus 支持中兴路由器开启 SSH 与不刷机安装插件市场，同时内置 AI MCP 能力，并提供在线演示与官网文档，吸引了大量折腾网络设备的开发者关注。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://linux.do/t/topic/3419327"&gt;全栈项目盲测：Kimi-K3.2-Flash、DeepSeek-V4.1-Flash 与 Gemini Helium（High 档）对比&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;开发调优 · 75 个帖子 · 48 位参与者 | 发布 12-24 10:42（北京时间）
+该测评使用 Neon 作为判官完成脚本编写、结果统计与文章撰写，横向对比了三款模型在全栈项目中的表现，并补充了包含子代理在内的全量 token 消耗统计。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://linux.do/t/topic/3422133"&gt;Gemini Neon 实测反思：智能程度高，但模型微调流程的可靠性引热议&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;搞七捻三 · 145 个帖子 · 96 位参与者 | 发布 12-24 16:19（北京时间）
+发帖者使用 Gemini Ultra 5x 附赠的 1000 CU 尝试微调小模型，并让 Gemini Neon 负责制定方案、执行训练及补充训练数据，随后围绕 AI 自主执行任务时的信任边界展开了热烈讨论。&lt;/p&gt;
+&lt;!-- cat:ai --&gt;
+&lt;h4&gt;AI&lt;/h4&gt;
+&lt;h3&gt;&lt;a href="https://linux.do/t/topic/3420988"&gt;让 AI 编程少走弯路的提示词：先梳理调用链再动手改代码&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;开发调优 · 54 个帖子 · 48 位参与者 | 发布 12-24 13:19（北京时间）
+针对维护老项目时 AI 改代码快但排错耗时的问题，分享了「先不要修改任何代码」的分步提示词思路，要求模型先梳理调用链、业务逻辑与数据流转，再给出定位依据和修改方案。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://linux.do/t/topic/3422467"&gt;Gemini Guided Learning 系统提示词逆向与交叉验证记录&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;开发调优 · 22 个帖子 · 13 位参与者 | 发布 12-24 17:02（北京时间）
+在结合 Gemini Guided Learning 深入学习 JEPA 与世界模型后，分享者耗时 3 个多小时对相关系统提示词进行了逆向分析，并通过数十轮新会话交叉验证确认效果。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://linux.do/t/topic/3425434"&gt;Gemini 额度重置策略变化：恢复额度但保留原自然重置时间&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;前沿快讯 · 30 个帖子 · 26 位参与者 | 发布 12-25 07:08（北京时间）
+多名社区成员反馈 Gemini 已触发分批额度重置，与以往不同的是，此次仅恢复可用额度而未改变下一次自然重置时间，相关讨论也同步在多个热帖中发酵。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://linux.do/t/topic/3425697"&gt;Antigravity 额度重置且最新版升级支持简体中文&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;搞七捻三 · 35 个帖子 · 20 位参与者 | 发布 12-25 09:03（北京时间）
+社区消息显示，Antigravity 今日同步完成了额度重置，同时最新版本已加入简体中文界面支持，提升了中文用户的日常使用体验。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://linux.do/t/topic/3425467"&gt;Skydive 试用体验：全自动拉取 ComfyUI 工作流并输入提示词生图&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;搞七捻三 · 27 个帖子 · 22 位参与者 | 发布 12-25 07:44（北京时间）
+经一小时试用后，社区反馈 Skydive 能够全自动拉取 ComfyUI 工作流并自动填写提示词完成图片生成，显著降低了复杂生图工作流的操作门槛。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://linux.do/t/topic/3424182"&gt;OpenHands 申请可领 100 美元额度，实测可用 6.3a 与 opus5.6&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;福利羊毛 · 27 个帖子 · 25 位参与者 | 发布 12-24 21:55（北京时间）
+OpenHands 开放了 100 美元额度申请，社区实测可调用 6.3a 和 opus5.6 等模型，并附带了 6.3a 中等思考程度下的实测结果。&lt;/p&gt;
+&lt;!-- cat:tech --&gt;
+&lt;h4&gt;技术讨论&lt;/h4&gt;
+&lt;h3&gt;&lt;a href="https://linux.do/t/topic/3421411"&gt;kettu 体验讨论：对比 t3code、paseo 更顺手且运行流畅&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;开发调优 · 113 个帖子 · 68 位参与者 | 发布 12-24 14:29（北京时间）
+不少开发者围绕 kettu 展开交流，反馈其界面观感与操作流畅度相比 t3code、paseo 等同类工具更有优势，适合纳入日常开发工具链评估。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://linux.do/t/topic/3424964"&gt;AI 整理的 38 种 UI 风格模板图鉴上线&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;开发调优 · 17 个帖子 · 17 位参与者 | 发布 12-25 00:47（北京时间）
+为了在生成前端界面时提供更清晰的视觉参考，社区成员借助 AI 整理了包含 38 种界面风格的参考图鉴网站 ui.nite07.com，并向大家征集更多优质模板。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://linux.do/t/topic/3424969"&gt;低成本 DIY 妙控板：8.4 寸触摸玻璃结合 AI 建模 3D 打印外壳&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;开发调优 · 26 个帖子 · 13 位参与者 | 发布 12-25 00:49（北京时间）
+分享者为外接普通显示器的 Mac mini 自制了触控板方案：核心部件 8.4 寸电容触摸玻璃加 USB 控制板花费 85 元，配合 AI 辅助设计的 3D 打印外壳，完整展示了低成本硬件折腾过程。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://linux.do/t/topic/3420028"&gt;面向有记忆 AI 的探索型提示词讨论&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;搞七捻三 · 109 个帖子 · 83 位参与者 | 发布 12-24 11:55（北京时间）
+一条鼓励 AI 围绕未知知识自由写作的简短提示词在社区走红，配合 ChatGPT、Gemini 等具备记忆功能的模型使用时，能挖掘出意想不到的跨领域知识视角。&lt;/p&gt;
 </content></entry><entry><title>V2EX 日报 · 12 月 25 日：6.3Astra、Baton、火花</title><url>/p/v2ex-daily-2026-12-25.html</url><content type="html">&lt;p&gt;圣诞节当天，V2EX 社区的讨论重心依然围绕大模型实战、开源效率工具与年底消费盘点展开。热门帖中，油电车选购、年度最值消费清单以及苹果 CVE-2026-114015 漏洞引发的账密安全讨论热度居前；AI 板块里，6.3Astra 推理档位与 Gemini4 Neon 的编程能力对比持续升温，一批覆盖多模型协作与小游戏开发的新项目也陆续亮相；奇技淫巧部分则集中了 IPTV 播放器、Windows 网络防火墙工具与多屏窗口辅助等实用作品。&lt;/p&gt;
 &lt;!-- cat:hot --&gt;
 &lt;h4&gt;热门&lt;/h4&gt;
