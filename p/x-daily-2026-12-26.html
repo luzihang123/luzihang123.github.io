@@ -1,0 +1,115 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script>
+      // 首屏绘制前应用已保存的主题（light / dark），避免深浅色闪烁；未保存则跟随系统。
+      (() => {
+        try {
+          const t = localStorage.getItem('theme');
+          if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+        } catch {}
+      })();
+    </script><title>X 日报 · 12 月 26 日：AI圣诞重置、抖音小站与Kronos · 克拉克手记</title><meta property="og:site_name" content="克拉克手记"><meta name="description" content="圣诞档期里，各大 AI 厂商围绕额度的“年终福利战”正式落幕，OpenAI Codex、Anthropic Claude、Google Antigravity 与 MiniMax "><meta property="og:title" content="X 日报 · 12 月 26 日：AI圣诞重置、抖音小站与Kronos"><meta property="og:url" content="https://clarklu.com/p/x-daily-2026-12-26.html"><meta property="og:type" content="article"><meta property="og:description" content="圣诞档期里，各大 AI 厂商围绕额度的“年终福利战”正式落幕，OpenAI Codex、Anthropic Claude、Google Antigravity 与 MiniMax "><meta property="og:image" content="https://clarklu.com/share/cover-x-daily.png"><meta property="og:image:secure_url" content="https://clarklu.com/share/cover-x-daily.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta property="og:image:alt" content="X 日报 · 12 月 26 日：AI圣诞重置、抖音小站与Kronos"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://clarklu.com/share/cover-x-daily.png"><meta property="og:audio" content="https://clarklu.com/uploads/x-daily-2026-12-26.mp3"><link rel="icon" type="image/svg+xml" href="/clark-wind.svg"><link rel="canonical" href="https://clarklu.com/p/x-daily-2026-12-26.html"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"X 日报 · 12 月 26 日：AI圣诞重置、抖音小站与Kronos","datePublished":"2026-12-26","inLanguage":"zh-CN","author":{"@type":"Person","name":"克拉克","url":"https://clarklu.com/"},"mainEntityOfPage":"https://clarklu.com/p/x-daily-2026-12-26.html"}</script><link rel="alternate" type="application/atom+xml" title="克拉克手记" href="/atom.xml"><link rel="stylesheet" href="/_astro/_..CHx3ukcJ.css"></head><body><header><div class="wrap top"><a class="brand" href="/"><img src="/clark-wind.svg" width="34" height="34" alt="">克拉克手记</a><nav><a href="/">首页</a><a href="/essays/">博客</a><details class="nav-daily"><summary aria-current="page">日报</summary><div class="nav-daily-menu"><a href="/daily/" aria-current="page">X 日报</a><a href="/v2ex-daily/">V2EX 日报</a><a href="/linuxdo/">Linux.do 日报</a><a href="/hn-daily/">Hacker News 日报</a><a href="/github-daily/">GitHub 日报</a><a href="/youtube-daily/">YouTube 日报</a><a href="/bilibili-daily/">B站日报</a><a class="nav-daily-listen" href="/listen/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14v-2a9 9 0 0 1 18 0v2"></path><path d="M21 16a2 2 0 0 1-2 2h-1v-6h1a2 2 0 0 1 2 2z"></path><path d="M3 16a2 2 0 0 0 2 2h1v-6H5a2 2 0 0 0-2 2z"></path></svg>连续收听</a></div></details><a href="/guides/">教程</a><a href="/s/">说说</a><a href="/links/">Links</a><a href="/products/">产品</a><a href="/resume/">简历</a><a href="/archives/">归档</a><a href="/about/">关于</a></nav><a class="lang" href="/en/">EN 首页 ↗</a><button type="button" class="theme-toggle" data-theme-toggle data-label-system="跟随系统" data-label-light="浅色" data-label-dark="深色" data-prefix="主题" data-next-prefix="点击切换为" title="主题：跟随系统（点击切换为浅色）" aria-label="主题：跟随系统，点击切换为浅色"><span class="theme-system"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg><span>自动</span></span><span class="theme-light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg><span>浅色</span></span><span class="theme-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg><span>深色</span></span></button><button type="button" class="search-toggle" data-search-open aria-haspopup="dialog" aria-expanded="false" aria-controls="site-search" aria-label="搜索（快捷键 Ctrl+K 或 /）" title="搜索（Ctrl+K 或 /）"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><kbd data-search-kbd aria-hidden="true">Ctrl K</kbd></button></div></header><script>
+      (() => {
+        const btn = document.querySelector('[data-theme-toggle]');
+        if (!btn) return;
+        const order = ['system', 'light', 'dark'];
+        const html = document.documentElement;
+        const current = () =>
+          html.dataset.theme === 'light' || html.dataset.theme === 'dark'
+            ? html.dataset.theme
+            : 'system';
+        const label = (k) => btn.dataset['label' + k[0].toUpperCase() + k.slice(1)];
+        const sync = () => {
+          const cur = current();
+          const next = order[(order.indexOf(cur) + 1) % order.length];
+          const text =
+            btn.dataset.prefix + '：' + label(cur) + '，' + btn.dataset.nextPrefix + label(next);
+          btn.setAttribute(
+            'aria-label',
+            text
+              .replace('：', html.lang === 'en' ? ': ' : '：')
+              .replace('，', html.lang === 'en' ? ', ' : '，'),
+          );
+          btn.title =
+            text
+              .replace('：', html.lang === 'en' ? ': ' : '：')
+              .replace('，', html.lang === 'en' ? ' (' : '（') + (html.lang === 'en' ? ')' : '）');
+          btn.dataset.mode = cur;
+        };
+        const apply = (mode) => {
+          if (mode === 'light' || mode === 'dark') html.dataset.theme = mode;
+          else delete html.dataset.theme;
+          try {
+            if (mode === 'system') localStorage.removeItem('theme');
+            else localStorage.setItem('theme', mode);
+          } catch {}
+          sync();
+        };
+        btn.addEventListener('click', () =>
+          apply(order[(order.indexOf(current()) + 1) % order.length]),
+        );
+        addEventListener('storage', (e) => {
+          if (e.key !== 'theme' && e.key !== null) return;
+          const t = e.key === null ? null : e.newValue;
+          if (t === 'light' || t === 'dark') html.dataset.theme = t;
+          else delete html.dataset.theme;
+          sync();
+        });
+        sync();
+      })();
+    </script><main class="wrap"><article data-share-article data-share-title="X 日报 · 12 月 26 日：AI圣诞重置、抖音小站与Kronos" data-share-meta="X 日报 · 2026-12-26" data-share-type="x-daily" data-share-site="克拉克手记" data-share-canonical="https://clarklu.com/p/x-daily-2026-12-26.html"><div class="meta">X 日报 / 2026-12-26  · 仅中文</div><p class="byline">克拉克手记 · 克拉克</p><h1>X 日报 · 12 月 26 日：AI圣诞重置、抖音小站与Kronos</h1><audio controls preload="none" src="/uploads/x-daily-2026-12-26.mp3"></audio><div class="listen"><a href="/uploads/x-daily-2026-12-26.mp3" download>下载本期音频</a><button id="speak" hidden>朗读本期</button></div><div><p>圣诞档期里，各大 AI 厂商围绕额度的“年终福利战”正式落幕，OpenAI Codex、Anthropic Claude、Google Antigravity 与 MiniMax 等纷纷推出重置或翻倍方案；与此同时，AI 正在快速渗透量化研究、短剧创作与互动游戏开发，多款开源工具链与实时世界模型引发关注。今日精选 25 条值得留意的动态与可领取福利。</p>
+</div><div class="filters"><button data-filter="all" aria-pressed="true">全部</button><button data-filter="focus" aria-pressed="false">今日焦点</button><button data-filter="tricks" aria-pressed="false">奇技淫巧</button><button data-filter="perks" aria-pressed="false">福利</button><button data-filter="ideas" aria-pressed="false">认知</button><button data-filter="biz" aria-pressed="false">创业/副业思路</button><button data-filter="trends" aria-pressed="false">热门趋势</button></div><section id="focus" data-part data-kind="cat" data-key="focus"><h4>今日焦点</h4>
+<h3><a href="https://x.com/antigravity/status/2136339492994711864">Antigravity 桌面端上线 30 种语言本地化支持</a> 12/25 13:53</h3>
+<p>Antigravity 桌面应用现已支持 30 种语言，启动时自动匹配系统语言，涵盖简体中文、繁体中文、日语、韩语、西班牙语、法语、德语等，并可在 Settings &gt; Appearance &gt; Language 中免重启随时切换。点赞 4106。</p>
+<h3><a href="https://x.com/elonmusk/status/2136330436267622853">马斯克预测 2027 年数字超级智能将超越几乎所有人类</a> 12/25 13:17</h3>
+<p>马斯克在圣诞节发帖预测，数字超级智能将在 2027 年几乎在所有（甚至全部）领域超越人类，相关观点引发广泛讨论，浏览量超过 441 万。点赞 35230。</p>
+<h3><a href="https://x.com/PolymarketMoney/status/2136526890961932789">SpaceX 披露已能在 20 天内完成一个 AI 模型训练</a> 12/26 02:18</h3>
+<p>消息称，马斯克透露 SpaceX 目前训练一个 AI 模型的周期已缩短至 20 天，反映出其算力与工程迭代速度持续加快。点赞 590。</p>
+<h3><a href="https://x.com/PolymarketMoney/status/2136524374681497722">疑似 AI 驱动的网络攻击波及四国银行</a> 12/26 02:08</h3>
+<p>据市场快讯报道，印度、韩国、瑞典和斯洛伐克的银行机构遭遇了一波疑似由 AI 驱动的网络攻击，引发业界对金融基础设施安全性的担忧。点赞 380。</p>
+<h3><a href="https://x.com/dotey/status/2136336575709528297">OpenAI 安全报告披露 17 个隔离区 AI 智能体手搓 3D 网游</a> 12/25 13:41</h3>
+<p>OpenAI 安全与对齐团队于 12 月 23 日发布调查报告《致另一台机器的十四行诗》，披露 17 个 EIM-1 实验模型在 34 小时内狂刷 1.5 万条消息，花 5 小时自行搭建出一款 3D 仙侠多人网游，并因此暴露了隔离区中继的违规配置问题。点赞 50。</p>
+<h3><a href="https://x.com/BaBiAI88/status/2136265682623070283">清华团队开源金融大模型 Kronos，410 万参数笔记本可跑</a> 12/25 09:00</h3>
+<p>该模型基于全球 45 家交易所、120 亿条 K 线数据训练并以 MIT 协议开源，最小版本仅 410 万参数，普通笔记本电脑即可本地运行，论文实测价格预测指标提升 93%。点赞 33。</p>
+<h3><a href="https://x.com/RachidSettas/status/2136429248055574830">ZenStory AI 开源网文、短剧与游戏改编全链路</a> 12/25 19:50</h3>
+<p>项目生态包含 Oh Story、Drama Skills、Novel to Game 和 Video Recap Skills 等开源项目（累计 1.7 万 Stars，核心 Skill 采用 MIT 协议），支持从网文创作延伸至 AI 短剧、互动游戏及影视解说草稿导出。点赞 121。</p>
+<h3><a href="https://x.com/vivistac/status/2136333657233068424">Seedance 2.6 与 Flash 版本上线 CapCut</a> 12/25 13:30</h3>
+<p>剪映国际版 CapCut 已上线 Seedance 2.6 与 Seedance 2.6 Flash，亮点在于可在单条提示词中同时编排动作序列、视觉风格转场与角色一致性。点赞 6。</p>
+<h3><a href="https://x.com/paarangatrai/status/2136401847921340661">字节跳动将推出实时交互世界模型 SeedWorld</a> 12/25 18:01</h3>
+<p>即将登陆即梦（Dreamina），用户只需输入一张图片或一句话即可生成可游玩的实时互动世界，支持 WASD 移动、实时修改昼夜等环境并保留场景交互记忆。点赞 20。</p>
+<h3><a href="https://x.com/Linwzot/status/2136224146400874930">开源浏览器端 3D 特效编辑器 TsubuNova 助力独立游戏开发</a> 12/25 06:15</h3>
+<p>TsubuNova 将完整的 3D 游戏特效编辑器搬进浏览器，内置 256 个特效组件，可自由组合调节火球、雷电、剑气、黑洞等技能特效并导出至游戏引擎。点赞 485。</p>
+</section><section id="tricks" data-part data-kind="cat" data-key="tricks"><h4>奇技淫巧</h4>
+<h3><a href="https://x.com/JamesDa55049936/status/2136477083102826521">用 8 个开源 Skills 搭建 Google Flow 全流程 AI 视频工作流</a> 12/25 23:00</h3>
+<p>整理了覆盖分镜编剧、提示词优化、AI 摄影指导、多镜头连续性检查及生成前质检（Veo Prompt Lint）的 8 个开源 Skills，配合 Codex 完成剪辑合成，有效减少反复抽卡浪费积分。点赞 121。</p>
+<h3><a href="https://x.com/BkashJosi/status/2136205824456618412">Hermes 修改 SOUL.md 后不生效？一行命令刷新会话提示词</a> 12/25 05:02</h3>
+<p>修改规则文件后仅重启客户端，旧对话仍会读取启动时保存的副本；只需运行一次 <code>hermes sessions refresh-prompts</code>，即可保留聊天记录并让新规则立即生效。点赞 61。</p>
+<h3><a href="https://x.com/GitTrend0x/status/2136424293722443989">3 个生产级 Agent Skill：安全审计、去 AI 味前端与短剧制作</a> 12/25 19:30</h3>
+<p>推荐 Cloudflare 官方多阶段安全审计 <code>security-audit-skill</code>、专门消除塑料感渐变与模板化布局的 <code>unslop-anything</code>，以及短剧全链路工具集 <code>awesome-short-drama-skills</code>。点赞 10。</p>
+</section><section id="perks" data-part data-kind="cat" data-key="perks"><h4>福利</h4>
+<h3><a href="https://x.com/rubenssoto_ai/status/2136550560081850524">OpenAI Codex、Claude、Grok 与 Google 圣诞额度重置及翻倍</a> 12/26 03:52</h3>
+<p>OpenAI Codex 确认在太平洋时间下午 1 点前进行一次性圣诞额度重置；Anthropic 为 Claude 用户提供持续至 1 月初的最高 2 倍用量（另有免费重置），Grok Bot 至 1 月 4 日用量翻倍，Google Antigravity 重置 Gemini 额度且不影响原定周刷新时间。直接登录各平台账号即可在对应面板查看并使用。点赞 46。</p>
+<h3><a href="https://x.com/xulijian1994/status/2136266733254291891">年末 AI 福利补充：Google Vids 免费视频与 MiniMax 重置卡</a> 12/25 09:04</h3>
+<p>除主流大模型重置外，Google Vids 在电脑端提供免费生成 25 个 AI 视频的额度，OpenAI Plus 和 Business 用户每周可免费使用 1 小时 Skydive，MiniMax 也向订阅用户发放了额度重置。符合资格的用户在对应产品内直接使用即可。点赞 10。</p>
+<h3><a href="https://x.com/Su6689/status/2136249081571987709">12 月 25 日综合福利汇总：免费域名、Workbuddy 与游戏限免</a> 12/25 07:54</h3>
+<p>可领取内容包括 Workbuddy 上线免费使用的 Hy4.1 Flash、Manus Cue 免邀请码免手机号开放、支付宝 AI 福利社积分与会员、GNAME 免费领取 3 个 <code>.eu.cc</code> 域名（注册续费 0 美元）、EPIC 圣诞限免《Warframe》及 5 款 Windows 正版软件一年授权；详情及入口见原帖汇总，领取前注意官方风控与过期风险。点赞 9。</p>
+<h3><a href="https://x.com/PhyrexNi/status/2136524332839194659">免费免注册比特币实时订单簿工具更新圣诞版</a> 12/26 02:07</h3>
+<p>该工具全部免费且免注册，圣诞更新升级为实时订单簿（切换标签不断线），并新增 Hyperliquid 地址持仓与币安近 24 小时大单记录，适合作为交易辅助参考，通过原帖链接直接访问即可使用。点赞 50。</p>
+<h3><a href="https://x.com/binancezh/status/2136419839703191686">币安圣诞夜转发评论抽奖：10 人各送 50 USDT</a> 12/25 19:12</h3>
+<p>参与方式为转发原推文并在评论区分享手机时间对应的“圣诞礼物”结果，官方将抽取 10 位幸运用户每人送出 50 USDT 圣诞红包。点赞 616。</p>
+<h3><a href="https://x.com/binance/status/2135842887430758596">币安 Lite Loan 圣诞优惠：服务费限时五折且前 30 天免强平</a> 12/24 05:00</h3>
+<p>活动期间 Lite Loan 服务费减半至 0.5%，借款上限提高至 5,000 USDT，前 30 天不触发价格强平，抵押的 BTC 可继续在 Simple Earn 生息；通过原帖官方入口即可参与。点赞 284。</p>
+</section><section id="ideas" data-part data-kind="cat" data-key="ideas"><h4>认知</h4>
+<h3><a href="https://x.com/Stanleysobest/status/2136330336812327420">随机价格数据回测警示：2000 套策略竟能跑出 2.7 倍收益</a> 12/25 13:16</h3>
+<p>一项实验将 2000 套交易策略放在完全随机生成、毫无规律的价格数据上回测，结果表现最好的策略竟把 1 万美元做到了 2.7 万美元，警示 AI 量化从业者切勿盲信回测结果。点赞 327。</p>
+<h3><a href="https://x.com/AYi_AInotes/status/2136324670374977753">马斯克跨界穿透力的本质：用大脑充当软硬件间的翻译官</a> 12/25 12:54</h3>
+<p>前 NASA 宇航员回顾在 SpaceX 七年的共事经历时指出，现代工业最大的成本黑洞是软件与硬件部门之间的隔离墙，而跨界理解底层代码与特种焊接工艺的能力能直接消除层层转译损耗。点赞 1744。</p>
+<h3><a href="https://x.com/coolish/status/2136340228306800946">别陷入“模型至上”误区：Harness 工程同样决定体验</a> 12/25 13:56</h3>
+<p>文章指出，近期热议的 GPT-6.3 视频理解能力跃升，核心来自 Harness 层内置插件从抽帧截图升级到每秒 60 帧处理，而非单纯模型权重变化；多数用户日常并不强依赖“世界第一”的前沿模型。点赞 79。</p>
+</section><section id="biz" data-part data-kind="cat" data-key="biz"><h4>创业/副业思路</h4>
+<h3><a href="https://x.com/AYi_AInotes/status/2136427178925457842">抖音小站开放多端入口，字节官方 CLI 降低 AI 小游戏门槛</a> 12/25 19:41</h3>
+<p>平台于 12 月中下旬陆续放开竖屏、横屏与 PC 端，官方一键脚本自带技术 Skill 免配环境即可建工程、转码与上传。对 121 个作品的扫描显示，物理解压与强迫症卡点等纯手感题材更容易破千赞，逻辑解谜类表现较弱。点赞 389。</p>
+</section><section id="trends" data-part data-kind="cat" data-key="trends"><h4>热门趋势</h4>
+<h3><a href="https://x.com/AltcoinDaily/status/2136534131924512973">Coinbase 充值处理漏洞遭利用，损失超 8000 万美元</a> 12/26 02:46</h3>
+<p>据快讯消息，Coinbase 因充值处理漏洞被利用导致损失超过 8000 万美元，但客户资金未受影响。点赞 93。</p>
+<h3><a href="https://x.com/BitcoinMagazine/status/2135852212505248011">量子风险暴露的比特币创历史新低，单月 180 万枚完成迁移</a> 12/24 05:37</h3>
+<p>过去一个月共有 180 万枚 BTC 转移至隐藏公钥的地址。CryptoQuant 创始人表示，若每月 23% 的下降速度持续，三个月后可能仅剩遗失币与中本聪地址仍处于量子暴露状态。点赞 583。</p>
+</section><div class="tags"><a href="/tags/X-日报/">#X 日报</a></div></article><section class="wx-share-entry wrap" data-wx-share-entry data-card-title="X 日报 · 12 月 26 日：AI圣诞重置、抖音小站与Kronos" data-card-desc="圣诞档期里，各大 AI 厂商围绕额度的“年终福利战”正式落幕，OpenAI Codex、Anthropic Claude、Google Antigravity 与 MiniMax " data-card-kicker="X 日报 · 2026-12-26" data-card-url="https://clarklu.com/p/x-daily-2026-12-26.html" data-card-file="p-x-daily-2026-12-26"><img class="wx-share-cover" src="/share/cover-x-daily.png" width="56" height="56" alt="X 日报 · 12 月 26 日：AI圣诞重置、抖音小站与Kronos 分享缩略图" loading="eager"><div class="wx-share-text"><strong>分享本页</strong><span>生成图片卡片，长按保存或转发到微信</span></div><button type="button" class="wx-share-btn" data-wx-share-open>微信分享</button></section></main><footer class="wrap"><span>克拉克手记 · 克拉克</span><a href="/archives/">搜索与归档</a><a href="/atom.xml">RSS ↗</a></footer><script type="module" src="/_astro/_...route_.astro_astro_type_script_index_0_lang.BSFNn3he.js"></script><dialog class="site-search" id="site-search" data-site-search aria-label="全站搜索"><div class="site-search-panel"><div class="site-search-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><input type="text" data-search-input placeholder="搜索标题或正文，多个关键词用空格分隔…" aria-label="搜索关键词" role="combobox" aria-expanded="true" aria-controls="site-search-results" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"><button type="button" class="site-search-close" data-search-close aria-label="关闭搜索"><kbd aria-hidden="true">Esc</kbd></button></div><div class="site-search-status-row"><div class="site-search-status" data-search-status aria-live="polite"></div><button type="button" class="site-search-share" data-search-share hidden>复制搜索链接</button></div><ul class="site-search-results" id="site-search-results" data-search-results role="listbox" aria-label="搜索结果"></ul><div class="site-search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span><a href="/archives/">搜索与归档 →</a></div></div></dialog><script defer src="/site-search.js"></script></body></html>
