@@ -46,11 +46,11 @@ const DIGEST_CHANNELS = [
   { id: 'all', zh: '全部', en: 'All', match: () => true },
   { id: 'x', zh: 'X', en: 'X', match: (it) => /^x\s*(日报|daily)/i.test(it.type) || /\/x-daily-/.test(it.path) },
   { id: 'v2ex', zh: 'V2EX', en: 'V2EX', match: (it) => /v2ex/i.test(it.type) || /\/v2ex-daily-/.test(it.path) },
-  { id: 'bilibili', zh: 'B站', en: 'Bilibili', match: (it) => /b站|bilibili/i.test(it.type) || /\/bilibili-daily-/.test(it.path) },
-  { id: 'youtube', zh: 'YouTube', en: 'YouTube', match: (it) => /youtube/i.test(it.type) || /\/youtube-daily-/.test(it.path) },
-  { id: 'github', zh: 'GitHub', en: 'GitHub', match: (it) => /github/i.test(it.type) || /\/github-daily-/.test(it.path) },
-  { id: 'hn', zh: 'HN', en: 'HN', match: (it) => /hacker\s*news|\bhn\b/i.test(it.type) || /\/hn-daily-/.test(it.path) },
   { id: 'linuxdo', zh: 'Linux.do', en: 'Linux.do', match: (it) => /linux\.?do/i.test(it.type) || /\/linuxdo-daily-/.test(it.path) },
+  { id: 'hn', zh: 'HN', en: 'HN', match: (it) => /hacker\s*news|\bhn\b/i.test(it.type) || /\/hn-daily-/.test(it.path) },
+  { id: 'github', zh: 'GitHub', en: 'GitHub', match: (it) => /github/i.test(it.type) || /\/github-daily-/.test(it.path) },
+  { id: 'youtube', zh: 'YouTube', en: 'YouTube', match: (it) => /youtube/i.test(it.type) || /\/youtube-daily-/.test(it.path) },
+  { id: 'bilibili', zh: 'B站', en: 'Bilibili', match: (it) => /b站|bilibili/i.test(it.type) || /\/bilibili-daily-/.test(it.path) },
 ];
 
 /** 常见停用词（中 / 英），用于整座博客检索分词降噪（不含内容关键词）。 */

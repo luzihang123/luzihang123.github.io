@@ -14,10 +14,10 @@
 - 简历: https://clarklu.com/resume/
 - X 日报: https://clarklu.com/daily/
 - V2EX 日报: https://clarklu.com/v2ex-daily/
-- B站日报: https://clarklu.com/bilibili-daily/
-- YouTube 日报: https://clarklu.com/youtube-daily/
-- GitHub 日报: https://clarklu.com/github-daily/
-- Hacker News 日报: https://clarklu.com/hn-daily/
 - Linux.do 日报: https://clarklu.com/linuxdo/
+- Hacker News 日报: https://clarklu.com/hn-daily/
+- GitHub 日报: https://clarklu.com/github-daily/
+- YouTube 日报: https://clarklu.com/youtube-daily/
+- B站日报: https://clarklu.com/bilibili-daily/
 
 English: https://clarklu.com/en/
