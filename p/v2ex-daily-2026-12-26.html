@@ -1,0 +1,107 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script>
+      // 首屏绘制前应用已保存的主题（light / dark），避免深浅色闪烁；未保存则跟随系统。
+      (() => {
+        try {
+          const t = localStorage.getItem('theme');
+          if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+        } catch {}
+      })();
+    </script><title>V2EX 日报 · 12 月 26 日：收书销毁、Kalino 与软件生死 · 克拉克手记</title><meta property="og:site_name" content="克拉克手记"><meta name="description" content="今天的 V2EX 社区围绕 AI 对软件行业与个人创造力的重构展开了热烈讨论：一边是小软件公司面对客户自建系统的生存焦虑与 Anthropic 收书销毁争议，另一边则是开发者借助 "><meta property="og:title" content="V2EX 日报 · 12 月 26 日：收书销毁、Kalino 与软件生死"><meta property="og:url" content="https://clarklu.com/p/v2ex-daily-2026-12-26.html"><meta property="og:type" content="article"><meta property="og:description" content="今天的 V2EX 社区围绕 AI 对软件行业与个人创造力的重构展开了热烈讨论：一边是小软件公司面对客户自建系统的生存焦虑与 Anthropic 收书销毁争议，另一边则是开发者借助 "><meta property="og:image" content="https://clarklu.com/share/cover-v2ex-daily.png"><meta property="og:image:secure_url" content="https://clarklu.com/share/cover-v2ex-daily.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta property="og:image:alt" content="V2EX 日报 · 12 月 26 日：收书销毁、Kalino 与软件生死"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://clarklu.com/share/cover-v2ex-daily.png"><meta property="og:audio" content="https://clarklu.com/uploads/v2ex-daily-2026-12-26.mp3"><link rel="icon" type="image/svg+xml" href="/clark-wind.svg"><link rel="canonical" href="https://clarklu.com/p/v2ex-daily-2026-12-26.html"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"V2EX 日报 · 12 月 26 日：收书销毁、Kalino 与软件生死","datePublished":"2026-12-26","inLanguage":"zh-CN","author":{"@type":"Person","name":"克拉克","url":"https://clarklu.com/"},"mainEntityOfPage":"https://clarklu.com/p/v2ex-daily-2026-12-26.html"}</script><link rel="alternate" type="application/atom+xml" title="克拉克手记" href="/atom.xml"><link rel="stylesheet" href="/_astro/_..CHx3ukcJ.css"></head><body><header><div class="wrap top"><a class="brand" href="/"><img src="/clark-wind.svg" width="34" height="34" alt="">克拉克手记</a><nav><a href="/">首页</a><a href="/essays/">博客</a><details class="nav-daily"><summary aria-current="page">日报</summary><div class="nav-daily-menu"><a href="/daily/">X 日报</a><a href="/v2ex-daily/" aria-current="page">V2EX 日报</a><a href="/linuxdo/">Linux.do 日报</a><a href="/hn-daily/">Hacker News 日报</a><a href="/github-daily/">GitHub 日报</a><a href="/youtube-daily/">YouTube 日报</a><a href="/bilibili-daily/">B站日报</a><a class="nav-daily-listen" href="/listen/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14v-2a9 9 0 0 1 18 0v2"></path><path d="M21 16a2 2 0 0 1-2 2h-1v-6h1a2 2 0 0 1 2 2z"></path><path d="M3 16a2 2 0 0 0 2 2h1v-6H5a2 2 0 0 0-2 2z"></path></svg>连续收听</a></div></details><a href="/guides/">教程</a><a href="/s/">说说</a><a href="/links/">Links</a><a href="/products/">产品</a><a href="/resume/">简历</a><a href="/archives/">归档</a><a href="/about/">关于</a></nav><a class="lang" href="/en/">EN 首页 ↗</a><button type="button" class="theme-toggle" data-theme-toggle data-label-system="跟随系统" data-label-light="浅色" data-label-dark="深色" data-prefix="主题" data-next-prefix="点击切换为" title="主题：跟随系统（点击切换为浅色）" aria-label="主题：跟随系统，点击切换为浅色"><span class="theme-system"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg><span>自动</span></span><span class="theme-light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg><span>浅色</span></span><span class="theme-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg><span>深色</span></span></button><button type="button" class="search-toggle" data-search-open aria-haspopup="dialog" aria-expanded="false" aria-controls="site-search" aria-label="搜索（快捷键 Ctrl+K 或 /）" title="搜索（Ctrl+K 或 /）"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><kbd data-search-kbd aria-hidden="true">Ctrl K</kbd></button></div></header><script>
+      (() => {
+        const btn = document.querySelector('[data-theme-toggle]');
+        if (!btn) return;
+        const order = ['system', 'light', 'dark'];
+        const html = document.documentElement;
+        const current = () =>
+          html.dataset.theme === 'light' || html.dataset.theme === 'dark'
+            ? html.dataset.theme
+            : 'system';
+        const label = (k) => btn.dataset['label' + k[0].toUpperCase() + k.slice(1)];
+        const sync = () => {
+          const cur = current();
+          const next = order[(order.indexOf(cur) + 1) % order.length];
+          const text =
+            btn.dataset.prefix + '：' + label(cur) + '，' + btn.dataset.nextPrefix + label(next);
+          btn.setAttribute(
+            'aria-label',
+            text
+              .replace('：', html.lang === 'en' ? ': ' : '：')
+              .replace('，', html.lang === 'en' ? ', ' : '，'),
+          );
+          btn.title =
+            text
+              .replace('：', html.lang === 'en' ? ': ' : '：')
+              .replace('，', html.lang === 'en' ? ' (' : '（') + (html.lang === 'en' ? ')' : '）');
+          btn.dataset.mode = cur;
+        };
+        const apply = (mode) => {
+          if (mode === 'light' || mode === 'dark') html.dataset.theme = mode;
+          else delete html.dataset.theme;
+          try {
+            if (mode === 'system') localStorage.removeItem('theme');
+            else localStorage.setItem('theme', mode);
+          } catch {}
+          sync();
+        };
+        btn.addEventListener('click', () =>
+          apply(order[(order.indexOf(current()) + 1) % order.length]),
+        );
+        addEventListener('storage', (e) => {
+          if (e.key !== 'theme' && e.key !== null) return;
+          const t = e.key === null ? null : e.newValue;
+          if (t === 'light' || t === 'dark') html.dataset.theme = t;
+          else delete html.dataset.theme;
+          sync();
+        });
+        sync();
+      })();
+    </script><main class="wrap"><article data-share-article data-share-title="V2EX 日报 · 12 月 26 日：收书销毁、Kalino 与软件生死" data-share-meta="V2EX 日报 · 2026-12-26" data-share-type="v2ex-daily" data-share-site="克拉克手记" data-share-canonical="https://clarklu.com/p/v2ex-daily-2026-12-26.html"><div class="meta">V2EX 日报 / 2026-12-26  · 仅中文</div><p class="byline">克拉克手记 · 克拉克</p><h1>V2EX 日报 · 12 月 26 日：收书销毁、Kalino 与软件生死</h1><audio controls preload="none" src="/uploads/v2ex-daily-2026-12-26.mp3"></audio><div class="listen"><a href="/uploads/v2ex-daily-2026-12-26.mp3" download>下载本期音频</a><button id="speak" hidden>朗读本期</button></div><div><p>今天的 V2EX 社区围绕 AI 对软件行业与个人创造力的重构展开了热烈讨论：一边是小软件公司面对客户自建系统的生存焦虑与 Anthropic 收书销毁争议，另一边则是开发者借助 AI 落地了一批轻量化开源工具和视频创作工作台，涵盖了本地语音操控电脑、AI 视频工作台与提示词反推、纯浏览器科普动画、macOS 原生效率全家桶以及 RISC-V 免登录学习实验。</p>
+</div><div class="filters"><button data-filter="all" aria-pressed="true">全部</button><button data-filter="hot" aria-pressed="false">热门</button><button data-filter="ai" aria-pressed="false">AI</button><button data-filter="tricks" aria-pressed="false">奇技淫巧</button></div><section id="hot" data-part data-kind="cat" data-key="hot"><h4>热门</h4>
+<h3><a href="https://www.v2ex.com/t/1267570">明年可能真的是软件公司的生死之年</a></h3>
+<p>来源：V2EX（程序员）｜112 条回复</p>
+<p>发帖者所在的小公司主营硬件集成与工业软件开发，今年面临项目回款困难，同时发现懂业务的客户已能借助 WorkBuddy 自行搭建贴合工厂习惯的小系统。社区热议大模型大幅拉低开发门槛后，中小软件外包与研发团队该如何重塑自身价值。</p>
+<h3><a href="https://www.v2ex.com/t/1267469">以前一个人做不到的事，现在靠 AI 实现了</a></h3>
+<p>来源：V2EX（Vibe Coding）｜100 条回复</p>
+<p>楼主回忆大学时研究步步高电子词典游戏《伏魔记》引擎因过于复杂而放弃，如今借助 AI 重启项目并具备单人完成的能力；身边不会编程的朋友也成功做出给孩子用的 APP。帖子引发了大量开发者分享 AI 时代重拾旧梦与跨界创造的经历。</p>
+<h3><a href="https://www.v2ex.com/t/1267571">Anthropic 收书并销毁原件引发争议</a></h3>
+<p>来源：V2EX（AI Agent 智能体）｜79 条回复</p>
+<p>帖子讨论 Anthropic 在东亚收购 850 多吨纸质书籍、拆解扫描后销毁原件的做法，发帖者对其以安全为名推进竞争与“知识禁运”表达强烈不满。该话题迅速升温，引发社区对 AI 巨头版权边界、行业马太效应及模型公司价值观的激烈争论。</p>
+<h3><a href="https://www.v2ex.com/t/1267534">因迟到 10 次被取消年度评优引发共鸣</a></h3>
+<p>来源：V2EX（职场话题）｜75 条回复</p>
+<p>发帖者称自己今年因下雨骑电动车通勤迟到 10 次，绝大多数在 2 分钟以内，且因年假已用完无法抵扣，最终被 HR 通知取消年终评优资格，尽管直属与部门领导均给了较高绩效。帖子引发职场人对考勤制度合理性与绩效挂钩机制的讨论。</p>
+<h3><a href="https://www.v2ex.com/t/1267446">夏天也怕冷？测出维生素 D 偏低后补充见效</a></h3>
+<p>来源：V2EX（健康）｜74 条回复</p>
+<p>一名常年夏天怕冷、精力不济且午睡刚需的网友分享，在社区卫生服务中心花 60 多元查出维生素 D 仅 11 点多，按建议补充维生素 D 和镁 3 个月后复查升至 30 多，精神状态明显改善。评论区围绕检测项目、补充剂量与晒太阳习惯展开交流。</p>
+</section><section id="ai" data-part data-kind="cat" data-key="ai"><h4>AI</h4>
+<h3><a href="https://www.v2ex.com/t/1267687">Skydive 开源平替 Kalino：支持 DeepSeek 或 Qwen4 驱动</a></h3>
+<p>来源：V2EX（分享创造）｜2 条回复</p>
+<p>Kalino 是 Skydive 的开源替代方案，支持通过实时语音交互下达指令并代为操作电脑，可选 DeepSeek 或 Qwen4 作为驱动模型。项目基于 Rust 原生构建，安装包体积仅约 10MB，主打快速、准确与安全。</p>
+<h3><a href="https://www.v2ex.com/t/1267721">AI 视频与图片创作工作台 SodaLab 上线</a></h3>
+<p>来源：V2EX（分享创造）｜0 条回复</p>
+<p>SodaLab 将选模型、上传素材、写提示词、确认积分与下载结果整合进同一条工作流，支持文生视频、图生视频及图片生成编辑。站内目前已接入 Seedance 2.6、Veo 3.1、Kling 4.0、Nano Banana 3 和 GPT Image 等多种模型。</p>
+<h3><a href="https://www.v2ex.com/t/1267711">PromptVV 大更新：AI 视频反推提示词支持 1GB 长视频与远程 MCP</a></h3>
+<p>来源：V2EX（分享创造）｜0 条回复</p>
+<p>PromptVV 支持上传视频或粘贴公开链接，自动拆解场景、角色或商品参考图提示词、分镜时间轴、景别运镜与台词，输出可直接用于即梦、Seedance、可灵、海螺、Sora、Veo、Runway 的结构化提示词。此次半年大更新新增 1GB 长视频自动分段、对话换品、9 语种及远程 MCP 支持。</p>
+<h3><a href="https://www.v2ex.com/t/1267502">AnimCut：纯浏览器运行的免费科普动画视频生成器</a></h3>
+<p>来源：V2EX｜0 条回复</p>
+<p>针对 AI 视频模型生成文字、数字和图表易乱码且修改成本高的问题，AnimCut 采用确定性代码渲染方案，在浏览器本地通过 HTML5 Canvas 2D、d3-geo、Web Audio 与 MediaRecorder 直接生成 3D 航线地球、动态条形图、火柴人与白板动画。无需登录或消耗积分，也不上传服务器，支持免费导出 720p 16:9 无水印视频。</p>
+<h3><a href="https://www.v2ex.com/t/1267433">WorkBuddy 调用 Seedance 2.6 制作 AI 带货视频教程</a></h3>
+<p>来源：V2EX｜0 条回复</p>
+<p>作者在 WorkBuddy 技能市场发布了 Seedance 2.6 视频生成与编辑 skill，分享如何在日常工作流中低成本制作 AI 广告与带货视频。相比传统模特拍摄与剪辑，这套流程降低了非专业人士制作产品宣传短视频的门槛。</p>
+<h3><a href="https://www.v2ex.com/t/1267519">AI 短剧全远程招聘：制作、编剧、导演与审核多岗开放</a></h3>
+<p>来源：V2EX｜0 条回复</p>
+<p>一则全远程 AI 短剧团队招聘帖开放了制作、编剧、工程师、导演及剧本审核等岗位，其中独立制作师薪资区间为 10-22k，要求能够从剧本拆解分镜、角色场景一致性控制到配音剪辑独立交付整集短剧。内容反映了 AI 短视频与连续剧集工业化流程对复合型创作者的需求。</p>
+</section><section id="tricks" data-part data-kind="cat" data-key="tricks"><h4>奇技淫巧</h4>
+<h3><a href="https://www.v2ex.com/t/1267695">用 AI 打造的 macOS 原生全家桶：剪贴板管理器 ClipStack 率先开源</a></h3>
+<p>来源：V2EX（分享创造）｜2 条回复</p>
+<p>一名全栈开发者分享了由自己把关需求与测试、主要代码由 AI 编写的四个 macOS 原生应用计划，统一采用 Swift 开发、零第三方依赖、纯本地运行，并计划通过同一个 Homebrew tap 安装与互调。本次率先开源免费发布的 ClipStack 主打剪贴板历史管理，系列中还包括中文长篇写作工具“墨写 MarkWrite”。</p>
+<h3><a href="https://www.v2ex.com/t/1267676">不到 10 MB 的开源 Mac 菜单栏工具 Seven</a></h3>
+<p>来源：V2EX（分享发现）｜2 条回复</p>
+<p>Seven 是一款用 Swift 编写的 macOS 菜单栏多合一工具，在不到 10 MB 的安装包内集成了截图、录屏、AI 翻译、OCR 以及带暂存架和晾衣架的剪贴板管理功能。项目免费且以 MIT 协议开源，适合追求轻量原生体验的用户。</p>
+<h3><a href="https://www.v2ex.com/t/1267706">开源项目 we local：免部署公网，把本地服务分享给朋友</a></h3>
+<p>来源：V2EX（分享创造）｜2 条回复</p>
+<p>we local 旨在解决个人电脑或家庭局域网服务难以安全分享给他人的痛点，无需申请公网 IP 或将服务部署到公网。无论是自建博客、NAS 文件服务、本地开发预览还是多人联机游戏，都能更方便地定向开放给熟悉的朋友访问。</p>
+<h3><a href="https://www.v2ex.com/t/1267717">两个免登录的 RISC-V 学习工具：交互式速查表与 QEMU 启动实验</a></h3>
+<p>来源：V2EX（Linux）｜0 条回复</p>
+<p>开发者整理了两份免费且无登录墙的在线学习资料，涵盖支持 RV32I/RV64I、常用扩展与寄存器调用约定的 RISC-V 交互式指令集速查表，以及可在 30 分钟内按步骤复现的 QEMU 启动 64 位 RISC-V Linux 实验教程，适合入门折腾底层架构与 Linux 的读者。</p>
+</section><div class="tags"><a href="/tags/V2EX-日报/">#V2EX 日报</a></div></article><section class="wx-share-entry wrap" data-wx-share-entry data-card-title="V2EX 日报 · 12 月 26 日：收书销毁、Kalino 与软件生死" data-card-desc="今天的 V2EX 社区围绕 AI 对软件行业与个人创造力的重构展开了热烈讨论：一边是小软件公司面对客户自建系统的生存焦虑与 Anthropic 收书销毁争议，另一边则是开发者借助 " data-card-kicker="V2EX 日报 · 2026-12-26" data-card-url="https://clarklu.com/p/v2ex-daily-2026-12-26.html" data-card-file="p-v2ex-daily-2026-12-26"><img class="wx-share-cover" src="/share/cover-v2ex-daily.png" width="56" height="56" alt="V2EX 日报 · 12 月 26 日：收书销毁、Kalino 与软件生死 分享缩略图" loading="eager"><div class="wx-share-text"><strong>分享本页</strong><span>生成图片卡片，长按保存或转发到微信</span></div><button type="button" class="wx-share-btn" data-wx-share-open>微信分享</button></section></main><footer class="wrap"><span>克拉克手记 · 克拉克</span><a href="/archives/">搜索与归档</a><a href="/atom.xml">RSS ↗</a></footer><script type="module" src="/_astro/_...route_.astro_astro_type_script_index_0_lang.BSFNn3he.js"></script><dialog class="site-search" id="site-search" data-site-search aria-label="全站搜索"><div class="site-search-panel"><div class="site-search-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><input type="text" data-search-input placeholder="搜索标题或正文，多个关键词用空格分隔…" aria-label="搜索关键词" role="combobox" aria-expanded="true" aria-controls="site-search-results" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"><button type="button" class="site-search-close" data-search-close aria-label="关闭搜索"><kbd aria-hidden="true">Esc</kbd></button></div><div class="site-search-status-row"><div class="site-search-status" data-search-status aria-live="polite"></div><button type="button" class="site-search-share" data-search-share hidden>复制搜索链接</button></div><ul class="site-search-results" id="site-search-results" data-search-results role="listbox" aria-label="搜索结果"></ul><div class="site-search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span><a href="/archives/">搜索与归档 →</a></div></div></dialog><script defer src="/site-search.js"></script></body></html>
