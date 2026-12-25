@@ -1,0 +1,94 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script>
+      // 首屏绘制前应用已保存的主题（light / dark），避免深浅色闪烁；未保存则跟随系统。
+      (() => {
+        try {
+          const t = localStorage.getItem('theme');
+          if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+        } catch {}
+      })();
+    </script><title>B站日报 · 12 月 26 日：红线短片、Astra游戏与量化策略 · 克拉克手记</title><meta property="og:site_name" content="克拉克手记"><meta name="description" content="今天的 B 站内容里，AI 创作与实战落地格外活跃：从 GPT6.3 搭配可灵 4.5 Preview 在 3 小时内完成 12 分钟中式志怪短片《红线》，到耗费 6 亿 Toke"><meta property="og:title" content="B站日报 · 12 月 26 日：红线短片、Astra游戏与量化策略"><meta property="og:url" content="https://clarklu.com/p/bilibili-daily-2026-12-26.html"><meta property="og:type" content="article"><meta property="og:description" content="今天的 B 站内容里，AI 创作与实战落地格外活跃：从 GPT6.3 搭配可灵 4.5 Preview 在 3 小时内完成 12 分钟中式志怪短片《红线》，到耗费 6 亿 Toke"><meta property="og:image" content="https://clarklu.com/share/cover-bilibili-daily.png"><meta property="og:image:secure_url" content="https://clarklu.com/share/cover-bilibili-daily.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta property="og:image:alt" content="B站日报 · 12 月 26 日：红线短片、Astra游戏与量化策略"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://clarklu.com/share/cover-bilibili-daily.png"><meta property="og:audio" content="https://clarklu.com/uploads/bilibili-daily-2026-12-26.mp3"><link rel="icon" type="image/svg+xml" href="/clark-wind.svg"><link rel="canonical" href="https://clarklu.com/p/bilibili-daily-2026-12-26.html"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"B站日报 · 12 月 26 日：红线短片、Astra游戏与量化策略","datePublished":"2026-12-26","inLanguage":"zh-CN","author":{"@type":"Person","name":"克拉克","url":"https://clarklu.com/"},"mainEntityOfPage":"https://clarklu.com/p/bilibili-daily-2026-12-26.html"}</script><link rel="alternate" type="application/atom+xml" title="克拉克手记" href="/atom.xml"><link rel="stylesheet" href="/digest-video.css"><script defer src="/digest-video.js"></script><link rel="stylesheet" href="/_astro/_..CHx3ukcJ.css"></head><body><header><div class="wrap top"><a class="brand" href="/"><img src="/clark-wind.svg" width="34" height="34" alt="">克拉克手记</a><nav><a href="/">首页</a><a href="/essays/">博客</a><details class="nav-daily"><summary aria-current="page">日报</summary><div class="nav-daily-menu"><a href="/daily/">X 日报</a><a href="/v2ex-daily/">V2EX 日报</a><a href="/linuxdo/">Linux.do 日报</a><a href="/hn-daily/">Hacker News 日报</a><a href="/github-daily/">GitHub 日报</a><a href="/youtube-daily/">YouTube 日报</a><a href="/bilibili-daily/" aria-current="page">B站日报</a><a class="nav-daily-listen" href="/listen/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14v-2a9 9 0 0 1 18 0v2"></path><path d="M21 16a2 2 0 0 1-2 2h-1v-6h1a2 2 0 0 1 2 2z"></path><path d="M3 16a2 2 0 0 0 2 2h1v-6H5a2 2 0 0 0-2 2z"></path></svg>连续收听</a></div></details><a href="/guides/">教程</a><a href="/s/">说说</a><a href="/links/">Links</a><a href="/products/">产品</a><a href="/resume/">简历</a><a href="/archives/">归档</a><a href="/about/">关于</a></nav><a class="lang" href="/en/">EN 首页 ↗</a><button type="button" class="theme-toggle" data-theme-toggle data-label-system="跟随系统" data-label-light="浅色" data-label-dark="深色" data-prefix="主题" data-next-prefix="点击切换为" title="主题：跟随系统（点击切换为浅色）" aria-label="主题：跟随系统，点击切换为浅色"><span class="theme-system"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg><span>自动</span></span><span class="theme-light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg><span>浅色</span></span><span class="theme-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg><span>深色</span></span></button><button type="button" class="search-toggle" data-search-open aria-haspopup="dialog" aria-expanded="false" aria-controls="site-search" aria-label="搜索（快捷键 Ctrl+K 或 /）" title="搜索（Ctrl+K 或 /）"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><kbd data-search-kbd aria-hidden="true">Ctrl K</kbd></button></div></header><script>
+      (() => {
+        const btn = document.querySelector('[data-theme-toggle]');
+        if (!btn) return;
+        const order = ['system', 'light', 'dark'];
+        const html = document.documentElement;
+        const current = () =>
+          html.dataset.theme === 'light' || html.dataset.theme === 'dark'
+            ? html.dataset.theme
+            : 'system';
+        const label = (k) => btn.dataset['label' + k[0].toUpperCase() + k.slice(1)];
+        const sync = () => {
+          const cur = current();
+          const next = order[(order.indexOf(cur) + 1) % order.length];
+          const text =
+            btn.dataset.prefix + '：' + label(cur) + '，' + btn.dataset.nextPrefix + label(next);
+          btn.setAttribute(
+            'aria-label',
+            text
+              .replace('：', html.lang === 'en' ? ': ' : '：')
+              .replace('，', html.lang === 'en' ? ', ' : '，'),
+          );
+          btn.title =
+            text
+              .replace('：', html.lang === 'en' ? ': ' : '：')
+              .replace('，', html.lang === 'en' ? ' (' : '（') + (html.lang === 'en' ? ')' : '）');
+          btn.dataset.mode = cur;
+        };
+        const apply = (mode) => {
+          if (mode === 'light' || mode === 'dark') html.dataset.theme = mode;
+          else delete html.dataset.theme;
+          try {
+            if (mode === 'system') localStorage.removeItem('theme');
+            else localStorage.setItem('theme', mode);
+          } catch {}
+          sync();
+        };
+        btn.addEventListener('click', () =>
+          apply(order[(order.indexOf(current()) + 1) % order.length]),
+        );
+        addEventListener('storage', (e) => {
+          if (e.key !== 'theme' && e.key !== null) return;
+          const t = e.key === null ? null : e.newValue;
+          if (t === 'light' || t === 'dark') html.dataset.theme = t;
+          else delete html.dataset.theme;
+          sync();
+        });
+        sync();
+      })();
+    </script><main class="wrap"><article data-share-article data-share-title="B站日报 · 12 月 26 日：红线短片、Astra游戏与量化策略" data-share-meta="B站日报 · 2026-12-26" data-share-type="bilibili-daily" data-share-site="克拉克手记" data-share-canonical="https://clarklu.com/p/bilibili-daily-2026-12-26.html"><div class="meta">B站日报 / 2026-12-26  · 仅中文</div><p class="byline">克拉克手记 · 克拉克</p><h1>B站日报 · 12 月 26 日：红线短片、Astra游戏与量化策略</h1><audio controls preload="none" src="/uploads/bilibili-daily-2026-12-26.mp3"></audio><div class="listen"><a href="/uploads/bilibili-daily-2026-12-26.mp3" download>下载本期音频</a><button id="speak" hidden>朗读本期</button></div><div><p>今天的 B 站内容里，AI 创作与实战落地格外活跃：从 GPT6.3 搭配可灵 4.5 Preview 在 3 小时内完成 12 分钟中式志怪短片《红线》，到耗费 6 亿 Token 打造的独立游戏原型，再到零代码布林带量化策略与真实交割单复盘，工具链正在从单点尝试走向完整工作流。热门区则由 AI 整活放映厅系列领跑，同时也有新西兰三天徒步纪录片与山脊浓雾辅助驾驶实测。</p>
+</div><div class="filters"><button data-filter="all" aria-pressed="true">全部</button><button data-filter="ai" aria-pressed="false">AI</button><button data-filter="hot" aria-pressed="false">热门</button></div><section id="ai" data-part data-kind="cat" data-key="ai"><h4>AI</h4>
+<h3><a href="https://www.bilibili.com/video/BV179S3zzEkU">我用1万笔真实交割单重构了AI自进化交易系统</a></h3>
+<p>B站视频 · 时长 01:42
+作者围绕 1 万笔真实交割单重构 AI 自进化交易系统，演示了用历史交易数据驱动策略迭代的实战思路，适合对数据回测与自动化交易工作流感兴趣的观众参考。</p>
+<h3><a href="https://www.bilibili.com/video/BV1cSUDzQECW">0代码！用AI跑通一个布林带量化策略</a></h3>
+<p>PandaAI官方 · 财经商业 · 时长 4:42 · 播放 58 · 发布于北京时间 12-25 18:00
+这期内容主打零代码门槛，展示了如何借助 AI 工具快速跑通经典的布林带量化策略，降低了策略原型搭建的编码成本。</p>
+<h3><a href="https://www.bilibili.com/video/BV1RiSMzWE3a">3小时搞定12分钟中式志怪短片《红线》</a></h3>
+<p>爱神北海 · 小剧场 · 时长 12:02 · 播放 7.0 万
+作者称整部中式志怪短片的剧本、分镜划分、出图、视频生成、提示词与后期剪辑均由 GPT6.3 完成，并结合可灵 4.5 Preview（Kling4.5Preview）实现“许愿式”生成，仅用 3 小时产出 12 分钟成片，展示了多模型串联做长短片的潜力。</p>
+<h3><a href="https://www.bilibili.com/video/BV1PmS4zfESM">鸣人，师傅回来晚了……【可灵AI动画百万挑战赛】</a></h3>
+<p>Lucky鱼乐 · 鬼畜剧场 · 时长 9:40 · 播放 81.2 万
+这支参赛动画以 9 分 40 秒的篇幅收获 81.2 万播放。作者提到，这是一个六年前就在脑海里的创意，如今终于借助 AI 工具完整呈现出来，体现了生成式视频对个人二创产能的释放。</p>
+<h3><a href="https://www.bilibili.com/video/BV1mRSGzoEER">GPT6.3Astra花6亿Token做出来的游戏</a></h3>
+<p>Leumc · 网络游戏 · 时长 1:13 · 播放 96 · 发布于北京时间 12-26 04:54
+该项目由 Leumc 负责策划与录制，美术、建模、程序、音效乃至视频剪辑均交给 GPT 6.3 Astra，配乐使用 Suno V6。目前完成了两个 Boss（第三个因未配置 git 被改坏未能恢复），作者计划修复后开源，是一次颇具参考价值的 AI 全流程游戏开发实验。</p>
+<h3><a href="https://www.bilibili.com/video/BV197SuzxEFN">用 AI 从零做一款 3D 游戏｜保姆级实战手册</a></h3>
+<p>B站视频 · 时长 10:46
+一条面向实战的 3D 游戏开发教程，完整梳理了借助 AI 从零搭建 3D 游戏项目的流程与步骤，适合想尝试 AI 辅助独立开发的创作者入门。</p>
+<h3><a href="https://www.bilibili.com/video/BV1iRSazbEV9">Codex + 嘉立创 EDA，小白也能设计电路板</a></h3>
+<p>B站视频 · 时长 04:06
+在写代码、做网站和开发小游戏之外，视频展示了将 Codex 与嘉立创 EDA 结合用于电路板设计的思路，拓宽了 AI 编程助手在硬件入门领域的应用边界。</p>
+</section><section id="hot" data-part data-kind="cat" data-key="hot"><h4>热门</h4>
+<h3><a href="https://www.bilibili.com/video/BV1AGSKzAECs">如果人生可以无限存档【AI整活放映厅】</a></h3>
+<p>迷茫的小王吖 · 日常 · 时长 3:42 · 播放 253.9 万
+围绕“人生可以无限存档”这一经典脑洞展开的 AI 整活短片，凭借强共鸣设定拿下 253.9 万播放，位居本批热门前列。</p>
+<h3><a href="https://www.bilibili.com/video/BV1hmUSzPEs2">逃遍90后小时候最想看完的动画片，你都还记得吗？【AI整活放映厅】</a></h3>
+<p>我是日行一扇 · 影视剪辑 · 时长 2:07 · 播放 159.6 万
+同属 AI 整活放映厅话题，以 90 后童年动画记忆为切入点，在 2 分钟出头的篇幅里收获 159.6 万播放，怀旧情绪与 AI 二创的结合颇受欢迎。</p>
+<h3><a href="https://www.bilibili.com/video/BV1knSMzvEic">和Links徒步三天，拍出了影视飓风最长的一期</a></h3>
+<p>影视飓风 · 数码 · 时长 1:04:37 · 播放 80.2 万
+影视飓风与 Links 时隔两年再度结伴徒步，前往新西兰挑战三天穿越森林、翻越山脊登顶，面对沿途风雨和意外记录下超过 1 小时的长片内容。</p>
+<h3><a href="https://www.bilibili.com/video/BV1CgUCzNEsh">周围是浓雾，两边是悬崖，中间是大众</a></h3>
+<p>沙奔的汽车笔录 · 日常 · 时长 5:26 · 播放 110.9 万
+作者前往重庆刀背梁这条修在山脊上、两侧陡坡且大雾弥漫的公路测试辅助驾驶，直观呈现了复杂山地低能见度路况下的驾驶挑战。</p>
+</section><div class="tags"><a href="/tags/B站日报/">#B站日报</a></div></article><section class="wx-share-entry wrap" data-wx-share-entry data-card-title="B站日报 · 12 月 26 日：红线短片、Astra游戏与量化策略" data-card-desc="今天的 B 站内容里，AI 创作与实战落地格外活跃：从 GPT6.3 搭配可灵 4.5 Preview 在 3 小时内完成 12 分钟中式志怪短片《红线》，到耗费 6 亿 Toke" data-card-kicker="B站日报 · 2026-12-26" data-card-url="https://clarklu.com/p/bilibili-daily-2026-12-26.html" data-card-file="p-bilibili-daily-2026-12-26"><img class="wx-share-cover" src="/share/cover-bilibili-daily.png" width="56" height="56" alt="B站日报 · 12 月 26 日：红线短片、Astra游戏与量化策略 分享缩略图" loading="eager"><div class="wx-share-text"><strong>分享本页</strong><span>生成图片卡片，长按保存或转发到微信</span></div><button type="button" class="wx-share-btn" data-wx-share-open>微信分享</button></section></main><footer class="wrap"><span>克拉克手记 · 克拉克</span><a href="/archives/">搜索与归档</a><a href="/atom.xml">RSS ↗</a></footer><script type="module" src="/_astro/_...route_.astro_astro_type_script_index_0_lang.BSFNn3he.js"></script><dialog class="site-search" id="site-search" data-site-search aria-label="全站搜索"><div class="site-search-panel"><div class="site-search-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><input type="text" data-search-input placeholder="搜索标题或正文，多个关键词用空格分隔…" aria-label="搜索关键词" role="combobox" aria-expanded="true" aria-controls="site-search-results" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"><button type="button" class="site-search-close" data-search-close aria-label="关闭搜索"><kbd aria-hidden="true">Esc</kbd></button></div><div class="site-search-status-row"><div class="site-search-status" data-search-status aria-live="polite"></div><button type="button" class="site-search-share" data-search-share hidden>复制搜索链接</button></div><ul class="site-search-results" id="site-search-results" data-search-results role="listbox" aria-label="搜索结果"></ul><div class="site-search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span><a href="/archives/">搜索与归档 →</a></div></div></dialog><script defer src="/site-search.js"></script></body></html>

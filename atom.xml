@@ -1,4 +1,42 @@
-<feed xmlns="http://www.w3.org/2005/Atom"><title>克拉克手记</title><id>https://clarklu.com/</id><author><name>克拉克</name></author><link href="https://clarklu.com/atom.xml" rel="self"/><updated>2026-12-26T00:00:00Z</updated><entry><title>GitHub 日报 · 12 月 26 日：vLLM、Dify 与 Alma</title><id>https://clarklu.com/p/github-daily-2026-12-26.html</id><link href="https://clarklu.com/p/github-daily-2026-12-26.html"/><published>2026-12-26T00:00:00Z</published><updated>2026-12-26T00:00:00Z</updated><content type="html">&lt;a href="https://clarklu.com/uploads/github-daily-2026-12-26.mp3"&gt;本期音频&lt;/a&gt;&lt;p&gt;今天的 GitHub 开源动态聚焦推理引擎、智能体工作流与多场景 AI 工具：vLLM 发布 0.36.0 大版本，Dify 1.21.1 打通外部编码代理与画布语音编辑，同时在量化交易、短视频生成与游戏资产管理等方向也涌现了多项实用的 AI 开源方案。基础设施与桌面端方面，llama.cpp 与 flow_matching 持续推进底层更新，MITNC 开源协议及 Alma、smooth 等工具也吸引了大量关注。&lt;/p&gt;
+<feed xmlns="http://www.w3.org/2005/Atom"><title>克拉克手记</title><id>https://clarklu.com/</id><author><name>克拉克</name></author><link href="https://clarklu.com/atom.xml" rel="self"/><updated>2026-12-26T00:00:00Z</updated><entry><title>B站日报 · 12 月 26 日：红线短片、Astra游戏与量化策略</title><id>https://clarklu.com/p/bilibili-daily-2026-12-26.html</id><link href="https://clarklu.com/p/bilibili-daily-2026-12-26.html"/><published>2026-12-26T00:00:00Z</published><updated>2026-12-26T00:00:00Z</updated><content type="html">&lt;a href="https://clarklu.com/uploads/bilibili-daily-2026-12-26.mp3"&gt;本期音频&lt;/a&gt;&lt;p&gt;今天的 B 站内容里，AI 创作与实战落地格外活跃：从 GPT6.3 搭配可灵 4.5 Preview 在 3 小时内完成 12 分钟中式志怪短片《红线》，到耗费 6 亿 Token 打造的独立游戏原型，再到零代码布林带量化策略与真实交割单复盘，工具链正在从单点尝试走向完整工作流。热门区则由 AI 整活放映厅系列领跑，同时也有新西兰三天徒步纪录片与山脊浓雾辅助驾驶实测。&lt;/p&gt;
+&lt;!-- cat:ai --&gt;
+&lt;h4&gt;AI&lt;/h4&gt;
+&lt;h3&gt;&lt;a href="https://www.bilibili.com/video/BV179S3zzEkU"&gt;我用1万笔真实交割单重构了AI自进化交易系统&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;B站视频 · 时长 01:42
+作者围绕 1 万笔真实交割单重构 AI 自进化交易系统，演示了用历史交易数据驱动策略迭代的实战思路，适合对数据回测与自动化交易工作流感兴趣的观众参考。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.bilibili.com/video/BV1cSUDzQECW"&gt;0代码！用AI跑通一个布林带量化策略&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;PandaAI官方 · 财经商业 · 时长 4:42 · 播放 58 · 发布于北京时间 12-25 18:00
+这期内容主打零代码门槛，展示了如何借助 AI 工具快速跑通经典的布林带量化策略，降低了策略原型搭建的编码成本。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.bilibili.com/video/BV1RiSMzWE3a"&gt;3小时搞定12分钟中式志怪短片《红线》&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;爱神北海 · 小剧场 · 时长 12:02 · 播放 7.0 万
+作者称整部中式志怪短片的剧本、分镜划分、出图、视频生成、提示词与后期剪辑均由 GPT6.3 完成，并结合可灵 4.5 Preview（Kling4.5Preview）实现“许愿式”生成，仅用 3 小时产出 12 分钟成片，展示了多模型串联做长短片的潜力。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.bilibili.com/video/BV1PmS4zfESM"&gt;鸣人，师傅回来晚了……【可灵AI动画百万挑战赛】&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;Lucky鱼乐 · 鬼畜剧场 · 时长 9:40 · 播放 81.2 万
+这支参赛动画以 9 分 40 秒的篇幅收获 81.2 万播放。作者提到，这是一个六年前就在脑海里的创意，如今终于借助 AI 工具完整呈现出来，体现了生成式视频对个人二创产能的释放。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.bilibili.com/video/BV1mRSGzoEER"&gt;GPT6.3Astra花6亿Token做出来的游戏&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;Leumc · 网络游戏 · 时长 1:13 · 播放 96 · 发布于北京时间 12-26 04:54
+该项目由 Leumc 负责策划与录制，美术、建模、程序、音效乃至视频剪辑均交给 GPT 6.3 Astra，配乐使用 Suno V6。目前完成了两个 Boss（第三个因未配置 git 被改坏未能恢复），作者计划修复后开源，是一次颇具参考价值的 AI 全流程游戏开发实验。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.bilibili.com/video/BV197SuzxEFN"&gt;用 AI 从零做一款 3D 游戏｜保姆级实战手册&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;B站视频 · 时长 10:46
+一条面向实战的 3D 游戏开发教程，完整梳理了借助 AI 从零搭建 3D 游戏项目的流程与步骤，适合想尝试 AI 辅助独立开发的创作者入门。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.bilibili.com/video/BV1iRSazbEV9"&gt;Codex + 嘉立创 EDA，小白也能设计电路板&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;B站视频 · 时长 04:06
+在写代码、做网站和开发小游戏之外，视频展示了将 Codex 与嘉立创 EDA 结合用于电路板设计的思路，拓宽了 AI 编程助手在硬件入门领域的应用边界。&lt;/p&gt;
+&lt;!-- cat:hot --&gt;
+&lt;h4&gt;热门&lt;/h4&gt;
+&lt;h3&gt;&lt;a href="https://www.bilibili.com/video/BV1AGSKzAECs"&gt;如果人生可以无限存档【AI整活放映厅】&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;迷茫的小王吖 · 日常 · 时长 3:42 · 播放 253.9 万
+围绕“人生可以无限存档”这一经典脑洞展开的 AI 整活短片，凭借强共鸣设定拿下 253.9 万播放，位居本批热门前列。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.bilibili.com/video/BV1hmUSzPEs2"&gt;逃遍90后小时候最想看完的动画片，你都还记得吗？【AI整活放映厅】&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;我是日行一扇 · 影视剪辑 · 时长 2:07 · 播放 159.6 万
+同属 AI 整活放映厅话题，以 90 后童年动画记忆为切入点，在 2 分钟出头的篇幅里收获 159.6 万播放，怀旧情绪与 AI 二创的结合颇受欢迎。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.bilibili.com/video/BV1knSMzvEic"&gt;和Links徒步三天，拍出了影视飓风最长的一期&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;影视飓风 · 数码 · 时长 1:04:37 · 播放 80.2 万
+影视飓风与 Links 时隔两年再度结伴徒步，前往新西兰挑战三天穿越森林、翻越山脊登顶，面对沿途风雨和意外记录下超过 1 小时的长片内容。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.bilibili.com/video/BV1CgUCzNEsh"&gt;周围是浓雾，两边是悬崖，中间是大众&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;沙奔的汽车笔录 · 日常 · 时长 5:26 · 播放 110.9 万
+作者前往重庆刀背梁这条修在山脊上、两侧陡坡且大雾弥漫的公路测试辅助驾驶，直观呈现了复杂山地低能见度路况下的驾驶挑战。&lt;/p&gt;
+</content></entry><entry><title>GitHub 日报 · 12 月 26 日：vLLM、Dify 与 Alma</title><id>https://clarklu.com/p/github-daily-2026-12-26.html</id><link href="https://clarklu.com/p/github-daily-2026-12-26.html"/><published>2026-12-26T00:00:00Z</published><updated>2026-12-26T00:00:00Z</updated><content type="html">&lt;a href="https://clarklu.com/uploads/github-daily-2026-12-26.mp3"&gt;本期音频&lt;/a&gt;&lt;p&gt;今天的 GitHub 开源动态聚焦推理引擎、智能体工作流与多场景 AI 工具：vLLM 发布 0.36.0 大版本，Dify 1.21.1 打通外部编码代理与画布语音编辑，同时在量化交易、短视频生成与游戏资产管理等方向也涌现了多项实用的 AI 开源方案。基础设施与桌面端方面，llama.cpp 与 flow_matching 持续推进底层更新，MITNC 开源协议及 Alma、smooth 等工具也吸引了大量关注。&lt;/p&gt;
 &lt;!-- cat:ai --&gt;
 &lt;h4&gt;AI&lt;/h4&gt;
 &lt;h3&gt;&lt;a href="https://github.com/vllm-project/vllm/releases/tag/v0.36.0"&gt;vLLM v0.36.0 发布：支持 Qwen4 MoE 多平台推理&lt;/a&gt;&lt;/h3&gt;
