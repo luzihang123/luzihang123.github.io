@@ -6,6 +6,7 @@
 ## 主要栏目
 - 首页: https://clarklu.com/
 - 博客: https://clarklu.com/essays/
+- 教程: https://clarklu.com/guides/
 - 说说: https://clarklu.com/s/
 - Links: https://clarklu.com/links/
 - 归档: https://clarklu.com/archives/
