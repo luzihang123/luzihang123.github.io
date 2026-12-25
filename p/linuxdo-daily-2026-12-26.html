@@ -1,0 +1,107 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script>
+      // 首屏绘制前应用已保存的主题（light / dark），避免深浅色闪烁；未保存则跟随系统。
+      (() => {
+        try {
+          const t = localStorage.getItem('theme');
+          if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+        } catch {}
+      })();
+    </script><title>Linux.do 日报 · 12 月 26 日：Anthropic扫书与Kalino · 克拉克手记</title><meta property="og:site_name" content="克拉克手记"><meta name="description" content="今天（12 月 26 日）的 Linux.do 社区既有 AI 模型与开源工具的集中上新，也有围绕版权、风控与 API 安全的实用复盘。开源语音交互项目 Kalino 与图文视频复"><meta property="og:title" content="Linux.do 日报 · 12 月 26 日：Anthropic扫书与Kalino"><meta property="og:url" content="https://clarklu.com/p/linuxdo-daily-2026-12-26.html"><meta property="og:type" content="article"><meta property="og:description" content="今天（12 月 26 日）的 Linux.do 社区既有 AI 模型与开源工具的集中上新，也有围绕版权、风控与 API 安全的实用复盘。开源语音交互项目 Kalino 与图文视频复"><meta property="og:image" content="https://clarklu.com/share/cover-linuxdo-daily.png"><meta property="og:image:secure_url" content="https://clarklu.com/share/cover-linuxdo-daily.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta property="og:image:alt" content="Linux.do 日报 · 12 月 26 日：Anthropic扫书与Kalino"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://clarklu.com/share/cover-linuxdo-daily.png"><meta property="og:audio" content="https://clarklu.com/uploads/linuxdo-daily-2026-12-26.mp3"><link rel="icon" type="image/svg+xml" href="/clark-wind.svg"><link rel="canonical" href="https://clarklu.com/p/linuxdo-daily-2026-12-26.html"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Linux.do 日报 · 12 月 26 日：Anthropic扫书与Kalino","datePublished":"2026-12-26","inLanguage":"zh-CN","author":{"@type":"Person","name":"克拉克","url":"https://clarklu.com/"},"mainEntityOfPage":"https://clarklu.com/p/linuxdo-daily-2026-12-26.html"}</script><link rel="alternate" type="application/atom+xml" title="克拉克手记" href="/atom.xml"><link rel="stylesheet" href="/_astro/_..CHx3ukcJ.css"></head><body><header><div class="wrap top"><a class="brand" href="/"><img src="/clark-wind.svg" width="34" height="34" alt="">克拉克手记</a><nav><a href="/">首页</a><a href="/essays/">博客</a><details class="nav-daily"><summary aria-current="page">日报</summary><div class="nav-daily-menu"><a href="/daily/">X 日报</a><a href="/v2ex-daily/">V2EX 日报</a><a href="/linuxdo/" aria-current="page">Linux.do 日报</a><a href="/hn-daily/">Hacker News 日报</a><a href="/github-daily/">GitHub 日报</a><a href="/youtube-daily/">YouTube 日报</a><a href="/bilibili-daily/">B站日报</a><a class="nav-daily-listen" href="/listen/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14v-2a9 9 0 0 1 18 0v2"></path><path d="M21 16a2 2 0 0 1-2 2h-1v-6h1a2 2 0 0 1 2 2z"></path><path d="M3 16a2 2 0 0 0 2 2h1v-6H5a2 2 0 0 0-2 2z"></path></svg>连续收听</a></div></details><a href="/guides/">教程</a><a href="/s/">说说</a><a href="/links/">Links</a><a href="/products/">产品</a><a href="/resume/">简历</a><a href="/archives/">归档</a><a href="/about/">关于</a></nav><a class="lang" href="/en/">EN 首页 ↗</a><button type="button" class="theme-toggle" data-theme-toggle data-label-system="跟随系统" data-label-light="浅色" data-label-dark="深色" data-prefix="主题" data-next-prefix="点击切换为" title="主题：跟随系统（点击切换为浅色）" aria-label="主题：跟随系统，点击切换为浅色"><span class="theme-system"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg><span>自动</span></span><span class="theme-light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg><span>浅色</span></span><span class="theme-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg><span>深色</span></span></button><button type="button" class="search-toggle" data-search-open aria-haspopup="dialog" aria-expanded="false" aria-controls="site-search" aria-label="搜索（快捷键 Ctrl+K 或 /）" title="搜索（Ctrl+K 或 /）"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><kbd data-search-kbd aria-hidden="true">Ctrl K</kbd></button></div></header><script>
+      (() => {
+        const btn = document.querySelector('[data-theme-toggle]');
+        if (!btn) return;
+        const order = ['system', 'light', 'dark'];
+        const html = document.documentElement;
+        const current = () =>
+          html.dataset.theme === 'light' || html.dataset.theme === 'dark'
+            ? html.dataset.theme
+            : 'system';
+        const label = (k) => btn.dataset['label' + k[0].toUpperCase() + k.slice(1)];
+        const sync = () => {
+          const cur = current();
+          const next = order[(order.indexOf(cur) + 1) % order.length];
+          const text =
+            btn.dataset.prefix + '：' + label(cur) + '，' + btn.dataset.nextPrefix + label(next);
+          btn.setAttribute(
+            'aria-label',
+            text
+              .replace('：', html.lang === 'en' ? ': ' : '：')
+              .replace('，', html.lang === 'en' ? ', ' : '，'),
+          );
+          btn.title =
+            text
+              .replace('：', html.lang === 'en' ? ': ' : '：')
+              .replace('，', html.lang === 'en' ? ' (' : '（') + (html.lang === 'en' ? ')' : '）');
+          btn.dataset.mode = cur;
+        };
+        const apply = (mode) => {
+          if (mode === 'light' || mode === 'dark') html.dataset.theme = mode;
+          else delete html.dataset.theme;
+          try {
+            if (mode === 'system') localStorage.removeItem('theme');
+            else localStorage.setItem('theme', mode);
+          } catch {}
+          sync();
+        };
+        btn.addEventListener('click', () =>
+          apply(order[(order.indexOf(current()) + 1) % order.length]),
+        );
+        addEventListener('storage', (e) => {
+          if (e.key !== 'theme' && e.key !== null) return;
+          const t = e.key === null ? null : e.newValue;
+          if (t === 'light' || t === 'dark') html.dataset.theme = t;
+          else delete html.dataset.theme;
+          sync();
+        });
+        sync();
+      })();
+    </script><main class="wrap"><article data-share-article data-share-title="Linux.do 日报 · 12 月 26 日：Anthropic扫书与Kalino" data-share-meta="Linux.do 日报 · 2026-12-26" data-share-type="linuxdo-daily" data-share-site="克拉克手记" data-share-canonical="https://clarklu.com/p/linuxdo-daily-2026-12-26.html"><div class="meta">Linux.do 日报 / 2026-12-26  · 仅中文</div><p class="byline">克拉克手记 · 克拉克</p><h1>Linux.do 日报 · 12 月 26 日：Anthropic扫书与Kalino</h1><audio controls preload="none" src="/uploads/linuxdo-daily-2026-12-26.mp3"></audio><div class="listen"><a href="/uploads/linuxdo-daily-2026-12-26.mp3" download>下载本期音频</a><button id="speak" hidden>朗读本期</button></div><div><p>今天（12 月 26 日）的 Linux.do 社区既有 AI 模型与开源工具的集中上新，也有围绕版权、风控与 API 安全的实用复盘。开源语音交互项目 Kalino 与图文视频复刻工具 Popost 表现亮眼，Anthropic 东亚扫书披露、Lindo 客户端直连原理及 LiteLLM 盗刷教训同样引发广泛讨论。以下精选 15 条值得关注的话题，按热门、AI 与技术讨论三个板块整理。</p>
+</div><div class="filters"><button data-filter="all" aria-pressed="true">全部</button><button data-filter="hot" aria-pressed="false">今日热门</button><button data-filter="ai" aria-pressed="false">AI</button><button data-filter="tech" aria-pressed="false">技术讨论</button></div><section id="hot" data-part data-kind="cat" data-key="hot"><h4>今日热门</h4>
+<h3><a href="https://linux.do/t/topic/3425782">Anthropic 东亚采购超 850 吨纸质书，扫描后销毁原件</a></h3>
+<p>前沿快讯 · 111 个帖子 · 71 位参与者 · 发布 12-25 09:19（北京时间）</p>
+<p>航运记录与美国法院披露文件显示，Anthropic 代号“巴拿马计划”的图书采购项目已延伸至东亚，从韩国、日本及中国台湾地区购入纸质书超 850 吨，运抵美国后切脊扫描数字化并销毁原件。报道同时提及 Meta 曾有类似数字化图书训练计划，以及多家音乐出版商就盗版下载问题对 Anthropic 提起诉讼。</p>
+<h3><a href="https://linux.do/t/topic/3427119">ChatGPT 圣诞福利送出一个月 Team 订阅</a></h3>
+<p>福利羊毛 · 141 个帖子 · 96 位参与者 · 发布 12-25 11:33（北京时间）</p>
+<p>社区热议 ChatGPT 圣诞期间推出的一个月 Team 订阅福利活动。多名成员实测反馈了不同支付卡种及钱包渠道的通过情况，普遍认为使用手机端浏览器操作成功率更高。</p>
+<h3><a href="https://linux.do/t/topic/3425561">Antigravity 圣诞重置额度，不影响原周期刷新</a></h3>
+<p>福利羊毛 · 52 个帖子 · 45 位参与者 · 发布 12-25 08:24（北京时间）</p>
+<p>Antigravity 在圣诞节推送了一次额外的额度重置，且属于独立重置，原有周期到期后仍会按计划再次刷新。该消息在社区引发不少好评。</p>
+<h3><a href="https://linux.do/t/topic/3426103">Linux.do 2026 年度回顾功能正式上线</a></h3>
+<p>前沿快讯 · 38 个帖子 · 35 位参与者 · 发布 12-25 10:03（北京时间）</p>
+<p>论坛正式上线 2026 年度回顾入口，成员点击页面右上角头像即可查看。该功能同步带动了社区内对一年互动数据的复盘氛围。</p>
+</section><section id="ai" data-part data-kind="cat" data-key="ai"><h4>AI</h4>
+<h3><a href="https://linux.do/t/topic/3428407">AI 图文与视频复刻工具 Popost 开源一周破万 Star</a></h3>
+<p>福利羊毛 · 711 个帖子 · 711 位参与者 · 发布 12-25 15:03（北京时间）</p>
+<p>开源 AI 图文/视频复刻工具 Popost 在社区亮相一周后，GitHub 仓库 Star 数突破 1 万；原项目介绍称其曾实现 3 个月抖音近 500 万播放、每晚自动产出 22 条视频图文。过去一周团队持续吸纳社区实测反馈和 PR，重点打磨画布编辑与复刻体验，并借圣诞节发起抽奖回馈社区。</p>
+<h3><a href="https://linux.do/t/topic/3430707">Skydive 开源复刻版 Kalino 发布，可选 DeepSeek 或 Qwen4 驱动</a></h3>
+<p>开发调优 · 45 个帖子 · 18 位参与者 · 发布 12-25 22:11（北京时间）</p>
+<p>针对 OpenAI Skydive 价格高昂的痛点，社区开发者推出完整开源的复刻项目 Kalino 并附上演示视频。项目支持实时语音交互，后端模型可灵活切换为 DeepSeek 或 Qwen4。</p>
+<h3><a href="https://linux.do/t/topic/3430402">实测争议：Gemini4 Neon 是否被高估</a></h3>
+<p>开发调优 · 79 个帖子 · 55 位参与者 · 发布 12-25 21:12（北京时间）</p>
+<p>围绕 Gemini4 Neon 的实际表现，社区展开了高热度讨论。发帖者结合从 GPT-3 一路用到 GPT-4o 与 ds4.1f 1017 等模型的体验，指出该模型在预期落差上颇具争议，评论区也汇集了不同使用场景下的反馈。</p>
+<h3><a href="https://linux.do/t/topic/3430174">从 Trellis 到 mini-trellis：模型变强后 Harness 还需要做什么</a></h3>
+<p>开发调优 · 14 个帖子 · 7 位参与者 · 发布 12-25 20:13（北京时间）</p>
+<p>在开发过程中频繁切换 Agent 或新模型时，如何交接半成品需求与业务背景一直是痛点。帖子回顾了 Trellis 通过知识记录与强约束流程管理项目的思路，并探讨在当前模型能力大幅跃升后，轻量化 Harness 应保留哪些核心能力。</p>
+<h3><a href="https://linux.do/t/topic/3431091">新模型 Ling 3.3 Flash 发布并征集社区反馈</a></h3>
+<p>前沿快讯 · 16 个帖子 · 14 位参与者 · 发布 12-25 23:34（北京时间）</p>
+<p>Ling 3.3 Flash 在前沿快讯板块宣布发布，并面向社区开放体验与反馈征集。</p>
+</section><section id="tech" data-part data-kind="cat" data-key="tech"><h4>技术讨论</h4>
+<h3><a href="https://linux.do/t/topic/3430493">Lindo 客户端直连原理解析：基于 DoH 与 ECH 机制</a></h3>
+<p>开发调优 · 38 个帖子 · 19 位参与者 · 发布 12-25 21:28（北京时间）</p>
+<p>针对跨平台开源客户端 Lindo 为何能直连社区的疑问，开发者以图文方式拆解其核心原理为 DoH 加 ECH。同时披露第一阶段架构治理已收尾，计划推送 beta 版本，鸿蒙端版本预计于周末提交审核。</p>
+<h3><a href="https://linux.do/t/topic/3426680">Claude 风控原理梳理：订阅环境与指纹参数排查</a></h3>
+<p>文档共建 · 13 个帖子 · 12 位参与者 · 发布 12-25 10:52（北京时间）</p>
+<p>这篇持续更新的文档剖析了为何在 IP 质量不错或使用虚拟机隔离后仍会触发 KYC。分析指出，订阅环境缺失以及多人共用开源隔离方案导致指纹雷同是常见诱因，并列举了 Datadog 上报的 locale、device_id 等关键环境参数。</p>
+<h3><a href="https://linux.do/t/topic/3428546">LiteLLM 未设限额，OpenAI API 被盗刷超万元</a></h3>
+<p>搞七捻三 · 45 个帖子 · 29 位参与者 · 发布 12-25 15:19（北京时间）</p>
+<p>一位开发者将存有 1000 多美元余额的 OpenAI API 接入 LiteLLM 供团队共用，因未配置调用限额遭盗刷清空并倒欠费用，损失超万元人民币。该案例为自建模型网关的团队敲响警钟：对外或多人分发密钥时必须做好预算上限与权限隔离。</p>
+<h3><a href="https://linux.do/t/topic/3429483">办公伪装油猴脚本：提供三套 IM 皮肤且零额外请求</a></h3>
+<p>搞七捻三 · 25 个帖子 · 20 位参与者 · 发布 12-25 17:37（北京时间）</p>
+<p>社区分享了一款将论坛界面伪装为办公软件的油猴脚本，内置飞书、企业微信和钉钉三套皮肤并支持一键关闭。脚本仅读取页面现有内容，不会向服务器发起额外请求，后续还有热心成员提交了样式重叠问题的修订版。</p>
+<h3><a href="https://linux.do/t/topic/3427111">AI 编程管理讨论：禁用手写代码是否更利于项目管理</a></h3>
+<p>搞七捻三 · 58 个帖子 · 45 位参与者 · 发布 12-25 11:32（北京时间）</p>
+<p>帖子抛出一个颇具争议的观点：管理者难以审查全部人工代码，若禁止手写代码、仅允许通过 AI 进行编程，反而能借助 AI 中介降低恶意埋雷风险并提升效率。话题迅速引发关于研发管理边界与代码质量的讨论。</p>
+<h3><a href="https://linux.do/t/topic/3430966">为什么程序员较少因失业焦虑而抵制 AI</a></h3>
+<p>搞七捻三 · 58 个帖子 · 53 位参与者 · 发布 12-25 23:06（北京时间）</p>
+<p>面对 2026 年 AI 技术的快速迭代，社区讨论了程序员群体为何普遍拥抱而非抵制 AI 工具，并就技术演进下的职业规划交换了看法。</p>
+</section><div class="tags"><a href="/tags/Linux.do-日报/">#Linux.do 日报</a></div></article><section class="wx-share-entry wrap" data-wx-share-entry data-card-title="Linux.do 日报 · 12 月 26 日：Anthropic扫书与Kalino" data-card-desc="今天（12 月 26 日）的 Linux.do 社区既有 AI 模型与开源工具的集中上新，也有围绕版权、风控与 API 安全的实用复盘。开源语音交互项目 Kalino 与图文视频复" data-card-kicker="Linux.do 日报 · 2026-12-26" data-card-url="https://clarklu.com/p/linuxdo-daily-2026-12-26.html" data-card-file="p-linuxdo-daily-2026-12-26"><img class="wx-share-cover" src="/share/cover-linuxdo-daily.png" width="56" height="56" alt="Linux.do 日报 · 12 月 26 日：Anthropic扫书与Kalino 分享缩略图" loading="eager"><div class="wx-share-text"><strong>分享本页</strong><span>生成图片卡片，长按保存或转发到微信</span></div><button type="button" class="wx-share-btn" data-wx-share-open>微信分享</button></section></main><footer class="wrap"><span>克拉克手记 · 克拉克</span><a href="/archives/">搜索与归档</a><a href="/atom.xml">RSS ↗</a></footer><script type="module" src="/_astro/_...route_.astro_astro_type_script_index_0_lang.BSFNn3he.js"></script><dialog class="site-search" id="site-search" data-site-search aria-label="全站搜索"><div class="site-search-panel"><div class="site-search-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><input type="text" data-search-input placeholder="搜索标题或正文，多个关键词用空格分隔…" aria-label="搜索关键词" role="combobox" aria-expanded="true" aria-controls="site-search-results" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"><button type="button" class="site-search-close" data-search-close aria-label="关闭搜索"><kbd aria-hidden="true">Esc</kbd></button></div><div class="site-search-status-row"><div class="site-search-status" data-search-status aria-live="polite"></div><button type="button" class="site-search-share" data-search-share hidden>复制搜索链接</button></div><ul class="site-search-results" id="site-search-results" data-search-results role="listbox" aria-label="搜索结果"></ul><div class="site-search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span><a href="/archives/">搜索与归档 →</a></div></div></dialog><script defer src="/site-search.js"></script></body></html>
