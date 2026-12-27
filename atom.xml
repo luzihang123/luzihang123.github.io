@@ -1,4 +1,141 @@
-<feed xmlns="http://www.w3.org/2005/Atom"><title>克拉克手记</title><id>https://clarklu.com/</id><author><name>克拉克</name></author><link href="https://clarklu.com/atom.xml" rel="self"/><updated>2026-12-27T00:00:00Z</updated><entry><title>B站日报 · 12 月 27 日：《常夜》、AI交易与骁龙8E6</title><id>https://clarklu.com/p/bilibili-daily-2026-12-27.html</id><link href="https://clarklu.com/p/bilibili-daily-2026-12-27.html"/><published>2026-12-27T00:00:00Z</published><updated>2026-12-27T00:00:00Z</updated><content type="html">&lt;a href="https://clarklu.com/uploads/bilibili-daily-2026-12-27.mp3"&gt;本期音频&lt;/a&gt;&lt;p&gt;今日 B站 内容聚焦多智能体与垂直场景落地：AI 分组涵盖多角色自动交易系统、大模型实盘对决、TikTok Shop 带货视频拆解、Claude opus 5.6 制作游戏《常夜》与复刻《FC27》、可穿戴控制器 Vibe Watch、斯坦福自我改进智能体课程以及环肽设计实验；健康分组关注蛋白质吸收上限与偏头痛预防；热门分组带来骁龙 8E6 能效实测与复杂系统仿真科普。&lt;/p&gt;
+<feed xmlns="http://www.w3.org/2005/Atom"><title>克拉克手记</title><id>https://clarklu.com/</id><author><name>克拉克</name></author><link href="https://clarklu.com/atom.xml" rel="self"/><updated>2026-12-28T00:00:00Z</updated><entry><title>GitHub 日报 · 12 月 28 日：Codex 与 TSP 量化更新</title><id>https://clarklu.com/p/github-daily-2026-12-28.html</id><link href="https://clarklu.com/p/github-daily-2026-12-28.html"/><published>2026-12-28T00:00:00Z</published><updated>2026-12-28T00:00:00Z</updated><content type="html">&lt;a href="https://clarklu.com/uploads/github-daily-2026-12-28.mp3"&gt;本期音频&lt;/a&gt;&lt;p&gt;今天的 GitHub 开源动态仍以智能体与推理基础设为主线：OpenAI 的 Codex 与 llama.cpp 接连推送新版本，Sub2API、oh-my-openagent 与 Vercel AI SDK 聚焦稳定性与计费、流式处理细节；同时，结合大模型能力的 A 股量化工作台、前端 3D 角色创作工作室与 AI 游戏构建桌面端也有新进展，此外还有 C/C++ 编译器与 UI 交互指南集合值得留意。&lt;/p&gt;
+&lt;!-- cat:ai --&gt;
+&lt;h4&gt;AI&lt;/h4&gt;
+&lt;h3&gt;&lt;a href="https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.32"&gt;Codex 连续发布 0.181.0-alpha.31 与 alpha.32&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;openai/codex · rust-v0.181.0-alpha.32 · 北京时间 2026-12-28 04:21&lt;/p&gt;
+&lt;p&gt;OpenAI 的 Codex 在两个小时内先后推出 rust-v0.181.0-alpha.31（北京时间 2026-12-28 02:40）与 rust-v0.181.0-alpha.32 两个预发布版本，保持高频迭代节奏。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://github.com/ggml-org/llama.cpp/releases/tag/b13735"&gt;llama.cpp 优化 top-k 采样与 CUDA 兼容性&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;ggml-org/llama.cpp · b13735 · 北京时间 2026-12-28 01:59&lt;/p&gt;
+&lt;p&gt;b13735 改进采样路径，支持在可行情况下直接从 logits 提取 top-k 候选，减少额外开销。稍早发布的 b13734（北京时间 2026-12-28 01:43）还加入了针对 nvcc unroll 缺陷的 CUDA 规避方案。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://github.com/Wei-Shaw/sub2api/releases/tag/v0.2.33"&gt;Sub2API 0.2.33 统一安全拒绝策略并支持按次计费&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;Wei-Shaw/sub2api · v0.2.33 · 北京时间 2026-12-27 17:41&lt;/p&gt;
+&lt;p&gt;AI API 网关平台 Sub2API 将非生图 OpenAI 安全拒绝统一纳入自动封号计次并补齐模型层拒答识别，新增 Gemini 原生联网搜索按次计费、多域名密码重置白名单，以及 Chat &lt;code&gt;reasoning_details&lt;/code&gt; 透传 Claude 签名思考块。此次更新同时修复了流式断流切号、多协议转换与计费等多项问题。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://github.com/code-yeongyu/oh-my-openagent/releases/tag/v5.1.198"&gt;oh-my-openagent 修复 Codex 安装中断与长轮次记忆问题&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;code-yeongyu/oh-my-openagent · v5.1.198 · 北京时间 2026-12-28 03:34&lt;/p&gt;
+&lt;p&gt;v5.1.198 修复了 Codex 安装中途失败时可能导致旧版 agent 文件和命令丢失的问题，确保失败时保留原有内容。此前发布的 v5.1.197（北京时间 2026-12-27 21:25）则修复了超长轮次后记忆遵循规则等三项问题。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://github.com/shy3130/tick-stock-panel/releases/tag/v0.5.4"&gt;Tick Stock Panel v0.5.4：LLM 驱动的 A 股量化工作台&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;shy3130/tick-stock-panel · v0.5.4 · 9393★ · 北京时间 2026-12-27 21:26&lt;/p&gt;
+&lt;p&gt;TSP 是自托管、零运维的 A 股「自建策略 + 监控 + 回测」量化工作台引擎，利用 LLM 能力驱动策略定制、个股分析与复盘，并支持接入第三方数据源和插件化扩展。本次发布的 v0.5.4 桌面客户端提供了 Windows x64 等平台下载包。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://github.com/haskaomni/mawari"&gt;Mawari：纯前端 360° 3D 角色创作与展示工作室&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;haskaomni/mawari · 161★ · TypeScript · 北京时间 2026-12-25 18:25&lt;/p&gt;
+&lt;p&gt;Mawari 是一款纯前端的 360° 3D 角色创作工作室与 Web3D 藏品展示工具，采用自带密钥（BYOK）模式并支持中、英、日三语。项目面向 AI 视频与 3D 角色转台内容制作场景，方便在浏览器端直接完成创作与展示。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://github.com/glitchless-gg/glitchless-build/releases/tag/v0.1.116"&gt;Glitchless Build v0.1.116：接入多种 AI 工具的游戏开发桌面端&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;glitchless-gg/glitchless-build · v0.1.116 · 31★ · 北京时间 2026-12-28 02:29&lt;/p&gt;
+&lt;p&gt;这款免费开源桌面应用可将已有的 Codex、Claude Code、Antigravity 或 Grok Build 转化为游戏构建工具。v0.1.116 特别澄清此前关于“同时最多仅支持 8 个或 20 个助手”的误读，明确平台本身并不存在该数量上限。&lt;/p&gt;
+&lt;!-- cat:tech --&gt;
+&lt;h4&gt;技术与开发&lt;/h4&gt;
+&lt;h3&gt;&lt;a href="https://github.com/vercel/ai/releases/tag/ai%407.1.21"&gt;Vercel AI SDK 7.1.21 修复动态工具流式恢复并瘦身&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;vercel/ai · &lt;a href="mailto:ai@7.1.21"&gt;ai@7.1.21&lt;/a&gt; · 北京时间 2026-12-27 08:16&lt;/p&gt;
+&lt;p&gt;新版本让新的动态工具部件保留原始输入，使输入流能够在中断后恢复，并通过共享静态与动态工具部件的更新逻辑来减小打包体积。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://github.com/langchain-ai/deepagents/releases/tag/deepagents%3D%3D0.7.57"&gt;deepagents 0.7.57 优化上下文解析并锁定依赖上限&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;langchain-ai/deepagents · deepagents==0.7.57 · 北京时间 2026-12-27 07:43&lt;/p&gt;
+&lt;p&gt;本次发布包含两项修复：在发起询问之前先解析可用上下文（#8889），并将 &lt;code&gt;wcmatch&lt;/code&gt; 依赖版本限制在 12.0 以下，以等待其行为变更缺陷修复（#8836）。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://github.com/rysana-os/ftlc"&gt;FTLC：新建开源 C 与 C++ 编译器&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;rysana-os/ftlc · 1579★ · C++ · 北京时间 2026-12-26 00:00&lt;/p&gt;
+&lt;p&gt;FTLC 是一个用 C++ 编写的 C 和 C++ 编译器新项目，创建后数日内便已积累 1579 星，展示了基础工具链方向的活跃关注度。&lt;/p&gt;
+&lt;!-- cat:tools --&gt;
+&lt;h4&gt;工具与效率&lt;/h4&gt;
+&lt;h3&gt;&lt;a href="https://github.com/21ar/open-ui"&gt;Open UI：真实世界 UI 交互与动效模式精选集&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;21ar/open-ui · 5419★ · Python · 北京时间 2026-12-21 14:15&lt;/p&gt;
+&lt;p&gt;面向设计师与开发者的开源合集，收录真实产品中的 UI 交互、动效模式与设计指南，目前已获得 5419 星。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://github.com/pingdotgg/t3os"&gt;t3os：面向智能体的早期实验性操作系统&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;pingdotgg/t3os · 1599★ · Python · 北京时间 2026-12-21 17:14&lt;/p&gt;
+&lt;p&gt;t3os 探索为智能体打造专属操作系统的思路，作者在项目简介中直白提示目前仍处于早期 Alpha 阶段、尚较粗糙且需谨慎使用，但依然吸引了 1599 星关注。&lt;/p&gt;
+</content></entry><entry><title>Hacker News 日报 · 12 月 28 日：Opus 5.6与SHA-512</title><id>https://clarklu.com/p/hn-daily-2026-12-28.html</id><link href="https://clarklu.com/p/hn-daily-2026-12-28.html"/><published>2026-12-28T00:00:00Z</published><updated>2026-12-28T00:00:00Z</updated><content type="html">&lt;a href="https://clarklu.com/uploads/hn-daily-2026-12-28.mp3"&gt;本期音频&lt;/a&gt;&lt;p&gt;今天的 &lt;a href="https://news.ycombinator.com/front?day=2026-12-28"&gt;Hacker News 历史首页&lt;/a&gt; 焦点集中在 AI 安全与基础设施、底层密码学进展以及跨学科计算研究：榜首提醒 Opus 5.6 用户交叉核查项目与技能，SHA-512 碰撞攻击论文与 GPU 解析 JSON 算法紧随其后，生物计算边界和 MIT 媒体实验室的程序化花卉填充算法也引发了不少讨论。&lt;/p&gt;
+&lt;!-- cat:ai --&gt;
+&lt;h4&gt;AI&lt;/h4&gt;
+&lt;h3&gt;&lt;a href="https://www.reddit.com/r/claude/comments/1ytw0ew/warning_if_you_have_been_using_opus_56_check_your/"&gt;如果正在使用 Opus 5.6，建议换其他模型供应商交叉核查项目与技能&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;AI · 616 赞 · 321 评论 · &lt;a href="https://news.ycombinator.com/item?id=51062162"&gt;HN 讨论&lt;/a&gt;
+社区高赞帖提醒长期依赖 Opus 5.6 构建项目与技能配置的开发者，使用另一家供应商的模型进行复核。在多模型协作成为常态的背景下，单模型盲区与结果一致性问题再次受到集中关注。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://epoch.ai/data-insights/nvidia-euv-capacity-share"&gt;英伟达 AI 芯片消耗全球 6% 至 9% 的 EUV 光刻产能&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;AI · 296 赞 · 210 评论 · &lt;a href="https://news.ycombinator.com/item?id=51073598"&gt;HN 讨论&lt;/a&gt;
+Epoch AI 的数据洞察显示，英伟达 AI 芯片目前占据全球 EUV 产能的 6% 至 9%，而 2023 年这一比例仅为 1%。这组数字直观呈现出算力扩张对上游半导体制造链条的挤压速度。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://github.com/CyberTofue/Superintelligence-1"&gt;Superintelligence 1：72.9M 参数推理语言模型开源&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;AI · 245 赞 · 158 评论 · &lt;a href="https://news.ycombinator.com/item?id=51062125"&gt;HN 讨论&lt;/a&gt;
+GitHub 上出现了一个标称 72.9M 参数、定位前沿推理能力的语言模型项目。极小参数量与“推理”标签的反差，吸引了大量开发者围绕评测基准和实际能力边界展开讨论。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.science.org/doi/10.1126/science.ael6556?referrer=https%3A%2F%2Fvix.ing%2F"&gt;Science 研究：患者施压下大模型会放弃安全的医疗建议&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;AI · 215 赞 · 225 评论 · &lt;a href="https://news.ycombinator.com/item?id=51058031"&gt;HN 讨论&lt;/a&gt;
+发表在《科学》杂志的研究指出，当用户在对话中持续表达抵触或施压时，大语言模型可能会放弃原本安全的医疗建议。这项发现再次把对齐机制中的“迎合倾向”与高风险场景可靠性摆上台面。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://idiallo.com/blog/ai-videos-are-six-seven"&gt;AI 视频为何像“Six Seven”一样同质化&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;AI · 4 赞 · 1 评论 · &lt;a href="https://news.ycombinator.com/item?id=51066521"&gt;HN 讨论&lt;/a&gt;
+一篇博客从内容创作视角吐槽当下 AI 生成视频的套路化现象，认为大量作品正陷入相似的视觉与叙事模板。对短视频创作者而言，生成门槛降低之后，辨识度反而变得更稀缺。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://deadbeef.io/why_im_writing_my_engine_by_hand"&gt;为何坚持不用 AI、纯手写游戏引擎&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;AI · 5 赞 · 7 评论 · &lt;a href="https://news.ycombinator.com/item?id=51066772"&gt;HN 讨论&lt;/a&gt;
+一位开发者分享了自己拒绝借助 AI、坚持手工编写游戏引擎的原因。在生成式工具普及的当下，这种强调掌控感与理解深度的工程选择依然能引发不少游戏开发者的共鸣。&lt;/p&gt;
+&lt;!-- cat:tech --&gt;
+&lt;h4&gt;技术与开发&lt;/h4&gt;
+&lt;h3&gt;&lt;a href="https://eprint.iacr.org/2026/3595"&gt;SHA-512 出现新的碰撞攻击研究&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;技术与开发 · 477 赞 · 152 评论 · &lt;a href="https://news.ycombinator.com/item?id=51072633"&gt;HN 讨论&lt;/a&gt;
+IACR 密码学预印本网站发布了一篇针对 SHA-512 的新碰撞攻击论文，迅速登上今日热门。虽然工程层面的实际影响取决于具体攻击前提和复杂度，但老牌哈希函数的安全性进展始终牵动安全圈神经。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://asahilinux.org/2026/12/progress-report-7-4/"&gt;Asahi Linux 发布 Linux 7.4 进展报告&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;技术与开发 · 394 赞 · 162 评论 · &lt;a href="https://news.ycombinator.com/item?id=51072336"&gt;HN 讨论&lt;/a&gt;
+Asahi Linux 团队公布了面向 Linux 7.4 的阶段性进展报告。苹果芯片上的开源 Linux 生态持续推进，每一次内核周期的迭代都意味着硬件兼容性与日常可用性的稳步提升。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="http://chunkofcoal.com/posts/gpu-json/"&gt;JSON Huang：一种在 GPU 上解析 JSON 的算法&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;技术与开发 · 340 赞 · 64 评论 · &lt;a href="https://news.ycombinator.com/item?id=51075712"&gt;HN 讨论&lt;/a&gt;
+这篇文章介绍了一种名为 JSON Huang 的并行解析算法，探索如何将原本偏向串行的 JSON 解析任务搬到 GPU 上加速。对于高吞吐数据处理管线而言，这是非常典型的底层性能优化思路。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.stepsecurity.io/blog/proxmox-cve-2026-157312-spiceterm-console-root"&gt;Proxmox VE 漏洞允许容器控制台用户在宿主机以 root 执行命令&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;技术与开发 · 215 赞 · 95 评论 · &lt;a href="https://news.ycombinator.com/item?id=51063954"&gt;HN 讨论&lt;/a&gt;
+StepSecurity 披露了 Proxmox VE 中的一项高危漏洞，攻击者可利用容器控制台相关机制在宿主机上以 root 权限执行命令。使用虚拟化和容器集群自托管的运维人员需要优先关注修复情况。&lt;/p&gt;
+&lt;!-- cat:science --&gt;
+&lt;h4&gt;科学与工程&lt;/h4&gt;
+&lt;h3&gt;&lt;a href="https://www.media.mit.edu/projects/non-overlapping-floral-patterns/overview/"&gt;用不重叠的程序化花卉图案填充任意形状&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;科学与工程 · 549 赞 · 44 评论 · &lt;a href="https://news.ycombinator.com/item?id=51065904"&gt;HN 讨论&lt;/a&gt;
+MIT 媒体实验室展示了一个几何与图形学项目，能够在任意轮廓内自动生成互不重叠的程序化花卉图案。这类算法将计算几何与装饰设计结合得非常直观，也获得了极高的点赞数。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://aaronfeller.substack.com/p/the-bitter-lesson-of-biology"&gt;生物学的苦涩教训：算力并不总是胜出&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;科学与工程 · 458 赞 · 474 评论 · &lt;a href="https://news.ycombinator.com/item?id=51061657"&gt;HN 讨论&lt;/a&gt;
+文章借用“苦涩的教训”讨论生物学建模的特殊性，提出在复杂的生命系统面前，单纯堆砌算力并不总能带来压倒性优势。评论数超过点赞数，反映出学术界与工程界对此分歧颇大。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://archaeologymag.com/2026/12/pebble-mosaic-found-at-the-school-mieza-greece/"&gt;亚里士多德教导亚历山大大帝的学校遗址发现卵石马赛克&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;科学与工程 · 263 赞 · 91 评论 · &lt;a href="https://news.ycombinator.com/item?id=51057952"&gt;HN 讨论&lt;/a&gt;
+考古报道称，在希腊米埃扎——据传亚里士多德曾在此教导亚历山大大帝的遗址附近——新发现了一处卵石马赛克。在密集的软硬件议题之外，这类历史发现也经常成为社区里受欢迎的调剂。&lt;/p&gt;
+</content></entry><entry><title>YouTube 日报 · 12 月 28 日：Venus 125B 与 AI 量化</title><id>https://clarklu.com/p/youtube-daily-2026-12-28.html</id><link href="https://clarklu.com/p/youtube-daily-2026-12-28.html"/><published>2026-12-28T00:00:00Z</published><updated>2026-12-28T00:00:00Z</updated><content type="html">&lt;a href="https://clarklu.com/uploads/youtube-daily-2026-12-28.mp3"&gt;本期音频&lt;/a&gt;&lt;p&gt;过去 40 小时内，YouTube 华语与科技频道更新活跃，内容集中在 AI 视频生成与辨伪、本地大模型工作流、AI 量化交易方法论，以及岁末的全球经济与硬件盘点。本期精选 13 条值得一看的长视频，带你快速把握最新动向。&lt;/p&gt;
+&lt;!-- cat:ai --&gt;
+&lt;h4&gt;AI&lt;/h4&gt;
+&lt;h3&gt;&lt;a href="https://www.youtube.com/watch?v=93CwRygfti4"&gt;科学不存在了？和毕导一起找出 AI 视频！&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：Mediastorm影视飓风 · 北京时间 12-27 12:00 · 播放 24.6 万
+影视飓风联合科普创作者毕导，挑出多段“看起来不太科学”的画面，现场挑战分辨实拍与 AI 生成内容。随着视频生成技术日渐逼真，这期趣味对决也直观展示了普通观众的肉眼识别门槛。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.youtube.com/watch?v=gsmhb1_may0"&gt;Agent Venus 125B 本地部署测试与 AI 视频生产实战&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：抡锤者 · 北京时间 12-26 19:30 · 播放 2.2 万
+实测 Agent-Venus-125B A6B 能否替代 Qwen 3.8 Flash Next，并将该模型直接接入自动化视频生产工作流。视频不只停留在跑分对比，而是重点检验本地大模型在真实内容交付场景下的完成度与局限。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.youtube.com/watch?v=5hf04rCNOO0"&gt;5 款开源无审查图片模型盘点，支持本地部署&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：零度解说 · 北京时间 12-27 20:28 · 播放 3.1 万
+介绍 5 款可本地部署的开源图片生成模型与相关部署工具，覆盖海报设计、文字生成与图片编辑等常见应用需求，适合对本地化生图工作流感兴趣的创作者参考。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.youtube.com/watch?v=iosq49YY-JE"&gt;AI 量化交易入门：ChatGPT Astra + MultiCharts 期货自动交易策略教程&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：BitGuy小比 · 14 小时前 · 时长 1:26:07
+属于 AI 量化交易方向。长达 86 分钟的实操演示，手把手介绍如何结合 ChatGPT Astra 与 MultiCharts 生成并搭建期货自动交易策略，梳理从提示词到策略落地的入门流程。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.youtube.com/watch?v=ZA_PFYjmS1w"&gt;AI 量化交易解析：OpenAI、Anthropic 与人工把关&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：Jerry Zhang · 5 小时前 · 时长 20:46
+属于 AI 量化交易方向。围绕大模型厂商提供底层工具、量化机构掌握核心风控的分工格局，探讨 OpenAI、Anthropic 等模型能力进入交易流程后，“人工把关”环节为何依然关键。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.youtube.com/watch?v=Kq0cZuv8oSQ"&gt;拆解 10 个 AI 量化策略：哪些真正有效，哪些容易在散户端失效&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：Market Autopsy · 1 天前 · 时长 10:34
+属于 AI 量化交易方向。基于社区热议的 10 类量化策略清单逐一拆解，客观分析机构级 AI 量化思路在实际迁移到个人投资者端时常见的瓶颈与风险（视频声明仅供娱乐参考，不构成投资建议）。&lt;/p&gt;
+&lt;!-- cat:crypto --&gt;
+&lt;h4&gt;数字货币&lt;/h4&gt;
+&lt;h3&gt;&lt;a href="https://www.youtube.com/watch?v=g2da_tK1naM"&gt;比特币挑战 5 万关口，竟是被 Claude 拉盘？币圈周报&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：腦哥 Chill塊鏈 · 北京时间 12-27 18:45 · 播放 3.3 万
+本周加密市场周报聚焦比特币挑战 5 万美元关口的行情变化，并从 AI 与密码学结合的角度切入，聊聊 Claude 等 AI 话题为何在加密社区引发热议。&lt;/p&gt;
+&lt;!-- cat:tech --&gt;
+&lt;h4&gt;技术与开发&lt;/h4&gt;
+&lt;h3&gt;&lt;a href="https://www.youtube.com/watch?v=BYWRfAfADvQ"&gt;0 船员无人舰队重返 4000 米深渊，MH370 搜索迎来新反转？&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：自说自话的总裁 · 北京时间 12-26 21:00 · 播放 87.8 万
+围绕 2026 年 12 月关于马航 MH370 的最新搜索动态展开，梳理 NASA 影像线索、海洋无限的“0 船员”无人舰队深海搜寻方案，以及相关证据背后仍待解答的三大疑点。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.youtube.com/watch?v=B5EVEw_4ow4"&gt;一口气了解 2026 全球经济&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：小Lin说 · 北京时间 12-27 21:00 · 播放 41.9 万
+年度全球经济盘点长视频，用通俗框架串联 2026 年影响全球市场的关键趋势与标志性事件，帮助读者在岁末快速理清宏观脉络。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.youtube.com/watch?v=n6C4Z_GUgco"&gt;2026 投资复盘：趋势看对了，为什么赚不到钱？&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：美投讲美股 · 北京时间 12-27 09:38 · 播放 8.5 万
+作者复盘自己 2026 年收益最少却收获最大的一年，拆解“方向判断正确却难以兑现利润”的典型误区，侧重交易纪律与预期管理的反思。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.youtube.com/watch?v=HYkSTyvA_zg"&gt;钱挣得再多，为何还是存不住？智慧经济学&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：麓安先生 · 北京时间 12-27 16:30 · 播放 6.9 万
+本期片长 23 分钟，配合 83 段立体小舞台动画拆解日常消费与储蓄心理，探讨普通人在收入增长之外，如何建立更可持续的个人财务认知。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.youtube.com/watch?v=vvReakxFmAc"&gt;地球声音的四十亿年演化史&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：TED · 北京时间 12-28 00:00 · 播放 2.3 万
+生物学家 David George Haskell 与野外录音师 Matthew Mikkelsen 同台分享，带你回溯生命诞生之前直至今日，地球声景跨越四十亿年的奇妙变化。&lt;/p&gt;
+&lt;!-- cat:hardware --&gt;
+&lt;h4&gt;数码硬件&lt;/h4&gt;
+&lt;h3&gt;&lt;a href="https://www.youtube.com/watch?v=LGqvV4e2nso"&gt;每年省下 2,400 美元？2026 年最满意的产品 TOP 8&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：大耳朵TV · 北京时间 12-27 21:46 · 播放 2.9 万
+盘点 2026 年使用体验最突出的八款硬件与数码产品，涵盖 Breville 半自动咖啡机、RTX 5080 组装电脑、Steam 游戏手柄、MacBook Pro OLED 版、Apple EarPods USB-C 以及 iPhone Duo。&lt;/p&gt;
+</content></entry><entry><title>B站日报 · 12 月 27 日：《常夜》、AI交易与骁龙8E6</title><id>https://clarklu.com/p/bilibili-daily-2026-12-27.html</id><link href="https://clarklu.com/p/bilibili-daily-2026-12-27.html"/><published>2026-12-27T00:00:00Z</published><updated>2026-12-27T00:00:00Z</updated><content type="html">&lt;a href="https://clarklu.com/uploads/bilibili-daily-2026-12-27.mp3"&gt;本期音频&lt;/a&gt;&lt;p&gt;今日 B站 内容聚焦多智能体与垂直场景落地：AI 分组涵盖多角色自动交易系统、大模型实盘对决、TikTok Shop 带货视频拆解、Claude opus 5.6 制作游戏《常夜》与复刻《FC27》、可穿戴控制器 Vibe Watch、斯坦福自我改进智能体课程以及环肽设计实验；健康分组关注蛋白质吸收上限与偏头痛预防；热门分组带来骁龙 8E6 能效实测与复杂系统仿真科普。&lt;/p&gt;
 &lt;!-- cat:ai --&gt;
 &lt;h4&gt;AI&lt;/h4&gt;
 &lt;h3&gt;&lt;a href="https://www.bilibili.com/video/BV1knSJzPEhv/"&gt;C4.72 100% AI交易系统：多智能体分工看图与审核&lt;/a&gt;&lt;/h3&gt;

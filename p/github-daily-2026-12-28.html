@@ -1,0 +1,98 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script>
+      // 首屏绘制前应用已保存的主题（light / dark），避免深浅色闪烁；未保存则跟随系统。
+      (() => {
+        try {
+          const t = localStorage.getItem('theme');
+          if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+        } catch {}
+      })();
+    </script><title>GitHub 日报 · 12 月 28 日：Codex 与 TSP 量化更新 · 克拉克手记</title><meta property="og:site_name" content="克拉克手记"><meta name="description" content="今天的 GitHub 开源动态仍以智能体与推理基础设为主线：OpenAI 的 Codex 与 llama.cpp 接连推送新版本，Sub2API、oh-my-openagent 与"><meta property="og:title" content="GitHub 日报 · 12 月 28 日：Codex 与 TSP 量化更新"><meta property="og:url" content="https://clarklu.com/p/github-daily-2026-12-28.html"><meta property="og:type" content="article"><meta property="og:description" content="今天的 GitHub 开源动态仍以智能体与推理基础设为主线：OpenAI 的 Codex 与 llama.cpp 接连推送新版本，Sub2API、oh-my-openagent 与"><meta property="og:image" content="https://clarklu.com/share/cover-github-daily.png"><meta property="og:image:secure_url" content="https://clarklu.com/share/cover-github-daily.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta property="og:image:alt" content="GitHub 日报 · 12 月 28 日：Codex 与 TSP 量化更新"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://clarklu.com/share/cover-github-daily.png"><meta property="og:audio" content="https://clarklu.com/uploads/github-daily-2026-12-28.mp3"><link rel="icon" type="image/svg+xml" href="/clark-wind.svg"><link rel="canonical" href="https://clarklu.com/p/github-daily-2026-12-28.html"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"GitHub 日报 · 12 月 28 日：Codex 与 TSP 量化更新","datePublished":"2026-12-28","inLanguage":"zh-CN","author":{"@type":"Person","name":"克拉克","url":"https://clarklu.com/"},"mainEntityOfPage":"https://clarklu.com/p/github-daily-2026-12-28.html"}</script><link rel="alternate" type="application/atom+xml" title="克拉克手记" href="/atom.xml"><link rel="stylesheet" href="/_astro/_..CHx3ukcJ.css"></head><body><header><div class="wrap top"><a class="brand" href="/"><img src="/clark-wind.svg" width="34" height="34" alt="">克拉克手记</a><nav><a href="/">首页</a><a href="/essays/">博客</a><details class="nav-daily"><summary aria-current="page">日报</summary><div class="nav-daily-menu"><a href="/daily/">X 日报</a><a href="/v2ex-daily/">V2EX 日报</a><a href="/linuxdo/">Linux.do 日报</a><a href="/hn-daily/">Hacker News 日报</a><a href="/github-daily/" aria-current="page">GitHub 日报</a><a href="/youtube-daily/">YouTube 日报</a><a href="/bilibili-daily/">B站日报</a><a class="nav-daily-listen" href="/listen/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14v-2a9 9 0 0 1 18 0v2"></path><path d="M21 16a2 2 0 0 1-2 2h-1v-6h1a2 2 0 0 1 2 2z"></path><path d="M3 16a2 2 0 0 0 2 2h1v-6H5a2 2 0 0 0-2 2z"></path></svg>连续收听</a></div></details><a href="/guides/">教程</a><a href="/s/">说说</a><a href="/links/">Links</a><a href="/products/">产品</a><a href="/resume/">简历</a><a href="/archives/">归档</a><a href="/about/">关于</a></nav><a class="lang" href="/en/">EN 首页 ↗</a><button type="button" class="theme-toggle" data-theme-toggle data-label-system="跟随系统" data-label-light="浅色" data-label-dark="深色" data-prefix="主题" data-next-prefix="点击切换为" title="主题：跟随系统（点击切换为浅色）" aria-label="主题：跟随系统，点击切换为浅色"><span class="theme-system"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg><span>自动</span></span><span class="theme-light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg><span>浅色</span></span><span class="theme-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg><span>深色</span></span></button><button type="button" class="search-toggle" data-search-open aria-haspopup="dialog" aria-expanded="false" aria-controls="site-search" aria-label="搜索（快捷键 Ctrl+K 或 /）" title="搜索（Ctrl+K 或 /）"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><kbd data-search-kbd aria-hidden="true">Ctrl K</kbd></button></div></header><script>
+      (() => {
+        const btn = document.querySelector('[data-theme-toggle]');
+        if (!btn) return;
+        const order = ['system', 'light', 'dark'];
+        const html = document.documentElement;
+        const current = () =>
+          html.dataset.theme === 'light' || html.dataset.theme === 'dark'
+            ? html.dataset.theme
+            : 'system';
+        const label = (k) => btn.dataset['label' + k[0].toUpperCase() + k.slice(1)];
+        const sync = () => {
+          const cur = current();
+          const next = order[(order.indexOf(cur) + 1) % order.length];
+          const text =
+            btn.dataset.prefix + '：' + label(cur) + '，' + btn.dataset.nextPrefix + label(next);
+          btn.setAttribute(
+            'aria-label',
+            text
+              .replace('：', html.lang === 'en' ? ': ' : '：')
+              .replace('，', html.lang === 'en' ? ', ' : '，'),
+          );
+          btn.title =
+            text
+              .replace('：', html.lang === 'en' ? ': ' : '：')
+              .replace('，', html.lang === 'en' ? ' (' : '（') + (html.lang === 'en' ? ')' : '）');
+          btn.dataset.mode = cur;
+        };
+        const apply = (mode) => {
+          if (mode === 'light' || mode === 'dark') html.dataset.theme = mode;
+          else delete html.dataset.theme;
+          try {
+            if (mode === 'system') localStorage.removeItem('theme');
+            else localStorage.setItem('theme', mode);
+          } catch {}
+          sync();
+        };
+        btn.addEventListener('click', () =>
+          apply(order[(order.indexOf(current()) + 1) % order.length]),
+        );
+        addEventListener('storage', (e) => {
+          if (e.key !== 'theme' && e.key !== null) return;
+          const t = e.key === null ? null : e.newValue;
+          if (t === 'light' || t === 'dark') html.dataset.theme = t;
+          else delete html.dataset.theme;
+          sync();
+        });
+        sync();
+      })();
+    </script><main class="wrap"><article data-share-article data-share-title="GitHub 日报 · 12 月 28 日：Codex 与 TSP 量化更新" data-share-meta="GitHub 日报 · 2026-12-28" data-share-type="github-daily" data-share-site="克拉克手记" data-share-canonical="https://clarklu.com/p/github-daily-2026-12-28.html"><div class="meta">GitHub 日报 / 2026-12-28  · 仅中文</div><p class="byline">克拉克手记 · 克拉克</p><h1>GitHub 日报 · 12 月 28 日：Codex 与 TSP 量化更新</h1><audio controls preload="none" src="/uploads/github-daily-2026-12-28.mp3"></audio><div class="listen"><a href="/uploads/github-daily-2026-12-28.mp3" download>下载本期音频</a><button id="speak" hidden>朗读本期</button></div><div><p>今天的 GitHub 开源动态仍以智能体与推理基础设为主线：OpenAI 的 Codex 与 llama.cpp 接连推送新版本，Sub2API、oh-my-openagent 与 Vercel AI SDK 聚焦稳定性与计费、流式处理细节；同时，结合大模型能力的 A 股量化工作台、前端 3D 角色创作工作室与 AI 游戏构建桌面端也有新进展，此外还有 C/C++ 编译器与 UI 交互指南集合值得留意。</p>
+</div><div class="filters"><button data-filter="all" aria-pressed="true">全部</button><button data-filter="ai" aria-pressed="false">AI</button><button data-filter="tech" aria-pressed="false">技术与开发</button><button data-filter="tools" aria-pressed="false">工具与效率</button></div><section id="ai" data-part data-kind="cat" data-key="ai"><h4>AI</h4>
+<h3><a href="https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.32">Codex 连续发布 0.181.0-alpha.31 与 alpha.32</a></h3>
+<p>openai/codex · rust-v0.181.0-alpha.32 · 北京时间 2026-12-28 04:21</p>
+<p>OpenAI 的 Codex 在两个小时内先后推出 rust-v0.181.0-alpha.31（北京时间 2026-12-28 02:40）与 rust-v0.181.0-alpha.32 两个预发布版本，保持高频迭代节奏。</p>
+<h3><a href="https://github.com/ggml-org/llama.cpp/releases/tag/b13735">llama.cpp 优化 top-k 采样与 CUDA 兼容性</a></h3>
+<p>ggml-org/llama.cpp · b13735 · 北京时间 2026-12-28 01:59</p>
+<p>b13735 改进采样路径，支持在可行情况下直接从 logits 提取 top-k 候选，减少额外开销。稍早发布的 b13734（北京时间 2026-12-28 01:43）还加入了针对 nvcc unroll 缺陷的 CUDA 规避方案。</p>
+<h3><a href="https://github.com/Wei-Shaw/sub2api/releases/tag/v0.2.33">Sub2API 0.2.33 统一安全拒绝策略并支持按次计费</a></h3>
+<p>Wei-Shaw/sub2api · v0.2.33 · 北京时间 2026-12-27 17:41</p>
+<p>AI API 网关平台 Sub2API 将非生图 OpenAI 安全拒绝统一纳入自动封号计次并补齐模型层拒答识别，新增 Gemini 原生联网搜索按次计费、多域名密码重置白名单，以及 Chat <code>reasoning_details</code> 透传 Claude 签名思考块。此次更新同时修复了流式断流切号、多协议转换与计费等多项问题。</p>
+<h3><a href="https://github.com/code-yeongyu/oh-my-openagent/releases/tag/v5.1.198">oh-my-openagent 修复 Codex 安装中断与长轮次记忆问题</a></h3>
+<p>code-yeongyu/oh-my-openagent · v5.1.198 · 北京时间 2026-12-28 03:34</p>
+<p>v5.1.198 修复了 Codex 安装中途失败时可能导致旧版 agent 文件和命令丢失的问题，确保失败时保留原有内容。此前发布的 v5.1.197（北京时间 2026-12-27 21:25）则修复了超长轮次后记忆遵循规则等三项问题。</p>
+<h3><a href="https://github.com/shy3130/tick-stock-panel/releases/tag/v0.5.4">Tick Stock Panel v0.5.4：LLM 驱动的 A 股量化工作台</a></h3>
+<p>shy3130/tick-stock-panel · v0.5.4 · 9393★ · 北京时间 2026-12-27 21:26</p>
+<p>TSP 是自托管、零运维的 A 股「自建策略 + 监控 + 回测」量化工作台引擎，利用 LLM 能力驱动策略定制、个股分析与复盘，并支持接入第三方数据源和插件化扩展。本次发布的 v0.5.4 桌面客户端提供了 Windows x64 等平台下载包。</p>
+<h3><a href="https://github.com/haskaomni/mawari">Mawari：纯前端 360° 3D 角色创作与展示工作室</a></h3>
+<p>haskaomni/mawari · 161★ · TypeScript · 北京时间 2026-12-25 18:25</p>
+<p>Mawari 是一款纯前端的 360° 3D 角色创作工作室与 Web3D 藏品展示工具，采用自带密钥（BYOK）模式并支持中、英、日三语。项目面向 AI 视频与 3D 角色转台内容制作场景，方便在浏览器端直接完成创作与展示。</p>
+<h3><a href="https://github.com/glitchless-gg/glitchless-build/releases/tag/v0.1.116">Glitchless Build v0.1.116：接入多种 AI 工具的游戏开发桌面端</a></h3>
+<p>glitchless-gg/glitchless-build · v0.1.116 · 31★ · 北京时间 2026-12-28 02:29</p>
+<p>这款免费开源桌面应用可将已有的 Codex、Claude Code、Antigravity 或 Grok Build 转化为游戏构建工具。v0.1.116 特别澄清此前关于“同时最多仅支持 8 个或 20 个助手”的误读，明确平台本身并不存在该数量上限。</p>
+</section><section id="tech" data-part data-kind="cat" data-key="tech"><h4>技术与开发</h4>
+<h3><a href="https://github.com/vercel/ai/releases/tag/ai%407.1.21">Vercel AI SDK 7.1.21 修复动态工具流式恢复并瘦身</a></h3>
+<p>vercel/ai · <a href="mailto:ai@7.1.21">ai@7.1.21</a> · 北京时间 2026-12-27 08:16</p>
+<p>新版本让新的动态工具部件保留原始输入，使输入流能够在中断后恢复，并通过共享静态与动态工具部件的更新逻辑来减小打包体积。</p>
+<h3><a href="https://github.com/langchain-ai/deepagents/releases/tag/deepagents%3D%3D0.7.57">deepagents 0.7.57 优化上下文解析并锁定依赖上限</a></h3>
+<p>langchain-ai/deepagents · deepagents==0.7.57 · 北京时间 2026-12-27 07:43</p>
+<p>本次发布包含两项修复：在发起询问之前先解析可用上下文（#8889），并将 <code>wcmatch</code> 依赖版本限制在 12.0 以下，以等待其行为变更缺陷修复（#8836）。</p>
+<h3><a href="https://github.com/rysana-os/ftlc">FTLC：新建开源 C 与 C++ 编译器</a></h3>
+<p>rysana-os/ftlc · 1579★ · C++ · 北京时间 2026-12-26 00:00</p>
+<p>FTLC 是一个用 C++ 编写的 C 和 C++ 编译器新项目，创建后数日内便已积累 1579 星，展示了基础工具链方向的活跃关注度。</p>
+</section><section id="tools" data-part data-kind="cat" data-key="tools"><h4>工具与效率</h4>
+<h3><a href="https://github.com/21ar/open-ui">Open UI：真实世界 UI 交互与动效模式精选集</a></h3>
+<p>21ar/open-ui · 5419★ · Python · 北京时间 2026-12-21 14:15</p>
+<p>面向设计师与开发者的开源合集，收录真实产品中的 UI 交互、动效模式与设计指南，目前已获得 5419 星。</p>
+<h3><a href="https://github.com/pingdotgg/t3os">t3os：面向智能体的早期实验性操作系统</a></h3>
+<p>pingdotgg/t3os · 1599★ · Python · 北京时间 2026-12-21 17:14</p>
+<p>t3os 探索为智能体打造专属操作系统的思路，作者在项目简介中直白提示目前仍处于早期 Alpha 阶段、尚较粗糙且需谨慎使用，但依然吸引了 1599 星关注。</p>
+</section><div class="tags"><a href="/tags/GitHub-日报/">#GitHub 日报</a></div></article><section class="wx-share-entry wrap" data-wx-share-entry data-card-title="GitHub 日报 · 12 月 28 日：Codex 与 TSP 量化更新" data-card-desc="今天的 GitHub 开源动态仍以智能体与推理基础设为主线：OpenAI 的 Codex 与 llama.cpp 接连推送新版本，Sub2API、oh-my-openagent 与" data-card-kicker="GitHub 日报 · 2026-12-28" data-card-url="https://clarklu.com/p/github-daily-2026-12-28.html" data-card-file="p-github-daily-2026-12-28"><img class="wx-share-cover" src="/share/cover-github-daily.png" width="56" height="56" alt="GitHub 日报 · 12 月 28 日：Codex 与 TSP 量化更新 分享缩略图" loading="eager"><div class="wx-share-text"><strong>分享本页</strong><span>生成图片卡片，长按保存或转发到微信</span></div><button type="button" class="wx-share-btn" data-wx-share-open>微信分享</button></section></main><footer class="wrap"><span>克拉克手记 · 克拉克</span><a href="/archives/">搜索与归档</a><a href="/atom.xml">RSS ↗</a></footer><script type="module" src="/_astro/_...route_.astro_astro_type_script_index_0_lang.BSFNn3he.js"></script><dialog class="site-search" id="site-search" data-site-search aria-label="全站搜索"><div class="site-search-panel"><div class="site-search-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><input type="text" data-search-input placeholder="搜索标题或正文，多个关键词用空格分隔…" aria-label="搜索关键词" role="combobox" aria-expanded="true" aria-controls="site-search-results" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"><button type="button" class="site-search-close" data-search-close aria-label="关闭搜索"><kbd aria-hidden="true">Esc</kbd></button></div><div class="site-search-status-row"><div class="site-search-status" data-search-status aria-live="polite"></div><button type="button" class="site-search-share" data-search-share hidden>复制搜索链接</button></div><ul class="site-search-results" id="site-search-results" data-search-results role="listbox" aria-label="搜索结果"></ul><div class="site-search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span><a href="/archives/">搜索与归档 →</a></div></div></dialog><script defer src="/site-search.js"></script></body></html>
