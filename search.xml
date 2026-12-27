@@ -1,4 +1,47 @@
-<search><entry><title>GitHub 日报 · 12 月 27 日：OpenCode 终端与星启引擎</title><url>/p/github-daily-2026-12-27.html</url><content type="html">&lt;p&gt;今天的开源动态聚焦在 AI 编程代理、本地推理优化与垂直场景的 AI 应用。多个核心工具发布了新版本，包括 OpenCode 的 Rust 原生终端预览版、LobeHub 集成数百项合并请求的常规更新，以及 llama.cpp 在 Vulkan 后端的算子优化。与此同时，面向量化交易、短视频动效与游戏开发的 AI 项目也值得一看。&lt;/p&gt;
+<search><entry><title>B站日报 · 12 月 27 日：《常夜》、AI交易与骁龙8E6</title><url>/p/bilibili-daily-2026-12-27.html</url><content type="html">&lt;p&gt;今日 B站 内容聚焦多智能体与垂直场景落地：AI 分组涵盖多角色自动交易系统、大模型实盘对决、TikTok Shop 带货视频拆解、Claude opus 5.6 制作游戏《常夜》与复刻《FC27》、可穿戴控制器 Vibe Watch、斯坦福自我改进智能体课程以及环肽设计实验；健康分组关注蛋白质吸收上限与偏头痛预防；热门分组带来骁龙 8E6 能效实测与复杂系统仿真科普。&lt;/p&gt;
+&lt;!-- cat:ai --&gt;
+&lt;h4&gt;AI&lt;/h4&gt;
+&lt;h3&gt;&lt;a href="https://www.bilibili.com/video/BV1knSJzPEhv/"&gt;C4.72 100% AI交易系统：多智能体分工看图与审核&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：B站｜时长 12:07｜2026-12-27（北京时间）
+该视频演示了一套 100% 由 AI 驱动的交易系统，通过为不同智能体划分职责（如 AI-1 负责看图、AI-2 负责审核等）模拟协作流程，展现了多智能体在金融分析链路中的编排思路。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.bilibili.com/video/BV1NXSJz3Eqt/"&gt;顶级AI大模型实盘PK：谁是最强AI交易员？&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：B站｜时长 05:45｜2026-12-27（北京时间）
+视频让多家主流 AI 大模型以真金白银参与实盘对决，直观比较不同模型在真实行情波动下的交易决策差异，适合观察大模型的风控与执行稳定性。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.bilibili.com/video/BV1CdS7zaEUV/"&gt;AI制作时尚带货视频：拆解TikTok Shop 8.8万美元案例&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：B站｜时长 12:47｜2026-12-27（北京时间）
+围绕 TikTok Shop 一则 8.8 万美元的时尚带货案例，视频拆解了如何借助 AI 工具完成短视频策划与制作，展示了 AI 内容生成在跨境电商场景中的商业化落地路径。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.bilibili.com/video/BV1PiSEzNEzi/"&gt;Claude opus 5.6 制作游戏《常夜》Demo实机演示&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：B站｜时长 06:21｜2026-12-27（北京时间）
+视频展示了使用 Claude opus 5.6 制作的游戏《常夜》Demo 实机画面，呈现了生成式编程模型在独立游戏原型搭建与玩法实现方面的实际能力。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.bilibili.com/video/BV1o323z4EvA/"&gt;Claude opus 5.6 从零复刻《FC27》&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：B站｜时长 09:10｜2026-12-27（北京时间）
+另一个大模型游戏开发实测，尝试让 Claude opus 5.6 从零开始复刻《FC27》，为评估代码生成模型处理复杂游戏逻辑与交互的能力提供了参考样本。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.bilibili.com/video/BV1XpSFzcEv1/"&gt;Vibe Watch 可穿戴 AI 控制器：解放双手的并行代理操控&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：B站｜时长 00:58｜2026-12-27（北京时间）
+针对并行运行多个 AI 代理成为常态的 Vibe Coding 工作流，视频介绍了一款可穿戴 AI 控制器 Vibe Watch，探索减少频繁切换、用硬件交互接管多代理任务的新形态。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.bilibili.com/video/BV1j1SjznEwW/"&gt;国语配音：斯坦福大学《自我改进AI智能体》课程&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：B站｜时长 10:34:14｜2026-12-27（北京时间）
+时长超过 10 小时的国语配音课程，搬运自斯坦福大学关于自我改进 AI 智能体的专题内容，适合系统性了解智能体自主迭代与优化的前沿研究框架。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.bilibili.com/video/BV1RfSazdE74/"&gt;AI 从随机序列设计环肽，真的有活性吗？&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：B站｜时长 02:27｜2026-12-27（北京时间）
+视频探讨了一项生物计算实验：向大模型输入随机氨基酸序列并由其设计环肽，再进一步检验实际活性，展示了 AI 在分子设计领域的探索边界。&lt;/p&gt;
+&lt;!-- cat:health --&gt;
+&lt;h4&gt;健康&lt;/h4&gt;
+&lt;h3&gt;&lt;a href="https://www.bilibili.com/video/BV1QZSjz3EJg/"&gt;一顿饭到底能吸收多少克蛋白质？&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：B站｜时长 07:05｜2026-12-27（北京时间）
+围绕日常饮食中常见的“单餐 20 克或 30 克蛋白质吸收上限”疑问，视频梳理了人体蛋白质消化与吸收的关键机制，帮助更科学地安排餐次蛋白摄入。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.bilibili.com/video/BV1SZS5zYE7J/"&gt;偏头痛怎么减少发作？什么时候该进行预防？&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：B站｜时长 13:19｜2026-12-27（北京时间）
+针对“偏头痛难根治只能忍着”的常见误区，视频从治疗目标切入，系统讲解了偏头痛发作管理与预防介入的时机，兼具实用性与科普性。&lt;/p&gt;
+&lt;!-- cat:hot --&gt;
+&lt;h4&gt;热门&lt;/h4&gt;
+&lt;h3&gt;&lt;a href="https://www.bilibili.com/video/BV1FnS7z4Eft/"&gt;骁龙8E6能效实测：反杀8EE6？对比8E5与天玑&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：B站｜时长 10:02｜2026-12-27（北京时间）
+视频对骁龙 8E6 进行了能效测试，并将其与 8EE6、8E5 及天玑平台进行横向对比，直指 8E6 在能效表现上的意外反超，值得关注移动端芯片功耗演进的读者留意。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.bilibili.com/video/BV1bJSjzMEsD/"&gt;怎么在电脑里模拟世界？看懂复杂系统仿真60年&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：B站｜时长 10:24｜2026-12-27（北京时间）
+从“高速无事故却莫名堵车”的日常现象引入，视频回顾了复杂系统仿真 60 年来的发展脉络，通俗解释了人类如何在计算机中对现实世界进行建模与推演。&lt;/p&gt;
+</content></entry><entry><title>GitHub 日报 · 12 月 27 日：OpenCode 终端与星启引擎</title><url>/p/github-daily-2026-12-27.html</url><content type="html">&lt;p&gt;今天的开源动态聚焦在 AI 编程代理、本地推理优化与垂直场景的 AI 应用。多个核心工具发布了新版本，包括 OpenCode 的 Rust 原生终端预览版、LobeHub 集成数百项合并请求的常规更新，以及 llama.cpp 在 Vulkan 后端的算子优化。与此同时，面向量化交易、短视频动效与游戏开发的 AI 项目也值得一看。&lt;/p&gt;
 &lt;!-- cat:ai --&gt;
 &lt;h4&gt;AI&lt;/h4&gt;
 &lt;h3&gt;&lt;a href="https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.23"&gt;Codex 发布 Rust 版 0.181.0-alpha.23 预发行版本&lt;/a&gt;&lt;/h3&gt;

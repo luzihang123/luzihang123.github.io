@@ -1,0 +1,98 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script>
+      // 首屏绘制前应用已保存的主题（light / dark），避免深浅色闪烁；未保存则跟随系统。
+      (() => {
+        try {
+          const t = localStorage.getItem('theme');
+          if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+        } catch {}
+      })();
+    </script><title>B站日报 · 12 月 27 日：《常夜》、AI交易与骁龙8E6 · 克拉克手记</title><meta property="og:site_name" content="克拉克手记"><meta name="description" content="今日 B站 内容聚焦多智能体与垂直场景落地：AI 分组涵盖多角色自动交易系统、大模型实盘对决、TikTok Shop 带货视频拆解、Claude opus 5.6 制作游戏《常夜》"><meta property="og:title" content="B站日报 · 12 月 27 日：《常夜》、AI交易与骁龙8E6"><meta property="og:url" content="https://clarklu.com/p/bilibili-daily-2026-12-27.html"><meta property="og:type" content="article"><meta property="og:description" content="今日 B站 内容聚焦多智能体与垂直场景落地：AI 分组涵盖多角色自动交易系统、大模型实盘对决、TikTok Shop 带货视频拆解、Claude opus 5.6 制作游戏《常夜》"><meta property="og:image" content="https://clarklu.com/share/cover-bilibili-daily.png"><meta property="og:image:secure_url" content="https://clarklu.com/share/cover-bilibili-daily.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta property="og:image:alt" content="B站日报 · 12 月 27 日：《常夜》、AI交易与骁龙8E6"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://clarklu.com/share/cover-bilibili-daily.png"><meta property="og:audio" content="https://clarklu.com/uploads/bilibili-daily-2026-12-27.mp3"><link rel="icon" type="image/svg+xml" href="/clark-wind.svg"><link rel="canonical" href="https://clarklu.com/p/bilibili-daily-2026-12-27.html"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"B站日报 · 12 月 27 日：《常夜》、AI交易与骁龙8E6","datePublished":"2026-12-27","inLanguage":"zh-CN","author":{"@type":"Person","name":"克拉克","url":"https://clarklu.com/"},"mainEntityOfPage":"https://clarklu.com/p/bilibili-daily-2026-12-27.html"}</script><link rel="alternate" type="application/atom+xml" title="克拉克手记" href="/atom.xml"><link rel="stylesheet" href="/digest-video.css"><script defer src="/digest-video.js"></script><link rel="stylesheet" href="/_astro/_..CHx3ukcJ.css"></head><body><header><div class="wrap top"><a class="brand" href="/"><img src="/clark-wind.svg" width="34" height="34" alt="">克拉克手记</a><nav><a href="/">首页</a><a href="/essays/">博客</a><details class="nav-daily"><summary aria-current="page">日报</summary><div class="nav-daily-menu"><a href="/daily/">X 日报</a><a href="/v2ex-daily/">V2EX 日报</a><a href="/linuxdo/">Linux.do 日报</a><a href="/hn-daily/">Hacker News 日报</a><a href="/github-daily/">GitHub 日报</a><a href="/youtube-daily/">YouTube 日报</a><a href="/bilibili-daily/" aria-current="page">B站日报</a><a class="nav-daily-listen" href="/listen/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14v-2a9 9 0 0 1 18 0v2"></path><path d="M21 16a2 2 0 0 1-2 2h-1v-6h1a2 2 0 0 1 2 2z"></path><path d="M3 16a2 2 0 0 0 2 2h1v-6H5a2 2 0 0 0-2 2z"></path></svg>连续收听</a></div></details><a href="/guides/">教程</a><a href="/s/">说说</a><a href="/links/">Links</a><a href="/products/">产品</a><a href="/resume/">简历</a><a href="/archives/">归档</a><a href="/about/">关于</a></nav><a class="lang" href="/en/">EN 首页 ↗</a><button type="button" class="theme-toggle" data-theme-toggle data-label-system="跟随系统" data-label-light="浅色" data-label-dark="深色" data-prefix="主题" data-next-prefix="点击切换为" title="主题：跟随系统（点击切换为浅色）" aria-label="主题：跟随系统，点击切换为浅色"><span class="theme-system"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg><span>自动</span></span><span class="theme-light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg><span>浅色</span></span><span class="theme-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg><span>深色</span></span></button><button type="button" class="search-toggle" data-search-open aria-haspopup="dialog" aria-expanded="false" aria-controls="site-search" aria-label="搜索（快捷键 Ctrl+K 或 /）" title="搜索（Ctrl+K 或 /）"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><kbd data-search-kbd aria-hidden="true">Ctrl K</kbd></button></div></header><script>
+      (() => {
+        const btn = document.querySelector('[data-theme-toggle]');
+        if (!btn) return;
+        const order = ['system', 'light', 'dark'];
+        const html = document.documentElement;
+        const current = () =>
+          html.dataset.theme === 'light' || html.dataset.theme === 'dark'
+            ? html.dataset.theme
+            : 'system';
+        const label = (k) => btn.dataset['label' + k[0].toUpperCase() + k.slice(1)];
+        const sync = () => {
+          const cur = current();
+          const next = order[(order.indexOf(cur) + 1) % order.length];
+          const text =
+            btn.dataset.prefix + '：' + label(cur) + '，' + btn.dataset.nextPrefix + label(next);
+          btn.setAttribute(
+            'aria-label',
+            text
+              .replace('：', html.lang === 'en' ? ': ' : '：')
+              .replace('，', html.lang === 'en' ? ', ' : '，'),
+          );
+          btn.title =
+            text
+              .replace('：', html.lang === 'en' ? ': ' : '：')
+              .replace('，', html.lang === 'en' ? ' (' : '（') + (html.lang === 'en' ? ')' : '）');
+          btn.dataset.mode = cur;
+        };
+        const apply = (mode) => {
+          if (mode === 'light' || mode === 'dark') html.dataset.theme = mode;
+          else delete html.dataset.theme;
+          try {
+            if (mode === 'system') localStorage.removeItem('theme');
+            else localStorage.setItem('theme', mode);
+          } catch {}
+          sync();
+        };
+        btn.addEventListener('click', () =>
+          apply(order[(order.indexOf(current()) + 1) % order.length]),
+        );
+        addEventListener('storage', (e) => {
+          if (e.key !== 'theme' && e.key !== null) return;
+          const t = e.key === null ? null : e.newValue;
+          if (t === 'light' || t === 'dark') html.dataset.theme = t;
+          else delete html.dataset.theme;
+          sync();
+        });
+        sync();
+      })();
+    </script><main class="wrap"><article data-share-article data-share-title="B站日报 · 12 月 27 日：《常夜》、AI交易与骁龙8E6" data-share-meta="B站日报 · 2026-12-27" data-share-type="bilibili-daily" data-share-site="克拉克手记" data-share-canonical="https://clarklu.com/p/bilibili-daily-2026-12-27.html"><div class="meta">B站日报 / 2026-12-27  · 仅中文</div><p class="byline">克拉克手记 · 克拉克</p><h1>B站日报 · 12 月 27 日：《常夜》、AI交易与骁龙8E6</h1><audio controls preload="none" src="/uploads/bilibili-daily-2026-12-27.mp3"></audio><div class="listen"><a href="/uploads/bilibili-daily-2026-12-27.mp3" download>下载本期音频</a><button id="speak" hidden>朗读本期</button></div><div><p>今日 B站 内容聚焦多智能体与垂直场景落地：AI 分组涵盖多角色自动交易系统、大模型实盘对决、TikTok Shop 带货视频拆解、Claude opus 5.6 制作游戏《常夜》与复刻《FC27》、可穿戴控制器 Vibe Watch、斯坦福自我改进智能体课程以及环肽设计实验；健康分组关注蛋白质吸收上限与偏头痛预防；热门分组带来骁龙 8E6 能效实测与复杂系统仿真科普。</p>
+</div><div class="filters"><button data-filter="all" aria-pressed="true">全部</button><button data-filter="ai" aria-pressed="false">AI</button><button data-filter="health" aria-pressed="false">健康</button><button data-filter="hot" aria-pressed="false">热门</button></div><section id="ai" data-part data-kind="cat" data-key="ai"><h4>AI</h4>
+<h3><a href="https://www.bilibili.com/video/BV1knSJzPEhv/">C4.72 100% AI交易系统：多智能体分工看图与审核</a></h3>
+<p>来源：B站｜时长 12:07｜2026-12-27（北京时间）
+该视频演示了一套 100% 由 AI 驱动的交易系统，通过为不同智能体划分职责（如 AI-1 负责看图、AI-2 负责审核等）模拟协作流程，展现了多智能体在金融分析链路中的编排思路。</p>
+<h3><a href="https://www.bilibili.com/video/BV1NXSJz3Eqt/">顶级AI大模型实盘PK：谁是最强AI交易员？</a></h3>
+<p>来源：B站｜时长 05:45｜2026-12-27（北京时间）
+视频让多家主流 AI 大模型以真金白银参与实盘对决，直观比较不同模型在真实行情波动下的交易决策差异，适合观察大模型的风控与执行稳定性。</p>
+<h3><a href="https://www.bilibili.com/video/BV1CdS7zaEUV/">AI制作时尚带货视频：拆解TikTok Shop 8.8万美元案例</a></h3>
+<p>来源：B站｜时长 12:47｜2026-12-27（北京时间）
+围绕 TikTok Shop 一则 8.8 万美元的时尚带货案例，视频拆解了如何借助 AI 工具完成短视频策划与制作，展示了 AI 内容生成在跨境电商场景中的商业化落地路径。</p>
+<h3><a href="https://www.bilibili.com/video/BV1PiSEzNEzi/">Claude opus 5.6 制作游戏《常夜》Demo实机演示</a></h3>
+<p>来源：B站｜时长 06:21｜2026-12-27（北京时间）
+视频展示了使用 Claude opus 5.6 制作的游戏《常夜》Demo 实机画面，呈现了生成式编程模型在独立游戏原型搭建与玩法实现方面的实际能力。</p>
+<h3><a href="https://www.bilibili.com/video/BV1o323z4EvA/">Claude opus 5.6 从零复刻《FC27》</a></h3>
+<p>来源：B站｜时长 09:10｜2026-12-27（北京时间）
+另一个大模型游戏开发实测，尝试让 Claude opus 5.6 从零开始复刻《FC27》，为评估代码生成模型处理复杂游戏逻辑与交互的能力提供了参考样本。</p>
+<h3><a href="https://www.bilibili.com/video/BV1XpSFzcEv1/">Vibe Watch 可穿戴 AI 控制器：解放双手的并行代理操控</a></h3>
+<p>来源：B站｜时长 00:58｜2026-12-27（北京时间）
+针对并行运行多个 AI 代理成为常态的 Vibe Coding 工作流，视频介绍了一款可穿戴 AI 控制器 Vibe Watch，探索减少频繁切换、用硬件交互接管多代理任务的新形态。</p>
+<h3><a href="https://www.bilibili.com/video/BV1j1SjznEwW/">国语配音：斯坦福大学《自我改进AI智能体》课程</a></h3>
+<p>来源：B站｜时长 10:34:14｜2026-12-27（北京时间）
+时长超过 10 小时的国语配音课程，搬运自斯坦福大学关于自我改进 AI 智能体的专题内容，适合系统性了解智能体自主迭代与优化的前沿研究框架。</p>
+<h3><a href="https://www.bilibili.com/video/BV1RfSazdE74/">AI 从随机序列设计环肽，真的有活性吗？</a></h3>
+<p>来源：B站｜时长 02:27｜2026-12-27（北京时间）
+视频探讨了一项生物计算实验：向大模型输入随机氨基酸序列并由其设计环肽，再进一步检验实际活性，展示了 AI 在分子设计领域的探索边界。</p>
+</section><section id="health" data-part data-kind="cat" data-key="health"><h4>健康</h4>
+<h3><a href="https://www.bilibili.com/video/BV1QZSjz3EJg/">一顿饭到底能吸收多少克蛋白质？</a></h3>
+<p>来源：B站｜时长 07:05｜2026-12-27（北京时间）
+围绕日常饮食中常见的“单餐 20 克或 30 克蛋白质吸收上限”疑问，视频梳理了人体蛋白质消化与吸收的关键机制，帮助更科学地安排餐次蛋白摄入。</p>
+<h3><a href="https://www.bilibili.com/video/BV1SZS5zYE7J/">偏头痛怎么减少发作？什么时候该进行预防？</a></h3>
+<p>来源：B站｜时长 13:19｜2026-12-27（北京时间）
+针对“偏头痛难根治只能忍着”的常见误区，视频从治疗目标切入，系统讲解了偏头痛发作管理与预防介入的时机，兼具实用性与科普性。</p>
+</section><section id="hot" data-part data-kind="cat" data-key="hot"><h4>热门</h4>
+<h3><a href="https://www.bilibili.com/video/BV1FnS7z4Eft/">骁龙8E6能效实测：反杀8EE6？对比8E5与天玑</a></h3>
+<p>来源：B站｜时长 10:02｜2026-12-27（北京时间）
+视频对骁龙 8E6 进行了能效测试，并将其与 8EE6、8E5 及天玑平台进行横向对比，直指 8E6 在能效表现上的意外反超，值得关注移动端芯片功耗演进的读者留意。</p>
+<h3><a href="https://www.bilibili.com/video/BV1bJSjzMEsD/">怎么在电脑里模拟世界？看懂复杂系统仿真60年</a></h3>
+<p>来源：B站｜时长 10:24｜2026-12-27（北京时间）
+从“高速无事故却莫名堵车”的日常现象引入，视频回顾了复杂系统仿真 60 年来的发展脉络，通俗解释了人类如何在计算机中对现实世界进行建模与推演。</p>
+</section><div class="tags"><a href="/tags/B站日报/">#B站日报</a></div></article><section class="wx-share-entry wrap" data-wx-share-entry data-card-title="B站日报 · 12 月 27 日：《常夜》、AI交易与骁龙8E6" data-card-desc="今日 B站 内容聚焦多智能体与垂直场景落地：AI 分组涵盖多角色自动交易系统、大模型实盘对决、TikTok Shop 带货视频拆解、Claude opus 5.6 制作游戏《常夜》" data-card-kicker="B站日报 · 2026-12-27" data-card-url="https://clarklu.com/p/bilibili-daily-2026-12-27.html" data-card-file="p-bilibili-daily-2026-12-27"><img class="wx-share-cover" src="/share/cover-bilibili-daily.png" width="56" height="56" alt="B站日报 · 12 月 27 日：《常夜》、AI交易与骁龙8E6 分享缩略图" loading="eager"><div class="wx-share-text"><strong>分享本页</strong><span>生成图片卡片，长按保存或转发到微信</span></div><button type="button" class="wx-share-btn" data-wx-share-open>微信分享</button></section></main><footer class="wrap"><span>克拉克手记 · 克拉克</span><a href="/archives/">搜索与归档</a><a href="/atom.xml">RSS ↗</a></footer><script type="module" src="/_astro/_...route_.astro_astro_type_script_index_0_lang.BSFNn3he.js"></script><dialog class="site-search" id="site-search" data-site-search aria-label="全站搜索"><div class="site-search-panel"><div class="site-search-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><input type="text" data-search-input placeholder="搜索标题或正文，多个关键词用空格分隔…" aria-label="搜索关键词" role="combobox" aria-expanded="true" aria-controls="site-search-results" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"><button type="button" class="site-search-close" data-search-close aria-label="关闭搜索"><kbd aria-hidden="true">Esc</kbd></button></div><div class="site-search-status-row"><div class="site-search-status" data-search-status aria-live="polite"></div><button type="button" class="site-search-share" data-search-share hidden>复制搜索链接</button></div><ul class="site-search-results" id="site-search-results" data-search-results role="listbox" aria-label="搜索结果"></ul><div class="site-search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span><a href="/archives/">搜索与归档 →</a></div></div></dialog><script defer src="/site-search.js"></script></body></html>
