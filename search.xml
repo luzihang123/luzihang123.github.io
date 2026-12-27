@@ -87,6 +87,155 @@
 &lt;h3&gt;&lt;a href="https://www.washingtonpost.com/world/2026/12/24/astronauts-conduct-christmas-eve-spacewalk-repair-iss/"&gt;宇航员在平安夜执行太空行走维修国际空间站&lt;/a&gt;&lt;/h3&gt;
 &lt;p&gt;科学与工程 · 206 赞 · 33 评论 · &lt;a href="https://news.ycombinator.com/item?id=51052363"&gt;HN 讨论&lt;/a&gt;&lt;/p&gt;
 &lt;p&gt;据华盛顿邮报报道，宇航员于 12 月 24 日平安夜开展出舱太空行走任务，对国际空间站进行维修维护。高风险的轨道工程保障工作在节日期间依然保持稳定推进。&lt;/p&gt;
+</content></entry><entry><title>Linux.do 日报 · 12 月 27 日：Claude风控、搜索方案与腾讯网盘</title><url>/p/linuxdo-daily-2026-12-27.html</url><content type="html">&lt;p&gt;今天的 Linux.do 社区讨论聚焦在 AI 工具的风控与安全实践、多模型协作踩坑，以及多款国产与开源工具的体验反馈。其中，Claude 客户端风控上报逻辑的逆向解析与开源防检测插件、整合多源检索的搜索工作流，以及多家国内企业对 Anthropic 采取的资源限制措施引发了较高关注；开发与系统安全方面，山寨官网挖矿木马与高权限 AI 脚本误删文件的案例也值得开发者引以为戒。&lt;/p&gt;
+&lt;!-- cat:hot --&gt;
+&lt;h4&gt;今日热门&lt;/h4&gt;
+&lt;h3&gt;&lt;a href="https://linux.do/t/topic/3436061"&gt;破解 Claude 客户端风控上报逻辑并开源防检测插件&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;开发调优 · 35 个帖子 · 22 位参与者 · 12-27 01:40（北京时间）&lt;/p&gt;
+&lt;p&gt;在连续被封两个账号、损失近 2000 后，社区开发者整理并分析了 Claude 客户端采集与上报风控数据的逻辑，并按社区开源推广规范发布了对应的开源防检测插件，同时附带了说明视频的相关截图。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://linux.do/t/topic/3431938"&gt;聚合多源检索与论文技巧的搜索工作流方案&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;开发调优 · 48 个帖子 · 21 位参与者 · 12-26 08:55（北京时间）&lt;/p&gt;
+&lt;p&gt;为避免重复造轮子并寻找成熟方案与冷门信息，发帖方案将 agent-reach、ECC search-first、社区搜索 MCP 以及 exa、tavily、anysearch 与多类私有数据源统一接入，并结合大模型搜索论文技巧对不同模型进行了上百次对比测试，目前正面临验收基准样本量偏少的瓶颈。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://linux.do/t/topic/3434475"&gt;多家中国企业限制 Anthropic 获取内容与开源模型资源&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;前沿快讯 · 16 个帖子 · 14 位参与者 · 12-26 18:33（北京时间）&lt;/p&gt;
+&lt;p&gt;围绕 Anthropic 近期调整 Claude 模型使用政策、限制外部用户利用新一代 Opus 模型开展大语言模型预训练相关研究一事，播客基础设施平台声湃（WavPub）、蚂蚁集团旗下 AI 团队 inclusionAI 及国内 AI 企业原点星辉（StartLux）先后出手，分别从内容访问与开源模型授权等方面限制其获取或使用相关资源。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://linux.do/t/topic/3432685"&gt;警惕山寨 WorkBuddy 官网下载木马导致挖矿&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;国产替代 · 38 个帖子 · 28 位参与者 · 12-26 11:27（北京时间）&lt;/p&gt;
+&lt;p&gt;有社区成员在通过搜索引擎重新下载 WorkBuddy 时误点排名第三的山寨官网，安装后软件迟迟无法打开且任务管理器显示某进程几乎占满 CPU，借助 AI 排查才发现中招挖矿木马。该帖提醒大家下载软件时务必核对官方域名。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://linux.do/t/topic/3433140"&gt;慎用 AI 编程工具 danger-full-access 权限以防误删文件&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;开发调优 · 28 个帖子 · 27 位参与者 · 12-26 13:24（北京时间）&lt;/p&gt;
+&lt;p&gt;因觉得 workspace-write 沙盒模式限制较多，有开发者改用 danger-full-access 权限运行 AI 工具，结果 ds1214 生成的错误 PowerShell 脚本误删了大量文件。该案例再次提示开发者在本地环境放开完全访问权限前需做好隔离与备份。&lt;/p&gt;
+&lt;!-- cat:ai --&gt;
+&lt;h4&gt;AI&lt;/h4&gt;
+&lt;h3&gt;&lt;a href="https://linux.do/t/topic/3433426"&gt;猫榜修正 k3.2flash 成绩：Kimi Code 存在负优化&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;前沿快讯 · 30 个帖子 · 27 位参与者 · 12-26 14:31（北京时间）&lt;/p&gt;
+&lt;p&gt;前沿快讯版块传出猫榜对 k3.2flash 评测成绩的修正信息，指出 Kimi Code 对该模型存在负优化现象，引发社区对不同编程工具适配效果的讨论。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://linux.do/t/topic/3434010"&gt;热议 GPT 与 Astra 6.3 的过度编程与冗余兜底问题&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;搞七捻三 · 38 个帖子 · 27 位参与者 · 12-26 16:44（北京时间）&lt;/p&gt;
+&lt;p&gt;有开发者反馈，虽然 Astra 6.3 的自然语言回答更加顺畅，但在编写代码时仍保留了大量过度编程倾向，约 70% 为兜底、备份、容灾与校验代码；一份 100KB 的本地脚本交由 Gemini 精简后仅剩 30KB，引发不少共鸣。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://linux.do/t/topic/3434371"&gt;多模型交叉互审翻车：警惕防御性迭代陷阱&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;搞七捻三 · 24 个帖子 · 21 位参与者 · 12-26 18:00（北京时间）&lt;/p&gt;
+&lt;p&gt;一则踩坑记录显示，将 Gemini 给出的方案交给 GPT 审核后，审核报告反而触发了后续模型的过度防御与不断加戏，最终消耗了 3 个 Gemini Pro 额度并迭代 20 多轮，问题仍未收敛，说明多模型协作需明确边界与收口条件。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://linux.do/t/topic/3433911"&gt;讨论：为何 Claude 成为自媒体视频与游戏制作的热门模型&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;搞七捻三 · 60 个帖子 · 43 位参与者 · 12-26 16:21（北京时间）&lt;/p&gt;
+&lt;p&gt;社区围绕 Claude 在自媒体创作领域的口碑展开讨论。观点认为，对于搭建小型项目、制作自媒体视频、动画以及游戏制作等任务，Claude 的能力表现稳定且较少触发限制，视觉化成果也更容易传播，因此深受内容创作者青睐。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://linux.do/t/topic/3435134"&gt;顶尖模型安全边界讨论：独立安全栅栏能否应对涌现风险&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;搞七捻三 · 69 个帖子 · 51 位参与者 · 12-26 21:18（北京时间）&lt;/p&gt;
+&lt;p&gt;社区有帖结合近期模型厂商的安全议题提出，当模型权重逼近最优解时可能出现难以仅靠训练与提示词消除的行为特征，只能借助独立安全栅栏加以缓解，引发了关于 AI 安全治理与商业利益权衡的讨论。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://linux.do/t/topic/3434043"&gt;Anthropic 公布官方中文名「安特罗匹克」&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;搞七捻三 · 35 个帖子 · 33 位参与者 · 12-26 16:51（北京时间）&lt;/p&gt;
+&lt;p&gt;社区热议 Anthropic 正式启用「安特罗匹克」作为官方中文名，这一音译命名引发了关于科技公司本土化品牌译名的轻松讨论。&lt;/p&gt;
+&lt;!-- cat:tech --&gt;
+&lt;h4&gt;技术讨论&lt;/h4&gt;
+&lt;h3&gt;&lt;a href="https://linux.do/t/topic/3435312"&gt;腾讯网盘开启内测，主打 Agent 合作能否挑战百度网盘&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;搞七捻三 · 37 个帖子 · 31 位参与者 · 12-26 22:00（北京时间）&lt;/p&gt;
+&lt;p&gt;有社区成员收到腾讯网盘内测资格，据其观察产品主打 Agent 合作方向，由此引发社区对新一代云盘形态以及其能否撼动百度网盘既有格局的讨论。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://linux.do/t/topic/3435538"&gt;荣耀 X70 临时 Root 后软重启卡 Logo 救砖求助&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;开发调优 · 119 个帖子 · 38 位参与者 · 12-26 22:55（北京时间）&lt;/p&gt;
+&lt;p&gt;一台运行 MagicOS 10 / Android 16 且 Bootloader 锁定的国行荣耀 X70 在完成临时 Root 并安装相关组件后，执行软重启陷入卡 Logo 状态，帖子详细记录了系统构建版本与内核信息并向社区求助恢复方案，吸引众多技术玩家参与排查。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://linux.do/t/topic/3431754"&gt;无广告影视仓手机端替代实测：myBox 与多款工具对比&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;资源荟萃 · 45 个帖子 · 23 位参与者 · 12-26 08:21（北京时间）&lt;/p&gt;
+&lt;p&gt;针对影视仓手机版 3.3.19 广告过多的问题，有用户实测了多款无广告替代工具：FongMi 虽无广告但聚合搜索易退回首页且缺少 WebDAV 备份，Entryway 支持手机与电视版及 WebDAV 同步但仅支持 CMS 源，最终推荐了综合体验较好的 myBox 或 Mydouyin。&lt;/p&gt;
+</content></entry><entry><title>V2EX 日报 · 12 月 27 日：Rust 播放器、Zed 内存与后门</title><url>/p/v2ex-daily-2026-12-27.html</url><content type="html">&lt;p&gt;今日 V2EX 社区围绕桌面端原生软件、编辑器内存争议与安全事件展开热烈讨论。Rust 原生播放器 Vision 与开源工具征集引发共鸣，Debian anacron 提权后门引起信息安全节点警觉；AI 板块则涵盖 Anthropic 前景思考、大模型评测社区、视频生成平台、本地图像处理与趣味小游戏共创等多元实践。&lt;/p&gt;
+&lt;!-- cat:hot --&gt;
+&lt;h4&gt;热门&lt;/h4&gt;
+&lt;h3&gt;&lt;a href="https://www.v2ex.com/t/1267747"&gt;抛弃 Electron，拥抱 Rust：Windows 原生 4K HDR 播放器 Vision&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;V2EX · 分享创造 · 92 条回复 · 北京时间 2026-12-27
+开发者针对 Windows 平台缺少类 Infuse / VidHub 体验的痛点，用 Rust 打造了面向 Windows 10/11 64 位的原生桌面影院播放器 Vision，支持真 4K HDR 与实时画质增强，并发帖送出 15 枚终身 Pro 兑换码。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.v2ex.com/t/1267774"&gt;每人都能快速定制软件，还有必要用现成产品吗？&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;V2EX · 程序员 · 70 条回复 · 北京时间 2026-12-27
+当 AI 显著降低个人开发门槛、人人都能做出 100% 贴合自身需求的小工具时，通用商业与开源软件的价值边界在哪里，成为今天程序员节点最受关注的思辨话题。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.v2ex.com/t/1267730"&gt;Zed 内存占用高于 VSCode，为何仍被称为轻量级？&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;V2EX · 程序员 · 54 条回复 · 北京时间 2026-12-27
+有开发者实测打开同一 wails3 项目并仅安装基础语法插件时，Zed 衍生进程占用约 2.5 GB 内存，而插件更多的 VSCode 仅占用约 1 GB 出头，由此引发关于编辑器轻量定义与内存表现的广泛讨论。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.v2ex.com/t/1267771"&gt;Rust 与 AI 浪潮下的开源宝藏软件征集&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;V2EX · 问与答 · 42 条回复 · 北京时间 2026-12-27
+发帖者列举了数据库客户端 DBX、SSH 客户端 Motty 与资源管理器 RustyFiles 等高性能低占用的 Rust 工具，向社区征集近期涌现的优质开源软件推荐。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.v2ex.com/t/1267883"&gt;Debian anacron 曝出本地提权后门，影响 2.3-46 至 2.3-53 版本&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;V2EX · 信息安全 · 2 条回复 · 北京时间 2026-12-27
+社区搬运信息显示，Google 研究人员披露了 Debian anacron 后门事件的更多细节，涉事 bug report 与 pull request 来自同一人，攻击者可通过特定哈希数据实现本地提权至 root，手法被指比 xzutils 事件更为精细。&lt;/p&gt;
+&lt;!-- cat:ai --&gt;
+&lt;h4&gt;AI&lt;/h4&gt;
+&lt;h3&gt;&lt;a href="https://www.v2ex.com/t/1267759"&gt;2027 年 Anthropic 的结局会怎样？&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;V2EX · Claude · 38 条回复 · 北京时间 2026-12-27
+发帖者对比年初 Opus 4.6 的惊艳与年末 Opus 5.6 相对收窄的领先优势，同时提及 Astra、Neon 等竞争模型表现出色，引发社区对 Anthropic 未来竞争格局的热议。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.v2ex.com/t/1267846"&gt;独立开发者搭建大模型评测中文社区 BenchHub&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;V2EX · 分享创造 · 10 条回复 · 北京时间 2026-12-27
+针对各家厂商发布新模型时都能找到对自己有利榜单的现状，一位独立开发者上线了中文 AI 评测社区 BenchHub，方便用户更直观地翻阅技术报告与横向对比模型能力。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.v2ex.com/t/1267876"&gt;跨端 AI 漫画翻译器 Mango：约 1 秒/页，支持 15 种语言&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;V2EX · 分享创造 · 0 条回复 · 北京时间 2026-12-27
+开发者推出支持 Chrome 扩展、Firefox 附加组件与原生 Android App 的三端互通漫画翻译工具 Mango，自带广告拦截、后台缓存与站点语言记忆，解决移动端悬浮翻译易错位、切后台重复计费等问题。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.v2ex.com/t/1267879"&gt;纯浏览器本地老照片修复工具：不上传、无限免费&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;V2EX · 推广 · 0 条回复 · 北京时间 2026-12-27
+为兼顾家庭老照片隐私与免除下载收费困扰，开发者将修复与上色模型直接放入浏览器运行，利用本地设备算力完成处理，实现照片零上传且可无限次免费使用。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.v2ex.com/t/1267832"&gt;面向海外市场的 AI 视频生成平台 Highsfield&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;V2EX · 短视频创作 · 0 条回复 · 北京时间 2026-12-27
+开发者分享了面向海外的 AI 视频生成平台 Highsfield，覆盖文生视频、图生视频、Seedance 2.5 视频生成以及创意 Prompt 参考，主要服务于短视频、产品展示和社交媒体内容创作。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.v2ex.com/t/1267484"&gt;大模型 3D 建模能力提升后，视频生成模型还有多大空间？&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;V2EX · 社区讨论 · 0 条回复 · 北京时间 2026-12-27
+帖文提出，相比端到端视频生成，3D 数字资产具备可重用、易编辑、摄像机轨道与角色动作可控等天然优势，引发对两条生成式技术路线前景的对比思考。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.v2ex.com/t/1267757"&gt;用 AI 工具 Muse 与孩子共创网页小游戏《单词大战》&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;V2EX · 游戏制作 · 0 条回复 · 北京时间 2026-12-27
+一位家长借助 AI 工具 Muse 与孩子合作开发并上线了网页小游戏，部署在 Cloudflare 免费套餐上，让孩子直观体验到 AI 不仅能聊天绘图，还能把创意落地成可玩的互动作品。&lt;/p&gt;
+&lt;!-- cat:tricks --&gt;
+&lt;h4&gt;奇技淫巧&lt;/h4&gt;
+&lt;h3&gt;&lt;a href="https://www.v2ex.com/t/1267849"&gt;把闲置 Mac 变成 Apple TV 的端侧实时翻译字幕服务器&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;V2EX · macOS · 4 条回复 · 北京时间 2026-12-27
+针对老款 Apple TV 不支持本机语音识别、云端同传又按量收费的问题，开发者为自制 IPTV 播放器 tivinbplus 新增端侧实时字幕方案，利用家中 Mac 完成识别与翻译，实现零云端费用观看外语直播。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.v2ex.com/t/1267855"&gt;开源 macOS 小工具 Clerk：语音备忘录自动转写与纪要&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;V2EX · WATCH · 2 条回复 · 北京时间 2026-12-27
+开发者以 Apache 2.0 协议开源了名为 Clerk（书记员）的 macOS 工具（v1.0.2），只需用 iPhone 或 Apple Watch 录下语音备忘录，回到 Mac 后即可自动完成本地转写、说话人区分并输出会议纪要。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.v2ex.com/t/1267836"&gt;用 ChatGPT 修复停更老款极米 H1S 投影仪投屏与卡顿&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;V2EX · OpenAI · 4 条回复 · 北京时间 2026-12-27
+面对厂家已停止维护的老旧投影仪，发帖者借助 ChatGPT 定位局域网设备、排查自带软件失败后，引导其拉取开源项目并多轮修改兼容性代码、编写测试验证，最终解决无画面与延迟问题。&lt;/p&gt;
+</content></entry><entry><title>YouTube 日报 · 12 月 27 日：a16z、AI 量化与 Garmin</title><url>/p/youtube-daily-2026-12-27.html</url><content type="html">&lt;p&gt;今日精选 13 条长视频，聚焦 AI 行业年度趋势与一线从业者访谈，同时涵盖量化交易、短视频制作与游戏制作三个 AI 应用方向的实务内容，以及 iPhone 效率功能、户外硬件动态、投资方法与 Google AI Pro 订阅优惠实测。&lt;/p&gt;
+&lt;!-- cat:ai --&gt;
+&lt;h4&gt;AI&lt;/h4&gt;
+&lt;h3&gt;&lt;a href="https://www.youtube.com/watch?v=O2dQYPlIf8E"&gt;智能充裕之后什么会变稀缺：解读 a16z Big Ideas 2027&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;最佳拍档 · 北京时间 12-25 20:00 · 播放 2.7 万
+梳理了 a16z 年度预测 Big Ideas 2027 中的 46 条判断，核心线索指向 AI 从屏幕走向物理世界后，瓶颈将转移至制造、测试与迭代。企业软件正演变为可自我改进的系统，科研也迈向为科学家建模的阶段，脑机接口与物理 AI 加速融合。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.youtube.com/watch?v=z-igfO64emY"&gt;随机采访硅谷 AI 从业者：他们如何为自己留后路&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;凯莉彭 Kelly Peng · 北京时间 12-26 21:19 · 播放 3.1 万
+作者在旧金山硅谷 AI 大会现场采访了三位年轻从业者，分别来自苹果 Foundation Model 组、Meta 大模型推理方向（滑铁卢大学本科）以及 Salesforce 相关实习岗位（UCSD 数据科学研究生）。对话呈现了一线技术人对 AI 能力跃升与个人职业规划的真实思考。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.youtube.com/watch?v=u98a3tD8KR0"&gt;散户 AI 量化完整方案：先保证不死，再谈收益&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;Peter Tang · 北京时间 16 小时前 · 时长 4:21
+属于量化交易方向。视频从风险控制角度切入，讨论散户使用 AI 开展量化交易时的完整框架，强调策略的首要目标不是承诺收益，而是避免致命亏损并理解回撤原因。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.youtube.com/watch?v=VXF3BvM4kb4"&gt;一份行情如何变成图：AI 量化基础班第 14 讲&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;AI量化邹老师 · 北京时间 9 小时前 · 时长 11:00
+属于量化交易方向。延续程序架构拆解行情数据从读取、计算因子到输出图表的完整流程，并提醒学习者在切换数据集前，先理清脚本顶部的输入路径与结果目录等关键配置。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.youtube.com/watch?v=igPBG5GduSs"&gt;SPY/QQQ 每日 AI 量化复盘：全现金防御与 -2% 止损纪律&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;Samuel's Bigcoin AI Quant | S&amp;amp;P 500 Day Trading · 北京时间 23 小时前 · 时长 4:08
+属于量化交易方向。记录了 2026 年 12 月 24 日围绕标普 500 与纳指 ETF 的 AI 量化日内复盘，重点展示全现金防御与 -2% 止损纪律的执行逻辑。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.youtube.com/watch?v=DeSBUxGce9w"&gt;用 ChatGPT 与 CapCut 制作 AI 短视频的工作流&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;AI WORLDWIDE · 北京时间 1 天前 · 时长 7:34
+属于短视频制作方向。演示如何结合 ChatGPT 的 CapCut 插件完成 AI 视频生成与剪辑衔接，为创作者提供从脚本到成片的轻量化制作参考。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.youtube.com/watch?v=mqmsUl9xyaU"&gt;AI 游戏开发为何可能撞墙：Steam 近半数新作带有披露标签&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;KaktusFreeman · 北京时间 23 小时前 · 时长 7:54
+属于游戏制作方向。指出 2026 年近半数 Steam 新发行游戏已带有 AI 使用披露标签，但行业热潮往往忽略了实际开发中的瓶颈，视频探讨了 AI 辅助游戏制作可能面临的现实阻力。&lt;/p&gt;
+&lt;!-- cat:hardware --&gt;
+&lt;h4&gt;数码硬件&lt;/h4&gt;
+&lt;h3&gt;&lt;a href="https://www.youtube.com/watch?v=UG3RpOa4w_8"&gt;iPhone 隐藏免费文件扫描功能：OCR 识别与电子签名一次搞定&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;PAPAYA 電腦教室 · 北京时间 12-26 13:54 · 播放 4.9 万
+系统演示 iPhone 备忘录与档案 App 的内置扫描功能，覆盖批注、纸本文字 OCR 撷取、表单填写与电子签名等流程。最后还分享了如何建立扫描捷径并加入控制中心，提升日常文档处理效率。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.youtube.com/watch?v=uLe19T4XJvg"&gt;Garmin 卫星手表专利曝光，AllTrails 付费墙持续扩张&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;HikingGuy.com · 北京时间 12-25 21:14 · 播放 3.2 万
+汇总近期户外与穿戴硬件动态，涉及 Garmin 卫星手表相关专利、AllTrails 订阅付费范围扩大、1,776 美元公园通票议题以及冬季徒步安全提示。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.youtube.com/watch?v=Y9BHgsEhp3Q"&gt;冬季取暖 5 大误区与智能温控器实测算账&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;李文勍Richard · 北京时间 12-26 13:50 · 播放 2.8 万
+结合老房改造经验并走访 Costco、Walmart 与 Home Depot，对比中央暖气与小型电暖气的 8 小时能耗成本。同时探讨了 230 多美元智能温控器在楼上下温差场景下的实际效用，以及如何排查门窗漏风问题。&lt;/p&gt;
+&lt;!-- cat:tools --&gt;
+&lt;h4&gt;跨境与工具&lt;/h4&gt;
+&lt;h3&gt;&lt;a href="https://www.youtube.com/watch?v=KHzBWoKaqNc"&gt;职业投资者如何开启一天：美国经济数据与对冲策略&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;LEI · 北京时间 12-26 11:30 · 播放 2.1 万
+以对谈形式介绍职业投资者的晨间信息流与观察重点，梳理判断美国经济状况的核心指标，并探讨多空博弈框架下长期持有与对冲策略的搭配方式。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.youtube.com/watch?v=-SMIUdkdVcg"&gt;主动式 ETF 00981A 与 0050 绩效对比及加码思路&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;【CMoney理財寶】官方頻道 · 北京时间 12-26 10:00 · 播放 2.4 万
+基于 2026 年 12 月 14 日录影数据，指出年初至 11 月底 00981A 涨幅约 35%，落后于 0050 的约 41%，但拉长至上市以来回报仍略高于 0050。分析认为评估续抱与回档加码不能只看短期波动，需要结合题材股轮动与资金节奏。&lt;/p&gt;
+&lt;!-- cat:perks --&gt;
+&lt;h4&gt;福利&lt;/h4&gt;
+&lt;h3&gt;&lt;a href="https://www.youtube.com/watch?v=p-fY2Wv7roQ"&gt;Google AI Pro 低价订阅实测：$1.99 至 $4.99 优惠获取指南&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;Seven科技生活 · 北京时间 12-26 21:35 · 播放 9315
+实测以每月 1.99 至 4.99 美元（约 1 折至 2.5 折）的官方优惠价格订阅 Google AI Pro，建议下单前先对比电脑网页、安卓与苹果三端价格差异。视频以优惠概率较高的美区苹果端为例，完整演示了外区账号切换与套餐选择步骤。&lt;/p&gt;
 </content></entry><entry><title>B站日报 · 12 月 26 日：红线短片、Astra游戏与量化策略</title><url>/p/bilibili-daily-2026-12-26.html</url><content type="html">&lt;p&gt;今天的 B 站内容里，AI 创作与实战落地格外活跃：从 GPT6.3 搭配可灵 4.5 Preview 在 3 小时内完成 12 分钟中式志怪短片《红线》，到耗费 6 亿 Token 打造的独立游戏原型，再到零代码布林带量化策略与真实交割单复盘，工具链正在从单点尝试走向完整工作流。热门区则由 AI 整活放映厅系列领跑，同时也有新西兰三天徒步纪录片与山脊浓雾辅助驾驶实测。&lt;/p&gt;
 &lt;!-- cat:ai --&gt;
 &lt;h4&gt;AI&lt;/h4&gt;
