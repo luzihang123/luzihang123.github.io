@@ -1,0 +1,115 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script>
+      // 首屏绘制前应用已保存的主题（light / dark），避免深浅色闪烁；未保存则跟随系统。
+      (() => {
+        try {
+          const t = localStorage.getItem('theme');
+          if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+        } catch {}
+      })();
+    </script><title>X 日报 · 12 月 29 日：星舰、Codex预览与Kiro福利 · 克拉克手记</title><meta property="og:site_name" content="克拉克手记"><meta name="description" content="今天的 X 时间线信息密度很高：航天方面有星舰载荷预测与阿尔忒弥斯 3 号“短堆叠”火箭转运发射台；AI 开发与创作领域集中涌现了 Codex 手机端实时预览、多模型视频剪辑工作流"><meta property="og:title" content="X 日报 · 12 月 29 日：星舰、Codex预览与Kiro福利"><meta property="og:url" content="https://clarklu.com/p/x-daily-2026-12-29.html"><meta property="og:type" content="article"><meta property="og:description" content="今天的 X 时间线信息密度很高：航天方面有星舰载荷预测与阿尔忒弥斯 3 号“短堆叠”火箭转运发射台；AI 开发与创作领域集中涌现了 Codex 手机端实时预览、多模型视频剪辑工作流"><meta property="og:image" content="https://clarklu.com/share/cover-x-daily.png"><meta property="og:image:secure_url" content="https://clarklu.com/share/cover-x-daily.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta property="og:image:alt" content="X 日报 · 12 月 29 日：星舰、Codex预览与Kiro福利"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://clarklu.com/share/cover-x-daily.png"><meta property="og:audio" content="https://clarklu.com/uploads/x-daily-2026-12-29.mp3"><link rel="icon" type="image/svg+xml" href="/clark-wind.svg"><link rel="canonical" href="https://clarklu.com/p/x-daily-2026-12-29.html"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"X 日报 · 12 月 29 日：星舰、Codex预览与Kiro福利","datePublished":"2026-12-29","inLanguage":"zh-CN","author":{"@type":"Person","name":"克拉克","url":"https://clarklu.com/"},"mainEntityOfPage":"https://clarklu.com/p/x-daily-2026-12-29.html"}</script><link rel="alternate" type="application/atom+xml" title="克拉克手记" href="/atom.xml"><link rel="stylesheet" href="/_astro/_..CHx3ukcJ.css"></head><body><header><div class="wrap top"><a class="brand" href="/"><img src="/clark-wind.svg" width="34" height="34" alt="">克拉克手记</a><nav><a href="/">首页</a><a href="/essays/">博客</a><details class="nav-daily"><summary aria-current="page">日报</summary><div class="nav-daily-menu"><a href="/daily/" aria-current="page">X 日报</a><a href="/v2ex-daily/">V2EX 日报</a><a href="/linuxdo/">Linux.do 日报</a><a href="/hn-daily/">Hacker News 日报</a><a href="/github-daily/">GitHub 日报</a><a href="/youtube-daily/">YouTube 日报</a><a href="/bilibili-daily/">B站日报</a><a class="nav-daily-listen" href="/listen/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14v-2a9 9 0 0 1 18 0v2"></path><path d="M21 16a2 2 0 0 1-2 2h-1v-6h1a2 2 0 0 1 2 2z"></path><path d="M3 16a2 2 0 0 0 2 2h1v-6H5a2 2 0 0 0-2 2z"></path></svg>连续收听</a></div></details><a href="/guides/">教程</a><a href="/s/">说说</a><a href="/links/">Links</a><a href="/products/">产品</a><a href="/resume/">简历</a><a href="/archives/">归档</a><a href="/about/">关于</a></nav><a class="lang" href="/en/">EN 首页 ↗</a><button type="button" class="theme-toggle" data-theme-toggle data-label-system="跟随系统" data-label-light="浅色" data-label-dark="深色" data-prefix="主题" data-next-prefix="点击切换为" title="主题：跟随系统（点击切换为浅色）" aria-label="主题：跟随系统，点击切换为浅色"><span class="theme-system"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg><span>自动</span></span><span class="theme-light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg><span>浅色</span></span><span class="theme-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg><span>深色</span></span></button><button type="button" class="search-toggle" data-search-open aria-haspopup="dialog" aria-expanded="false" aria-controls="site-search" aria-label="搜索（快捷键 Ctrl+K 或 /）" title="搜索（Ctrl+K 或 /）"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><kbd data-search-kbd aria-hidden="true">Ctrl K</kbd></button></div></header><script>
+      (() => {
+        const btn = document.querySelector('[data-theme-toggle]');
+        if (!btn) return;
+        const order = ['system', 'light', 'dark'];
+        const html = document.documentElement;
+        const current = () =>
+          html.dataset.theme === 'light' || html.dataset.theme === 'dark'
+            ? html.dataset.theme
+            : 'system';
+        const label = (k) => btn.dataset['label' + k[0].toUpperCase() + k.slice(1)];
+        const sync = () => {
+          const cur = current();
+          const next = order[(order.indexOf(cur) + 1) % order.length];
+          const text =
+            btn.dataset.prefix + '：' + label(cur) + '，' + btn.dataset.nextPrefix + label(next);
+          btn.setAttribute(
+            'aria-label',
+            text
+              .replace('：', html.lang === 'en' ? ': ' : '：')
+              .replace('，', html.lang === 'en' ? ', ' : '，'),
+          );
+          btn.title =
+            text
+              .replace('：', html.lang === 'en' ? ': ' : '：')
+              .replace('，', html.lang === 'en' ? ' (' : '（') + (html.lang === 'en' ? ')' : '）');
+          btn.dataset.mode = cur;
+        };
+        const apply = (mode) => {
+          if (mode === 'light' || mode === 'dark') html.dataset.theme = mode;
+          else delete html.dataset.theme;
+          try {
+            if (mode === 'system') localStorage.removeItem('theme');
+            else localStorage.setItem('theme', mode);
+          } catch {}
+          sync();
+        };
+        btn.addEventListener('click', () =>
+          apply(order[(order.indexOf(current()) + 1) % order.length]),
+        );
+        addEventListener('storage', (e) => {
+          if (e.key !== 'theme' && e.key !== null) return;
+          const t = e.key === null ? null : e.newValue;
+          if (t === 'light' || t === 'dark') html.dataset.theme = t;
+          else delete html.dataset.theme;
+          sync();
+        });
+        sync();
+      })();
+    </script><main class="wrap"><article data-share-article data-share-title="X 日报 · 12 月 29 日：星舰、Codex预览与Kiro福利" data-share-meta="X 日报 · 2026-12-29" data-share-type="x-daily" data-share-site="克拉克手记" data-share-canonical="https://clarklu.com/p/x-daily-2026-12-29.html"><div class="meta">X 日报 / 2026-12-29  · 仅中文</div><p class="byline">克拉克手记 · 克拉克</p><h1>X 日报 · 12 月 29 日：星舰、Codex预览与Kiro福利</h1><audio controls preload="none" src="/uploads/x-daily-2026-12-29.mp3"></audio><div class="listen"><a href="/uploads/x-daily-2026-12-29.mp3" download>下载本期音频</a><button id="speak" hidden>朗读本期</button></div><div><p>今天的 X 时间线信息密度很高：航天方面有星舰载荷预测与阿尔忒弥斯 3 号“短堆叠”火箭转运发射台；AI 开发与创作领域集中涌现了 Codex 手机端实时预览、多模型视频剪辑工作流、开源量化系统以及 3D 游戏开发技能包；福利板块更是重磅扎堆，包括 Antigravity 配额再次重置和亚马逊 Kiro Pro+ 创业扶持计划。以下精选 25 条值得一看的动态。</p>
+</div><div class="filters"><button data-filter="all" aria-pressed="true">全部</button><button data-filter="focus" aria-pressed="false">今日焦点</button><button data-filter="tricks" aria-pressed="false">奇技淫巧</button><button data-filter="perks" aria-pressed="false">福利</button><button data-filter="ideas" aria-pressed="false">认知</button><button data-filter="biz" aria-pressed="false">创业/副业思路</button><button data-filter="trends" aria-pressed="false">热门趋势</button></div><section id="focus" data-part data-kind="cat" data-key="focus"><h4>今日焦点</h4>
+<h3><a href="https://x.com/elonmusk/status/2137586762100748749">星舰载荷预测：三四年内单日入轨量或超地球全年</a> 12/29 00:29</h3>
+<p>埃隆·马斯克发文预计，大约在未来 3 到 4 年内，星舰单日送入轨道的载荷将超过地球其他所有航天器一整年的总和。点赞 25209。</p>
+<h3><a href="https://x.com/PolymarketMoney/status/2137648028605387257">OpenAI 为 Codex 上线 iPhone 应用实时预览</a> 12/29 04:33</h3>
+<p>OpenAI 在 Codex 中推出了 iPhone 应用实时预览功能，支持用户直接通过 iPhone 端构建并预览应用。点赞 87。</p>
+<h3><a href="https://x.com/PolymarketMoney/status/2137627140916986192">Anthropic 移除 Claude 桌面端隐藏设备扫描模块</a> 12/29 03:10</h3>
+<p>在引发隐私争议和用户强烈反弹后，Anthropic 从 Claude Desktop 客户端中移除了隐藏的设备扫描组件。点赞 322。</p>
+<h3><a href="https://x.com/NASA/status/2137605016827400599">NASA 阿尔忒弥斯 3 号“短堆叠”火箭转运至发射台</a> 12/29 01:42</h3>
+<p>包含芯级与助推器（暂未加装上面级和猎户座飞船）的阿尔忒弥斯 3 号“短堆叠”构型已开始前往肯尼迪航天中心发射台，为明年 1 月的燃料加注测试做准备。点赞 2188。</p>
+<h3><a href="https://x.com/rileybrown/status/2137649028879859923">多模型 AI 视频剪辑工作流：单界面协同 Codex 与 Claude Code</a> 12/29 04:36</h3>
+<p>有创作者分享了通过 t3code 将 Codex、Claude Code、Antigravity 和 Grok Build 整合在同一界面进行 AI 视频剪辑的方案，支持按剪辑任务匹配最佳模型并在手机端操作。点赞 320。</p>
+<h3><a href="https://x.com/quantscience_/status/2137593436266020976">开源 Python AI 量化交易系统上线</a> 12/29 00:56</h3>
+<p>开发者用 Python 免费开源了一套 AI 量化交易系统，集成了 AI 决策、实时数据处理与风险管理模块。点赞 37。</p>
+<h3><a href="https://x.com/Pluvio9yte/status/2137582157464064345">8 个开源项目修复 AI 3D 小游戏塑料感与穿模</a> 12/29 00:11</h3>
+<p>针对 AI 生成 3D 游戏常见的材质像塑料、角色站桩平移和穿模问题，有人整理了 awesome-gamedev-agent-skills、threejs-game-skills、blender-skills、n8ao、glTF-Transform、mesh2motion、ecctrl、CoACD 等 8 个开源项目及按引擎按需加载的修复指令。点赞 9。</p>
+<h3><a href="https://x.com/jackluos3lpo/status/2137617930816991723">谷歌回应 AI Studio 频繁 503 报错与超时</a> 12/29 02:33</h3>
+<p>在月付 199.99 美元的 Ultra 20x 用户吐槽与 99.99 美元档配额相同且服务器 503 仍扣额度后，谷歌官方支持 4 小时内致歉并称已推出多项缓解措施，但未回应配额差异与错误扣额补偿问题。点赞 14。</p>
+</section><section id="tricks" data-part data-kind="cat" data-key="tricks"><h4>奇技淫巧</h4>
+<h3><a href="https://x.com/vista8/status/2137571187857469549">离线语音合成模型 NeuTTS 实测：速度约 M5 十倍</a> 12/28 23:27</h3>
+<p>实测开源离线 TTS 模型 NeuTTS，其生成速度约为 M5 的 10 倍且音质不错，需在 Hugging Face 登录并同意授权后获取模型权重。点赞 227。</p>
+<h3><a href="https://x.com/Chenfacai0/status/2137641485495644236">explainer-video 开源：133 套代码模板零成本做科普视频</a> 12/29 04:07</h3>
+<p>该项目整理了 133 套类似 Vox、Kurzgesagt 风格的模板，直接通过代码渲染输出 1080p 画面并配齐配音与字幕，接入 Claude Code 或 Codex 后即可一句话出片。点赞 7。</p>
+<h3><a href="https://x.com/iSm1le_/status/2137666596973969703">OpenChatCut 开源：本地优先的对话式多轨剪辑工具</a> 12/29 05:46</h3>
+<p>OpenChatCut 支持一句话编排时间线与多轨音视频叠加，素材全程本地处理不传云端，并可由 AI 添加转场、动效和字幕，开源版永久免费。点赞 7。</p>
+<h3><a href="https://x.com/poxxwavve/status/2137657335934046699">10 个数学模型配合 GPT-6.3 Astra 搭建量化模块</a> 12/29 05:09</h3>
+<p>分享了将 LPPLS 泡沫模型、Transformer 注意力机制、卡尔曼滤波等数学公式交给 GPT-6.3 Astra，由其用 Python 编写量化模块并通宵回测的实践思路。点赞 10。</p>
+<h3><a href="https://x.com/jackluos3lpo/status/2137587799880859773">将科技大厂设计规范整理为 DESIGN.md 供 AI 复用</a> 12/29 00:33</h3>
+<p>GitHub 上一个热门项目全部由纯文本文件组成，把多家科技巨头的设计风格（配色、字体、间距、组件规范）拆解进 DESIGN.md，直接喂给 AI 即可套用对应视觉语言。点赞 39。</p>
+</section><section id="perks" data-part data-kind="cat" data-key="perks"><h4>福利</h4>
+<h3><a href="https://x.com/_mohansolo/status/2137657618319728735">Antigravity 为全体用户再次重置 Gemini 配额</a> 12/29 05:11</h3>
+<p>Antigravity 团队宣布再次为全体用户重置 Gemini（Neon 和 Helium）配额，且不改变原本的每周刷新时间，方便开发者在年底冲刺开发。无需额外操作，直接打开客户端使用即可。点赞 5403。</p>
+<h3><a href="https://x.com/jackluos3lpo/status/2137577933489492251">亚马逊 Kiro Pro+ 创业扶持计划：最高价值 14400 美元</a> 12/28 23:54</h3>
+<p>面向早期至 A 轮团队免费送月费 40 美元的 Kiro Pro+（每月 2000 积分），Starter/Growth/Scale 三档分别最多 2/10/30 个席位，最高价值 14400 美元（满席一年 72 万积分）。打开原推文内官方链接点击 Apply for startup credits，准备官网、企业邮箱、AWS Account ID 与项目介绍提交；需先获批 Kiro 再申请 AWS Activate，并通过 AWS IAM Identity Center 登录，注意官方有地区限制且期满恢复标准计费。点赞 35。</p>
+<h3><a href="https://x.com/jackluos3lpo/status/2137611627902202004">12 月 29 日多平台 AI 福利与羊毛合集</a> 12/29 02:08</h3>
+<p>汇总多项可领福利：GfG 与 OpenAI 90 分钟直播课送 ChatGPT Plus（5 万名额剩 23787 个）；Google Flow 免费号生图与放大不扣积分（Nano Banana 2.1/2 Lite 每天 400 张、3 代 20 张），50 积分可跑 Veo 3.1 Lite 视频；1 月 3 日截止的礼包中可申领 TensorBlock 免绑卡 50 美元算力、Telem 25 美元联网搜索、Notion Business 3 个月免费与 Aiven 最高 10 万美元额度；Claude 老号（北京时间 12 月 22 日 2 点前注册）开会员仍享 Claude Code 扣量减半至 1 月 4 日早 8 点；ChatGPT Business 的 GPT-6.3 Astra 开 Fast 不加价且指定工作区周额度翻倍至 31 号；Cartesia 每月 299 美元档个人与学生项目也可申请免费一年；Replit Pro 免绑卡用两个月（1 月 1 日 15:59 截止）。均可通过原推文对应链接按指引领取。点赞 11。</p>
+<h3><a href="https://x.com/iSm1le_/status/2137658003910492291">Firecrawl 免注册免 API key 每日免费抓网页转 Markdown</a> 12/29 05:12</h3>
+<p>打开入口即可直接将动态 JS 渲染网页抓取为干净的 Markdown 供 AI 使用，每天按 IP 提供免费额度，无需注册或填 API key；注册账号后另可每月领取 1000 credits。点赞 6。</p>
+<h3><a href="https://x.com/zshjzls/status/2137668417943384118">Cue by Sophon 桌面语音听写每天送 200 点 AI 额度</a> 12/29 05:54</h3>
+<p>支持 macOS 和 Windows 的免费桌面语音听写工具 Cue by Sophon，免费档每日提供 200 点 AI 额度，下载客户端即可体验开口成文。点赞 2。</p>
+<h3><a href="https://x.com/clcoding/status/2137609533283500096">Kindle 电子书《Python in 30 Days》限时免费领取</a> 12/29 02:00</h3>
+<p>面向初学者的《Python in 30 Days: A Beginner’s Guide to Programming》Kindle 版目前限免，包含每日课程与实战练习，可通过原推文链接直接领取。点赞 26。</p>
+</section><section id="ideas" data-part data-kind="cat" data-key="ideas"><h4>认知</h4>
+<h3><a href="https://x.com/dotey/status/2137618016510570693">用 MCP 自动化操控 AE 与 Blender 仍是路径依赖</a> 12/29 02:33</h3>
+<p>讨论指出，虽然通过 MCP 调用 AE 和 Blender 比人工点鼠标或纯视觉 Computer Use 更快，但 GUI 工程软件本为人设计，对 Agent 而言依然绕远且反馈链路低效。点赞 103。</p>
+<h3><a href="https://x.com/AYi_AInotes/status/2137270038172213509">李开复警告企业勿把核心数据喂进巨头官方 AI 应用</a> 12/28 03:31</h3>
+<p>零一万物创始人李开复在多哈论坛表示，全球前 20 的大模型差距已不大，企业真正的护城河是专有数据；把核心业务流直接放进 Anthropic 或 OpenAI 官方应用存在被技术栈锁定甚至被吸收隐性知识的风险。点赞 45。</p>
+</section><section id="biz" data-part data-kind="cat" data-key="biz"><h4>创业/副业思路</h4>
+<h3><a href="https://x.com/i/trending/2137370824621564410">零基础创作者用 Claude Code 做足球游戏营收超 10 万美元</a> 12/28 10:15</h3>
+<p>在按排行榜发放 USDC 奖金的 make.fun 平台上，非程序员创作者用 Claude Code 做出一款 38 胜 0 负的足球游戏，自 6 月以来其多款应用累计收入已超 10 万美元。点赞 0。</p>
+<h3><a href="https://x.com/PolymarketMoney/status/2137642995302195467">迈克尔·伯里用 Claude 和 ChatGPT 运营付费简报年入超 900 万美元</a> 12/29 04:13</h3>
+<p>据报道，知名投资者迈克尔·伯里借助 Claude 与 ChatGPT 运营其关于 AI 泡沫的付费简报（Newsletter），预估年收入超过 900 万美元。点赞 97。</p>
+</section><section id="trends" data-part data-kind="cat" data-key="trends"><h4>热门趋势</h4>
+<h3><a href="https://x.com/PolymarketMoney/status/2137640480045232213">OpenAI 预计 2027 年营收达 1050 亿美元</a> 12/29 04:03</h3>
+<p>OpenAI 向投资人预计 2027 年营收将达 1050 亿美元，同时市场对其在 2027 年 6 月底前上市的概率评估升至 55%。点赞 53。</p>
+<h3><a href="https://x.com/BitcoinArchive/status/2137568756000063566">比特币恐将迎来史上首次全年挖矿难度下降</a> 12/28 23:18</h3>
+<p>随着 12 月 27 日难度下调 6%，比特币在 2026 年年底的挖矿难度较年初累计下降 14%，有望创下历史首次年度难度收跌纪录。点赞 372。</p>
+</section><div class="tags"><a href="/tags/X-日报/">#X 日报</a></div></article><section class="wx-share-entry wrap" data-wx-share-entry data-card-title="X 日报 · 12 月 29 日：星舰、Codex预览与Kiro福利" data-card-desc="今天的 X 时间线信息密度很高：航天方面有星舰载荷预测与阿尔忒弥斯 3 号“短堆叠”火箭转运发射台；AI 开发与创作领域集中涌现了 Codex 手机端实时预览、多模型视频剪辑工作流" data-card-kicker="X 日报 · 2026-12-29" data-card-url="https://clarklu.com/p/x-daily-2026-12-29.html" data-card-file="p-x-daily-2026-12-29"><img class="wx-share-cover" src="/share/cover-x-daily.png" width="56" height="56" alt="X 日报 · 12 月 29 日：星舰、Codex预览与Kiro福利 分享缩略图" loading="eager"><div class="wx-share-text"><strong>分享本页</strong><span>生成图片卡片，长按保存或转发到微信</span></div><button type="button" class="wx-share-btn" data-wx-share-open>微信分享</button></section></main><footer class="wrap"><span>克拉克手记 · 克拉克</span><a href="/archives/">搜索与归档</a><a href="/atom.xml">RSS ↗</a></footer><script type="module" src="/_astro/_...route_.astro_astro_type_script_index_0_lang.BSFNn3he.js"></script><dialog class="site-search" id="site-search" data-site-search aria-label="全站搜索"><div class="site-search-panel"><div class="site-search-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><input type="text" data-search-input placeholder="搜索标题或正文，多个关键词用空格分隔…" aria-label="搜索关键词" role="combobox" aria-expanded="true" aria-controls="site-search-results" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"><button type="button" class="site-search-close" data-search-close aria-label="关闭搜索"><kbd aria-hidden="true">Esc</kbd></button></div><div class="site-search-status-row"><div class="site-search-status" data-search-status aria-live="polite"></div><button type="button" class="site-search-share" data-search-share hidden>复制搜索链接</button></div><ul class="site-search-results" id="site-search-results" data-search-results role="listbox" aria-label="搜索结果"></ul><div class="site-search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span><a href="/archives/">搜索与归档 →</a></div></div></dialog><script defer src="/site-search.js"></script></body></html>
