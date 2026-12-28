@@ -1,0 +1,114 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script>
+      // 首屏绘制前应用已保存的主题（light / dark），避免深浅色闪烁；未保存则跟随系统。
+      (() => {
+        try {
+          const t = localStorage.getItem('theme');
+          if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+        } catch {}
+      })();
+    </script><title>X 日报 · 12 月 28 日：反重力托管、AWS与Qlib量化 · 克拉克手记</title><meta property="og:site_name" content="克拉克手记"><meta name="description" content="今天的 X 科技圈关键词是「免费额度」与「工作流升级」。谷歌 Antigravity 推出免绑卡全栈网站免费托管，AWS、IBM 量子计算以及多款大模型 API 也集中放出重磅福利"><meta property="og:title" content="X 日报 · 12 月 28 日：反重力托管、AWS与Qlib量化"><meta property="og:url" content="https://clarklu.com/p/x-daily-2026-12-28.html"><meta property="og:type" content="article"><meta property="og:description" content="今天的 X 科技圈关键词是「免费额度」与「工作流升级」。谷歌 Antigravity 推出免绑卡全栈网站免费托管，AWS、IBM 量子计算以及多款大模型 API 也集中放出重磅福利"><meta property="og:image" content="https://clarklu.com/share/cover-x-daily.png"><meta property="og:image:secure_url" content="https://clarklu.com/share/cover-x-daily.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta property="og:image:alt" content="X 日报 · 12 月 28 日：反重力托管、AWS与Qlib量化"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://clarklu.com/share/cover-x-daily.png"><meta property="og:audio" content="https://clarklu.com/uploads/x-daily-2026-12-28.mp3"><link rel="icon" type="image/svg+xml" href="/clark-wind.svg"><link rel="canonical" href="https://clarklu.com/p/x-daily-2026-12-28.html"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"X 日报 · 12 月 28 日：反重力托管、AWS与Qlib量化","datePublished":"2026-12-28","inLanguage":"zh-CN","author":{"@type":"Person","name":"克拉克","url":"https://clarklu.com/"},"mainEntityOfPage":"https://clarklu.com/p/x-daily-2026-12-28.html"}</script><link rel="alternate" type="application/atom+xml" title="克拉克手记" href="/atom.xml"><link rel="stylesheet" href="/_astro/_..CHx3ukcJ.css"></head><body><header><div class="wrap top"><a class="brand" href="/"><img src="/clark-wind.svg" width="34" height="34" alt="">克拉克手记</a><nav><a href="/">首页</a><a href="/essays/">博客</a><details class="nav-daily"><summary aria-current="page">日报</summary><div class="nav-daily-menu"><a href="/daily/" aria-current="page">X 日报</a><a href="/v2ex-daily/">V2EX 日报</a><a href="/linuxdo/">Linux.do 日报</a><a href="/hn-daily/">Hacker News 日报</a><a href="/github-daily/">GitHub 日报</a><a href="/youtube-daily/">YouTube 日报</a><a href="/bilibili-daily/">B站日报</a><a class="nav-daily-listen" href="/listen/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14v-2a9 9 0 0 1 18 0v2"></path><path d="M21 16a2 2 0 0 1-2 2h-1v-6h1a2 2 0 0 1 2 2z"></path><path d="M3 16a2 2 0 0 0 2 2h1v-6H5a2 2 0 0 0-2 2z"></path></svg>连续收听</a></div></details><a href="/guides/">教程</a><a href="/s/">说说</a><a href="/links/">Links</a><a href="/products/">产品</a><a href="/resume/">简历</a><a href="/archives/">归档</a><a href="/about/">关于</a></nav><a class="lang" href="/en/">EN 首页 ↗</a><button type="button" class="theme-toggle" data-theme-toggle data-label-system="跟随系统" data-label-light="浅色" data-label-dark="深色" data-prefix="主题" data-next-prefix="点击切换为" title="主题：跟随系统（点击切换为浅色）" aria-label="主题：跟随系统，点击切换为浅色"><span class="theme-system"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg><span>自动</span></span><span class="theme-light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg><span>浅色</span></span><span class="theme-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg><span>深色</span></span></button><button type="button" class="search-toggle" data-search-open aria-haspopup="dialog" aria-expanded="false" aria-controls="site-search" aria-label="搜索（快捷键 Ctrl+K 或 /）" title="搜索（Ctrl+K 或 /）"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><kbd data-search-kbd aria-hidden="true">Ctrl K</kbd></button></div></header><script>
+      (() => {
+        const btn = document.querySelector('[data-theme-toggle]');
+        if (!btn) return;
+        const order = ['system', 'light', 'dark'];
+        const html = document.documentElement;
+        const current = () =>
+          html.dataset.theme === 'light' || html.dataset.theme === 'dark'
+            ? html.dataset.theme
+            : 'system';
+        const label = (k) => btn.dataset['label' + k[0].toUpperCase() + k.slice(1)];
+        const sync = () => {
+          const cur = current();
+          const next = order[(order.indexOf(cur) + 1) % order.length];
+          const text =
+            btn.dataset.prefix + '：' + label(cur) + '，' + btn.dataset.nextPrefix + label(next);
+          btn.setAttribute(
+            'aria-label',
+            text
+              .replace('：', html.lang === 'en' ? ': ' : '：')
+              .replace('，', html.lang === 'en' ? ', ' : '，'),
+          );
+          btn.title =
+            text
+              .replace('：', html.lang === 'en' ? ': ' : '：')
+              .replace('，', html.lang === 'en' ? ' (' : '（') + (html.lang === 'en' ? ')' : '）');
+          btn.dataset.mode = cur;
+        };
+        const apply = (mode) => {
+          if (mode === 'light' || mode === 'dark') html.dataset.theme = mode;
+          else delete html.dataset.theme;
+          try {
+            if (mode === 'system') localStorage.removeItem('theme');
+            else localStorage.setItem('theme', mode);
+          } catch {}
+          sync();
+        };
+        btn.addEventListener('click', () =>
+          apply(order[(order.indexOf(current()) + 1) % order.length]),
+        );
+        addEventListener('storage', (e) => {
+          if (e.key !== 'theme' && e.key !== null) return;
+          const t = e.key === null ? null : e.newValue;
+          if (t === 'light' || t === 'dark') html.dataset.theme = t;
+          else delete html.dataset.theme;
+          sync();
+        });
+        sync();
+      })();
+    </script><main class="wrap"><article data-share-article data-share-title="X 日报 · 12 月 28 日：反重力托管、AWS与Qlib量化" data-share-meta="X 日报 · 2026-12-28" data-share-type="x-daily" data-share-site="克拉克手记" data-share-canonical="https://clarklu.com/p/x-daily-2026-12-28.html"><div class="meta">X 日报 / 2026-12-28  · 仅中文</div><p class="byline">克拉克手记 · 克拉克</p><h1>X 日报 · 12 月 28 日：反重力托管、AWS与Qlib量化</h1><audio controls preload="none" src="/uploads/x-daily-2026-12-28.mp3"></audio><div class="listen"><a href="/uploads/x-daily-2026-12-28.mp3" download>下载本期音频</a><button id="speak" hidden>朗读本期</button></div><div><p>今天的 X 科技圈关键词是「免费额度」与「工作流升级」。谷歌 Antigravity 推出免绑卡全栈网站免费托管，AWS、IBM 量子计算以及多款大模型 API 也集中放出重磅福利；工程侧，FastAPI 原生拥抱 MCP，量化投研、AI 短视频和独立游戏开发都在加速走向技能化与自动化协作。</p>
+</div><div class="filters"><button data-filter="all" aria-pressed="true">全部</button><button data-filter="focus" aria-pressed="false">今日焦点</button><button data-filter="tricks" aria-pressed="false">奇技淫巧</button><button data-filter="perks" aria-pressed="false">福利</button><button data-filter="ideas" aria-pressed="false">认知</button><button data-filter="trends" aria-pressed="false">热门趋势</button></div><section id="focus" data-part data-kind="cat" data-key="focus"><h4>今日焦点</h4>
+<h3><a href="https://x.com/elonmusk/status/2137246492700094800">Grok Bot 宣布支持调用 Grok Build</a> 12/28 01:57</h3>
+<p>Grok Bot 已可直接调用 Grok Build，进一步打通对话式机器人与构建工具的联动，引发社区广泛关注。点赞 5455。</p>
+<h3><a href="https://x.com/PolymarketMoney/status/2136981637447500117">黄仁勋称英伟达将成为「前沿 AI 模型公司」</a> 12/27 08:25</h3>
+<p>英伟达 CEO 黄仁勋表态英伟达将成为「前沿 AI 模型公司」，标志着这家算力巨头正从底层硬件进一步向模型层延伸。点赞 4069。</p>
+<h3><a href="https://x.com/btcmos/status/2137058506280964131">上交大团队用黎曼猜想 Lean 数据微调 Qwen 3.8-27B</a> 12/27 13:30</h3>
+<p>上海交通大学研究团队从 Anthropic 公开的约 1700 万行黎曼猜想 Lean 形式化证明代码中提取了 8058 条高质量训练数据，微调 Qwen 3.8-27B 后，四项形式化数学测试的成功率从 15.41% 提升至 34.5%，相对增长 124%。点赞 593。</p>
+<h3><a href="https://x.com/FastAPI/status/2137178581319229911">FastAPI 原生支持 MCP，路径函数可直接复用为工具</a> 12/27 21:27</h3>
+<p>FastAPI 宣布由 FastMCP 驱动，正式提供对 MCP 的一等支持；在简单场景下，开发者甚至可以直接把现有的路径操作函数复用为 MCP 工具。点赞 530。</p>
+<h3><a href="https://x.com/EeAkkzdtv/status/2137025849098719516">微软开源 AI 量化投研系统 Qlib，打通因子挖掘到回测全流程</a> 12/27 11:20</h3>
+<p>微软亚洲研究院开源的 Qlib 在 GitHub 突破 5.12 万 Star，完整覆盖金融数据处理、因子挖掘、模型训练、策略回测与投资组合优化，并支持接入 RD-Agent 实现自动化量化研究。点赞 366。</p>
+<h3><a href="https://x.com/ggboy16888/status/2136981889605075069">Google Flow 与 Veo 电影级短视频 8 个开源 Skills 清单</a> 12/27 08:26</h3>
+<p>围绕分镜编剧、提示词优化、摄影指导、连续性检查和生成前质检整理了 8 个开源视频制作 Skills，让不同 Agent 各司其职，减少 AI 视频反复抽卡和前后穿帮的问题。点赞 42。</p>
+<h3><a href="https://x.com/JamesDa55049936/status/2136993214993424797">英伟达开源 SimReady Assets 3D 模型库，可封装为游戏开发 Skill</a> 12/27 09:11</h3>
+<p>NVIDIA SimReady Assets 提供 3285 个 USD 格式 3D 模型，总容量 506GB，采用 CC BY 4.0 授权可商用；通过为编程 Agent 建立轻量索引并按需下载，可显著减少 AI 搭场景时手搓简陋几何体的 Token 浪费。点赞 12。</p>
+</section><section id="tricks" data-part data-kind="cat" data-key="tricks"><h4>奇技淫巧</h4>
+<h3><a href="https://x.com/dotey/status/2137109582929449404">让 AI 编程 Agent「前置检查（Shift Left）」的通用提示词</a> 12/27 16:53</h3>
+<p>纠正智能体错误时，可要求它完成三步：改好当前错误、补上一道自动化测试或 lint 检查，再临时撤销修复确认该检查确实会报错，从而以更低成本防止问题复发。点赞 385。</p>
+<h3><a href="https://x.com/HiTw93/status/2136827637171732903">每几个月删掉 20% 到 30% 的 Agent 规则与 Skills</a> 12/26 22:13</h3>
+<p>随着新一代模型能力提升，早期为旧模型准备的繁琐护栏与变通步骤反而会拖慢执行效果，定期精简规则和上下文文件能让智能体保持轻装上阵。点赞 235。</p>
+</section><section id="perks" data-part data-kind="cat" data-key="perks"><h4>福利</h4>
+<h3><a href="https://x.com/thsottiaux/status/2136995950824673692">OpenAI Plus 节日额度重置已完成，次日还将再重置一次</a> 12/27 09:21</h3>
+<p>官方确认此前的 Plus 额度重置已完成，并预告次日太平洋时间下午 4 点前为庆祝假期还将额外进行一次重置，Plus 订阅用户无需额外申请即可关注账户额度变化。点赞 18526。</p>
+<h3><a href="https://x.com/jackluos3lpo/status/2136975772451823684">Google Antigravity 免费托管最多 10 个全栈网站，免绑信用卡</a> 12/27 08:01</h3>
+<p>符合条件的 Google AI Pro 与 Ultra 个人用户免绑卡即可在 Antigravity 内免费部署最多 10 个全栈 Web 应用，配齐云托管、<code>.cloud.run</code> 域名、Firestore 数据库与谷歌登录；打开 Antigravity 切换至 Remote 模式，通过对话描述需求并要求部署即可上线。点赞 2200。</p>
+<h3><a href="https://x.com/jackluos3lpo/status/2136791285155717579">高校与科研机构邮箱可申请 6 个月 Antigravity Ultra 20x</a> 12/26 19:48</h3>
+<p>通过个人 Gmail 登录申请表，使用学校或机构邮箱验证并附上团队主页及 ORCID 或 Google Scholar 链接，即可加入候补队列申请价值每月 199.99 美元的 6 个月 Ultra 20x 额度，含 Gemini 4 Argon/Carbon 与 Science 插件。点赞 417。</p>
+<h3><a href="https://x.com/jackluos3lpo/status/2136815212951162992">Google AI Pro 实测最低 1 折至 2.5 折，连开 3 个月</a> 12/26 21:23</h3>
+<p>原价 19.99 美元/月的 Google AI Pro 可刷出 4.99 美元/月甚至 1.99 美元/月连开 3 个月的优惠；领取方式为手机 YouTube App 登录目标账号，浏览器在谷歌云控制台激活 Cloud Shell 并扫码完成授权，再返回 Google One 刷新订阅页即可查看折扣。点赞 285。</p>
+<h3><a href="https://x.com/calbuldelis69/status/2137049639870439857">总计 1100 美元免费 AI API 与云额度汇总（多项免绑卡）</a> 12/27 12:55</h3>
+<p>整理了近期仍可领取的 9 项云与 API 免费额度，包括 Nutrient Document AI 500 美元、Deepgram 语音 API 200 美元（免绑卡、不过期）、阿里云国际 Model Studio 200 美元、Devin x ChatGPT 最高 200 美元（1 月 3 日前领取）以及 Arka 1.2 Max 100 万免费 Token。点赞 53。</p>
+<h3><a href="https://x.com/jackluos3lpo/status/2137103952458256559">苹果 2027 Swift 学生开发者大赛免费报名，获奖送开发者会员</a> 12/27 16:31</h3>
+<p>满 14 周岁的在校学生或毕业 90 天内满足条件者可免费参赛（允许 AI 辅助开发并如实说明），获奖者可获价值 99 美元的一年 Apple Developer Program 会员与定制礼盒，杰出获奖者还有机会受邀前往美国加州苹果总部；需先注册免费开发者账号，于 2027 年 2 月 8 日至 28 日提交 500MB 以内的纯英文离线作品 ZIP 包及在读证明。点赞 51。</p>
+<h3><a href="https://x.com/jackluos3lpo/status/2137160069858890194">AWS Free Tier 新用户最高领取 200 美元云服务额度</a> 12/27 20:14</h3>
+<p>绝大多数新用户免绑信用卡即可注册 Free Plan 免费计划，最长可用半年、用完暂停不担心扣费；注册直接领取 100 美元，进入控制台 Explore AWS 完成 7 项新手任务中的任意 5 项再拿 100 美元，同时含 30 多项长期免费额度服务。点赞 18。</p>
+<h3><a href="https://x.com/Shawk99533/status/2137185517330678265">Tavily AI 搜索 API 免费版每月送 1000 credits，免绑卡</a> 12/27 21:55</h3>
+<p>适合为 AI Agent 或 RAG 项目接入联网搜索，官方免费版每月提供 1000 credits（基础搜索 1 次扣 1）；前往官网注册账号并在控制台生成 API Key 即可调用。点赞 1。</p>
+<h3><a href="https://x.com/AhmadAd89047555/status/2137186883830431949">Exa 神经搜索 API 每月重置 10 美元免费额度，含托管 MCP</a> 12/27 22:00</h3>
+<p>Exa Starter 长期免费档在每月 1 日自动重置 10 美元额度（约 2500 次 Lite 搜索），首次创建团队并完成控制台引导还可获一次性额外 10 美元赠金；注册时可能需绑卡验证，但无自动扣费。点赞 1。</p>
+<h3><a href="https://x.com/Shawk99533/status/2136958430724399220">七牛云 Conatus 每日最高 1 亿 Token 免费，12 月 31 日截止</a> 12/27 06:52</h3>
+<p>不绑卡、不自动扣费，额度次日重置，支持调用 GLM、DeepSeek、Kimi 等模型；需前往官方入口注册并完成实名认证，领取免费额度后创建 API Key 接入即可。点赞 0。</p>
+<h3><a href="https://x.com/UnboundXin/status/2137198137685274807">OpenRouter 上线智谱 GLM-5.4 免费版，支持 1M 上下文</a> 12/27 22:45</h3>
+<p>智谱旗舰模型在 OpenRouter 推出 <code>:free</code> 免费通道，支持文本、图片、视频输入及 1M 上下文，0 美元调用；注册 OpenRouter 账号（免绑卡、免充值）并创建 API Key，模型名选择 <code>z-ai/glm-5.4:free</code> 即可使用。点赞 0。</p>
+<h3><a href="https://x.com/haoxiangztro/status/2137058646760525873">混元 Hy4.1 flash 在 WorkBuddy 限免至 2027 年 1 月 31 日</a> 12/27 13:31</h3>
+<p>12 月 24 日开源的混元 Hy4.1 flash 无需本地部署环境，打开 WorkBuddy 切换至该模型即可限时免费使用至 2027 年 1 月 31 日；若需商用则应留意其采用 Tencent Hy License 协议。点赞 0。</p>
+<h3><a href="https://x.com/jackluos3lpo/status/2137222164428550625">IBM Quantum Platform 长期免费开放真实量子算力，再加 180 分钟</a> 12/28 00:20</h3>
+<p>注册登录 IBM 官网后将地区设为 US East，在 Instances 创建免费 Open Plan 实例，即可通过可视化编辑器零代码拖拽运行真实量子处理器；任意连续 12 个月累计使用 20 分钟后，还能再申请一次额外 180 分钟免费额度（有效期一年）。点赞 0。</p>
+</section><section id="ideas" data-part data-kind="cat" data-key="ideas"><h4>认知</h4>
+<h3><a href="https://x.com/AYi_AInotes/status/2136965836929712472">微软 AI CEO 预警：100 倍算力模型明年夏天问世，闭源难以阻挡外溢</a> 12/27 07:22</h3>
+<p>微软 AI 首席执行官苏莱曼在访谈中透露，实验室已有 10 倍于当前最强模型算力的版本，100 倍算力版本预计明年夏天面世；闭源与开源之间通常仅存在 6 到 12 个月的追平窗口，顶级能力一旦外溢将带来新的安全攻防考卷。点赞 199。</p>
+</section><section id="trends" data-part data-kind="cat" data-key="trends"><h4>热门趋势</h4>
+<h3><a href="https://x.com/PolymarketMoney/status/2136865875500183722">巴克莱估算 Anthropic 四季度营收增速从 47% 放缓至 14%</a> 12/27 00:45</h3>
+<p>投行巴克莱估算数据显示，Anthropic 第四季度营收环比增速从第三季度的 47% 回落至 14%，引发市场对大模型商业化节奏的讨论。点赞 2565。</p>
+<h3><a href="https://x.com/DeItaone/status/2137161877754949873">SK 海力士提前量产 8 层 32GB HBM4E，能效提升超 20%</a> 12/27 20:21</h3>
+<p>随着 AI 加速器需求飙升，SK 海力士提前启动 8 层 32GB HBM4E 芯片量产，宣称较 HBM4 能效提升超 20%，与三星、美光的高带宽内存竞赛进一步升温。点赞 537。</p>
+</section><div class="tags"><a href="/tags/X-日报/">#X 日报</a></div></article><section class="wx-share-entry wrap" data-wx-share-entry data-card-title="X 日报 · 12 月 28 日：反重力托管、AWS与Qlib量化" data-card-desc="今天的 X 科技圈关键词是「免费额度」与「工作流升级」。谷歌 Antigravity 推出免绑卡全栈网站免费托管，AWS、IBM 量子计算以及多款大模型 API 也集中放出重磅福利" data-card-kicker="X 日报 · 2026-12-28" data-card-url="https://clarklu.com/p/x-daily-2026-12-28.html" data-card-file="p-x-daily-2026-12-28"><img class="wx-share-cover" src="/share/cover-x-daily.png" width="56" height="56" alt="X 日报 · 12 月 28 日：反重力托管、AWS与Qlib量化 分享缩略图" loading="eager"><div class="wx-share-text"><strong>分享本页</strong><span>生成图片卡片，长按保存或转发到微信</span></div><button type="button" class="wx-share-btn" data-wx-share-open>微信分享</button></section></main><footer class="wrap"><span>克拉克手记 · 克拉克</span><a href="/archives/">搜索与归档</a><a href="/atom.xml">RSS ↗</a></footer><script type="module" src="/_astro/_...route_.astro_astro_type_script_index_0_lang.BSFNn3he.js"></script><dialog class="site-search" id="site-search" data-site-search aria-label="全站搜索"><div class="site-search-panel"><div class="site-search-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><input type="text" data-search-input placeholder="搜索标题或正文，多个关键词用空格分隔…" aria-label="搜索关键词" role="combobox" aria-expanded="true" aria-controls="site-search-results" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"><button type="button" class="site-search-close" data-search-close aria-label="关闭搜索"><kbd aria-hidden="true">Esc</kbd></button></div><div class="site-search-status-row"><div class="site-search-status" data-search-status aria-live="polite"></div><button type="button" class="site-search-share" data-search-share hidden>复制搜索链接</button></div><ul class="site-search-results" id="site-search-results" data-search-results role="listbox" aria-label="搜索结果"></ul><div class="site-search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span><a href="/archives/">搜索与归档 →</a></div></div></dialog><script defer src="/site-search.js"></script></body></html>
