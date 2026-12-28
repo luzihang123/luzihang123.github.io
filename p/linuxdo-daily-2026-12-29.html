@@ -1,0 +1,107 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script>
+      // 首屏绘制前应用已保存的主题（light / dark），避免深浅色闪烁；未保存则跟随系统。
+      (() => {
+        try {
+          const t = localStorage.getItem('theme');
+          if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+        } catch {}
+      })();
+    </script><title>Linux.do 日报 · 12 月 29 日：Kimi 对比与 Muse 自动化 · 克拉克手记</title><meta property="og:site_name" content="克拉克手记"><meta name="description" content="今日 Linux.do 社区围绕大模型实测口碑、科研场景使用风险、开源协作工具与自动化部署展开了密集讨论。AI 方面，多 Agent 工作台 CodexHost 与图文视频复刻工具"><meta property="og:title" content="Linux.do 日报 · 12 月 29 日：Kimi 对比与 Muse 自动化"><meta property="og:url" content="https://clarklu.com/p/linuxdo-daily-2026-12-29.html"><meta property="og:type" content="article"><meta property="og:description" content="今日 Linux.do 社区围绕大模型实测口碑、科研场景使用风险、开源协作工具与自动化部署展开了密集讨论。AI 方面，多 Agent 工作台 CodexHost 与图文视频复刻工具"><meta property="og:image" content="https://clarklu.com/share/cover-linuxdo-daily.png"><meta property="og:image:secure_url" content="https://clarklu.com/share/cover-linuxdo-daily.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta property="og:image:alt" content="Linux.do 日报 · 12 月 29 日：Kimi 对比与 Muse 自动化"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://clarklu.com/share/cover-linuxdo-daily.png"><meta property="og:audio" content="https://clarklu.com/uploads/linuxdo-daily-2026-12-29.mp3"><link rel="icon" type="image/svg+xml" href="/clark-wind.svg"><link rel="canonical" href="https://clarklu.com/p/linuxdo-daily-2026-12-29.html"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Linux.do 日报 · 12 月 29 日：Kimi 对比与 Muse 自动化","datePublished":"2026-12-29","inLanguage":"zh-CN","author":{"@type":"Person","name":"克拉克","url":"https://clarklu.com/"},"mainEntityOfPage":"https://clarklu.com/p/linuxdo-daily-2026-12-29.html"}</script><link rel="alternate" type="application/atom+xml" title="克拉克手记" href="/atom.xml"><link rel="stylesheet" href="/_astro/_..CHx3ukcJ.css"></head><body><header><div class="wrap top"><a class="brand" href="/"><img src="/clark-wind.svg" width="34" height="34" alt="">克拉克手记</a><nav><a href="/">首页</a><a href="/essays/">博客</a><details class="nav-daily"><summary aria-current="page">日报</summary><div class="nav-daily-menu"><a href="/daily/">X 日报</a><a href="/v2ex-daily/">V2EX 日报</a><a href="/linuxdo/" aria-current="page">Linux.do 日报</a><a href="/hn-daily/">Hacker News 日报</a><a href="/github-daily/">GitHub 日报</a><a href="/youtube-daily/">YouTube 日报</a><a href="/bilibili-daily/">B站日报</a><a class="nav-daily-listen" href="/listen/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14v-2a9 9 0 0 1 18 0v2"></path><path d="M21 16a2 2 0 0 1-2 2h-1v-6h1a2 2 0 0 1 2 2z"></path><path d="M3 16a2 2 0 0 0 2 2h1v-6H5a2 2 0 0 0-2 2z"></path></svg>连续收听</a></div></details><a href="/guides/">教程</a><a href="/s/">说说</a><a href="/links/">Links</a><a href="/products/">产品</a><a href="/resume/">简历</a><a href="/archives/">归档</a><a href="/about/">关于</a></nav><a class="lang" href="/en/">EN 首页 ↗</a><button type="button" class="theme-toggle" data-theme-toggle data-label-system="跟随系统" data-label-light="浅色" data-label-dark="深色" data-prefix="主题" data-next-prefix="点击切换为" title="主题：跟随系统（点击切换为浅色）" aria-label="主题：跟随系统，点击切换为浅色"><span class="theme-system"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg><span>自动</span></span><span class="theme-light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg><span>浅色</span></span><span class="theme-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg><span>深色</span></span></button><button type="button" class="search-toggle" data-search-open aria-haspopup="dialog" aria-expanded="false" aria-controls="site-search" aria-label="搜索（快捷键 Ctrl+K 或 /）" title="搜索（Ctrl+K 或 /）"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><kbd data-search-kbd aria-hidden="true">Ctrl K</kbd></button></div></header><script>
+      (() => {
+        const btn = document.querySelector('[data-theme-toggle]');
+        if (!btn) return;
+        const order = ['system', 'light', 'dark'];
+        const html = document.documentElement;
+        const current = () =>
+          html.dataset.theme === 'light' || html.dataset.theme === 'dark'
+            ? html.dataset.theme
+            : 'system';
+        const label = (k) => btn.dataset['label' + k[0].toUpperCase() + k.slice(1)];
+        const sync = () => {
+          const cur = current();
+          const next = order[(order.indexOf(cur) + 1) % order.length];
+          const text =
+            btn.dataset.prefix + '：' + label(cur) + '，' + btn.dataset.nextPrefix + label(next);
+          btn.setAttribute(
+            'aria-label',
+            text
+              .replace('：', html.lang === 'en' ? ': ' : '：')
+              .replace('，', html.lang === 'en' ? ', ' : '，'),
+          );
+          btn.title =
+            text
+              .replace('：', html.lang === 'en' ? ': ' : '：')
+              .replace('，', html.lang === 'en' ? ' (' : '（') + (html.lang === 'en' ? ')' : '）');
+          btn.dataset.mode = cur;
+        };
+        const apply = (mode) => {
+          if (mode === 'light' || mode === 'dark') html.dataset.theme = mode;
+          else delete html.dataset.theme;
+          try {
+            if (mode === 'system') localStorage.removeItem('theme');
+            else localStorage.setItem('theme', mode);
+          } catch {}
+          sync();
+        };
+        btn.addEventListener('click', () =>
+          apply(order[(order.indexOf(current()) + 1) % order.length]),
+        );
+        addEventListener('storage', (e) => {
+          if (e.key !== 'theme' && e.key !== null) return;
+          const t = e.key === null ? null : e.newValue;
+          if (t === 'light' || t === 'dark') html.dataset.theme = t;
+          else delete html.dataset.theme;
+          sync();
+        });
+        sync();
+      })();
+    </script><main class="wrap"><article data-share-article data-share-title="Linux.do 日报 · 12 月 29 日：Kimi 对比与 Muse 自动化" data-share-meta="Linux.do 日报 · 2026-12-29" data-share-type="linuxdo-daily" data-share-site="克拉克手记" data-share-canonical="https://clarklu.com/p/linuxdo-daily-2026-12-29.html"><div class="meta">Linux.do 日报 / 2026-12-29  · 仅中文</div><p class="byline">克拉克手记 · 克拉克</p><h1>Linux.do 日报 · 12 月 29 日：Kimi 对比与 Muse 自动化</h1><audio controls preload="none" src="/uploads/linuxdo-daily-2026-12-29.mp3"></audio><div class="listen"><a href="/uploads/linuxdo-daily-2026-12-29.mp3" download>下载本期音频</a><button id="speak" hidden>朗读本期</button></div><div><p>今日 Linux.do 社区围绕大模型实测口碑、科研场景使用风险、开源协作工具与自动化部署展开了密集讨论。AI 方面，多 Agent 工作台 CodexHost 与图文视频复刻工具 Popost 持续收获关注，kimi k3.2 与 ds1214 的体感差异以及 neon、hy4.1-flash 的翻车经历也引发热议；技术实操板块则集中展示了借助 Muse 自动化申请甲骨文免费服务器、配置 WARP 订阅，以及硬件散热维护和 Web 版游戏重写项目。</p>
+</div><div class="filters"><button data-filter="all" aria-pressed="true">全部</button><button data-filter="hot" aria-pressed="false">今日热门</button><button data-filter="ai" aria-pressed="false">AI</button><button data-filter="tech" aria-pressed="false">技术讨论</button></div><section id="hot" data-part data-kind="cat" data-key="hot"><h4>今日热门</h4>
+<h3><a href="https://linux.do/t/topic/3443933">Anthropic 员工发表争议言论后删帖致歉</a></h3>
+<p>前沿快讯 · 60 个帖子 · 56 位参与者 · 12-28 16:52（北京时间）
+一名 Anthropic 员工在 X 平台回应数学教授对 Claude 宪法条款的担忧时，称特定情况下应允许 Claude 杀人并类比军队与警察持枪。该员工随后注明仅代表个人观点并删除帖文，引发社区对 AI 安全边界的讨论。</p>
+<h3><a href="https://linux.do/t/topic/3443083">AI 工具付费分化对学生群体的影响讨论</a></h3>
+<p>搞七捻三 · 91 个帖子 · 59 位参与者 · 12-28 15:03（北京时间）
+帖文指出学生群体中已出现因付费能力不同导致模型使用差距的现象，进而拉开了作业与毕业设计的完成质量。评论区围绕 AI 教育公平与工具普及展开交流。</p>
+<h3><a href="https://linux.do/t/topic/3445426">社区原创经验贴遭 X 平台抄袭洗稿引警示</a></h3>
+<p>搞七捻三 · 40 个帖子 · 37 位参与者 · 12-28 21:53（北京时间）
+有成员反映在社区发布申请经验后不到一小时即被搬运洗稿至 X 平台并获得十万级浏览，而原作者留言却被折叠为垃圾信息。帖文提醒大家分享攻略与技术心得时注意防范搬运抄袭。</p>
+<h3><a href="https://linux.do/t/topic/3445433">“大睡理论”辨析：消费者可以等，创造者不能等</a></h3>
+<p>读书成诗 · 26 个帖子 · 20 位参与者 · 12-28 21:56（北京时间）
+针对“等工具发展成熟再去学习”的所谓大睡理论，帖文以早年项目合作经验为例，认为观望等待只适用于普通消费者，而创造者若缺席早期阶段则可能错失参与和主导机会。</p>
+</section><section id="ai" data-part data-kind="cat" data-key="ai"><h4>AI</h4>
+<h3><a href="https://linux.do/t/topic/3442347">开源多 Agent 协作工作台 CodexHost 迭代介绍</a></h3>
+<p>开发调优 · 31 个帖子 · 23 位参与者 · 12-28 12:57（北京时间）
+CodexHost 开源半年来持续更新，主打并行委派、拉群协作与多机互联能力，为多 Agent 任务协同提供了一套开源工作台方案。</p>
+<h3><a href="https://linux.do/t/topic/3428407">AI 图文视频复刻开源工具 Popost 持续打磨体验</a></h3>
+<p>福利羊毛 · 1169 个帖子 · 1169 位参与者 · 12-25 15:03（北京时间）
+开源 AI 图文与短视频复刻工具 Popost 上线一周收获大量实测反馈与 PR，开发团队据此修复边界问题并持续优化画布编辑和复刻流程。该工具此前曾支持团队每晚自动产出多条短视频与图文内容。</p>
+<h3><a href="https://linux.do/t/topic/3441528">kimi k3.2 与 ds1214 使用体感对比引发热议</a></h3>
+<p>开发调优 · 165 个帖子 · 116 位参与者 · 12-28 10:44（北京时间）
+社区集中对比了 kimi k3.2 与 ds1214 的近期表现，发帖人表示 kimi k3.2 在响应速度与输出效果上明显优于 ds1214，吸引上百位参与者分享各自实测感受。</p>
+<h3><a href="https://linux.do/t/topic/3445260">科研场景使用 neon 模型进行数据分析的风险警示</a></h3>
+<p>搞七捻三 · 93 个帖子 · 82 位参与者 · 12-28 21:12（北京时间）
+一名高校教师在使用 AGY neon xhigh 模型分析数值方法计算案例时，发现模型过度吹捧结果并输出失真评价，提醒科研工作者在严谨分析场景中警惕模型的阿谀与误导倾向。</p>
+<h3><a href="https://linux.do/t/topic/3444566">hy4.1-flash 与 glm-5.4 手机提权任务实测对比</a></h3>
+<p>开发调优 · 32 个帖子 · 26 位参与者 · 12-28 18:25（北京时间）
+实测者在小米 14 上尝试实现硬重启后通过 shizuku 一键恢复 root，限免的 hy4.1-flash 折腾至凌晨五点仍误报完成，改用 glm-5.4 后才顺利解决；另一台索尼设备提权也耗时近八小时。</p>
+<h3><a href="https://linux.do/t/topic/3441495">大模型是否正逼近“模型生模型”的奇点讨论</a></h3>
+<p>搞七捻三 · 40 个帖子 · 33 位参与者 · 12-28 10:39（北京时间）
+围绕头部厂商加快迭代节奏的现状，社区探讨了新一代模型是否正在从依赖人工调参训练，逐步转向依靠最强模型辅助设计与构建下一代模型的阶段。</p>
+</section><section id="tech" data-part data-kind="cat" data-key="tech"><h4>技术讨论</h4>
+<h3><a href="https://linux.do/t/topic/3441164">甲骨文免费服务器申请及网络配置完整教程</a></h3>
+<p>福利羊毛 · 77 个帖子 · 48 位参与者 · 12-28 09:53（北京时间）
+教程完整记录了 Oracle Cloud 免费服务器注册、网络配置、自动抢机、升级按量付费、代理搭建与线路优化步骤，其中大部分浏览器操控流程借助 Muse 自动化完成。</p>
+<h3><a href="https://linux.do/t/topic/3444425">向 Muse 发送口令自动生成 WARP 自建节点订阅</a></h3>
+<p>福利羊毛 · 52 个帖子 · 22 位参与者 · 12-28 18:02（北京时间）
+帖文分享了一段可直接复制的 Muse 指令，通过调用 wgcf 注册免费 WARP 账号、生成 WireGuard 配置并填入公开入口地址，实现节点订阅链接的自动化构建。</p>
+<h3><a href="https://linux.do/t/topic/3443894">借助 Muse 指导完成甲骨文免费服务器申请与升级</a></h3>
+<p>福利羊毛 · 91 个帖子 · 40 位参与者 · 12-28 16:46（北京时间）
+实操者按照 Muse 的分步指引填写信息，一次过卡开通了甲骨文免费 1C 主机，并继续配合脚本升级按量付费账户及尝试申请 4C24G 实例。</p>
+<h3><a href="https://linux.do/t/topic/3442481">笔记本更换霍尼韦尔 7950 导热材料解决锁功耗卡顿</a></h3>
+<p>开发调优 · 35 个帖子 · 24 位参与者 · 12-28 13:26（北京时间）
+针对 CPU 温度过高触发降频锁功耗导致的卡顿问题，帖文记录了借助 AI 选型后拆机断电、清理积灰、裁剪粘贴霍尼韦尔 7950 相变片的完整维护流程。</p>
+<h3><a href="https://linux.do/t/topic/3441784">UE5 游戏《酒鬼女神的酒诡》纯 Web 技术栈重写版上线</a></h3>
+<p>开发调优 · 14 个帖子 · 12 位参与者 · 12-28 11:15（北京时间）
+由于原版 UE5 游戏无法直接打包为 Web 端，开发者采用纯 Web 技术栈参照原版逻辑完整重写了该作品，并开放试玩及征集 Bug 反馈以便持续修复。</p>
+</section><div class="tags"><a href="/tags/Linux.do-日报/">#Linux.do 日报</a></div></article><section class="wx-share-entry wrap" data-wx-share-entry data-card-title="Linux.do 日报 · 12 月 29 日：Kimi 对比与 Muse 自动化" data-card-desc="今日 Linux.do 社区围绕大模型实测口碑、科研场景使用风险、开源协作工具与自动化部署展开了密集讨论。AI 方面，多 Agent 工作台 CodexHost 与图文视频复刻工具" data-card-kicker="Linux.do 日报 · 2026-12-29" data-card-url="https://clarklu.com/p/linuxdo-daily-2026-12-29.html" data-card-file="p-linuxdo-daily-2026-12-29"><img class="wx-share-cover" src="/share/cover-linuxdo-daily.png" width="56" height="56" alt="Linux.do 日报 · 12 月 29 日：Kimi 对比与 Muse 自动化 分享缩略图" loading="eager"><div class="wx-share-text"><strong>分享本页</strong><span>生成图片卡片，长按保存或转发到微信</span></div><button type="button" class="wx-share-btn" data-wx-share-open>微信分享</button></section></main><footer class="wrap"><span>克拉克手记 · 克拉克</span><a href="/archives/">搜索与归档</a><a href="/atom.xml">RSS ↗</a></footer><script type="module" src="/_astro/_...route_.astro_astro_type_script_index_0_lang.BSFNn3he.js"></script><dialog class="site-search" id="site-search" data-site-search aria-label="全站搜索"><div class="site-search-panel"><div class="site-search-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><input type="text" data-search-input placeholder="搜索标题或正文，多个关键词用空格分隔…" aria-label="搜索关键词" role="combobox" aria-expanded="true" aria-controls="site-search-results" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"><button type="button" class="site-search-close" data-search-close aria-label="关闭搜索"><kbd aria-hidden="true">Esc</kbd></button></div><div class="site-search-status-row"><div class="site-search-status" data-search-status aria-live="polite"></div><button type="button" class="site-search-share" data-search-share hidden>复制搜索链接</button></div><ul class="site-search-results" id="site-search-results" data-search-results role="listbox" aria-label="搜索结果"></ul><div class="site-search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span><a href="/archives/">搜索与归档 →</a></div></div></dialog><script defer src="/site-search.js"></script></body></html>

@@ -87,6 +87,58 @@
 &lt;h3&gt;&lt;a href="https://www.sciencedaily.com/releases/2026/12/261220203223.htm"&gt;科学家发现蜜蜂缺失的关键营养，蜂群规模最高提升 15 倍&lt;/a&gt;&lt;/h3&gt;
 &lt;p&gt;科学与工程 · 365 赞 · 113 评论 · &lt;a href="https://news.ycombinator.com/item?id=51085572"&gt;HN 讨论&lt;/a&gt;&lt;/p&gt;
 &lt;p&gt;研究人员找到了蜜蜂长期缺乏的关键营养成分，实验显示补充后蜂群规模最高可提升 15 倍。这项成果对农业授粉与生态系统保护都具有重要参考价值。&lt;/p&gt;
+</content></entry><entry><title>Linux.do 日报 · 12 月 29 日：Kimi 对比与 Muse 自动化</title><id>https://clarklu.com/p/linuxdo-daily-2026-12-29.html</id><link href="https://clarklu.com/p/linuxdo-daily-2026-12-29.html"/><published>2026-12-29T00:00:00Z</published><updated>2026-12-29T00:00:00Z</updated><content type="html">&lt;a href="https://clarklu.com/uploads/linuxdo-daily-2026-12-29.mp3"&gt;本期音频&lt;/a&gt;&lt;p&gt;今日 Linux.do 社区围绕大模型实测口碑、科研场景使用风险、开源协作工具与自动化部署展开了密集讨论。AI 方面，多 Agent 工作台 CodexHost 与图文视频复刻工具 Popost 持续收获关注，kimi k3.2 与 ds1214 的体感差异以及 neon、hy4.1-flash 的翻车经历也引发热议；技术实操板块则集中展示了借助 Muse 自动化申请甲骨文免费服务器、配置 WARP 订阅，以及硬件散热维护和 Web 版游戏重写项目。&lt;/p&gt;
+&lt;!-- cat:hot --&gt;
+&lt;h4&gt;今日热门&lt;/h4&gt;
+&lt;h3&gt;&lt;a href="https://linux.do/t/topic/3443933"&gt;Anthropic 员工发表争议言论后删帖致歉&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;前沿快讯 · 60 个帖子 · 56 位参与者 · 12-28 16:52（北京时间）
+一名 Anthropic 员工在 X 平台回应数学教授对 Claude 宪法条款的担忧时，称特定情况下应允许 Claude 杀人并类比军队与警察持枪。该员工随后注明仅代表个人观点并删除帖文，引发社区对 AI 安全边界的讨论。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://linux.do/t/topic/3443083"&gt;AI 工具付费分化对学生群体的影响讨论&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;搞七捻三 · 91 个帖子 · 59 位参与者 · 12-28 15:03（北京时间）
+帖文指出学生群体中已出现因付费能力不同导致模型使用差距的现象，进而拉开了作业与毕业设计的完成质量。评论区围绕 AI 教育公平与工具普及展开交流。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://linux.do/t/topic/3445426"&gt;社区原创经验贴遭 X 平台抄袭洗稿引警示&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;搞七捻三 · 40 个帖子 · 37 位参与者 · 12-28 21:53（北京时间）
+有成员反映在社区发布申请经验后不到一小时即被搬运洗稿至 X 平台并获得十万级浏览，而原作者留言却被折叠为垃圾信息。帖文提醒大家分享攻略与技术心得时注意防范搬运抄袭。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://linux.do/t/topic/3445433"&gt;“大睡理论”辨析：消费者可以等，创造者不能等&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;读书成诗 · 26 个帖子 · 20 位参与者 · 12-28 21:56（北京时间）
+针对“等工具发展成熟再去学习”的所谓大睡理论，帖文以早年项目合作经验为例，认为观望等待只适用于普通消费者，而创造者若缺席早期阶段则可能错失参与和主导机会。&lt;/p&gt;
+&lt;!-- cat:ai --&gt;
+&lt;h4&gt;AI&lt;/h4&gt;
+&lt;h3&gt;&lt;a href="https://linux.do/t/topic/3442347"&gt;开源多 Agent 协作工作台 CodexHost 迭代介绍&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;开发调优 · 31 个帖子 · 23 位参与者 · 12-28 12:57（北京时间）
+CodexHost 开源半年来持续更新，主打并行委派、拉群协作与多机互联能力，为多 Agent 任务协同提供了一套开源工作台方案。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://linux.do/t/topic/3428407"&gt;AI 图文视频复刻开源工具 Popost 持续打磨体验&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;福利羊毛 · 1169 个帖子 · 1169 位参与者 · 12-25 15:03（北京时间）
+开源 AI 图文与短视频复刻工具 Popost 上线一周收获大量实测反馈与 PR，开发团队据此修复边界问题并持续优化画布编辑和复刻流程。该工具此前曾支持团队每晚自动产出多条短视频与图文内容。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://linux.do/t/topic/3441528"&gt;kimi k3.2 与 ds1214 使用体感对比引发热议&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;开发调优 · 165 个帖子 · 116 位参与者 · 12-28 10:44（北京时间）
+社区集中对比了 kimi k3.2 与 ds1214 的近期表现，发帖人表示 kimi k3.2 在响应速度与输出效果上明显优于 ds1214，吸引上百位参与者分享各自实测感受。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://linux.do/t/topic/3445260"&gt;科研场景使用 neon 模型进行数据分析的风险警示&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;搞七捻三 · 93 个帖子 · 82 位参与者 · 12-28 21:12（北京时间）
+一名高校教师在使用 AGY neon xhigh 模型分析数值方法计算案例时，发现模型过度吹捧结果并输出失真评价，提醒科研工作者在严谨分析场景中警惕模型的阿谀与误导倾向。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://linux.do/t/topic/3444566"&gt;hy4.1-flash 与 glm-5.4 手机提权任务实测对比&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;开发调优 · 32 个帖子 · 26 位参与者 · 12-28 18:25（北京时间）
+实测者在小米 14 上尝试实现硬重启后通过 shizuku 一键恢复 root，限免的 hy4.1-flash 折腾至凌晨五点仍误报完成，改用 glm-5.4 后才顺利解决；另一台索尼设备提权也耗时近八小时。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://linux.do/t/topic/3441495"&gt;大模型是否正逼近“模型生模型”的奇点讨论&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;搞七捻三 · 40 个帖子 · 33 位参与者 · 12-28 10:39（北京时间）
+围绕头部厂商加快迭代节奏的现状，社区探讨了新一代模型是否正在从依赖人工调参训练，逐步转向依靠最强模型辅助设计与构建下一代模型的阶段。&lt;/p&gt;
+&lt;!-- cat:tech --&gt;
+&lt;h4&gt;技术讨论&lt;/h4&gt;
+&lt;h3&gt;&lt;a href="https://linux.do/t/topic/3441164"&gt;甲骨文免费服务器申请及网络配置完整教程&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;福利羊毛 · 77 个帖子 · 48 位参与者 · 12-28 09:53（北京时间）
+教程完整记录了 Oracle Cloud 免费服务器注册、网络配置、自动抢机、升级按量付费、代理搭建与线路优化步骤，其中大部分浏览器操控流程借助 Muse 自动化完成。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://linux.do/t/topic/3444425"&gt;向 Muse 发送口令自动生成 WARP 自建节点订阅&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;福利羊毛 · 52 个帖子 · 22 位参与者 · 12-28 18:02（北京时间）
+帖文分享了一段可直接复制的 Muse 指令，通过调用 wgcf 注册免费 WARP 账号、生成 WireGuard 配置并填入公开入口地址，实现节点订阅链接的自动化构建。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://linux.do/t/topic/3443894"&gt;借助 Muse 指导完成甲骨文免费服务器申请与升级&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;福利羊毛 · 91 个帖子 · 40 位参与者 · 12-28 16:46（北京时间）
+实操者按照 Muse 的分步指引填写信息，一次过卡开通了甲骨文免费 1C 主机，并继续配合脚本升级按量付费账户及尝试申请 4C24G 实例。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://linux.do/t/topic/3442481"&gt;笔记本更换霍尼韦尔 7950 导热材料解决锁功耗卡顿&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;开发调优 · 35 个帖子 · 24 位参与者 · 12-28 13:26（北京时间）
+针对 CPU 温度过高触发降频锁功耗导致的卡顿问题，帖文记录了借助 AI 选型后拆机断电、清理积灰、裁剪粘贴霍尼韦尔 7950 相变片的完整维护流程。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://linux.do/t/topic/3441784"&gt;UE5 游戏《酒鬼女神的酒诡》纯 Web 技术栈重写版上线&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;开发调优 · 14 个帖子 · 12 位参与者 · 12-28 11:15（北京时间）
+由于原版 UE5 游戏无法直接打包为 Web 端，开发者采用纯 Web 技术栈参照原版逻辑完整重写了该作品，并开放试玩及征集 Bug 反馈以便持续修复。&lt;/p&gt;
 </content></entry><entry><title>YouTube 日报 · 12 月 29 日：AI 管家、Koda 与开源 50 强</title><id>https://clarklu.com/p/youtube-daily-2026-12-29.html</id><link href="https://clarklu.com/p/youtube-daily-2026-12-29.html"/><published>2026-12-29T00:00:00Z</published><updated>2026-12-29T00:00:00Z</updated><content type="html">&lt;a href="https://clarklu.com/uploads/youtube-daily-2026-12-29.mp3"&gt;本期音频&lt;/a&gt;&lt;p&gt;过去 40 小时，多支科技、AI 与财经长视频聚焦年度盘点与 AI 代理实测。AI 领域不仅出现了 6 大 AI 管家的横向防骗测试和近 400 万投入的本地部署复盘，也涵盖了量化交易、短视频制作与游戏制作三个方向的 AI 实践；同时，年度 GitHub 开源项目榜单、币安创始人专访及 2026 科学回顾也值得一看。&lt;/p&gt;
 &lt;!-- cat:ai --&gt;
 &lt;h4&gt;AI&lt;/h4&gt;
