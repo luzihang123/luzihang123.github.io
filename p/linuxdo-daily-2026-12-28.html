@@ -1,0 +1,107 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script>
+      // 首屏绘制前应用已保存的主题（light / dark），避免深浅色闪烁；未保存则跟随系统。
+      (() => {
+        try {
+          const t = localStorage.getItem('theme');
+          if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+        } catch {}
+      })();
+    </script><title>Linux.do 日报 · 12 月 28 日：延迟定位、腾讯网盘与微信API · 克拉克手记</title><meta property="og:site_name" content="克拉克手记"><meta name="description" content="今日 Linux.do 社区热点横跨网络隐私、AI 工具生态与开源开发。开发者热议通过光纤延迟推断物理位置的 Rough Here 网站，以及针对社区交易风险开发的识别助手；AI "><meta property="og:title" content="Linux.do 日报 · 12 月 28 日：延迟定位、腾讯网盘与微信API"><meta property="og:url" content="https://clarklu.com/p/linuxdo-daily-2026-12-28.html"><meta property="og:type" content="article"><meta property="og:description" content="今日 Linux.do 社区热点横跨网络隐私、AI 工具生态与开源开发。开发者热议通过光纤延迟推断物理位置的 Rough Here 网站，以及针对社区交易风险开发的识别助手；AI "><meta property="og:image" content="https://clarklu.com/share/cover-linuxdo-daily.png"><meta property="og:image:secure_url" content="https://clarklu.com/share/cover-linuxdo-daily.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta property="og:image:alt" content="Linux.do 日报 · 12 月 28 日：延迟定位、腾讯网盘与微信API"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://clarklu.com/share/cover-linuxdo-daily.png"><meta property="og:audio" content="https://clarklu.com/uploads/linuxdo-daily-2026-12-28.mp3"><link rel="icon" type="image/svg+xml" href="/clark-wind.svg"><link rel="canonical" href="https://clarklu.com/p/linuxdo-daily-2026-12-28.html"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Linux.do 日报 · 12 月 28 日：延迟定位、腾讯网盘与微信API","datePublished":"2026-12-28","inLanguage":"zh-CN","author":{"@type":"Person","name":"克拉克","url":"https://clarklu.com/"},"mainEntityOfPage":"https://clarklu.com/p/linuxdo-daily-2026-12-28.html"}</script><link rel="alternate" type="application/atom+xml" title="克拉克手记" href="/atom.xml"><link rel="stylesheet" href="/_astro/_..CHx3ukcJ.css"></head><body><header><div class="wrap top"><a class="brand" href="/"><img src="/clark-wind.svg" width="34" height="34" alt="">克拉克手记</a><nav><a href="/">首页</a><a href="/essays/">博客</a><details class="nav-daily"><summary aria-current="page">日报</summary><div class="nav-daily-menu"><a href="/daily/">X 日报</a><a href="/v2ex-daily/">V2EX 日报</a><a href="/linuxdo/" aria-current="page">Linux.do 日报</a><a href="/hn-daily/">Hacker News 日报</a><a href="/github-daily/">GitHub 日报</a><a href="/youtube-daily/">YouTube 日报</a><a href="/bilibili-daily/">B站日报</a><a class="nav-daily-listen" href="/listen/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14v-2a9 9 0 0 1 18 0v2"></path><path d="M21 16a2 2 0 0 1-2 2h-1v-6h1a2 2 0 0 1 2 2z"></path><path d="M3 16a2 2 0 0 0 2 2h1v-6H5a2 2 0 0 0-2 2z"></path></svg>连续收听</a></div></details><a href="/guides/">教程</a><a href="/s/">说说</a><a href="/links/">Links</a><a href="/products/">产品</a><a href="/resume/">简历</a><a href="/archives/">归档</a><a href="/about/">关于</a></nav><a class="lang" href="/en/">EN 首页 ↗</a><button type="button" class="theme-toggle" data-theme-toggle data-label-system="跟随系统" data-label-light="浅色" data-label-dark="深色" data-prefix="主题" data-next-prefix="点击切换为" title="主题：跟随系统（点击切换为浅色）" aria-label="主题：跟随系统，点击切换为浅色"><span class="theme-system"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg><span>自动</span></span><span class="theme-light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg><span>浅色</span></span><span class="theme-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg><span>深色</span></span></button><button type="button" class="search-toggle" data-search-open aria-haspopup="dialog" aria-expanded="false" aria-controls="site-search" aria-label="搜索（快捷键 Ctrl+K 或 /）" title="搜索（Ctrl+K 或 /）"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><kbd data-search-kbd aria-hidden="true">Ctrl K</kbd></button></div></header><script>
+      (() => {
+        const btn = document.querySelector('[data-theme-toggle]');
+        if (!btn) return;
+        const order = ['system', 'light', 'dark'];
+        const html = document.documentElement;
+        const current = () =>
+          html.dataset.theme === 'light' || html.dataset.theme === 'dark'
+            ? html.dataset.theme
+            : 'system';
+        const label = (k) => btn.dataset['label' + k[0].toUpperCase() + k.slice(1)];
+        const sync = () => {
+          const cur = current();
+          const next = order[(order.indexOf(cur) + 1) % order.length];
+          const text =
+            btn.dataset.prefix + '：' + label(cur) + '，' + btn.dataset.nextPrefix + label(next);
+          btn.setAttribute(
+            'aria-label',
+            text
+              .replace('：', html.lang === 'en' ? ': ' : '：')
+              .replace('，', html.lang === 'en' ? ', ' : '，'),
+          );
+          btn.title =
+            text
+              .replace('：', html.lang === 'en' ? ': ' : '：')
+              .replace('，', html.lang === 'en' ? ' (' : '（') + (html.lang === 'en' ? ')' : '）');
+          btn.dataset.mode = cur;
+        };
+        const apply = (mode) => {
+          if (mode === 'light' || mode === 'dark') html.dataset.theme = mode;
+          else delete html.dataset.theme;
+          try {
+            if (mode === 'system') localStorage.removeItem('theme');
+            else localStorage.setItem('theme', mode);
+          } catch {}
+          sync();
+        };
+        btn.addEventListener('click', () =>
+          apply(order[(order.indexOf(current()) + 1) % order.length]),
+        );
+        addEventListener('storage', (e) => {
+          if (e.key !== 'theme' && e.key !== null) return;
+          const t = e.key === null ? null : e.newValue;
+          if (t === 'light' || t === 'dark') html.dataset.theme = t;
+          else delete html.dataset.theme;
+          sync();
+        });
+        sync();
+      })();
+    </script><main class="wrap"><article data-share-article data-share-title="Linux.do 日报 · 12 月 28 日：延迟定位、腾讯网盘与微信API" data-share-meta="Linux.do 日报 · 2026-12-28" data-share-type="linuxdo-daily" data-share-site="克拉克手记" data-share-canonical="https://clarklu.com/p/linuxdo-daily-2026-12-28.html"><div class="meta">Linux.do 日报 / 2026-12-28  · 仅中文</div><p class="byline">克拉克手记 · 克拉克</p><h1>Linux.do 日报 · 12 月 28 日：延迟定位、腾讯网盘与微信API</h1><audio controls preload="none" src="/uploads/linuxdo-daily-2026-12-28.mp3"></audio><div class="listen"><a href="/uploads/linuxdo-daily-2026-12-28.mp3" download>下载本期音频</a><button id="speak" hidden>朗读本期</button></div><div><p>今日 Linux.do 社区热点横跨网络隐私、AI 工具生态与开源开发。开发者热议通过光纤延迟推断物理位置的 Rough Here 网站，以及针对社区交易风险开发的识别助手；AI 板块关注 Grok 4.8 芯片设计能力表态、斯坦福智能体工程课程与免费 API 渠道；技术讨论则聚焦 Rust 桌面美化工具 DeskGlaze、微信个人开发者 API 与 iOS 16 越狱跨版本运行应用方案。</p>
+</div><div class="filters"><button data-filter="all" aria-pressed="true">全部</button><button data-filter="hot" aria-pressed="false">今日热门</button><button data-filter="ai" aria-pressed="false">AI</button><button data-filter="tech" aria-pressed="false">技术讨论</button></div><section id="hot" data-part data-kind="cat" data-key="hot"><h4>今日热门</h4>
+<h3><a href="https://linux.do/t/topic/3436321">用网络延迟估算物理位置的网站 Roughly Here 引发热议</a></h3>
+<p>开发调优 · 113 个帖子 · 93 位参与者 · 发布于北京时间 12-27 07:32</p>
+<p>Roughly Here 不依赖 GPS 或 IP 查询，仅通过 ping 延迟与光在光纤中的传播速度即可估算用户大致地理位置。社区讨论指出，此类基于物理特征的定位思路若被风控体系采用，传统代理方式可能难以应对。</p>
+<h3><a href="https://linux.do/t/topic/3438562">社区开发者推出 L 站交易助手，支持一键识别交易欺诈风险</a></h3>
+<p>开发调优 · 65 个帖子 · 37 位参与者 · 发布于北京时间 12-27 17:30</p>
+<p>针对近期社区内出现购买账号被骗 6700 元的案例，有开发者快速打造了辅助工具，用于在交易场景中一键识别潜在欺诈风险。帖子引发了关于社区交易安全机制与风险提示的广泛讨论。</p>
+<h3><a href="https://linux.do/t/topic/3437913">腾讯网盘内测资格开放，默认 5G 且升级 1T 需开通联合会员</a></h3>
+<p>前沿快讯 · 31 个帖子 · 31 位参与者 · 发布于北京时间 12-27 14:58</p>
+<p>收到内测邮件的用户反馈，腾讯网盘目前默认提供 5G 存储空间，没有单独的网盘会员选项。若要升级至 1T 容量，需开通名为 Buddy One 的联合会员，其积分可在 workbuddy 中使用，但高昂的月费引发热议。</p>
+<h3><a href="https://linux.do/t/topic/3438080">多商家 Token 聚合交易市场 9key 上线，社区互动突破 200 帖</a></h3>
+<p>福利羊毛 · 210 个帖子 · 203 位参与者 · 发布于北京时间 12-27 15:40</p>
+<p>9key 定位为多商家入驻的 Token 聚合交易市场，区别于单一中转站，让买家在多个商家与渠道间自主比价选择。平台开业期间推出了打卡与互动体验额度活动，成为昨日参与人数最多的热门话题之一。</p>
+</section><section id="ai" data-part data-kind="cat" data-key="ai"><h4>AI</h4>
+<h3><a href="https://linux.do/t/topic/3440386">马斯克称 Grok 4.8 在芯片设计能力上超越了所有前沿模型</a></h3>
+<p>前沿快讯 · 19 个帖子 · 16 位参与者 · 发布于北京时间 12-28 02:56</p>
+<p>凌晨发布的前沿快讯分享了关于 Grok 4.8 的最新表态，称其在芯片设计能力上超越了现有所有前沿模型。该消息引发了社区对大模型在硬件工程与专业垂直领域能力的关注。</p>
+<h3><a href="https://linux.do/t/topic/3439809">斯坦福大学 CS329Z：2026 秋季 AI 智能体工程课程资源分享</a></h3>
+<p>资源荟萃 · 11 个帖子 · 6 位参与者 · 发布于北京时间 12-27 22:47</p>
+<p>资源荟萃板块整理分享了斯坦福大学 2026 秋季新课程 CS329Z，主题聚焦 AI 智能体工程（AI Agent Engineering），为希望系统学习智能体构建与落地的开发者提供了参考资料。</p>
+<h3><a href="https://linux.do/t/topic/3436809">实测分享两个免费大模型 API：Vaaya 与 OpenRouter</a></h3>
+<p>福利羊毛 · 25 个帖子 · 13 位参与者 · 发布于北京时间 12-27 10:03</p>
+<p>社区整理了两个实测可用的免费调用渠道：Vaaya 支持注册超过 90 天的 GitHub 账号免绑卡登录，每日提供 20 万 Token；OpenRouter 支持谷歌账号登录，每日可调用 50 次 <code>openrouter/free</code> 免费模型。</p>
+<h3><a href="https://linux.do/t/topic/3439931">用户反馈 Magpie 功能日益臃肿且取消了供应商页面折叠</a></h3>
+<p>开发调优 · 48 个帖子 · 33 位参与者 · 发布于北京时间 12-27 23:15</p>
+<p>长期使用 Magpie 的开发者集中吐槽了近期更新体验：一是资源页面堆叠功能过多导致视觉与学习成本上升，二是供应商页面为展示广告位取消了折叠能力，呼吁开发者保留折叠开关以兼顾使用效率。</p>
+<h3><a href="https://linux.do/t/topic/3436268">主力浏览器之争：坚守 Chrome、Edge 还是转向 AI 浏览器</a></h3>
+<p>搞七捻三 · 76 个帖子 · 73 位参与者 · 发布于北京时间 12-27 05:35</p>
+<p>随着 ego lite、tabbit、comet 等主打 AI 能力的浏览器陆续出现，社区成员就主力浏览器选择展开交流，讨论焦点集中在是否值得为了原生 AI 交互而迁移原有的 Chrome 与 Edge 工作流。</p>
+<h3><a href="https://linux.do/t/topic/3440428">隐私提醒：切勿在临时或共享 GPT 账号中上传敏感论文资料</a></h3>
+<p>搞七捻三 · 4 个帖子 · 4 位参与者 · 发布于北京时间 12-28 04:03</p>
+<p>有社区成员提醒，使用所谓的“日抛号”进行研究工作时，聊天数据会直接上传至云端，存在严重的隐私与学术资料泄露风险，并提到近期竟看到有人在临时账号中上传博士论文。</p>
+</section><section id="tech" data-part data-kind="cat" data-key="tech"><h4>技术讨论</h4>
+<h3><a href="https://linux.do/t/topic/3424093">开源 Rust 桌面美化工具 DeskGlaze：支持 Dock、顶栏与灵动岛</a></h3>
+<p>资源荟萃 · 383 个帖子 · 247 位参与者 · 发布于北京时间 12-24 21:36</p>
+<p>DeskGlaze 是一款使用 Rust 为 Windows 10/11 编写的开源桌面美化工具，复刻了类似 macOS 的 Dock、顶栏与灵动岛体验，并内置 12 种布局方案，持续保持极高的社区讨论热度。</p>
+<h3><a href="https://linux.do/t/topic/3439466">开源项目为微信补上一套个人开发者 API，不修改客户端原件</a></h3>
+<p>开发调优 · 17 个帖子 · 16 位参与者 · 发布于北京时间 12-27 21:17</p>
+<p>开发者开源了一套面向个人的微信 API 方案，强调不修改日常使用的客户端原件、也不逆向客户端协议。项目在圣诞期间投入大量额度持续迭代优化，吸引了不少自动化与工具开发爱好者的关注。</p>
+<h3><a href="https://linux.do/t/topic/3438012">越狱新方案：让 iOS 16 设备运行 iOS 17 和 iOS 18 应用</a></h3>
+<p>开发调优 · 36 个帖子 · 24 位参与者 · 发布于北京时间 12-27 15:20</p>
+<p>社区分享了一项面向 iOS 16.0 至 16.7 越狱设备的项目，可兼容运行部分 iOS 17 和 iOS 18 的应用。原项目在 iPhone X（iOS 16.7）完成测试，帖子内亦有成员在 iPhone SE3（iOS 16.3.1）与 iPhone 14 Pro Max（iOS 16.5.1）上实测成功。</p>
+<h3><a href="https://linux.do/t/topic/3439093">2026 年底 eSIM 保号卡实测总结与接码实用性参考</a></h3>
+<p>资源荟萃 · 14 个帖子 · 13 位参与者 · 发布于北京时间 12-27 19:44</p>
+<p>帖子汇总了在原生 eSIM 与外挂卡环境下的多款海外保号卡经验，以 WhatsApp 和 Telegram 接码能力作为核心衡量标准。其中英国 giffgaff 免 KYC、每 180 天变动余额即可保号，漫游发短信年成本约 0.60 英镑。</p>
+<h3><a href="https://linux.do/t/topic/3436791">免费新加坡容器 Solare Singapore 04 放位与实测参数</a></h3>
+<p>福利羊毛 · 33 个帖子 · 26 位参与者 · 发布于北京时间 12-27 09:58</p>
+<p>Solare Singapore 04 新加坡容器资源昨日放位，采用 Oracle 新加坡出口，配置为 50% CPU、2.5 GB 内存与 12.5 GB 磁盘，免绑卡并支持 Node.js，实测 UDP 直连可用。不过免费档名额消耗较快，需留意后续放货动态。</p>
+</section><div class="tags"><a href="/tags/Linux.do-日报/">#Linux.do 日报</a></div></article><section class="wx-share-entry wrap" data-wx-share-entry data-card-title="Linux.do 日报 · 12 月 28 日：延迟定位、腾讯网盘与微信API" data-card-desc="今日 Linux.do 社区热点横跨网络隐私、AI 工具生态与开源开发。开发者热议通过光纤延迟推断物理位置的 Rough Here 网站，以及针对社区交易风险开发的识别助手；AI " data-card-kicker="Linux.do 日报 · 2026-12-28" data-card-url="https://clarklu.com/p/linuxdo-daily-2026-12-28.html" data-card-file="p-linuxdo-daily-2026-12-28"><img class="wx-share-cover" src="/share/cover-linuxdo-daily.png" width="56" height="56" alt="Linux.do 日报 · 12 月 28 日：延迟定位、腾讯网盘与微信API 分享缩略图" loading="eager"><div class="wx-share-text"><strong>分享本页</strong><span>生成图片卡片，长按保存或转发到微信</span></div><button type="button" class="wx-share-btn" data-wx-share-open>微信分享</button></section></main><footer class="wrap"><span>克拉克手记 · 克拉克</span><a href="/archives/">搜索与归档</a><a href="/atom.xml">RSS ↗</a></footer><script type="module" src="/_astro/_...route_.astro_astro_type_script_index_0_lang.BSFNn3he.js"></script><dialog class="site-search" id="site-search" data-site-search aria-label="全站搜索"><div class="site-search-panel"><div class="site-search-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><input type="text" data-search-input placeholder="搜索标题或正文，多个关键词用空格分隔…" aria-label="搜索关键词" role="combobox" aria-expanded="true" aria-controls="site-search-results" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"><button type="button" class="site-search-close" data-search-close aria-label="关闭搜索"><kbd aria-hidden="true">Esc</kbd></button></div><div class="site-search-status-row"><div class="site-search-status" data-search-status aria-live="polite"></div><button type="button" class="site-search-share" data-search-share hidden>复制搜索链接</button></div><ul class="site-search-results" id="site-search-results" data-search-results role="listbox" aria-label="搜索结果"></ul><div class="site-search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span><a href="/archives/">搜索与归档 →</a></div></div></dialog><script defer src="/site-search.js"></script></body></html>

@@ -1,4 +1,45 @@
-<feed xmlns="http://www.w3.org/2005/Atom"><title>克拉克手记</title><id>https://clarklu.com/</id><author><name>克拉克</name></author><link href="https://clarklu.com/atom.xml" rel="self"/><updated>2026-12-28T00:00:00Z</updated><entry><title>GitHub 日报 · 12 月 28 日：Codex 与 TSP 量化更新</title><id>https://clarklu.com/p/github-daily-2026-12-28.html</id><link href="https://clarklu.com/p/github-daily-2026-12-28.html"/><published>2026-12-28T00:00:00Z</published><updated>2026-12-28T00:00:00Z</updated><content type="html">&lt;a href="https://clarklu.com/uploads/github-daily-2026-12-28.mp3"&gt;本期音频&lt;/a&gt;&lt;p&gt;今天的 GitHub 开源动态仍以智能体与推理基础设为主线：OpenAI 的 Codex 与 llama.cpp 接连推送新版本，Sub2API、oh-my-openagent 与 Vercel AI SDK 聚焦稳定性与计费、流式处理细节；同时，结合大模型能力的 A 股量化工作台、前端 3D 角色创作工作室与 AI 游戏构建桌面端也有新进展，此外还有 C/C++ 编译器与 UI 交互指南集合值得留意。&lt;/p&gt;
+<feed xmlns="http://www.w3.org/2005/Atom"><title>克拉克手记</title><id>https://clarklu.com/</id><author><name>克拉克</name></author><link href="https://clarklu.com/atom.xml" rel="self"/><updated>2026-12-28T00:00:00Z</updated><entry><title>B站日报 · 12 月 28 日：Qwen4、HiDream与可灵动画</title><id>https://clarklu.com/p/bilibili-daily-2026-12-28.html</id><link href="https://clarklu.com/p/bilibili-daily-2026-12-28.html"/><published>2026-12-28T00:00:00Z</published><updated>2026-12-28T00:00:00Z</updated><content type="html">&lt;a href="https://clarklu.com/uploads/bilibili-daily-2026-12-28.mp3"&gt;本期音频&lt;/a&gt;&lt;p&gt;今天的 B站科技与创作圈看点密集：本地大模型迎来 64GB M5 Max 运行 Qwen 4 的实测，AI Agent 的 ROI 与评估方法论也被系统拆解；与此同时，AI 视频生成、网页游戏开发与量化策略进化等方向的实战作品同样活跃，热门区则被可灵 4.5 长篇二创动画与电竞告别视频刷屏。以下精选 12 条内容，按 AI 与热门两组整理。&lt;/p&gt;
+&lt;!-- cat:ai --&gt;
+&lt;h4&gt;AI&lt;/h4&gt;
+&lt;h3&gt;&lt;a href="https://www.bilibili.com/video/BV1tv2LztEHW"&gt;群体智能 × RSI：让 AI 量化策略拥有“进化能力”&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;交易回战 · 时长 27:25 · 发布于 18 小时前（北京时间 2026-12-27）
+本期为《AI量化SOP》第 4 战，围绕群体智能、群体学习、群体强化与 RSI 展开讨论，探索如何让量化策略在迭代中具备持续进化能力，适合对自动化策略框架感兴趣的读者参考。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.bilibili.com/video/BV1VC25zPExZ"&gt;拆穿三大预测市场与 AI 量化套利暗雷&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;BroccoliCat · 时长 15:07 · 发布于 16 小时前（北京时间 2026-12-27）
+针对社交平台上“900 块红米月赚 10 万”“花 20 美元 5 天赚 5.4 万”等夸张说法，视频逐一拆解三大预测市场与 AI 量化套利宣传背后的潜在风险与套路，提供冷静的避坑视角。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.bilibili.com/video/BV1a52nzjEZL"&gt;HiDream Video 论文解读：从原生视频生成到物理因果智能&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;熊二等兵 · 时长 17:41 · 播放 11 · 北京时间 2026-12-28 02:46
+解读论文《HiDream Video: Advancing Physical and Causal Intelligence from Native Generation to Agentic, Programmable, and Interactive Worlds》，探讨视频生成模型如何突破传统画面局限，迈向可交互、可编程的世界模拟。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.bilibili.com/video/BV1XJ2pzDEfq"&gt;用 Claude Code、Codex 拆解 AI 视频创作九步全流程&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;三白有话说 · 时长 3:39 · 播放 0 · 北京时间 2026-12-28 06:19
+分享如何借助 Claude Code、Codex 等 AI 助手，将排期、体验、口播稿、分镜、配音、剪辑、质检、封面与发布九个环节全部封装为 skill，实现输入一行选题即可推进整套视频制作流程。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.bilibili.com/video/BV1iM2nznEHQ"&gt;纯 AI 用 Three.js 打造网页版 120 帧《CQB-LAB》拆楼实机&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;B站动态视频 · 时长 01:06 · 发布于 4 小时前（北京时间 2026-12-28）
+参加“B站AI创造公开赛”的实机演示，展示纯 AI 借助 Three.js 在网页端实现 120 帧拆楼互动体验，体现了前端 3D 与 AI 代码生成结合的轻量化游戏开发潜力。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.bilibili.com/video/BV1rWSJzwEc6"&gt;网页版奥特曼格斗游戏大升级：支持不限设备联机对战&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;玄月老贼 · 时长 5:38 · 播放 22.9 万 · 北京时间 2026-12-28 榜单收录
+作者投入上万元升级自研网页格斗游戏，实现跨设备联机体验，并参与“B站AI创造公开赛”。轻量化浏览器游戏正借助 AI 工具拉高独立开发的完成度与可玩性。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.bilibili.com/video/BV1wL2JzoELx"&gt;64GB M5 Max Mac Studio 本地运行 Qwen 4 实测&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;原作者 TechSpective（原视频发布于 2026-12-09） · B站双语搬运 · 时长 21:56
+实测在 64GB 内存的 M5 Max Mac Studio 上本地运行 Qwen 4 的整体表现，提供英语原声与中文配音双版本及中英字幕，方便关注本地推理硬件选型的开发者评估参考。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.bilibili.com/video/BV1Y52nzjEFr"&gt;一口气学会评估 AI Agent 的 ROI 与 Evals 体系&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;B站动态视频 · 时长 19:17 · 北京时间 2026-12-28 收录
+围绕企业引入 AI Agent 后的成本与收益问题，系统讲解六个决策问题、模型替换、人工返工率与盈亏平衡点等关键指标，提醒团队不能只看月度账单下降，还要结合 Evals 判断真实投入产出。&lt;/p&gt;
+&lt;!-- cat:hot --&gt;
+&lt;h4&gt;热门&lt;/h4&gt;
+&lt;h3&gt;&lt;a href="https://www.bilibili.com/video/BV1dG23zdEX7"&gt;一人 5 天手搓 103 分钟《鬼灭之刃：无限城篇》大结局完整版&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;AIGC焦千叶 · 时长 1:43:25 · 播放 43.6 万 · 北京时间 2026-12-28 榜单收录
+作者独自使用可灵 4.5 搭配 Antigravity 和 Claude 制作约 5 天，部分配乐由 Suno 生成，累计生成 1519 次、消耗近二十万积分，完成了 103 分钟长篇同人动画，展示了单人 AI 工作流的产能上限。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.bilibili.com/video/BV1LaSbzmEj5"&gt;《水浒传》黑神话式过场动画：可灵 AI 动画挑战赛高热作品&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;AozakiArisu · 时长 9:10 · 播放 69.4 万 · 北京时间 2026-12-28 榜单收录
+参考《水浒传》百二十回版本并编排 81 幕时间轴，用 AI 生成出颇具厚重感的过场动画，配乐改编自《王进打高俅》，成为可灵 AI 动画百万挑战赛中播放量突出的代表作之一。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.bilibili.com/video/BV1nT2Lz2Eka"&gt;TES.JackeyLove 断开连接：七载同行告别短片&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;滔搏电子竞技俱乐部 · 时长 19:00 · 播放 141.3 万 · 北京时间 2026-12-28 榜单收录
+俱乐部发布长篇回顾视频，记录 JackeyLove 喻文波在滔搏七年来的赛场高光与成长轨迹，情感克制而完整，在电竞圈层引发广泛共鸣。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.bilibili.com/video/BV12tSEz6Ebn"&gt;电子乐居然是苏联人发明的？特雷门琴诞生往事&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;旋风凉水 · 时长 36:47 · 播放 52.9 万 · 北京时间 2026-12-28 榜单收录
+以无广长视频形式回溯特雷门琴与早期电子乐的起源故事，脉络清晰、信息密度扎实，适合对音乐史与电子仪器演进感兴趣的观众慢看。&lt;/p&gt;
+</content></entry><entry><title>GitHub 日报 · 12 月 28 日：Codex 与 TSP 量化更新</title><id>https://clarklu.com/p/github-daily-2026-12-28.html</id><link href="https://clarklu.com/p/github-daily-2026-12-28.html"/><published>2026-12-28T00:00:00Z</published><updated>2026-12-28T00:00:00Z</updated><content type="html">&lt;a href="https://clarklu.com/uploads/github-daily-2026-12-28.mp3"&gt;本期音频&lt;/a&gt;&lt;p&gt;今天的 GitHub 开源动态仍以智能体与推理基础设为主线：OpenAI 的 Codex 与 llama.cpp 接连推送新版本，Sub2API、oh-my-openagent 与 Vercel AI SDK 聚焦稳定性与计费、流式处理细节；同时，结合大模型能力的 A 股量化工作台、前端 3D 角色创作工作室与 AI 游戏构建桌面端也有新进展，此外还有 C/C++ 编译器与 UI 交互指南集合值得留意。&lt;/p&gt;
 &lt;!-- cat:ai --&gt;
 &lt;h4&gt;AI&lt;/h4&gt;
 &lt;h3&gt;&lt;a href="https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.32"&gt;Codex 连续发布 0.181.0-alpha.31 与 alpha.32&lt;/a&gt;&lt;/h3&gt;
@@ -87,6 +128,107 @@ MIT 媒体实验室展示了一个几何与图形学项目，能够在任意轮�
 &lt;h3&gt;&lt;a href="https://archaeologymag.com/2026/12/pebble-mosaic-found-at-the-school-mieza-greece/"&gt;亚里士多德教导亚历山大大帝的学校遗址发现卵石马赛克&lt;/a&gt;&lt;/h3&gt;
 &lt;p&gt;科学与工程 · 263 赞 · 91 评论 · &lt;a href="https://news.ycombinator.com/item?id=51057952"&gt;HN 讨论&lt;/a&gt;
 考古报道称，在希腊米埃扎——据传亚里士多德曾在此教导亚历山大大帝的遗址附近——新发现了一处卵石马赛克。在密集的软硬件议题之外，这类历史发现也经常成为社区里受欢迎的调剂。&lt;/p&gt;
+</content></entry><entry><title>Linux.do 日报 · 12 月 28 日：延迟定位、腾讯网盘与微信API</title><id>https://clarklu.com/p/linuxdo-daily-2026-12-28.html</id><link href="https://clarklu.com/p/linuxdo-daily-2026-12-28.html"/><published>2026-12-28T00:00:00Z</published><updated>2026-12-28T00:00:00Z</updated><content type="html">&lt;a href="https://clarklu.com/uploads/linuxdo-daily-2026-12-28.mp3"&gt;本期音频&lt;/a&gt;&lt;p&gt;今日 Linux.do 社区热点横跨网络隐私、AI 工具生态与开源开发。开发者热议通过光纤延迟推断物理位置的 Rough Here 网站，以及针对社区交易风险开发的识别助手；AI 板块关注 Grok 4.8 芯片设计能力表态、斯坦福智能体工程课程与免费 API 渠道；技术讨论则聚焦 Rust 桌面美化工具 DeskGlaze、微信个人开发者 API 与 iOS 16 越狱跨版本运行应用方案。&lt;/p&gt;
+&lt;!-- cat:hot --&gt;
+&lt;h4&gt;今日热门&lt;/h4&gt;
+&lt;h3&gt;&lt;a href="https://linux.do/t/topic/3436321"&gt;用网络延迟估算物理位置的网站 Roughly Here 引发热议&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;开发调优 · 113 个帖子 · 93 位参与者 · 发布于北京时间 12-27 07:32&lt;/p&gt;
+&lt;p&gt;Roughly Here 不依赖 GPS 或 IP 查询，仅通过 ping 延迟与光在光纤中的传播速度即可估算用户大致地理位置。社区讨论指出，此类基于物理特征的定位思路若被风控体系采用，传统代理方式可能难以应对。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://linux.do/t/topic/3438562"&gt;社区开发者推出 L 站交易助手，支持一键识别交易欺诈风险&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;开发调优 · 65 个帖子 · 37 位参与者 · 发布于北京时间 12-27 17:30&lt;/p&gt;
+&lt;p&gt;针对近期社区内出现购买账号被骗 6700 元的案例，有开发者快速打造了辅助工具，用于在交易场景中一键识别潜在欺诈风险。帖子引发了关于社区交易安全机制与风险提示的广泛讨论。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://linux.do/t/topic/3437913"&gt;腾讯网盘内测资格开放，默认 5G 且升级 1T 需开通联合会员&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;前沿快讯 · 31 个帖子 · 31 位参与者 · 发布于北京时间 12-27 14:58&lt;/p&gt;
+&lt;p&gt;收到内测邮件的用户反馈，腾讯网盘目前默认提供 5G 存储空间，没有单独的网盘会员选项。若要升级至 1T 容量，需开通名为 Buddy One 的联合会员，其积分可在 workbuddy 中使用，但高昂的月费引发热议。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://linux.do/t/topic/3438080"&gt;多商家 Token 聚合交易市场 9key 上线，社区互动突破 200 帖&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;福利羊毛 · 210 个帖子 · 203 位参与者 · 发布于北京时间 12-27 15:40&lt;/p&gt;
+&lt;p&gt;9key 定位为多商家入驻的 Token 聚合交易市场，区别于单一中转站，让买家在多个商家与渠道间自主比价选择。平台开业期间推出了打卡与互动体验额度活动，成为昨日参与人数最多的热门话题之一。&lt;/p&gt;
+&lt;!-- cat:ai --&gt;
+&lt;h4&gt;AI&lt;/h4&gt;
+&lt;h3&gt;&lt;a href="https://linux.do/t/topic/3440386"&gt;马斯克称 Grok 4.8 在芯片设计能力上超越了所有前沿模型&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;前沿快讯 · 19 个帖子 · 16 位参与者 · 发布于北京时间 12-28 02:56&lt;/p&gt;
+&lt;p&gt;凌晨发布的前沿快讯分享了关于 Grok 4.8 的最新表态，称其在芯片设计能力上超越了现有所有前沿模型。该消息引发了社区对大模型在硬件工程与专业垂直领域能力的关注。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://linux.do/t/topic/3439809"&gt;斯坦福大学 CS329Z：2026 秋季 AI 智能体工程课程资源分享&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;资源荟萃 · 11 个帖子 · 6 位参与者 · 发布于北京时间 12-27 22:47&lt;/p&gt;
+&lt;p&gt;资源荟萃板块整理分享了斯坦福大学 2026 秋季新课程 CS329Z，主题聚焦 AI 智能体工程（AI Agent Engineering），为希望系统学习智能体构建与落地的开发者提供了参考资料。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://linux.do/t/topic/3436809"&gt;实测分享两个免费大模型 API：Vaaya 与 OpenRouter&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;福利羊毛 · 25 个帖子 · 13 位参与者 · 发布于北京时间 12-27 10:03&lt;/p&gt;
+&lt;p&gt;社区整理了两个实测可用的免费调用渠道：Vaaya 支持注册超过 90 天的 GitHub 账号免绑卡登录，每日提供 20 万 Token；OpenRouter 支持谷歌账号登录，每日可调用 50 次 &lt;code&gt;openrouter/free&lt;/code&gt; 免费模型。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://linux.do/t/topic/3439931"&gt;用户反馈 Magpie 功能日益臃肿且取消了供应商页面折叠&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;开发调优 · 48 个帖子 · 33 位参与者 · 发布于北京时间 12-27 23:15&lt;/p&gt;
+&lt;p&gt;长期使用 Magpie 的开发者集中吐槽了近期更新体验：一是资源页面堆叠功能过多导致视觉与学习成本上升，二是供应商页面为展示广告位取消了折叠能力，呼吁开发者保留折叠开关以兼顾使用效率。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://linux.do/t/topic/3436268"&gt;主力浏览器之争：坚守 Chrome、Edge 还是转向 AI 浏览器&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;搞七捻三 · 76 个帖子 · 73 位参与者 · 发布于北京时间 12-27 05:35&lt;/p&gt;
+&lt;p&gt;随着 ego lite、tabbit、comet 等主打 AI 能力的浏览器陆续出现，社区成员就主力浏览器选择展开交流，讨论焦点集中在是否值得为了原生 AI 交互而迁移原有的 Chrome 与 Edge 工作流。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://linux.do/t/topic/3440428"&gt;隐私提醒：切勿在临时或共享 GPT 账号中上传敏感论文资料&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;搞七捻三 · 4 个帖子 · 4 位参与者 · 发布于北京时间 12-28 04:03&lt;/p&gt;
+&lt;p&gt;有社区成员提醒，使用所谓的“日抛号”进行研究工作时，聊天数据会直接上传至云端，存在严重的隐私与学术资料泄露风险，并提到近期竟看到有人在临时账号中上传博士论文。&lt;/p&gt;
+&lt;!-- cat:tech --&gt;
+&lt;h4&gt;技术讨论&lt;/h4&gt;
+&lt;h3&gt;&lt;a href="https://linux.do/t/topic/3424093"&gt;开源 Rust 桌面美化工具 DeskGlaze：支持 Dock、顶栏与灵动岛&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;资源荟萃 · 383 个帖子 · 247 位参与者 · 发布于北京时间 12-24 21:36&lt;/p&gt;
+&lt;p&gt;DeskGlaze 是一款使用 Rust 为 Windows 10/11 编写的开源桌面美化工具，复刻了类似 macOS 的 Dock、顶栏与灵动岛体验，并内置 12 种布局方案，持续保持极高的社区讨论热度。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://linux.do/t/topic/3439466"&gt;开源项目为微信补上一套个人开发者 API，不修改客户端原件&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;开发调优 · 17 个帖子 · 16 位参与者 · 发布于北京时间 12-27 21:17&lt;/p&gt;
+&lt;p&gt;开发者开源了一套面向个人的微信 API 方案，强调不修改日常使用的客户端原件、也不逆向客户端协议。项目在圣诞期间投入大量额度持续迭代优化，吸引了不少自动化与工具开发爱好者的关注。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://linux.do/t/topic/3438012"&gt;越狱新方案：让 iOS 16 设备运行 iOS 17 和 iOS 18 应用&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;开发调优 · 36 个帖子 · 24 位参与者 · 发布于北京时间 12-27 15:20&lt;/p&gt;
+&lt;p&gt;社区分享了一项面向 iOS 16.0 至 16.7 越狱设备的项目，可兼容运行部分 iOS 17 和 iOS 18 的应用。原项目在 iPhone X（iOS 16.7）完成测试，帖子内亦有成员在 iPhone SE3（iOS 16.3.1）与 iPhone 14 Pro Max（iOS 16.5.1）上实测成功。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://linux.do/t/topic/3439093"&gt;2026 年底 eSIM 保号卡实测总结与接码实用性参考&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;资源荟萃 · 14 个帖子 · 13 位参与者 · 发布于北京时间 12-27 19:44&lt;/p&gt;
+&lt;p&gt;帖子汇总了在原生 eSIM 与外挂卡环境下的多款海外保号卡经验，以 WhatsApp 和 Telegram 接码能力作为核心衡量标准。其中英国 giffgaff 免 KYC、每 180 天变动余额即可保号，漫游发短信年成本约 0.60 英镑。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://linux.do/t/topic/3436791"&gt;免费新加坡容器 Solare Singapore 04 放位与实测参数&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;福利羊毛 · 33 个帖子 · 26 位参与者 · 发布于北京时间 12-27 09:58&lt;/p&gt;
+&lt;p&gt;Solare Singapore 04 新加坡容器资源昨日放位，采用 Oracle 新加坡出口，配置为 50% CPU、2.5 GB 内存与 12.5 GB 磁盘，免绑卡并支持 Node.js，实测 UDP 直连可用。不过免费档名额消耗较快，需留意后续放货动态。&lt;/p&gt;
+</content></entry><entry><title>V2EX 日报 · 12 月 28 日：Claude 封号与 Reimv</title><id>https://clarklu.com/p/v2ex-daily-2026-12-28.html</id><link href="https://clarklu.com/p/v2ex-daily-2026-12-28.html"/><published>2026-12-28T00:00:00Z</published><updated>2026-12-28T00:00:00Z</updated><content type="html">&lt;a href="https://clarklu.com/uploads/v2ex-daily-2026-12-28.mp3"&gt;本期音频&lt;/a&gt;&lt;p&gt;今日 V2EX 社区讨论集中在 AI 工具链的稳定与效率两面：一边是 Claude 账号被封后的高额损失复盘、模型安全拒答与 API 身份混淆，另一边则是 DeepSeek 1214 版本口碑回暖，以及一批零依赖 AI 编程工具、Windows 端 iOS 模拟器和微信结构化 API 等开源新项目。&lt;/p&gt;
+&lt;!-- cat:hot --&gt;
+&lt;h4&gt;热门&lt;/h4&gt;
+&lt;h3&gt;&lt;a href="https://www.v2ex.com/t/1267951"&gt;Claude 封号半个月损失复盘，折合近 8940 元&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：V2EX · Claude 节点 · 42 条回复 · 2026 年 12 月 28 日（北京时间）
+帖子统计了账号被封后半个月的各项替代支出，包括原订阅剩余 3 周约 150 美元、GPT 订阅 500 美元、MiniMax 订阅 469 元、Cursor 内充值 500 美元 API，以及自开账号、KYC、接码等费用，合计 8940 元且原账号仍未恢复。在高强度的 AI 编码依赖下，单一订阅稳定性已成为开发者最现实的成本风险。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.v2ex.com/t/1267950"&gt;B 站看 AI 短剧音画不同步？社区热议播放器问题&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：V2EX · 问与答节点 · 35 条回复 · 2026 年 12 月 28 日（北京时间）
+有用户反馈观看普通视频时未见异常，但观看 AI 短剧时经常出现播着播着音画不同步的情况，手动拖动进度条后又能重新对齐。围绕这是技术难点还是受众规模导致的修复优先级问题，评论区展开了讨论。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.v2ex.com/t/1267889"&gt;GPT 每日重置引发热议：用户期待再次刷新额度&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：V2EX · OpenAI 节点 · 25 条回复 · 2026 年 12 月 28 日（北京时间）
+在经历前一天额度重置后，有用户发帖喊话 Tibo 询问明天能否再来一次重置，直言正常额度下放不开手脚。结合同期另一篇担忧重置过于频繁导致用不完额度的讨论，高强度调用正显著放大开发者对配额策略的敏感度。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.v2ex.com/t/1267965"&gt;36 岁远程开发程序员发帖相亲，坚持海南万宁旅居&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：V2EX · 相亲节点 · 47 条回复 · 2026 年 12 月 28 日（北京时间）
+一名吉林籍、前华为程序员分享了自己离开高强度坐班、经大理后在海南万宁远程工作与旅居的生活状态，并坦言在求职低谷期也保持规律健身与读书。其明确提出继续远程旅居、不坐班不搬迁的择偶前提，引发不少共鸣与讨论。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.v2ex.com/t/1267948"&gt;想卖掉 9200 元台式机换 Mac mini？硬件取舍引热议&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：V2EX · 生活节点 · 23 条回复 · 2026 年 12 月 28 日（北京时间）
+有用户在 2024 年 618 花 9200 元组装台式机后很少打游戏，下班多用手机碎片化浏览，近期挂闲鱼有人愿意 9000 元自提，因此考虑换成 Mac mini 看电影刷短视频。同时他也判断三四年后 AI 浪潮带动的配件涨价趋势可能回落，届时再考虑回购。&lt;/p&gt;
+&lt;!-- cat:ai --&gt;
+&lt;h4&gt;AI&lt;/h4&gt;
+&lt;h3&gt;&lt;a href="https://www.v2ex.com/t/1267981"&gt;DeepSeek 1214 版本获好评，成为额度耗尽后的主力替补&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：V2EX · DeepSeek 节点 · 14 条回复 · 2026 年 12 月 28 日（北京时间）
+一名开发者回顾称此前包括 1017 在内的多个 DeepSeek 版本均未能独立完成实际工作，但近期在 6.2sol 额度用尽后切换到 1214 版本，处理结果干净利落，体验明显改观。这显示国产模型在特定版本迭代后，正在重新进入高频编码工作流。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.v2ex.com/t/1267987"&gt;无系统提示词下，DeepSeek 官方 API 仍自称 Claude Code&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：V2EX · DeepSeek 节点 · 5 条回复 · 2026 年 12 月 28 日（北京时间）
+有开发者在自写极简 TUI 且不带任何系统提示词的情况下，分别接入第三方 API 和 DeepSeek 官方 API 进行测试，发现模型均自称是 Claude Code，纠正后仍不承认。现象引发社区关于模型训练数据来源与蒸馏影响的进一步猜测。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.v2ex.com/t/1267985"&gt;AI 真正让 Linux 桌面好用了？老用户复盘日常痛点变化&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：V2EX · Linux 节点 · 18 条回复 · 2026 年 12 月 28 日（北京时间）
+帖子梳理了 Linux 桌面过去在开发之外的种种不便，包括 Wayland 与 X11/Xwayland 输入法割裂、Wine 与 Proton 兼容性、4K 缩放、广色域/HDR 以及缺少好用视频客户端等，并提出 AI 正在实质性改善 Linux 桌面的日常可用性。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.v2ex.com/t/1267982"&gt;多个主流模型拒写绕过反爬代码，开发者寻求替代方案&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：V2EX · Claude 节点 · 14 条回复 · 2026 年 12 月 28 日（北京时间）
+有用户尝试让 AI 编写绕过浏览器特征检测的爬虫代码，先后被 Claude Opus/Sonnet 以及 GPT Astra/Sol 多个版本拒绝，转而向社区询问 DeepSeek 或 Gemini 是否可用。这也反映出头部模型在安全边界上的拦截策略正变得愈发一致。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.v2ex.com/t/1268001"&gt;开源零依赖本地 AI 编程工具箱：双 AI 互审与多 Agent 配置同步&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：V2EX · 分享创造节点 · 2 条回复 · 2026 年 12 月 28 日（北京时间）
+针对日常混用 Claude Code、Codex、Cursor、Antigravity 时常见的漏项误报和配置重复痛点，作者基于纯标准库开源了 Apache-2 协议的小工具。它引入第二个 AI 作为「监军」负责盯梢验收，同时统一同步多工具间的 Skills、MCP 和全局规则。&lt;/p&gt;
+&lt;!-- cat:tricks --&gt;
+&lt;h4&gt;奇技淫巧&lt;/h4&gt;
+&lt;h3&gt;&lt;a href="https://www.v2ex.com/t/1267991"&gt;开源 Reimv：基于 fastqvm 在 Windows 上运行完整 iOS&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：V2EX · 分享创造节点 · 5 条回复 · 2026 年 12 月 28 日（北京时间）
+面向没有苹果手机却需要在 Windows 环境下开发调试 iOS 应用的开发者，作者开源了基于 fastqvm（修改版 QEMU）的 iOS 模拟器 Reimv，并展示了运行效果图。该方案为跨平台移动开发提供了一条值得关注的本地化尝试路径。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.v2ex.com/t/1267998"&gt;给微信补上个人开发者 API：不改原件、不逆向协议&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：V2EX · 分享创造节点 · 2 条回复 · 2026 年 12 月 28 日（北京时间）
+项目在不修改日常客户端原件、不逆向客户端协议的前提下，将撤回消息、引用、合并转发、朋友圈 metadata、服务号、收藏和联系人等数十项内容统一整理为结构化数据。同时支持文字、图片 OCR、语音转文字及各类附件的增量索引与性能优化。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.v2ex.com/t/1268016"&gt;Go 语言版 TanStack Query：开源零依赖查询库 soroi&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：V2EX · 分享创造节点 · 0 条回复 · 2026 年 12 月 28 日（北京时间）
+作者在用 Go 开发本地 AI Agent 桌面应用时，发现每次拉取 Codex、OpenCode 等工具支持的模型列表都要重启进程耗时 3～4 秒，且需同步外部服务商模型与本地 IDE 信息。为此其将 TanStack Query 思路移植到 Go，开源了零依赖查询库 soroi。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.v2ex.com/t/1268028"&gt;HTML 原生乱序流式渲染实测，关闭 JS 也能先出页尾&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：V2EX · Web Dev 节点 · 1 条回复 · 2026 年 12 月 28 日（北京时间）
+有开发者在 Gemkit 中测试了 Out-of-Order HTML Streaming 特性：服务端可先输出占位文字与页尾，待评论等慢数据查询完成后在同一响应中补发新片段，由浏览器原生完成替换。即使在 Chrome Canary 中关闭 JavaScript，该机制依然能够正常工作。&lt;/p&gt;
 </content></entry><entry><title>YouTube 日报 · 12 月 28 日：Venus 125B 与 AI 量化</title><id>https://clarklu.com/p/youtube-daily-2026-12-28.html</id><link href="https://clarklu.com/p/youtube-daily-2026-12-28.html"/><published>2026-12-28T00:00:00Z</published><updated>2026-12-28T00:00:00Z</updated><content type="html">&lt;a href="https://clarklu.com/uploads/youtube-daily-2026-12-28.mp3"&gt;本期音频&lt;/a&gt;&lt;p&gt;过去 40 小时内，YouTube 华语与科技频道更新活跃，内容集中在 AI 视频生成与辨伪、本地大模型工作流、AI 量化交易方法论，以及岁末的全球经济与硬件盘点。本期精选 13 条值得一看的长视频，带你快速把握最新动向。&lt;/p&gt;
 &lt;!-- cat:ai --&gt;
 &lt;h4&gt;AI&lt;/h4&gt;
