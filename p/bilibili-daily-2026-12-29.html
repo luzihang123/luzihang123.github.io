@@ -1,0 +1,98 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script>
+      // 首屏绘制前应用已保存的主题（light / dark），避免深浅色闪烁；未保存则跟随系统。
+      (() => {
+        try {
+          const t = localStorage.getItem('theme');
+          if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+        } catch {}
+      })();
+    </script><title>B站日报 · 12 月 29 日：可灵4.5、任天堂收购与AI量化 · 克拉克手记</title><meta property="og:site_name" content="克拉克手记"><meta name="description" content="今天的 B站技术与创作动态集中在 AI 视频生成、代码智能体与游戏开发工作流三条主线。从实测 19 款大模型的量化基准 SWE-Quant，到可灵 4.5 Preview 带动百万"><meta property="og:title" content="B站日报 · 12 月 29 日：可灵4.5、任天堂收购与AI量化"><meta property="og:url" content="https://clarklu.com/p/bilibili-daily-2026-12-29.html"><meta property="og:type" content="article"><meta property="og:description" content="今天的 B站技术与创作动态集中在 AI 视频生成、代码智能体与游戏开发工作流三条主线。从实测 19 款大模型的量化基准 SWE-Quant，到可灵 4.5 Preview 带动百万"><meta property="og:image" content="https://clarklu.com/share/cover-bilibili-daily.png"><meta property="og:image:secure_url" content="https://clarklu.com/share/cover-bilibili-daily.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta property="og:image:alt" content="B站日报 · 12 月 29 日：可灵4.5、任天堂收购与AI量化"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://clarklu.com/share/cover-bilibili-daily.png"><meta property="og:audio" content="https://clarklu.com/uploads/bilibili-daily-2026-12-29.mp3"><link rel="icon" type="image/svg+xml" href="/clark-wind.svg"><link rel="canonical" href="https://clarklu.com/p/bilibili-daily-2026-12-29.html"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"B站日报 · 12 月 29 日：可灵4.5、任天堂收购与AI量化","datePublished":"2026-12-29","inLanguage":"zh-CN","author":{"@type":"Person","name":"克拉克","url":"https://clarklu.com/"},"mainEntityOfPage":"https://clarklu.com/p/bilibili-daily-2026-12-29.html"}</script><link rel="alternate" type="application/atom+xml" title="克拉克手记" href="/atom.xml"><link rel="stylesheet" href="/digest-video.css"><script defer src="/digest-video.js"></script><link rel="stylesheet" href="/_astro/_..CHx3ukcJ.css"></head><body><header><div class="wrap top"><a class="brand" href="/"><img src="/clark-wind.svg" width="34" height="34" alt="">克拉克手记</a><nav><a href="/">首页</a><a href="/essays/">博客</a><details class="nav-daily"><summary aria-current="page">日报</summary><div class="nav-daily-menu"><a href="/daily/">X 日报</a><a href="/v2ex-daily/">V2EX 日报</a><a href="/linuxdo/">Linux.do 日报</a><a href="/hn-daily/">Hacker News 日报</a><a href="/github-daily/">GitHub 日报</a><a href="/youtube-daily/">YouTube 日报</a><a href="/bilibili-daily/" aria-current="page">B站日报</a><a class="nav-daily-listen" href="/listen/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14v-2a9 9 0 0 1 18 0v2"></path><path d="M21 16a2 2 0 0 1-2 2h-1v-6h1a2 2 0 0 1 2 2z"></path><path d="M3 16a2 2 0 0 0 2 2h1v-6H5a2 2 0 0 0-2 2z"></path></svg>连续收听</a></div></details><a href="/guides/">教程</a><a href="/s/">说说</a><a href="/links/">Links</a><a href="/products/">产品</a><a href="/resume/">简历</a><a href="/archives/">归档</a><a href="/about/">关于</a></nav><a class="lang" href="/en/">EN 首页 ↗</a><button type="button" class="theme-toggle" data-theme-toggle data-label-system="跟随系统" data-label-light="浅色" data-label-dark="深色" data-prefix="主题" data-next-prefix="点击切换为" title="主题：跟随系统（点击切换为浅色）" aria-label="主题：跟随系统，点击切换为浅色"><span class="theme-system"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg><span>自动</span></span><span class="theme-light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg><span>浅色</span></span><span class="theme-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg><span>深色</span></span></button><button type="button" class="search-toggle" data-search-open aria-haspopup="dialog" aria-expanded="false" aria-controls="site-search" aria-label="搜索（快捷键 Ctrl+K 或 /）" title="搜索（Ctrl+K 或 /）"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><kbd data-search-kbd aria-hidden="true">Ctrl K</kbd></button></div></header><script>
+      (() => {
+        const btn = document.querySelector('[data-theme-toggle]');
+        if (!btn) return;
+        const order = ['system', 'light', 'dark'];
+        const html = document.documentElement;
+        const current = () =>
+          html.dataset.theme === 'light' || html.dataset.theme === 'dark'
+            ? html.dataset.theme
+            : 'system';
+        const label = (k) => btn.dataset['label' + k[0].toUpperCase() + k.slice(1)];
+        const sync = () => {
+          const cur = current();
+          const next = order[(order.indexOf(cur) + 1) % order.length];
+          const text =
+            btn.dataset.prefix + '：' + label(cur) + '，' + btn.dataset.nextPrefix + label(next);
+          btn.setAttribute(
+            'aria-label',
+            text
+              .replace('：', html.lang === 'en' ? ': ' : '：')
+              .replace('，', html.lang === 'en' ? ', ' : '，'),
+          );
+          btn.title =
+            text
+              .replace('：', html.lang === 'en' ? ': ' : '：')
+              .replace('，', html.lang === 'en' ? ' (' : '（') + (html.lang === 'en' ? ')' : '）');
+          btn.dataset.mode = cur;
+        };
+        const apply = (mode) => {
+          if (mode === 'light' || mode === 'dark') html.dataset.theme = mode;
+          else delete html.dataset.theme;
+          try {
+            if (mode === 'system') localStorage.removeItem('theme');
+            else localStorage.setItem('theme', mode);
+          } catch {}
+          sync();
+        };
+        btn.addEventListener('click', () =>
+          apply(order[(order.indexOf(current()) + 1) % order.length]),
+        );
+        addEventListener('storage', (e) => {
+          if (e.key !== 'theme' && e.key !== null) return;
+          const t = e.key === null ? null : e.newValue;
+          if (t === 'light' || t === 'dark') html.dataset.theme = t;
+          else delete html.dataset.theme;
+          sync();
+        });
+        sync();
+      })();
+    </script><main class="wrap"><article data-share-article data-share-title="B站日报 · 12 月 29 日：可灵4.5、任天堂收购与AI量化" data-share-meta="B站日报 · 2026-12-29" data-share-type="bilibili-daily" data-share-site="克拉克手记" data-share-canonical="https://clarklu.com/p/bilibili-daily-2026-12-29.html"><div class="meta">B站日报 / 2026-12-29  · 仅中文</div><p class="byline">克拉克手记 · 克拉克</p><h1>B站日报 · 12 月 29 日：可灵4.5、任天堂收购与AI量化</h1><audio controls preload="none" src="/uploads/bilibili-daily-2026-12-29.mp3"></audio><div class="listen"><a href="/uploads/bilibili-daily-2026-12-29.mp3" download>下载本期音频</a><button id="speak" hidden>朗读本期</button></div><div><p>今天的 B站技术与创作动态集中在 AI 视频生成、代码智能体与游戏开发工作流三条主线。从实测 19 款大模型的量化基准 SWE-Quant，到可灵 4.5 Preview 带动百万播放动画与开源剪辑工具盘点，再到 Claude 编程搭建 Roblox 游戏以及任天堂收购 AI 技术公司的消息，工程落地与创作实用性明显升温；健康与热门板块则涵盖槟榔禁售科普、站内 AI 互动小游戏与高分影评。</p>
+</div><div class="filters"><button data-filter="all" aria-pressed="true">全部</button><button data-filter="ai" aria-pressed="false">AI</button><button data-filter="health" aria-pressed="false">健康</button><button data-filter="hot" aria-pressed="false">热门</button></div><section id="ai" data-part data-kind="cat" data-key="ai"><h4>AI</h4>
+<h3><a href="https://www.bilibili.com/video/BV1tS2czDEqh">大模型写量化代码靠谱吗？SWE-Quant 基准实测 19 款前沿模型</a></h3>
+<p>熊二等兵 · 时长 22分06秒 · 北京时间 12 月 29 日 02:37 · 播放 1</p>
+<p>本期解读论文《SWE-Quant: Benchmarking Coding Agents on Real-World Quantitative Finance Tasks》（作者 Yifei Li、Zhehao Yin、Jie Yan、Zhensu Sun），展示 19 款前沿大模型在真实量化金融代码任务上的实测结果，最高通过率仅为 53.5%。</p>
+<h3><a href="https://www.bilibili.com/video/BV1JZ1ozfEMT">如何让 AI 挖掘量化因子？AI 量化最该搞懂的是因子</a></h3>
+<p>国金财经说 · 时长 06:12 · 北京时间 12 月 29 日前约 12 小时</p>
+<p>视频聚焦 AI 量化交易的方法论核心，指出相较于单纯追逐模型本身，如何引导 AI 挖掘有效的量化因子才是更关键的环节。</p>
+<h3><a href="https://www.bilibili.com/video/BV148SEzuEBj">科学不存在了？影视飓风联合毕导找出 AI 视频</a></h3>
+<p>影视飓风 · 时长 13:12 · 播放 131.2 万</p>
+<p>影视飓风邀请科普创作者毕导共同挑战盲测，将多段看似违背常识的画面逐一比对，分辨哪些来自实拍、哪些由 AI 生成，直观呈现当前 AI 视频的逼真程度。</p>
+<h3><a href="https://www.bilibili.com/video/BV1p42jzQEK7">互相暗恋的爱情：可灵 4.5 Preview 动画创作</a></h3>
+<p>椰椰笔 · 时长 2:19 · 播放 101.3 万</p>
+<p>这部参加「可灵 AI 动画百万挑战赛」的短片基于 updream 平台的 Kling 4.5 Preview 制作，作者反馈该版本在动作还原度、审美表现及人物情绪刻画上有明显进步。</p>
+<h3><a href="https://www.bilibili.com/video/BV1WZ2czLEKU">10 个开源 AI 剪辑工具，把 Claude 变成剪辑助手</a></h3>
+<p>纸船映月星 · 时长 12分06秒 · 北京时间 12 月 29 日 02:35 · 播放 6</p>
+<p>汇总 10 个开源 AI 视频剪辑仓库，展示如何借力 Claude 完成自动粗剪与镜头筛选、免费 B-roll 素材匹配、动态图形与分镜生成、转描抠像、眼神修正以及字幕成片输出等工作流，提供中文配音与中英双语字幕。</p>
+<h3><a href="https://www.bilibili.com/video/BV1qY2czaEaJ">任天堂 2027 年将收购 AI 公司 Puckz，强化游戏开发架构</a></h3>
+<p>Game时间到 · 时长 24:15 · 北京时间 12 月 29 日 03:42 · 播放 6</p>
+<p>报道任天堂计划于 2027 年 4 月以 2.1 亿日元收购长期合作的图像识别与 AI 技术公司 Puckz，持股比例由 49.22% 提升至 70% 成为合并子公司，并结合行业案例探讨 AI 辅助开发与人类创造力之间的平衡。</p>
+<h3><a href="https://www.bilibili.com/video/BV1J22pzAErT">如何使用 Claude 制作 Roblox 游戏？AI 编程实操全记录</a></h3>
+<p>赛博门外憨 · 时长 06:13 · 北京时间 12 月 29 日前约 8 小时</p>
+<p>完整记录借助 Claude 与 MCP 工具进行 AI 编程、从零搭建 Roblox 游戏机制的实操过程，为想尝试 AI 辅助游戏开发的创作者提供可复现的参考路径。</p>
+<h3><a href="https://www.bilibili.com/video/BV1c52JztEfP">所有 AI 给出的答案，早已在暗中标好了价格</a></h3>
+<p>星球研究所 · 时长 10:24 · 北京时间 12 月 29 日前约 19 小时</p>
+<p>由中国移动与星球研究所联合制作的科普视频，拆解每一次 AI 问答背后所调动的算力与基础设施支撑，解答普通用户面对流畅回答时容易忽略的底层成本。</p>
+</section><section id="health" data-part data-kind="cat" data-key="health"><h4>健康</h4>
+<h3><a href="https://www.bilibili.com/video/BV1Ho1oz8EVR">槟榔区域禁售与健康风险科普</a></h3>
+<p>喵喵即正义 · 时长 9:12 · 播放 39.4 万</p>
+<p>围绕槟榔区域禁售话题展开，梳理相关现象与健康隐患，提醒大家槟榔有害健康、没吃的赶紧戒。</p>
+</section><section id="hot" data-part data-kind="cat" data-key="hot"><h4>热门</h4>
+<h3><a href="https://www.bilibili.com/video/BV18G2jzwEEb">给你无限枚游戏币，能把这台推币机推空吗？</a></h3>
+<p>会飞的脆薯条 · 时长 1:11 · 播放 22.3 万</p>
+<p>「B站AI创造公开赛」参赛作品《无限推币机》实机演示，支持站内直接试玩，主打“刚推下一座、又摆出两座”的解压又魔性的币塔玩法。</p>
+<h3><a href="https://www.bilibili.com/video/BV1qc2Ez7E53">以自动控制诠释基建深度：《终末地》武陵最高产能蓝图</a></h3>
+<p>斯改 · 时长 17:05 · 播放 65.3 万</p>
+<p>多位创作者协作打造的《终末地》自动化基建蓝图展示，聚焦武陵最高产能方案，将工业自动控制思路搬进游戏建造体验。</p>
+<h3><a href="https://www.bilibili.com/video/BV1s7SYzCE4V">治愈心灵的法国电影《与玛格丽特的午后》影评</a></h3>
+<p>光影记- · 时长 21:21 · 播放 292.9 万</p>
+<p>解读让·贝克执导、热拉尔·德帕迪约主演的 2010 年法国电影《与玛格丽特的午后》，回顾主角被人否定半生后在阅读与善意中重新认识自我的故事。</p>
+</section><div class="tags"><a href="/tags/B站日报/">#B站日报</a></div></article><section class="wx-share-entry wrap" data-wx-share-entry data-card-title="B站日报 · 12 月 29 日：可灵4.5、任天堂收购与AI量化" data-card-desc="今天的 B站技术与创作动态集中在 AI 视频生成、代码智能体与游戏开发工作流三条主线。从实测 19 款大模型的量化基准 SWE-Quant，到可灵 4.5 Preview 带动百万" data-card-kicker="B站日报 · 2026-12-29" data-card-url="https://clarklu.com/p/bilibili-daily-2026-12-29.html" data-card-file="p-bilibili-daily-2026-12-29"><img class="wx-share-cover" src="/share/cover-bilibili-daily.png" width="56" height="56" alt="B站日报 · 12 月 29 日：可灵4.5、任天堂收购与AI量化 分享缩略图" loading="eager"><div class="wx-share-text"><strong>分享本页</strong><span>生成图片卡片，长按保存或转发到微信</span></div><button type="button" class="wx-share-btn" data-wx-share-open>微信分享</button></section></main><footer class="wrap"><span>克拉克手记 · 克拉克</span><a href="/archives/">搜索与归档</a><a href="/atom.xml">RSS ↗</a></footer><script type="module" src="/_astro/_...route_.astro_astro_type_script_index_0_lang.BSFNn3he.js"></script><dialog class="site-search" id="site-search" data-site-search aria-label="全站搜索"><div class="site-search-panel"><div class="site-search-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><input type="text" data-search-input placeholder="搜索标题或正文，多个关键词用空格分隔…" aria-label="搜索关键词" role="combobox" aria-expanded="true" aria-controls="site-search-results" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"><button type="button" class="site-search-close" data-search-close aria-label="关闭搜索"><kbd aria-hidden="true">Esc</kbd></button></div><div class="site-search-status-row"><div class="site-search-status" data-search-status aria-live="polite"></div><button type="button" class="site-search-share" data-search-share hidden>复制搜索链接</button></div><ul class="site-search-results" id="site-search-results" data-search-results role="listbox" aria-label="搜索结果"></ul><div class="site-search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span><a href="/archives/">搜索与归档 →</a></div></div></dialog><script defer src="/site-search.js"></script></body></html>
