@@ -31,7 +31,7 @@
         url.pathname.match(/^\/(?:shorts|live)\/([^/]+)\/?$/)?.[1];
     }
     if (!id || !/^[0-9A-Za-z_-]{11}$/.test(id)) return;
-    const target = new URL('https://www.youtube-nocookie.com/embed/' + id);
+    const target = new URL('https://www.youtube.com/embed/' + id);
     target.searchParams.set('autoplay', '1');
     target.searchParams.set('playsinline', '1');
     return target.href;
