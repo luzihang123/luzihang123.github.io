@@ -1,0 +1,107 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script>
+      // 首屏绘制前应用已保存的主题（light / dark），避免深浅色闪烁；未保存则跟随系统。
+      (() => {
+        try {
+          const t = localStorage.getItem('theme');
+          if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+        } catch {}
+      })();
+    </script><title>V2EX 日报 · 12 月 29 日：微信桥接 Codex 与狼人杀 · 克拉克手记</title><meta property="og:site_name" content="克拉克手记"><meta name="description" content="今天的 V2EX 社区一边围绕职场去留与 AI 时代的技术写作展开长讨论，另一边涌现出一批紧贴 MCP 与本地工作流的实用开源工具：从可以在个人微信里远程审批 Codex 操作的微"><meta property="og:title" content="V2EX 日报 · 12 月 29 日：微信桥接 Codex 与狼人杀"><meta property="og:url" content="https://clarklu.com/p/v2ex-daily-2026-12-29.html"><meta property="og:type" content="article"><meta property="og:description" content="今天的 V2EX 社区一边围绕职场去留与 AI 时代的技术写作展开长讨论，另一边涌现出一批紧贴 MCP 与本地工作流的实用开源工具：从可以在个人微信里远程审批 Codex 操作的微"><meta property="og:image" content="https://clarklu.com/share/cover-v2ex-daily.png"><meta property="og:image:secure_url" content="https://clarklu.com/share/cover-v2ex-daily.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta property="og:image:alt" content="V2EX 日报 · 12 月 29 日：微信桥接 Codex 与狼人杀"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://clarklu.com/share/cover-v2ex-daily.png"><meta property="og:audio" content="https://clarklu.com/uploads/v2ex-daily-2026-12-29.mp3"><link rel="icon" type="image/svg+xml" href="/clark-wind.svg"><link rel="canonical" href="https://clarklu.com/p/v2ex-daily-2026-12-29.html"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"V2EX 日报 · 12 月 29 日：微信桥接 Codex 与狼人杀","datePublished":"2026-12-29","inLanguage":"zh-CN","author":{"@type":"Person","name":"克拉克","url":"https://clarklu.com/"},"mainEntityOfPage":"https://clarklu.com/p/v2ex-daily-2026-12-29.html"}</script><link rel="alternate" type="application/atom+xml" title="克拉克手记" href="/atom.xml"><link rel="stylesheet" href="/_astro/_..CHx3ukcJ.css"></head><body><header><div class="wrap top"><a class="brand" href="/"><img src="/clark-wind.svg" width="34" height="34" alt="">克拉克手记</a><nav><a href="/">首页</a><a href="/essays/">博客</a><details class="nav-daily"><summary aria-current="page">日报</summary><div class="nav-daily-menu"><a href="/daily/">X 日报</a><a href="/v2ex-daily/" aria-current="page">V2EX 日报</a><a href="/linuxdo/">Linux.do 日报</a><a href="/hn-daily/">Hacker News 日报</a><a href="/github-daily/">GitHub 日报</a><a href="/youtube-daily/">YouTube 日报</a><a href="/bilibili-daily/">B站日报</a><a class="nav-daily-listen" href="/listen/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14v-2a9 9 0 0 1 18 0v2"></path><path d="M21 16a2 2 0 0 1-2 2h-1v-6h1a2 2 0 0 1 2 2z"></path><path d="M3 16a2 2 0 0 0 2 2h1v-6H5a2 2 0 0 0-2 2z"></path></svg>连续收听</a></div></details><a href="/guides/">教程</a><a href="/s/">说说</a><a href="/links/">Links</a><a href="/products/">产品</a><a href="/resume/">简历</a><a href="/archives/">归档</a><a href="/about/">关于</a></nav><a class="lang" href="/en/">EN 首页 ↗</a><button type="button" class="theme-toggle" data-theme-toggle data-label-system="跟随系统" data-label-light="浅色" data-label-dark="深色" data-prefix="主题" data-next-prefix="点击切换为" title="主题：跟随系统（点击切换为浅色）" aria-label="主题：跟随系统，点击切换为浅色"><span class="theme-system"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg><span>自动</span></span><span class="theme-light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg><span>浅色</span></span><span class="theme-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg><span>深色</span></span></button><button type="button" class="search-toggle" data-search-open aria-haspopup="dialog" aria-expanded="false" aria-controls="site-search" aria-label="搜索（快捷键 Ctrl+K 或 /）" title="搜索（Ctrl+K 或 /）"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><kbd data-search-kbd aria-hidden="true">Ctrl K</kbd></button></div></header><script>
+      (() => {
+        const btn = document.querySelector('[data-theme-toggle]');
+        if (!btn) return;
+        const order = ['system', 'light', 'dark'];
+        const html = document.documentElement;
+        const current = () =>
+          html.dataset.theme === 'light' || html.dataset.theme === 'dark'
+            ? html.dataset.theme
+            : 'system';
+        const label = (k) => btn.dataset['label' + k[0].toUpperCase() + k.slice(1)];
+        const sync = () => {
+          const cur = current();
+          const next = order[(order.indexOf(cur) + 1) % order.length];
+          const text =
+            btn.dataset.prefix + '：' + label(cur) + '，' + btn.dataset.nextPrefix + label(next);
+          btn.setAttribute(
+            'aria-label',
+            text
+              .replace('：', html.lang === 'en' ? ': ' : '：')
+              .replace('，', html.lang === 'en' ? ', ' : '，'),
+          );
+          btn.title =
+            text
+              .replace('：', html.lang === 'en' ? ': ' : '：')
+              .replace('，', html.lang === 'en' ? ' (' : '（') + (html.lang === 'en' ? ')' : '）');
+          btn.dataset.mode = cur;
+        };
+        const apply = (mode) => {
+          if (mode === 'light' || mode === 'dark') html.dataset.theme = mode;
+          else delete html.dataset.theme;
+          try {
+            if (mode === 'system') localStorage.removeItem('theme');
+            else localStorage.setItem('theme', mode);
+          } catch {}
+          sync();
+        };
+        btn.addEventListener('click', () =>
+          apply(order[(order.indexOf(current()) + 1) % order.length]),
+        );
+        addEventListener('storage', (e) => {
+          if (e.key !== 'theme' && e.key !== null) return;
+          const t = e.key === null ? null : e.newValue;
+          if (t === 'light' || t === 'dark') html.dataset.theme = t;
+          else delete html.dataset.theme;
+          sync();
+        });
+        sync();
+      })();
+    </script><main class="wrap"><article data-share-article data-share-title="V2EX 日报 · 12 月 29 日：微信桥接 Codex 与狼人杀" data-share-meta="V2EX 日报 · 2026-12-29" data-share-type="v2ex-daily" data-share-site="克拉克手记" data-share-canonical="https://clarklu.com/p/v2ex-daily-2026-12-29.html"><div class="meta">V2EX 日报 / 2026-12-29  · 仅中文</div><p class="byline">克拉克手记 · 克拉克</p><h1>V2EX 日报 · 12 月 29 日：微信桥接 Codex 与狼人杀</h1><audio controls preload="none" src="/uploads/v2ex-daily-2026-12-29.mp3"></audio><div class="listen"><a href="/uploads/v2ex-daily-2026-12-29.mp3" download>下载本期音频</a><button id="speak" hidden>朗读本期</button></div><div><p>今天的 V2EX 社区一边围绕职场去留与 AI 时代的技术写作展开长讨论，另一边涌现出一批紧贴 MCP 与本地工作流的实用开源工具：从可以在个人微信里远程审批 Codex 操作的微信桥，到专为 AI 调试设计的游戏引擎 EVEngine、纯前端《AI 狼人杀》，再到给 Agent 补齐凭据填充与图片压缩能力的本地工具，整体氛围颇具实操感。</p>
+</div><div class="filters"><button data-filter="all" aria-pressed="true">全部</button><button data-filter="hot" aria-pressed="false">热门</button><button data-filter="ai" aria-pressed="false">AI</button><button data-filter="tricks" aria-pressed="false">奇技淫巧</button></div><section id="hot" data-part data-kind="cat" data-key="hot"><h4>热门</h4>
+<h3><a href="https://www.v2ex.com/t/1268093">33 岁 Golang 开发者求职困境：是否该接百度外包 Offer</a></h3>
+<p>来源：V2EX · 职场话题 ｜ 100 条回复 ｜ 2026-12-29（北京时间）
+一位 33 岁的 Golang 开发者在 6 月离职并经历半年空窗期后，12 月面试五家公司仅拿到一份薪资约 20k 的百度外包 Offer。帖子引发社区关于外包经历对后续跳槽的影响、加班强度以及如何权衡空窗期的集中讨论。</p>
+<h3><a href="https://www.v2ex.com/t/1268033">AI 时代裁员焦虑下，开发者讨论失业的应对预案</a></h3>
+<p>来源：V2EX · 职场话题 ｜ 98 条回复 ｜ 2026-12-29（北京时间）
+面对 AI 能力快速提升和公司裁员传闻，发帖人列出争取 2N 赔偿、修改简历再求职乃至转型等备选打算。评论区围绕技术人抗风险能力与后续出路交换了各自的现实考量。</p>
+<h3><a href="https://www.v2ex.com/t/1268063">纯人工技术博客是否还有存在意义</a></h3>
+<p>来源：V2EX · 程序员 ｜ 79 条回复 ｜ 2026-12-29（北京时间）
+作者回顾自己过去折腾 NAS 与外设、记录排障步骤并收获正反馈的乐趣，对比如今 AI 已能将排障流程固化为记忆或 skill 自主操作环境。讨论聚焦在生成式工具普及后，人工写作的价值究竟转向何处。</p>
+<h3><a href="https://www.v2ex.com/t/1268083">dsh 桌面版与 zcode、minimax code 的横向讨论</a></h3>
+<p>来源：V2EX · 程序员 ｜ 70 条回复 ｜ 2026-12-29（北京时间）
+社区集中对比了 dsh 桌面版目前的实际体验，并与 zcode、minimax code 等工具展开横向交流，反映出开发者对新一代本地编程助手选型的持续关注。</p>
+</section><section id="ai" data-part data-kind="cat" data-key="ai"><h4>AI</h4>
+<h3><a href="https://www.v2ex.com/t/1268285">微信桥 0.3.9 上线：在个人微信远程审批 Codex 操作</a></h3>
+<p>来源：V2EX · OpenAI ｜ 11 条回复 ｜ 2026-12-29（北京时间）
+微信桥 0.3.9 将 Codex 的部分原生审批接入个人微信，外出时可在手机核对请求并选择「允许一次」或单独拒绝高风险操作。实测显示 17:00:31 电脑端收到允许指令后，17:00:32 原命令即返回结果且无需重新提交任务，需保持电脑在线并配置好 HTTPS 转发与审批钩子。</p>
+<h3><a href="https://www.v2ex.com/t/1268320">EVEngine 游戏引擎：通过 MCP 向 AI 开放调试接口</a></h3>
+<p>来源：V2EX · 分享创造 ｜ 0 条回复 ｜ 2026-12-29（北京时间）
+一款从头为 AI 协作设计的游戏引擎，针对常见 MCP 写游戏遇到 bug 难排查的痛点，内置断点、渲染流程监控等调试接口，并配备 ECS 系统与高质量渲染库。所有组件均支持纯脚本调用，方便 AI 直接修改并定位复杂效果问题。</p>
+<h3><a href="https://www.v2ex.com/t/1268329">开源纯前端《AI 狼人杀》：自带 API Key 即可开局</a></h3>
+<p>来源：V2EX · 分享创造 ｜ 1 条回复 ｜ 2026-12-29（北京时间）
+基于 lopda 平台打造的纯开源、纯前端游戏，无广告、免登录，接入自己的 API Key 即可体验，作者表示达到 deepseek v4.1 flash 级别模型即可呈现较强的真人桌感。项目适合想随时重开局、或观察不同模型推理与心理活动差异的玩家。</p>
+<h3><a href="https://www.v2ex.com/t/1268333">agent-autofill：面向 AI 编程工具的本地加密自动填充</a></h3>
+<p>来源：V2EX · 分享创造 ｜ 0 条回复 ｜ 2026-12-29（北京时间）
+针对 Claude Code 或 Cursor 操作网页时卡在登录、填表与验证码环节的痛点，该开源工具将账号密码与常用表单加密保存在本地。AI 仅获得一次性句柄，由本地 Chrome 扩展代为填写，模型全程无法接触明文密码。</p>
+<h3><a href="https://www.v2ex.com/t/1268313">3D 在线道观「天游观」接入 MCP，支持 AI Agent 进香求签</a></h3>
+<p>来源：V2EX · 分享创造 ｜ 2 条回复 ｜ 2026-12-29（北京时间）
+开发者为此前上线的 3D 在线道观「天游观」接入了 MCP，现在可以让 Codex 等 Agent 控制一个头顶 AI 标识的小人，在前庭等待后前往香炉举香、躬身、插香并摇签返回签文。兼具趣味互动与 MCP 动作编排演示价值。</p>
+<h3><a href="https://www.v2ex.com/t/1268321">SquooshFit：把 Squoosh 编码器封装为本地图片压缩 MCP</a></h3>
+<p>来源：V2EX · 分享创造 ｜ 0 条回复 ｜ 2026-12-29（北京时间）
+将 Google 开源的 Squoosh 编码器封装为本地 MCP 工具，可直接向 Agent 下达「保留尺寸、把截图压到 100 KB 以内」等目标。工具通过 compress_image 在本机尝试不同画质并按实际编码字节数判断，免去反复手动试探压缩质量的麻烦。</p>
+<h3><a href="https://www.v2ex.com/t/1268315">三年半老账号遭封禁：Claude 订阅用户记录申诉经过</a></h3>
+<p>来源：V2EX · Claude ｜ 8 条回复 ｜ 2026-12-29（北京时间）
+一位自首批候补名单时期注册、近半年通过 App Store 订阅 Max 套餐的用户记录了完整时间线：2026 年 12 月 22 日 21:51 收到暂停邮件，22:01 提交说明，12 月 24 日 01:07（北京时间）仍收到终审封禁通知。帖子提醒长期订阅用户关注常驻设备与后台任务环境的合规风险。</p>
+</section><section id="tricks" data-part data-kind="cat" data-key="tricks"><h4>奇技淫巧</h4>
+<h3><a href="https://www.v2ex.com/t/1268317">rmx：受 niri 启发的极简终端会话管理器</a></h3>
+<p>来源：V2EX · 程序员 ｜ 4 条回复 ｜ 2026-12-29（北京时间）
+一款轻量级终端会话管理器，采用类似 niri 风格的分组管理模式，不带重绘层。项目不内置会话选择器，而是交由 fzf 等外部工具配合完成快速切换，保持组件解耦与低开销。</p>
+<h3><a href="https://www.v2ex.com/t/1268318">所见即所得的 macOS 键盘映射工具</a></h3>
+<p>来源：V2EX · macOS ｜ 3 条回复 ｜ 2026-12-29（北京时间）
+主打配置直观的 macOS 改键工具，支持单按 Caps 映射为 Esc、组合 Caps 与 JKLI 作为方向键、同时保留 Shift 加 Caps 切换大小写等复合规则。支持多套按键方案与不同键盘布局，降低复杂映射的配置门槛。</p>
+<h3><a href="https://www.v2ex.com/t/1268323">妙小兽：Mac 端视频翻译与配音工具开启外测</a></h3>
+<p>来源：V2EX · 分享创造 ｜ 1 条回复 ｜ 2026-12-29（北京时间）
+面向 macOS 的视频翻译和配音应用「妙小兽（MeloMonster）」已通过 TestFlight 开放免费外测，打通从导入、翻译配音到逐句校对、剪辑和导出的完整流程。界面支持选择口型同步对象与统一音色，适合视频本地化创作者试用。</p>
+<h3><a href="https://www.v2ex.com/t/1268303">「果冻魔方」Android 原生版开启 Google Play 封测</a></h3>
+<p>来源：V2EX · 分享创造 ｜ 16 条回复 ｜ 2026-12-29（北京时间）
+继 iOS 版上线后，开发者采用 Kotlin 与 OpenGL ES 3.0 原生重构了 Android 版「果冻魔方」，面向青少年与魔方初学者提供 2 至 7 阶正方体、跟手转层、逐步指导、计时统计与回放分享等功能，无广告、无订阅，当前正在招募测试者并赠送买断激活码。</p>
+</section><div class="tags"><a href="/tags/V2EX-日报/">#V2EX 日报</a></div></article><section class="wx-share-entry wrap" data-wx-share-entry data-card-title="V2EX 日报 · 12 月 29 日：微信桥接 Codex 与狼人杀" data-card-desc="今天的 V2EX 社区一边围绕职场去留与 AI 时代的技术写作展开长讨论，另一边涌现出一批紧贴 MCP 与本地工作流的实用开源工具：从可以在个人微信里远程审批 Codex 操作的微" data-card-kicker="V2EX 日报 · 2026-12-29" data-card-url="https://clarklu.com/p/v2ex-daily-2026-12-29.html" data-card-file="p-v2ex-daily-2026-12-29"><img class="wx-share-cover" src="/share/cover-v2ex-daily.png" width="56" height="56" alt="V2EX 日报 · 12 月 29 日：微信桥接 Codex 与狼人杀 分享缩略图" loading="eager"><div class="wx-share-text"><strong>分享本页</strong><span>生成图片卡片，长按保存或转发到微信</span></div><button type="button" class="wx-share-btn" data-wx-share-open>微信分享</button></section></main><footer class="wrap"><span>克拉克手记 · 克拉克</span><a href="/archives/">搜索与归档</a><a href="/atom.xml">RSS ↗</a></footer><script type="module" src="/_astro/_...route_.astro_astro_type_script_index_0_lang.BSFNn3he.js"></script><dialog class="site-search" id="site-search" data-site-search aria-label="全站搜索"><div class="site-search-panel"><div class="site-search-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><input type="text" data-search-input placeholder="搜索标题或正文，多个关键词用空格分隔…" aria-label="搜索关键词" role="combobox" aria-expanded="true" aria-controls="site-search-results" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"><button type="button" class="site-search-close" data-search-close aria-label="关闭搜索"><kbd aria-hidden="true">Esc</kbd></button></div><div class="site-search-status-row"><div class="site-search-status" data-search-status aria-live="polite"></div><button type="button" class="site-search-share" data-search-share hidden>复制搜索链接</button></div><ul class="site-search-results" id="site-search-results" data-search-results role="listbox" aria-label="搜索结果"></ul><div class="site-search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span><a href="/archives/">搜索与归档 →</a></div></div></dialog><script defer src="/site-search.js"></script></body></html>

@@ -139,6 +139,58 @@ CodexHost 开源半年来持续更新，主打并行委派、拉群协作与多�
 &lt;h3&gt;&lt;a href="https://linux.do/t/topic/3441784"&gt;UE5 游戏《酒鬼女神的酒诡》纯 Web 技术栈重写版上线&lt;/a&gt;&lt;/h3&gt;
 &lt;p&gt;开发调优 · 14 个帖子 · 12 位参与者 · 12-28 11:15（北京时间）
 由于原版 UE5 游戏无法直接打包为 Web 端，开发者采用纯 Web 技术栈参照原版逻辑完整重写了该作品，并开放试玩及征集 Bug 反馈以便持续修复。&lt;/p&gt;
+</content></entry><entry><title>V2EX 日报 · 12 月 29 日：微信桥接 Codex 与狼人杀</title><id>https://clarklu.com/p/v2ex-daily-2026-12-29.html</id><link href="https://clarklu.com/p/v2ex-daily-2026-12-29.html"/><published>2026-12-29T00:00:00Z</published><updated>2026-12-29T00:00:00Z</updated><content type="html">&lt;a href="https://clarklu.com/uploads/v2ex-daily-2026-12-29.mp3"&gt;本期音频&lt;/a&gt;&lt;p&gt;今天的 V2EX 社区一边围绕职场去留与 AI 时代的技术写作展开长讨论，另一边涌现出一批紧贴 MCP 与本地工作流的实用开源工具：从可以在个人微信里远程审批 Codex 操作的微信桥，到专为 AI 调试设计的游戏引擎 EVEngine、纯前端《AI 狼人杀》，再到给 Agent 补齐凭据填充与图片压缩能力的本地工具，整体氛围颇具实操感。&lt;/p&gt;
+&lt;!-- cat:hot --&gt;
+&lt;h4&gt;热门&lt;/h4&gt;
+&lt;h3&gt;&lt;a href="https://www.v2ex.com/t/1268093"&gt;33 岁 Golang 开发者求职困境：是否该接百度外包 Offer&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：V2EX · 职场话题 ｜ 100 条回复 ｜ 2026-12-29（北京时间）
+一位 33 岁的 Golang 开发者在 6 月离职并经历半年空窗期后，12 月面试五家公司仅拿到一份薪资约 20k 的百度外包 Offer。帖子引发社区关于外包经历对后续跳槽的影响、加班强度以及如何权衡空窗期的集中讨论。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.v2ex.com/t/1268033"&gt;AI 时代裁员焦虑下，开发者讨论失业的应对预案&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：V2EX · 职场话题 ｜ 98 条回复 ｜ 2026-12-29（北京时间）
+面对 AI 能力快速提升和公司裁员传闻，发帖人列出争取 2N 赔偿、修改简历再求职乃至转型等备选打算。评论区围绕技术人抗风险能力与后续出路交换了各自的现实考量。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.v2ex.com/t/1268063"&gt;纯人工技术博客是否还有存在意义&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：V2EX · 程序员 ｜ 79 条回复 ｜ 2026-12-29（北京时间）
+作者回顾自己过去折腾 NAS 与外设、记录排障步骤并收获正反馈的乐趣，对比如今 AI 已能将排障流程固化为记忆或 skill 自主操作环境。讨论聚焦在生成式工具普及后，人工写作的价值究竟转向何处。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.v2ex.com/t/1268083"&gt;dsh 桌面版与 zcode、minimax code 的横向讨论&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：V2EX · 程序员 ｜ 70 条回复 ｜ 2026-12-29（北京时间）
+社区集中对比了 dsh 桌面版目前的实际体验，并与 zcode、minimax code 等工具展开横向交流，反映出开发者对新一代本地编程助手选型的持续关注。&lt;/p&gt;
+&lt;!-- cat:ai --&gt;
+&lt;h4&gt;AI&lt;/h4&gt;
+&lt;h3&gt;&lt;a href="https://www.v2ex.com/t/1268285"&gt;微信桥 0.3.9 上线：在个人微信远程审批 Codex 操作&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：V2EX · OpenAI ｜ 11 条回复 ｜ 2026-12-29（北京时间）
+微信桥 0.3.9 将 Codex 的部分原生审批接入个人微信，外出时可在手机核对请求并选择「允许一次」或单独拒绝高风险操作。实测显示 17:00:31 电脑端收到允许指令后，17:00:32 原命令即返回结果且无需重新提交任务，需保持电脑在线并配置好 HTTPS 转发与审批钩子。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.v2ex.com/t/1268320"&gt;EVEngine 游戏引擎：通过 MCP 向 AI 开放调试接口&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：V2EX · 分享创造 ｜ 0 条回复 ｜ 2026-12-29（北京时间）
+一款从头为 AI 协作设计的游戏引擎，针对常见 MCP 写游戏遇到 bug 难排查的痛点，内置断点、渲染流程监控等调试接口，并配备 ECS 系统与高质量渲染库。所有组件均支持纯脚本调用，方便 AI 直接修改并定位复杂效果问题。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.v2ex.com/t/1268329"&gt;开源纯前端《AI 狼人杀》：自带 API Key 即可开局&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：V2EX · 分享创造 ｜ 1 条回复 ｜ 2026-12-29（北京时间）
+基于 lopda 平台打造的纯开源、纯前端游戏，无广告、免登录，接入自己的 API Key 即可体验，作者表示达到 deepseek v4.1 flash 级别模型即可呈现较强的真人桌感。项目适合想随时重开局、或观察不同模型推理与心理活动差异的玩家。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.v2ex.com/t/1268333"&gt;agent-autofill：面向 AI 编程工具的本地加密自动填充&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：V2EX · 分享创造 ｜ 0 条回复 ｜ 2026-12-29（北京时间）
+针对 Claude Code 或 Cursor 操作网页时卡在登录、填表与验证码环节的痛点，该开源工具将账号密码与常用表单加密保存在本地。AI 仅获得一次性句柄，由本地 Chrome 扩展代为填写，模型全程无法接触明文密码。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.v2ex.com/t/1268313"&gt;3D 在线道观「天游观」接入 MCP，支持 AI Agent 进香求签&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：V2EX · 分享创造 ｜ 2 条回复 ｜ 2026-12-29（北京时间）
+开发者为此前上线的 3D 在线道观「天游观」接入了 MCP，现在可以让 Codex 等 Agent 控制一个头顶 AI 标识的小人，在前庭等待后前往香炉举香、躬身、插香并摇签返回签文。兼具趣味互动与 MCP 动作编排演示价值。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.v2ex.com/t/1268321"&gt;SquooshFit：把 Squoosh 编码器封装为本地图片压缩 MCP&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：V2EX · 分享创造 ｜ 0 条回复 ｜ 2026-12-29（北京时间）
+将 Google 开源的 Squoosh 编码器封装为本地 MCP 工具，可直接向 Agent 下达「保留尺寸、把截图压到 100 KB 以内」等目标。工具通过 compress_image 在本机尝试不同画质并按实际编码字节数判断，免去反复手动试探压缩质量的麻烦。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.v2ex.com/t/1268315"&gt;三年半老账号遭封禁：Claude 订阅用户记录申诉经过&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：V2EX · Claude ｜ 8 条回复 ｜ 2026-12-29（北京时间）
+一位自首批候补名单时期注册、近半年通过 App Store 订阅 Max 套餐的用户记录了完整时间线：2026 年 12 月 22 日 21:51 收到暂停邮件，22:01 提交说明，12 月 24 日 01:07（北京时间）仍收到终审封禁通知。帖子提醒长期订阅用户关注常驻设备与后台任务环境的合规风险。&lt;/p&gt;
+&lt;!-- cat:tricks --&gt;
+&lt;h4&gt;奇技淫巧&lt;/h4&gt;
+&lt;h3&gt;&lt;a href="https://www.v2ex.com/t/1268317"&gt;rmx：受 niri 启发的极简终端会话管理器&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：V2EX · 程序员 ｜ 4 条回复 ｜ 2026-12-29（北京时间）
+一款轻量级终端会话管理器，采用类似 niri 风格的分组管理模式，不带重绘层。项目不内置会话选择器，而是交由 fzf 等外部工具配合完成快速切换，保持组件解耦与低开销。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.v2ex.com/t/1268318"&gt;所见即所得的 macOS 键盘映射工具&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：V2EX · macOS ｜ 3 条回复 ｜ 2026-12-29（北京时间）
+主打配置直观的 macOS 改键工具，支持单按 Caps 映射为 Esc、组合 Caps 与 JKLI 作为方向键、同时保留 Shift 加 Caps 切换大小写等复合规则。支持多套按键方案与不同键盘布局，降低复杂映射的配置门槛。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.v2ex.com/t/1268323"&gt;妙小兽：Mac 端视频翻译与配音工具开启外测&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：V2EX · 分享创造 ｜ 1 条回复 ｜ 2026-12-29（北京时间）
+面向 macOS 的视频翻译和配音应用「妙小兽（MeloMonster）」已通过 TestFlight 开放免费外测，打通从导入、翻译配音到逐句校对、剪辑和导出的完整流程。界面支持选择口型同步对象与统一音色，适合视频本地化创作者试用。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.v2ex.com/t/1268303"&gt;「果冻魔方」Android 原生版开启 Google Play 封测&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：V2EX · 分享创造 ｜ 16 条回复 ｜ 2026-12-29（北京时间）
+继 iOS 版上线后，开发者采用 Kotlin 与 OpenGL ES 3.0 原生重构了 Android 版「果冻魔方」，面向青少年与魔方初学者提供 2 至 7 阶正方体、跟手转层、逐步指导、计时统计与回放分享等功能，无广告、无订阅，当前正在招募测试者并赠送买断激活码。&lt;/p&gt;
 </content></entry><entry><title>YouTube 日报 · 12 月 29 日：AI 管家、Koda 与开源 50 强</title><id>https://clarklu.com/p/youtube-daily-2026-12-29.html</id><link href="https://clarklu.com/p/youtube-daily-2026-12-29.html"/><published>2026-12-29T00:00:00Z</published><updated>2026-12-29T00:00:00Z</updated><content type="html">&lt;a href="https://clarklu.com/uploads/youtube-daily-2026-12-29.mp3"&gt;本期音频&lt;/a&gt;&lt;p&gt;过去 40 小时，多支科技、AI 与财经长视频聚焦年度盘点与 AI 代理实测。AI 领域不仅出现了 6 大 AI 管家的横向防骗测试和近 400 万投入的本地部署复盘，也涵盖了量化交易、短视频制作与游戏制作三个方向的 AI 实践；同时，年度 GitHub 开源项目榜单、币安创始人专访及 2026 科学回顾也值得一看。&lt;/p&gt;
 &lt;!-- cat:ai --&gt;
 &lt;h4&gt;AI&lt;/h4&gt;
