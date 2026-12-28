@@ -1,4 +1,144 @@
-<search><entry><title>B站日报 · 12 月 28 日：Qwen4、HiDream与可灵动画</title><url>/p/bilibili-daily-2026-12-28.html</url><content type="html">&lt;p&gt;今天的 B站科技与创作圈看点密集：本地大模型迎来 64GB M5 Max 运行 Qwen 4 的实测，AI Agent 的 ROI 与评估方法论也被系统拆解；与此同时，AI 视频生成、网页游戏开发与量化策略进化等方向的实战作品同样活跃，热门区则被可灵 4.5 长篇二创动画与电竞告别视频刷屏。以下精选 12 条内容，按 AI 与热门两组整理。&lt;/p&gt;
+<search><entry><title>GitHub 日报 · 12 月 29 日：Codex、Hermes 与 Alma</title><url>/p/github-daily-2026-12-29.html</url><content type="html">&lt;p&gt;今天的开源动态集中在智能体运行时、本地推理优化与跨平台客户端。Codex 连续推进 alpha 预发布，Hermes Agent 汇总 343 个 PR 发布 v1.1.2 稳定版，llama.cpp 带来了量化 MoE MMQ 流水线改进；同时在视频创作、游戏音频与量化交易场景下，也出现了面向 AI 智能体的新项目，基础工具方面则有 PocketNT 和 Smooth 值得留意。&lt;/p&gt;
+&lt;!-- cat:ai --&gt;
+&lt;h4&gt;AI&lt;/h4&gt;
+&lt;h3&gt;&lt;a href="https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.34"&gt;OpenAI Codex 发布 rust-v0.181.0-alpha.34&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;openai/codex · 发布于 2026-12-29 01:39（北京时间）&lt;/p&gt;
+&lt;p&gt;Codex 连续推进 Rust 实现的预发布迭代，在 12 月 28 日 14:53 发布 &lt;code&gt;alpha.33&lt;/code&gt; 后，又于次日凌晨推出 &lt;code&gt;rust-v0.181.0-alpha.34&lt;/code&gt;。高频的 alpha 更新反映出核心端仍在密集打磨阶段。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.2"&gt;Hermes Agent v1.1.2 稳定版汇总 343 个 PR&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;NousResearch/hermes-agent · 发布于 2026-12-28 10:40（北京时间）&lt;/p&gt;
+&lt;p&gt;本次补丁版本将自 v1.1.1 以来合并的 343 个 PR 打包进全渠道稳定版，覆盖 macOS &lt;code&gt;.dmg&lt;/code&gt;/&lt;code&gt;.zip&lt;/code&gt; 和 Windows 安装包等桌面端构建。同时项目也在同日午后继续推出了新的 canary 构建。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://github.com/ggml-org/llama.cpp/releases/tag/b13760"&gt;llama.cpp b13760 加入 CUDA 量化 MoE MMQ 流水线优化&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;ggml-org/llama.cpp · 发布于 2026-12-29 04:46（北京时间）&lt;/p&gt;
+&lt;p&gt;构建版本 &lt;code&gt;b13760&lt;/code&gt; 合入了 PR #34310，在 CUDA 后端实现量化 MoE MMQ 的流水线处理。此外，前一个构建 &lt;code&gt;b13759&lt;/code&gt;（2026-12-29 00:03）已支持在未加载模型的情况下直接将 &lt;code&gt;llama serve&lt;/code&gt; 作为服务运行，方便配合预设配置管理多模型。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://github.com/citrolabs/ego-lite"&gt;ego-lite：与 AI 智能体共享登录态的自动化浏览器&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;citrolabs/ego-lite · JavaScript · 30179★&lt;/p&gt;
+&lt;p&gt;该项目专为 AI 智能体执行浏览器自动化设计，支持与 Codex 或 Claude Code 等工具共享已登录的浏览器状态，同时尽量不打扰用户的正常操作。对于需要复用会话信息的自动化工作流较为实用。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://github.com/yetone/alma"&gt;Alma：跨平台 AI 智能体框架与 herdr GUI 客户端&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;yetone/alma · Go · 7655★ · 创建于 2026-12-24 20:09（北京时间）&lt;/p&gt;
+&lt;p&gt;Alma 使用 Go 编写，定位为 AI 智能体框架及 herdr 的图形界面客户端，覆盖 macOS、Windows、Linux、iPhone 和 Android 全平台。多端统一的客户端形态降低了在桌面与移动设备间协同使用智能体的门槛。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://github.com/8toy/antigravity-skills"&gt;antigravity-skills：42 个面向视频与内容创作的 AI 技能&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;8toy/antigravity-skills · Rust · 117★ · 创建于 2026-12-25 16:12（北京时间）&lt;/p&gt;
+&lt;p&gt;仓库收录了 42 个可复用的 AI 智能体技能，涵盖 100 种电影风格、文档、16 种动画以及 Instagram 和 YouTube 内容场景，并附带 3 个 Rust CLI 工具。它适合希望将视频创作提示词流程化、减少重复编写的创作者。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://github.com/zaffre001/synthdive/releases/tag/v0.1.0"&gt;SynthDive v0.1.0：可由 AI 直接操作的游戏音频引擎与 DAW&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;zaffre001/synthdive · 16★ · 发布于 2026-12-28 02:22（北京时间）&lt;/p&gt;
+&lt;p&gt;SynthDive 发布了首个公开版本 v0.1.0，兼具游戏音频引擎与可编程数字音频工作站（DAW）的能力。编程智能体可以直接以 JSON 格式编写乐谱，将 AI 代理与游戏声音制作工作流串联起来。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://github.com/revenuelover/ai-crypto-futures-trading-bot"&gt;ai-crypto-futures-trading-bot：带信号解释的 AI 合约交易工具&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;revenuelover/ai-crypto-futures-trading-bot · HTML · 48★ · 创建于 2026-12-25 06:20（北京时间）&lt;/p&gt;
+&lt;p&gt;该项目用于自动化加密货币合约交易，允许用户设定预算与交易风格，并通过 Nexora AI 执行止损与止盈订单，同时展示每笔开仓对应的图表信号与原因。涉及实际资金交易前仍需自行做好回测与风险控制。&lt;/p&gt;
+&lt;!-- cat:tech --&gt;
+&lt;h4&gt;技术与开发&lt;/h4&gt;
+&lt;h3&gt;&lt;a href="https://github.com/everettjf/PocketNT"&gt;PocketNT：无需虚拟机在 Android 上运行 Windows 程序&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;everettjf/PocketNT · C++ · 1702★ · 创建于 2026-12-26 09:02（北京时间）&lt;/p&gt;
+&lt;p&gt;PocketNT 实现了一个用户态 NT 内核，无需虚拟机即可在 Android 上运行 Windows 程序：ARM64 程序可原生运行，x64 与 32 位 x86 程序则借助 Windows 自带转译器运行。项目在跨架构兼容层方向上颇具技术看点。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://github.com/langchain-ai/deepagents/releases/tag/deepagents%3D%3D0.7.58"&gt;deepagents 0.7.58 修复 CVE-2026-141598 并优化导入性能&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;langchain-ai/deepagents · 发布于 2026-12-28 07:09（北京时间）&lt;/p&gt;
+&lt;p&gt;新版本升级了 SDK 中的 wcmatch 依赖以修复 CVE-2026-141598（PR #8840），同时将 OpenAI、Bedrock 等 SDK 改为延迟导入以提升启动与加载性能。建议相关项目及时评估升级。&lt;/p&gt;
+&lt;!-- cat:tools --&gt;
+&lt;h4&gt;工具与效率&lt;/h4&gt;
+&lt;h3&gt;&lt;a href="https://github.com/fursonek/smooth"&gt;Smooth：用 Rust 编写的 Windows 11 桌面增强组件&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;fursonek/smooth · Rust · 10533★ · 创建于 2026-12-25 06:29（北京时间）&lt;/p&gt;
+&lt;p&gt;Smooth 采用 Rust 开发，为 Windows 11 提供替代或增强的状态栏、主面板、开始菜单以及窗口切换器。较高的开源热度显示出不少桌面用户对轻量、可定制系统外壳的需求。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://github.com/imetn/homelab-os"&gt;homelab-os：面向 OpenWrt 家用网关的自托管控制台&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;imetn/homelab-os · Go · 1128★ · 创建于 2026-12-23 15:48（北京时间）&lt;/p&gt;
+&lt;p&gt;homelab-os 使用 Go 编写，为 OpenWrt 家用网关提供自托管的管理控制台界面，适合家庭实验室与软路由用户集中查看和管理网络设备。&lt;/p&gt;
+</content></entry><entry><title>Hacker News 日报 · 12 月 29 日：M4 续航与 Ansible 入侵</title><url>/p/hn-daily-2026-12-29.html</url><content type="html">&lt;p&gt;今天的 &lt;a href="https://news.ycombinator.com/front?day=2026-12-29"&gt;Hacker News 历史首页&lt;/a&gt; 覆盖面很广：从 M4 Max 运行 Linux 的续航实测、OpenSSH 10.7 与 Dav1d 1.6.0 发布，到 Ansible 官方仓库遭遇安全入侵以及 Linux 手册页停更引发的开源维护担忧；AI 板块则围绕就业影响、债务风险、量化交易、视频 API 成本与无 AI 游戏开发框架展开。&lt;/p&gt;
+&lt;!-- cat:ai --&gt;
+&lt;h4&gt;AI&lt;/h4&gt;
+&lt;h3&gt;&lt;a href="https://www.nippon.com/en/articles/-/58275"&gt;日本年度热词“gyurareru”：形容因 AI 失业&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;AI · 567 赞 · 276 评论 · &lt;a href="https://news.ycombinator.com/item?id=51072023"&gt;HN 讨论&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;日本年度热词聚焦于“被 AI 取代工作”这一社会现象，反映出大众对自动化冲击白领与创意岗位的持续焦虑。讨论区围绕技术替代节奏、社会保障缓冲以及不同行业的实际体感展开了热烈交流。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.ft.com/content/919bc3ef-13a5-41d0-8871-afe4666240de"&gt;AI 债务保险成本飙升至创纪录水平&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;AI · 236 赞 · 162 评论 · &lt;a href="https://news.ycombinator.com/item?id=51077249"&gt;HN 讨论&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;金融市场对 AI 基础设施大规模举债的担忧正在升温，相关债务违约保险成本创下新高。这一信号让不少开发者重新审视当前算力投资热潮的可持续性与回报周期。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://github.com/RenwayAILab/automated-ai-trading-bot"&gt;开源 AI 交易机器人：用规则化策略对阵市场&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;AI · 3 赞 · 0 评论 · &lt;a href="https://news.ycombinator.com/item?id=51094188"&gt;HN 讨论&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;这是一个在 GitHub 开源的 AI 自动化交易机器人项目，主打以规则化策略参与市场运行与检验。对于关注量化与自动化交易的开发者而言，它提供了一个可供研究与二次开发的工程参考。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://lxmone.xyz/tools/ai-video-api-cost-calculator"&gt;AI 视频 API 成本计算器：对比多款主流视频生成模型&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;AI · 1 赞 · 0 评论 · &lt;a href="https://news.ycombinator.com/item?id=51086019"&gt;HN 讨论&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;该工具面向视频生成调用成本测算，覆盖 Seedance 2.6 4K、Wan 3.0、Kling 4.5 与 H3 等模型接口。在短视频与批量内容生产场景下，这类直观的费用对比工具能帮助团队更早做好预算规划。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.joelotter.com/posts/2026/12/ai-free-dev/"&gt;我的无 AI 游戏开发框架&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;AI · 27 赞 · 18 评论 · &lt;a href="https://news.ycombinator.com/item?id=51078967"&gt;HN 讨论&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;在生成式工具日益普及的当下，作者分享了自己坚持“零 AI”进行游戏开发的个人框架与工作准则。文章探讨了在创作过程中保留手工打磨与设计自主权的取舍，引发了独立游戏开发者的共鸣。&lt;/p&gt;
+&lt;!-- cat:tech --&gt;
+&lt;h4&gt;技术与开发&lt;/h4&gt;
+&lt;h3&gt;&lt;a href="https://axxzywastaken.github.io/aurora-feed/"&gt;M4 Max 运行 Linux：续航最高可达 2.8 倍&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;技术与开发 · 733 赞 · 358 评论 · &lt;a href="https://news.ycombinator.com/item?id=51080048"&gt;HN 讨论&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;社区放出了 M4 Max 芯片运行 Linux 系统时的续航测试结果，报道称最高可达 2.8 倍的续航表现。这一进展让 Apple Silicon 硬件在开源桌面系统上的实用性成为今日技术讨论的焦点。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.openssh.org/releasenotes.html"&gt;OpenSSH 10.7 正式发布&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;技术与开发 · 452 赞 · 117 评论 · &lt;a href="https://news.ycombinator.com/item?id=51087429"&gt;HN 讨论&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;作为基础设施最核心的安全通信组件之一，OpenSSH 发布了 10.7 版本并更新了官方发行说明。运维与安全从业者普遍关注其协议细节调整、兼容性变化以及潜在的升级注意事项。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://github.com/fournarin/claymation"&gt;用 Three.js 实现黏土定格动画效果&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;技术与开发 · 452 赞 · 83 评论 · &lt;a href="https://news.ycombinator.com/item?id=51090336"&gt;HN 讨论&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;这是一个基于 Three.js 打造的开源黏土动画风格演示项目，在浏览器端还原了细腻的手工定格质感。它展现了 Web 3D 图形在风格化渲染和创意交互上的表现潜力。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://lava.security/blog/ansible-galaxy-compromise"&gt;Ansible 官方仓库遭遇严重安全入侵&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;技术与开发 · 315 赞 · 73 评论 · &lt;a href="https://news.ycombinator.com/item?id=51090466"&gt;HN 讨论&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;安全团队披露了 Ansible 官方仓库遭遇重大入侵的情况，引发业界对自动化运维供应链安全的高度警惕。同日社区也注意到 Ansible Galaxy 服务出现超过 24 小时的中断且暂无恢复时间表。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://jbkempf.com/blog/2026/dav1d-1.6.0/"&gt;AV1 解码器 Dav1d 1.6.0 Concorde 发布&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;技术与开发 · 270 赞 · 58 评论 · &lt;a href="https://news.ycombinator.com/item?id=51071146"&gt;HN 讨论&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;备受关注的开源 AV1 解码器项目 Dav1d 推出 1.6.0 版本，代号 Concorde。作为多媒体基础库，它的每次迭代都直接关系到视频播放与流媒体转码的效率体验。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://lwn.net/ml/all/ay2sbs7hA4yy04_x@devuan/"&gt;Linux 手册页因缺乏资金停止维护&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;技术与开发 · 228 赞 · 109 评论 · &lt;a href="https://news.ycombinator.com/item?id=51093501"&gt;HN 讨论&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Linux man-pages 维护团队发出停更信号，原因是长期缺乏资金支持。这再次将底层开源公共基础设施的“谁来资助、如何持续”的老问题推到台前。&lt;/p&gt;
+&lt;!-- cat:science --&gt;
+&lt;h4&gt;科学与工程&lt;/h4&gt;
+&lt;h3&gt;&lt;a href="https://www.sciencedaily.com/releases/2026/12/261220230524.htm"&gt;新型粪便检测可检出 90% 的结直肠癌病例&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;科学与工程 · 402 赞 · 147 评论 · &lt;a href="https://news.ycombinator.com/item?id=51076855"&gt;HN 讨论&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;据 ScienceDaily 报道，一项新型粪便检测技术能够检出 90% 的结直肠癌病例。非侵入式早筛灵敏度的提升，有望进一步降低筛查门槛并改善早期干预效果。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.sciencedaily.com/releases/2026/12/261220203223.htm"&gt;科学家发现蜜蜂缺失的关键营养，蜂群规模最高提升 15 倍&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;科学与工程 · 365 赞 · 113 评论 · &lt;a href="https://news.ycombinator.com/item?id=51085572"&gt;HN 讨论&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;研究人员找到了蜜蜂长期缺乏的关键营养成分，实验显示补充后蜂群规模最高可提升 15 倍。这项成果对农业授粉与生态系统保护都具有重要参考价值。&lt;/p&gt;
+</content></entry><entry><title>YouTube 日报 · 12 月 29 日：AI 管家、Koda 与开源 50 强</title><url>/p/youtube-daily-2026-12-29.html</url><content type="html">&lt;p&gt;过去 40 小时，多支科技、AI 与财经长视频聚焦年度盘点与 AI 代理实测。AI 领域不仅出现了 6 大 AI 管家的横向防骗测试和近 400 万投入的本地部署复盘，也涵盖了量化交易、短视频制作与游戏制作三个方向的 AI 实践；同时，年度 GitHub 开源项目榜单、币安创始人专访及 2026 科学回顾也值得一看。&lt;/p&gt;
+&lt;!-- cat:ai --&gt;
+&lt;h4&gt;AI&lt;/h4&gt;
+&lt;h3&gt;&lt;a href="https://www.youtube.com/watch?v=8VdDXpKiK3c"&gt;6 个 AI 管家实测：一张假菜单，4 个叫我点最贵的&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：彼得森 ｜ 北京时间 12-28 19:30 ｜ 播放 12.6 万
+作者制作了一张在底部藏有极淡小字的假菜单，并用四项测试横向评估了 Siri AI、ChatGPT Dot、Claude Duet、Meta Muse、Grok Bot 与 Gemini 代理模式。测试重点围绕是否容易被误导、是否可靠、唤起体验及能否放心授权支付等现实场景展开。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.youtube.com/watch?v=8Zu0ytCJ5eQ"&gt;花近 400 万打造地端 AI，到底能养出多厉害的助理？&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：陳寗 NingSelect ｜ 北京时间 12-27 18:00 ｜ 播放 3.1 万
+视频记录了投入近 400 万搭建本地 AI 环境的实际过程与产出，探讨高成本私有部署在打造个人助理方面的能力边界与真实体验。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.youtube.com/watch?v=NAhxVLp0K2g"&gt;一次讲清楚本地大模型推理引擎：Strata / Splash / oMLX / llama.cpp / LM Studio MLX 实测对比&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：马克的技术工作坊 ｜ 北京时间 12-27 17:09 ｜ 播放 3.0 万
+面向本地大模型运行较慢的痛点，从推理引擎的基本概念讲起，演示并对比了 Strata、Splash、oMLX、llama.cpp 与 LM Studio MLX 等主流方案。实测显示，在同一台电脑上更换合适的推理引擎后，同一模型的运行速度可以提升数倍。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.youtube.com/watch?v=0EFHEyFJfD8"&gt;大厂程序员心声：AI 如何改变了我的程序员工作？2026 全年回顾（上）&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：小土豆Xiao2Dou ｜ 北京时间 12-27 16:06 ｜ 播放 2.4 万
+作为深度使用 AI 进行软件开发的第一年回顾，作者分享了从年初上下文受限、代码质量不稳，到年底随大模型与内部研发工具完善，需求分析与技术方案等工作流发生的明显变化。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.youtube.com/watch?v=tj2lOwqHbfw"&gt;用 AI 做视频：Flova Koda 上线，AI 剪辑 Agent 实测&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：柱子哥TzFilm ｜ 北京时间 12-28 14:35 ｜ 播放 114
+这是一期聚焦短视频制作方向的 AI 视频。作者实测了 Flova 推出的 AI 剪辑工作台 Koda，向其提供素材包与分镜提示词，观察其自动配乐、生成 3D 画面及逐帧检查并输出 30 秒 3D 宣传片的表现，同时与原生 Opus 5.6 的同题结果进行了逐段对比，并演示了框选局部修改与参考视频拆解混剪功能。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.youtube.com/watch?v=Qb_-P9IOAg0"&gt;变量太多怎么读懂？从文件路径追到收盘价｜AI 量化基础班第 15 讲&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：AI量化邹老师 ｜ 北京时间 12-29 凌晨前（9 小时前） ｜ 时长 10:27
+这是一期面向 AI 量化交易方向的基础教学视频，将 ROOT、数据文件、close 与收益序列放回具体程序语境中，逐一辨认它们分别保存的是路径、表格还是一列数值，并梳理同一个变量在代码中的调用位置。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.youtube.com/watch?v=sqDva8FPA5Q"&gt;专业游戏开发者解析 xQc 的 AI 实验&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：Code Monkey ｜ 北京时间 12-29 凌晨（5 小时前） ｜ 时长 18:23
+这是一期围绕游戏制作方向的 AI 视频，由专业游戏开发者视角出发，拆解并分析主播 xQc 进行的 AI 游戏开发相关实验，并探讨借助 AI 学习游戏开发及面向 Steam 发布的路径。&lt;/p&gt;
+&lt;!-- cat:crypto --&gt;
+&lt;h4&gt;数字货币&lt;/h4&gt;
+&lt;h3&gt;&lt;a href="https://www.youtube.com/watch?v=ivrrQOMCA80"&gt;专访币安创始人 CZ 赵长鹏：当你什么都有了，什么还能让你快乐？&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：邦妮區塊鏈 Bonnie Blockchain ｜ 北京时间 12-28 19:00 ｜ 播放 3.3 万
+币安创始人赵长鹏（CZ）参与深度对谈，放下富豪头衔聊个人心态与生活选择，分享自己为何在极短时间登上亿万富翁榜单后，依然对豪车名表等物质消费保持克制。&lt;/p&gt;
+&lt;!-- cat:tech --&gt;
+&lt;h4&gt;技术与开发&lt;/h4&gt;
+&lt;h3&gt;&lt;a href="https://www.youtube.com/watch?v=9k1MED1xb6k"&gt;盘点 2026 年 GitHub 最火的 50 大开源项目（附实机演示与点评）&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：技术爬爬虾 TechShrimp ｜ 北京时间 12-28 22:06 ｜ 播放 1.1 万
+全面梳理 2026 年 GitHub 上热度最高的 50 个开源项目，并附带实机演示与个人点评。榜单前六位依次提及了 REA、OpenClaw、Matt Pocock 的 Skills、Superpowers、ECC 与 DeepSeek。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.youtube.com/watch?v=Fvols3sjrP4"&gt;回顾 2026 年科学发现：从探索月球到发现新物种&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：BBC News 中文 ｜ 北京时间 12-28 19:00 ｜ 播放 6.4 万
+盘点 2026 年科学界的重要进展，涵盖阿提米丝二号（Artemis II）月球探测任务以及新物种发现等成果，回顾人类本年度在地球与太空认知上的新突破。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.youtube.com/watch?v=mgn6Pu1La94"&gt;人类永远也飞不出太阳系？因为有比距离更可怕的障碍&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：文昭思緒飛揚 - Wen Zhao Studio ｜ 北京时间 12-28 09:00 ｜ 播放 25.5 万
+从飞行近半个世纪仍未穿越奥尔特云的旅行者 1 号切入，探讨霍金、戴森等科学家提出过的星际旅行方案，以及人类面对太阳系边界可能遇到的宇宙障碍。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.youtube.com/watch?v=dASnjdscTUU"&gt;短影音看多了，真的会让注意力变差吗？ft. 高淑芬医师、阿滴&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：曾博恩 ｜ 北京时间 12-28 18:00 ｜ 播放 13.4 万
+本期对谈从医疗与内容创作双视角出发，探讨注意力经济的运作机制、算法如何左右创作者与受众、短视频对专注力的影响，以及摆脱网络成瘾的可行方法。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.youtube.com/watch?v=bOYrhStFEAA"&gt;为什么清洁能源是你最好的投资选择&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：TED（Emmanuel Lagarrigue） ｜ 北京时间 12-29 00:00 ｜ 播放 2.0 万
+气候投资人 Emmanuel Lagarrigue 在演讲中反驳了「应对气候变化必然伴随着高昂代价」的观点，结合其管理数十亿美元投资的经验，阐述清洁能源的商业与投资价值。&lt;/p&gt;
+&lt;!-- cat:hardware --&gt;
+&lt;h4&gt;数码硬件&lt;/h4&gt;
+&lt;h3&gt;&lt;a href="https://www.youtube.com/watch?v=nUJYF5HiA5Q"&gt;天选变天劫！只因网上下载了劲爆资源&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：笔记本维修厮 ｜ 北京时间 12-28 21:22 ｜ 播放 2.2 万
+一期笔记本故障维修实录，展示了一台天选系列笔记本因下载不明网络资源而引发设备故障的排查与修复过程，提醒日常使用中注意文件来源安全。&lt;/p&gt;
+</content></entry><entry><title>B站日报 · 12 月 28 日：Qwen4、HiDream与可灵动画</title><url>/p/bilibili-daily-2026-12-28.html</url><content type="html">&lt;p&gt;今天的 B站科技与创作圈看点密集：本地大模型迎来 64GB M5 Max 运行 Qwen 4 的实测，AI Agent 的 ROI 与评估方法论也被系统拆解；与此同时，AI 视频生成、网页游戏开发与量化策略进化等方向的实战作品同样活跃，热门区则被可灵 4.5 长篇二创动画与电竞告别视频刷屏。以下精选 12 条内容，按 AI 与热门两组整理。&lt;/p&gt;
 &lt;!-- cat:ai --&gt;
 &lt;h4&gt;AI&lt;/h4&gt;
 &lt;h3&gt;&lt;a href="https://www.bilibili.com/video/BV1tv2LztEHW"&gt;群体智能 × RSI：让 AI 量化策略拥有“进化能力”&lt;/a&gt;&lt;/h3&gt;

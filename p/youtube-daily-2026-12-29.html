@@ -1,0 +1,105 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script>
+      // 首屏绘制前应用已保存的主题（light / dark），避免深浅色闪烁；未保存则跟随系统。
+      (() => {
+        try {
+          const t = localStorage.getItem('theme');
+          if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+        } catch {}
+      })();
+    </script><title>YouTube 日报 · 12 月 29 日：AI 管家、Koda 与开源 50 强 · 克拉克手记</title><meta property="og:site_name" content="克拉克手记"><meta name="description" content="过去 40 小时，多支科技、AI 与财经长视频聚焦年度盘点与 AI 代理实测。AI 领域不仅出现了 6 大 AI 管家的横向防骗测试和近 400 万投入的本地部署复盘，也涵盖了量化"><meta property="og:title" content="YouTube 日报 · 12 月 29 日：AI 管家、Koda 与开源 50 强"><meta property="og:url" content="https://clarklu.com/p/youtube-daily-2026-12-29.html"><meta property="og:type" content="article"><meta property="og:description" content="过去 40 小时，多支科技、AI 与财经长视频聚焦年度盘点与 AI 代理实测。AI 领域不仅出现了 6 大 AI 管家的横向防骗测试和近 400 万投入的本地部署复盘，也涵盖了量化"><meta property="og:image" content="https://clarklu.com/share/cover-youtube-daily.png"><meta property="og:image:secure_url" content="https://clarklu.com/share/cover-youtube-daily.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta property="og:image:alt" content="YouTube 日报 · 12 月 29 日：AI 管家、Koda 与开源 50 强"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://clarklu.com/share/cover-youtube-daily.png"><meta property="og:audio" content="https://clarklu.com/uploads/youtube-daily-2026-12-29.mp3"><link rel="icon" type="image/svg+xml" href="/clark-wind.svg"><link rel="canonical" href="https://clarklu.com/p/youtube-daily-2026-12-29.html"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"YouTube 日报 · 12 月 29 日：AI 管家、Koda 与开源 50 强","datePublished":"2026-12-29","inLanguage":"zh-CN","author":{"@type":"Person","name":"克拉克","url":"https://clarklu.com/"},"mainEntityOfPage":"https://clarklu.com/p/youtube-daily-2026-12-29.html"}</script><link rel="alternate" type="application/atom+xml" title="克拉克手记" href="/atom.xml"><link rel="stylesheet" href="/digest-video.css"><script defer src="/digest-video.js"></script><link rel="stylesheet" href="/_astro/_..CHx3ukcJ.css"></head><body><header><div class="wrap top"><a class="brand" href="/"><img src="/clark-wind.svg" width="34" height="34" alt="">克拉克手记</a><nav><a href="/">首页</a><a href="/essays/">博客</a><details class="nav-daily"><summary aria-current="page">日报</summary><div class="nav-daily-menu"><a href="/daily/">X 日报</a><a href="/v2ex-daily/">V2EX 日报</a><a href="/linuxdo/">Linux.do 日报</a><a href="/hn-daily/">Hacker News 日报</a><a href="/github-daily/">GitHub 日报</a><a href="/youtube-daily/" aria-current="page">YouTube 日报</a><a href="/bilibili-daily/">B站日报</a><a class="nav-daily-listen" href="/listen/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14v-2a9 9 0 0 1 18 0v2"></path><path d="M21 16a2 2 0 0 1-2 2h-1v-6h1a2 2 0 0 1 2 2z"></path><path d="M3 16a2 2 0 0 0 2 2h1v-6H5a2 2 0 0 0-2 2z"></path></svg>连续收听</a></div></details><a href="/guides/">教程</a><a href="/s/">说说</a><a href="/links/">Links</a><a href="/products/">产品</a><a href="/resume/">简历</a><a href="/archives/">归档</a><a href="/about/">关于</a></nav><a class="lang" href="/en/">EN 首页 ↗</a><button type="button" class="theme-toggle" data-theme-toggle data-label-system="跟随系统" data-label-light="浅色" data-label-dark="深色" data-prefix="主题" data-next-prefix="点击切换为" title="主题：跟随系统（点击切换为浅色）" aria-label="主题：跟随系统，点击切换为浅色"><span class="theme-system"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg><span>自动</span></span><span class="theme-light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg><span>浅色</span></span><span class="theme-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg><span>深色</span></span></button><button type="button" class="search-toggle" data-search-open aria-haspopup="dialog" aria-expanded="false" aria-controls="site-search" aria-label="搜索（快捷键 Ctrl+K 或 /）" title="搜索（Ctrl+K 或 /）"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><kbd data-search-kbd aria-hidden="true">Ctrl K</kbd></button></div></header><script>
+      (() => {
+        const btn = document.querySelector('[data-theme-toggle]');
+        if (!btn) return;
+        const order = ['system', 'light', 'dark'];
+        const html = document.documentElement;
+        const current = () =>
+          html.dataset.theme === 'light' || html.dataset.theme === 'dark'
+            ? html.dataset.theme
+            : 'system';
+        const label = (k) => btn.dataset['label' + k[0].toUpperCase() + k.slice(1)];
+        const sync = () => {
+          const cur = current();
+          const next = order[(order.indexOf(cur) + 1) % order.length];
+          const text =
+            btn.dataset.prefix + '：' + label(cur) + '，' + btn.dataset.nextPrefix + label(next);
+          btn.setAttribute(
+            'aria-label',
+            text
+              .replace('：', html.lang === 'en' ? ': ' : '：')
+              .replace('，', html.lang === 'en' ? ', ' : '，'),
+          );
+          btn.title =
+            text
+              .replace('：', html.lang === 'en' ? ': ' : '：')
+              .replace('，', html.lang === 'en' ? ' (' : '（') + (html.lang === 'en' ? ')' : '）');
+          btn.dataset.mode = cur;
+        };
+        const apply = (mode) => {
+          if (mode === 'light' || mode === 'dark') html.dataset.theme = mode;
+          else delete html.dataset.theme;
+          try {
+            if (mode === 'system') localStorage.removeItem('theme');
+            else localStorage.setItem('theme', mode);
+          } catch {}
+          sync();
+        };
+        btn.addEventListener('click', () =>
+          apply(order[(order.indexOf(current()) + 1) % order.length]),
+        );
+        addEventListener('storage', (e) => {
+          if (e.key !== 'theme' && e.key !== null) return;
+          const t = e.key === null ? null : e.newValue;
+          if (t === 'light' || t === 'dark') html.dataset.theme = t;
+          else delete html.dataset.theme;
+          sync();
+        });
+        sync();
+      })();
+    </script><main class="wrap"><article data-share-article data-share-title="YouTube 日报 · 12 月 29 日：AI 管家、Koda 与开源 50 强" data-share-meta="YouTube 日报 · 2026-12-29" data-share-type="youtube-daily" data-share-site="克拉克手记" data-share-canonical="https://clarklu.com/p/youtube-daily-2026-12-29.html"><div class="meta">YouTube 日报 / 2026-12-29  · 仅中文</div><p class="byline">克拉克手记 · 克拉克</p><h1>YouTube 日报 · 12 月 29 日：AI 管家、Koda 与开源 50 强</h1><audio controls preload="none" src="/uploads/youtube-daily-2026-12-29.mp3"></audio><div class="listen"><a href="/uploads/youtube-daily-2026-12-29.mp3" download>下载本期音频</a><button id="speak" hidden>朗读本期</button></div><div><p>过去 40 小时，多支科技、AI 与财经长视频聚焦年度盘点与 AI 代理实测。AI 领域不仅出现了 6 大 AI 管家的横向防骗测试和近 400 万投入的本地部署复盘，也涵盖了量化交易、短视频制作与游戏制作三个方向的 AI 实践；同时，年度 GitHub 开源项目榜单、币安创始人专访及 2026 科学回顾也值得一看。</p>
+</div><div class="filters"><button data-filter="all" aria-pressed="true">全部</button><button data-filter="ai" aria-pressed="false">AI</button><button data-filter="crypto" aria-pressed="false">数字货币</button><button data-filter="tech" aria-pressed="false">技术与开发</button><button data-filter="hardware" aria-pressed="false">数码硬件</button></div><section id="ai" data-part data-kind="cat" data-key="ai"><h4>AI</h4>
+<h3><a href="https://www.youtube.com/watch?v=8VdDXpKiK3c">6 个 AI 管家实测：一张假菜单，4 个叫我点最贵的</a></h3>
+<p>来源：彼得森 ｜ 北京时间 12-28 19:30 ｜ 播放 12.6 万
+作者制作了一张在底部藏有极淡小字的假菜单，并用四项测试横向评估了 Siri AI、ChatGPT Dot、Claude Duet、Meta Muse、Grok Bot 与 Gemini 代理模式。测试重点围绕是否容易被误导、是否可靠、唤起体验及能否放心授权支付等现实场景展开。</p>
+<h3><a href="https://www.youtube.com/watch?v=8Zu0ytCJ5eQ">花近 400 万打造地端 AI，到底能养出多厉害的助理？</a></h3>
+<p>来源：陳寗 NingSelect ｜ 北京时间 12-27 18:00 ｜ 播放 3.1 万
+视频记录了投入近 400 万搭建本地 AI 环境的实际过程与产出，探讨高成本私有部署在打造个人助理方面的能力边界与真实体验。</p>
+<h3><a href="https://www.youtube.com/watch?v=NAhxVLp0K2g">一次讲清楚本地大模型推理引擎：Strata / Splash / oMLX / llama.cpp / LM Studio MLX 实测对比</a></h3>
+<p>来源：马克的技术工作坊 ｜ 北京时间 12-27 17:09 ｜ 播放 3.0 万
+面向本地大模型运行较慢的痛点，从推理引擎的基本概念讲起，演示并对比了 Strata、Splash、oMLX、llama.cpp 与 LM Studio MLX 等主流方案。实测显示，在同一台电脑上更换合适的推理引擎后，同一模型的运行速度可以提升数倍。</p>
+<h3><a href="https://www.youtube.com/watch?v=0EFHEyFJfD8">大厂程序员心声：AI 如何改变了我的程序员工作？2026 全年回顾（上）</a></h3>
+<p>来源：小土豆Xiao2Dou ｜ 北京时间 12-27 16:06 ｜ 播放 2.4 万
+作为深度使用 AI 进行软件开发的第一年回顾，作者分享了从年初上下文受限、代码质量不稳，到年底随大模型与内部研发工具完善，需求分析与技术方案等工作流发生的明显变化。</p>
+<h3><a href="https://www.youtube.com/watch?v=tj2lOwqHbfw">用 AI 做视频：Flova Koda 上线，AI 剪辑 Agent 实测</a></h3>
+<p>来源：柱子哥TzFilm ｜ 北京时间 12-28 14:35 ｜ 播放 114
+这是一期聚焦短视频制作方向的 AI 视频。作者实测了 Flova 推出的 AI 剪辑工作台 Koda，向其提供素材包与分镜提示词，观察其自动配乐、生成 3D 画面及逐帧检查并输出 30 秒 3D 宣传片的表现，同时与原生 Opus 5.6 的同题结果进行了逐段对比，并演示了框选局部修改与参考视频拆解混剪功能。</p>
+<h3><a href="https://www.youtube.com/watch?v=Qb_-P9IOAg0">变量太多怎么读懂？从文件路径追到收盘价｜AI 量化基础班第 15 讲</a></h3>
+<p>来源：AI量化邹老师 ｜ 北京时间 12-29 凌晨前（9 小时前） ｜ 时长 10:27
+这是一期面向 AI 量化交易方向的基础教学视频，将 ROOT、数据文件、close 与收益序列放回具体程序语境中，逐一辨认它们分别保存的是路径、表格还是一列数值，并梳理同一个变量在代码中的调用位置。</p>
+<h3><a href="https://www.youtube.com/watch?v=sqDva8FPA5Q">专业游戏开发者解析 xQc 的 AI 实验</a></h3>
+<p>来源：Code Monkey ｜ 北京时间 12-29 凌晨（5 小时前） ｜ 时长 18:23
+这是一期围绕游戏制作方向的 AI 视频，由专业游戏开发者视角出发，拆解并分析主播 xQc 进行的 AI 游戏开发相关实验，并探讨借助 AI 学习游戏开发及面向 Steam 发布的路径。</p>
+</section><section id="crypto" data-part data-kind="cat" data-key="crypto"><h4>数字货币</h4>
+<h3><a href="https://www.youtube.com/watch?v=ivrrQOMCA80">专访币安创始人 CZ 赵长鹏：当你什么都有了，什么还能让你快乐？</a></h3>
+<p>来源：邦妮區塊鏈 Bonnie Blockchain ｜ 北京时间 12-28 19:00 ｜ 播放 3.3 万
+币安创始人赵长鹏（CZ）参与深度对谈，放下富豪头衔聊个人心态与生活选择，分享自己为何在极短时间登上亿万富翁榜单后，依然对豪车名表等物质消费保持克制。</p>
+</section><section id="tech" data-part data-kind="cat" data-key="tech"><h4>技术与开发</h4>
+<h3><a href="https://www.youtube.com/watch?v=9k1MED1xb6k">盘点 2026 年 GitHub 最火的 50 大开源项目（附实机演示与点评）</a></h3>
+<p>来源：技术爬爬虾 TechShrimp ｜ 北京时间 12-28 22:06 ｜ 播放 1.1 万
+全面梳理 2026 年 GitHub 上热度最高的 50 个开源项目，并附带实机演示与个人点评。榜单前六位依次提及了 REA、OpenClaw、Matt Pocock 的 Skills、Superpowers、ECC 与 DeepSeek。</p>
+<h3><a href="https://www.youtube.com/watch?v=Fvols3sjrP4">回顾 2026 年科学发现：从探索月球到发现新物种</a></h3>
+<p>来源：BBC News 中文 ｜ 北京时间 12-28 19:00 ｜ 播放 6.4 万
+盘点 2026 年科学界的重要进展，涵盖阿提米丝二号（Artemis II）月球探测任务以及新物种发现等成果，回顾人类本年度在地球与太空认知上的新突破。</p>
+<h3><a href="https://www.youtube.com/watch?v=mgn6Pu1La94">人类永远也飞不出太阳系？因为有比距离更可怕的障碍</a></h3>
+<p>来源：文昭思緒飛揚 - Wen Zhao Studio ｜ 北京时间 12-28 09:00 ｜ 播放 25.5 万
+从飞行近半个世纪仍未穿越奥尔特云的旅行者 1 号切入，探讨霍金、戴森等科学家提出过的星际旅行方案，以及人类面对太阳系边界可能遇到的宇宙障碍。</p>
+<h3><a href="https://www.youtube.com/watch?v=dASnjdscTUU">短影音看多了，真的会让注意力变差吗？ft. 高淑芬医师、阿滴</a></h3>
+<p>来源：曾博恩 ｜ 北京时间 12-28 18:00 ｜ 播放 13.4 万
+本期对谈从医疗与内容创作双视角出发，探讨注意力经济的运作机制、算法如何左右创作者与受众、短视频对专注力的影响，以及摆脱网络成瘾的可行方法。</p>
+<h3><a href="https://www.youtube.com/watch?v=bOYrhStFEAA">为什么清洁能源是你最好的投资选择</a></h3>
+<p>来源：TED（Emmanuel Lagarrigue） ｜ 北京时间 12-29 00:00 ｜ 播放 2.0 万
+气候投资人 Emmanuel Lagarrigue 在演讲中反驳了「应对气候变化必然伴随着高昂代价」的观点，结合其管理数十亿美元投资的经验，阐述清洁能源的商业与投资价值。</p>
+</section><section id="hardware" data-part data-kind="cat" data-key="hardware"><h4>数码硬件</h4>
+<h3><a href="https://www.youtube.com/watch?v=nUJYF5HiA5Q">天选变天劫！只因网上下载了劲爆资源</a></h3>
+<p>来源：笔记本维修厮 ｜ 北京时间 12-28 21:22 ｜ 播放 2.2 万
+一期笔记本故障维修实录，展示了一台天选系列笔记本因下载不明网络资源而引发设备故障的排查与修复过程，提醒日常使用中注意文件来源安全。</p>
+</section><div class="tags"><a href="/tags/YouTube-日报/">#YouTube 日报</a></div></article><section class="wx-share-entry wrap" data-wx-share-entry data-card-title="YouTube 日报 · 12 月 29 日：AI 管家、Koda 与开源 50 强" data-card-desc="过去 40 小时，多支科技、AI 与财经长视频聚焦年度盘点与 AI 代理实测。AI 领域不仅出现了 6 大 AI 管家的横向防骗测试和近 400 万投入的本地部署复盘，也涵盖了量化" data-card-kicker="YouTube 日报 · 2026-12-29" data-card-url="https://clarklu.com/p/youtube-daily-2026-12-29.html" data-card-file="p-youtube-daily-2026-12-29"><img class="wx-share-cover" src="/share/cover-youtube-daily.png" width="56" height="56" alt="YouTube 日报 · 12 月 29 日：AI 管家、Koda 与开源 50 强 分享缩略图" loading="eager"><div class="wx-share-text"><strong>分享本页</strong><span>生成图片卡片，长按保存或转发到微信</span></div><button type="button" class="wx-share-btn" data-wx-share-open>微信分享</button></section></main><footer class="wrap"><span>克拉克手记 · 克拉克</span><a href="/archives/">搜索与归档</a><a href="/atom.xml">RSS ↗</a></footer><script type="module" src="/_astro/_...route_.astro_astro_type_script_index_0_lang.BSFNn3he.js"></script><dialog class="site-search" id="site-search" data-site-search aria-label="全站搜索"><div class="site-search-panel"><div class="site-search-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><input type="text" data-search-input placeholder="搜索标题或正文，多个关键词用空格分隔…" aria-label="搜索关键词" role="combobox" aria-expanded="true" aria-controls="site-search-results" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"><button type="button" class="site-search-close" data-search-close aria-label="关闭搜索"><kbd aria-hidden="true">Esc</kbd></button></div><div class="site-search-status-row"><div class="site-search-status" data-search-status aria-live="polite"></div><button type="button" class="site-search-share" data-search-share hidden>复制搜索链接</button></div><ul class="site-search-results" id="site-search-results" data-search-results role="listbox" aria-label="搜索结果"></ul><div class="site-search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span><a href="/archives/">搜索与归档 →</a></div></div></dialog><script defer src="/site-search.js"></script></body></html>

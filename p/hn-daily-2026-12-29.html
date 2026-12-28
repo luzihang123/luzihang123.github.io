@@ -1,0 +1,101 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script>
+      // 首屏绘制前应用已保存的主题（light / dark），避免深浅色闪烁；未保存则跟随系统。
+      (() => {
+        try {
+          const t = localStorage.getItem('theme');
+          if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+        } catch {}
+      })();
+    </script><title>Hacker News 日报 · 12 月 29 日：M4 续航与 Ansible 入侵 · 克拉克手记</title><meta property="og:site_name" content="克拉克手记"><meta name="description" content="今天的 Hacker News 历史首页 覆盖面很广：从 M4 Max 运行 Linux 的续航实测、OpenSSH 10.7 与 Dav1d 1.6.0 发布，到 Ansible"><meta property="og:title" content="Hacker News 日报 · 12 月 29 日：M4 续航与 Ansible 入侵"><meta property="og:url" content="https://clarklu.com/p/hn-daily-2026-12-29.html"><meta property="og:type" content="article"><meta property="og:description" content="今天的 Hacker News 历史首页 覆盖面很广：从 M4 Max 运行 Linux 的续航实测、OpenSSH 10.7 与 Dav1d 1.6.0 发布，到 Ansible"><meta property="og:image" content="https://clarklu.com/share/cover-hn-daily.png"><meta property="og:image:secure_url" content="https://clarklu.com/share/cover-hn-daily.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta property="og:image:alt" content="Hacker News 日报 · 12 月 29 日：M4 续航与 Ansible 入侵"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://clarklu.com/share/cover-hn-daily.png"><meta property="og:audio" content="https://clarklu.com/uploads/hn-daily-2026-12-29.mp3"><link rel="icon" type="image/svg+xml" href="/clark-wind.svg"><link rel="canonical" href="https://clarklu.com/p/hn-daily-2026-12-29.html"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Hacker News 日报 · 12 月 29 日：M4 续航与 Ansible 入侵","datePublished":"2026-12-29","inLanguage":"zh-CN","author":{"@type":"Person","name":"克拉克","url":"https://clarklu.com/"},"mainEntityOfPage":"https://clarklu.com/p/hn-daily-2026-12-29.html"}</script><link rel="alternate" type="application/atom+xml" title="克拉克手记" href="/atom.xml"><link rel="stylesheet" href="/_astro/_..CHx3ukcJ.css"></head><body><header><div class="wrap top"><a class="brand" href="/"><img src="/clark-wind.svg" width="34" height="34" alt="">克拉克手记</a><nav><a href="/">首页</a><a href="/essays/">博客</a><details class="nav-daily"><summary aria-current="page">日报</summary><div class="nav-daily-menu"><a href="/daily/">X 日报</a><a href="/v2ex-daily/">V2EX 日报</a><a href="/linuxdo/">Linux.do 日报</a><a href="/hn-daily/" aria-current="page">Hacker News 日报</a><a href="/github-daily/">GitHub 日报</a><a href="/youtube-daily/">YouTube 日报</a><a href="/bilibili-daily/">B站日报</a><a class="nav-daily-listen" href="/listen/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14v-2a9 9 0 0 1 18 0v2"></path><path d="M21 16a2 2 0 0 1-2 2h-1v-6h1a2 2 0 0 1 2 2z"></path><path d="M3 16a2 2 0 0 0 2 2h1v-6H5a2 2 0 0 0-2 2z"></path></svg>连续收听</a></div></details><a href="/guides/">教程</a><a href="/s/">说说</a><a href="/links/">Links</a><a href="/products/">产品</a><a href="/resume/">简历</a><a href="/archives/">归档</a><a href="/about/">关于</a></nav><a class="lang" href="/en/">EN 首页 ↗</a><button type="button" class="theme-toggle" data-theme-toggle data-label-system="跟随系统" data-label-light="浅色" data-label-dark="深色" data-prefix="主题" data-next-prefix="点击切换为" title="主题：跟随系统（点击切换为浅色）" aria-label="主题：跟随系统，点击切换为浅色"><span class="theme-system"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg><span>自动</span></span><span class="theme-light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg><span>浅色</span></span><span class="theme-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg><span>深色</span></span></button><button type="button" class="search-toggle" data-search-open aria-haspopup="dialog" aria-expanded="false" aria-controls="site-search" aria-label="搜索（快捷键 Ctrl+K 或 /）" title="搜索（Ctrl+K 或 /）"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><kbd data-search-kbd aria-hidden="true">Ctrl K</kbd></button></div></header><script>
+      (() => {
+        const btn = document.querySelector('[data-theme-toggle]');
+        if (!btn) return;
+        const order = ['system', 'light', 'dark'];
+        const html = document.documentElement;
+        const current = () =>
+          html.dataset.theme === 'light' || html.dataset.theme === 'dark'
+            ? html.dataset.theme
+            : 'system';
+        const label = (k) => btn.dataset['label' + k[0].toUpperCase() + k.slice(1)];
+        const sync = () => {
+          const cur = current();
+          const next = order[(order.indexOf(cur) + 1) % order.length];
+          const text =
+            btn.dataset.prefix + '：' + label(cur) + '，' + btn.dataset.nextPrefix + label(next);
+          btn.setAttribute(
+            'aria-label',
+            text
+              .replace('：', html.lang === 'en' ? ': ' : '：')
+              .replace('，', html.lang === 'en' ? ', ' : '，'),
+          );
+          btn.title =
+            text
+              .replace('：', html.lang === 'en' ? ': ' : '：')
+              .replace('，', html.lang === 'en' ? ' (' : '（') + (html.lang === 'en' ? ')' : '）');
+          btn.dataset.mode = cur;
+        };
+        const apply = (mode) => {
+          if (mode === 'light' || mode === 'dark') html.dataset.theme = mode;
+          else delete html.dataset.theme;
+          try {
+            if (mode === 'system') localStorage.removeItem('theme');
+            else localStorage.setItem('theme', mode);
+          } catch {}
+          sync();
+        };
+        btn.addEventListener('click', () =>
+          apply(order[(order.indexOf(current()) + 1) % order.length]),
+        );
+        addEventListener('storage', (e) => {
+          if (e.key !== 'theme' && e.key !== null) return;
+          const t = e.key === null ? null : e.newValue;
+          if (t === 'light' || t === 'dark') html.dataset.theme = t;
+          else delete html.dataset.theme;
+          sync();
+        });
+        sync();
+      })();
+    </script><main class="wrap"><article data-share-article data-share-title="Hacker News 日报 · 12 月 29 日：M4 续航与 Ansible 入侵" data-share-meta="Hacker News 日报 · 2026-12-29" data-share-type="hn-daily" data-share-site="克拉克手记" data-share-canonical="https://clarklu.com/p/hn-daily-2026-12-29.html"><div class="meta">Hacker News 日报 / 2026-12-29  · 仅中文</div><p class="byline">克拉克手记 · 克拉克</p><h1>Hacker News 日报 · 12 月 29 日：M4 续航与 Ansible 入侵</h1><audio controls preload="none" src="/uploads/hn-daily-2026-12-29.mp3"></audio><div class="listen"><a href="/uploads/hn-daily-2026-12-29.mp3" download>下载本期音频</a><button id="speak" hidden>朗读本期</button></div><div><p>今天的 <a href="https://news.ycombinator.com/front?day=2026-12-29">Hacker News 历史首页</a> 覆盖面很广：从 M4 Max 运行 Linux 的续航实测、OpenSSH 10.7 与 Dav1d 1.6.0 发布，到 Ansible 官方仓库遭遇安全入侵以及 Linux 手册页停更引发的开源维护担忧；AI 板块则围绕就业影响、债务风险、量化交易、视频 API 成本与无 AI 游戏开发框架展开。</p>
+</div><div class="filters"><button data-filter="all" aria-pressed="true">全部</button><button data-filter="ai" aria-pressed="false">AI</button><button data-filter="tech" aria-pressed="false">技术与开发</button><button data-filter="science" aria-pressed="false">科学与工程</button></div><section id="ai" data-part data-kind="cat" data-key="ai"><h4>AI</h4>
+<h3><a href="https://www.nippon.com/en/articles/-/58275">日本年度热词“gyurareru”：形容因 AI 失业</a></h3>
+<p>AI · 567 赞 · 276 评论 · <a href="https://news.ycombinator.com/item?id=51072023">HN 讨论</a></p>
+<p>日本年度热词聚焦于“被 AI 取代工作”这一社会现象，反映出大众对自动化冲击白领与创意岗位的持续焦虑。讨论区围绕技术替代节奏、社会保障缓冲以及不同行业的实际体感展开了热烈交流。</p>
+<h3><a href="https://www.ft.com/content/919bc3ef-13a5-41d0-8871-afe4666240de">AI 债务保险成本飙升至创纪录水平</a></h3>
+<p>AI · 236 赞 · 162 评论 · <a href="https://news.ycombinator.com/item?id=51077249">HN 讨论</a></p>
+<p>金融市场对 AI 基础设施大规模举债的担忧正在升温，相关债务违约保险成本创下新高。这一信号让不少开发者重新审视当前算力投资热潮的可持续性与回报周期。</p>
+<h3><a href="https://github.com/RenwayAILab/automated-ai-trading-bot">开源 AI 交易机器人：用规则化策略对阵市场</a></h3>
+<p>AI · 3 赞 · 0 评论 · <a href="https://news.ycombinator.com/item?id=51094188">HN 讨论</a></p>
+<p>这是一个在 GitHub 开源的 AI 自动化交易机器人项目，主打以规则化策略参与市场运行与检验。对于关注量化与自动化交易的开发者而言，它提供了一个可供研究与二次开发的工程参考。</p>
+<h3><a href="https://lxmone.xyz/tools/ai-video-api-cost-calculator">AI 视频 API 成本计算器：对比多款主流视频生成模型</a></h3>
+<p>AI · 1 赞 · 0 评论 · <a href="https://news.ycombinator.com/item?id=51086019">HN 讨论</a></p>
+<p>该工具面向视频生成调用成本测算，覆盖 Seedance 2.6 4K、Wan 3.0、Kling 4.5 与 H3 等模型接口。在短视频与批量内容生产场景下，这类直观的费用对比工具能帮助团队更早做好预算规划。</p>
+<h3><a href="https://www.joelotter.com/posts/2026/12/ai-free-dev/">我的无 AI 游戏开发框架</a></h3>
+<p>AI · 27 赞 · 18 评论 · <a href="https://news.ycombinator.com/item?id=51078967">HN 讨论</a></p>
+<p>在生成式工具日益普及的当下，作者分享了自己坚持“零 AI”进行游戏开发的个人框架与工作准则。文章探讨了在创作过程中保留手工打磨与设计自主权的取舍，引发了独立游戏开发者的共鸣。</p>
+</section><section id="tech" data-part data-kind="cat" data-key="tech"><h4>技术与开发</h4>
+<h3><a href="https://axxzywastaken.github.io/aurora-feed/">M4 Max 运行 Linux：续航最高可达 2.8 倍</a></h3>
+<p>技术与开发 · 733 赞 · 358 评论 · <a href="https://news.ycombinator.com/item?id=51080048">HN 讨论</a></p>
+<p>社区放出了 M4 Max 芯片运行 Linux 系统时的续航测试结果，报道称最高可达 2.8 倍的续航表现。这一进展让 Apple Silicon 硬件在开源桌面系统上的实用性成为今日技术讨论的焦点。</p>
+<h3><a href="https://www.openssh.org/releasenotes.html">OpenSSH 10.7 正式发布</a></h3>
+<p>技术与开发 · 452 赞 · 117 评论 · <a href="https://news.ycombinator.com/item?id=51087429">HN 讨论</a></p>
+<p>作为基础设施最核心的安全通信组件之一，OpenSSH 发布了 10.7 版本并更新了官方发行说明。运维与安全从业者普遍关注其协议细节调整、兼容性变化以及潜在的升级注意事项。</p>
+<h3><a href="https://github.com/fournarin/claymation">用 Three.js 实现黏土定格动画效果</a></h3>
+<p>技术与开发 · 452 赞 · 83 评论 · <a href="https://news.ycombinator.com/item?id=51090336">HN 讨论</a></p>
+<p>这是一个基于 Three.js 打造的开源黏土动画风格演示项目，在浏览器端还原了细腻的手工定格质感。它展现了 Web 3D 图形在风格化渲染和创意交互上的表现潜力。</p>
+<h3><a href="https://lava.security/blog/ansible-galaxy-compromise">Ansible 官方仓库遭遇严重安全入侵</a></h3>
+<p>技术与开发 · 315 赞 · 73 评论 · <a href="https://news.ycombinator.com/item?id=51090466">HN 讨论</a></p>
+<p>安全团队披露了 Ansible 官方仓库遭遇重大入侵的情况，引发业界对自动化运维供应链安全的高度警惕。同日社区也注意到 Ansible Galaxy 服务出现超过 24 小时的中断且暂无恢复时间表。</p>
+<h3><a href="https://jbkempf.com/blog/2026/dav1d-1.6.0/">AV1 解码器 Dav1d 1.6.0 Concorde 发布</a></h3>
+<p>技术与开发 · 270 赞 · 58 评论 · <a href="https://news.ycombinator.com/item?id=51071146">HN 讨论</a></p>
+<p>备受关注的开源 AV1 解码器项目 Dav1d 推出 1.6.0 版本，代号 Concorde。作为多媒体基础库，它的每次迭代都直接关系到视频播放与流媒体转码的效率体验。</p>
+<h3><a href="https://lwn.net/ml/all/ay2sbs7hA4yy04_x@devuan/">Linux 手册页因缺乏资金停止维护</a></h3>
+<p>技术与开发 · 228 赞 · 109 评论 · <a href="https://news.ycombinator.com/item?id=51093501">HN 讨论</a></p>
+<p>Linux man-pages 维护团队发出停更信号，原因是长期缺乏资金支持。这再次将底层开源公共基础设施的“谁来资助、如何持续”的老问题推到台前。</p>
+</section><section id="science" data-part data-kind="cat" data-key="science"><h4>科学与工程</h4>
+<h3><a href="https://www.sciencedaily.com/releases/2026/12/261220230524.htm">新型粪便检测可检出 90% 的结直肠癌病例</a></h3>
+<p>科学与工程 · 402 赞 · 147 评论 · <a href="https://news.ycombinator.com/item?id=51076855">HN 讨论</a></p>
+<p>据 ScienceDaily 报道，一项新型粪便检测技术能够检出 90% 的结直肠癌病例。非侵入式早筛灵敏度的提升，有望进一步降低筛查门槛并改善早期干预效果。</p>
+<h3><a href="https://www.sciencedaily.com/releases/2026/12/261220203223.htm">科学家发现蜜蜂缺失的关键营养，蜂群规模最高提升 15 倍</a></h3>
+<p>科学与工程 · 365 赞 · 113 评论 · <a href="https://news.ycombinator.com/item?id=51085572">HN 讨论</a></p>
+<p>研究人员找到了蜜蜂长期缺乏的关键营养成分，实验显示补充后蜂群规模最高可提升 15 倍。这项成果对农业授粉与生态系统保护都具有重要参考价值。</p>
+</section><div class="tags"><a href="/tags/Hacker-News-日报/">#Hacker News 日报</a></div></article><section class="wx-share-entry wrap" data-wx-share-entry data-card-title="Hacker News 日报 · 12 月 29 日：M4 续航与 Ansible 入侵" data-card-desc="今天的 Hacker News 历史首页 覆盖面很广：从 M4 Max 运行 Linux 的续航实测、OpenSSH 10.7 与 Dav1d 1.6.0 发布，到 Ansible" data-card-kicker="Hacker News 日报 · 2026-12-29" data-card-url="https://clarklu.com/p/hn-daily-2026-12-29.html" data-card-file="p-hn-daily-2026-12-29"><img class="wx-share-cover" src="/share/cover-hn-daily.png" width="56" height="56" alt="Hacker News 日报 · 12 月 29 日：M4 续航与 Ansible 入侵 分享缩略图" loading="eager"><div class="wx-share-text"><strong>分享本页</strong><span>生成图片卡片，长按保存或转发到微信</span></div><button type="button" class="wx-share-btn" data-wx-share-open>微信分享</button></section></main><footer class="wrap"><span>克拉克手记 · 克拉克</span><a href="/archives/">搜索与归档</a><a href="/atom.xml">RSS ↗</a></footer><script type="module" src="/_astro/_...route_.astro_astro_type_script_index_0_lang.BSFNn3he.js"></script><dialog class="site-search" id="site-search" data-site-search aria-label="全站搜索"><div class="site-search-panel"><div class="site-search-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><input type="text" data-search-input placeholder="搜索标题或正文，多个关键词用空格分隔…" aria-label="搜索关键词" role="combobox" aria-expanded="true" aria-controls="site-search-results" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"><button type="button" class="site-search-close" data-search-close aria-label="关闭搜索"><kbd aria-hidden="true">Esc</kbd></button></div><div class="site-search-status-row"><div class="site-search-status" data-search-status aria-live="polite"></div><button type="button" class="site-search-share" data-search-share hidden>复制搜索链接</button></div><ul class="site-search-results" id="site-search-results" data-search-results role="listbox" aria-label="搜索结果"></ul><div class="site-search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span><a href="/archives/">搜索与归档 →</a></div></div></dialog><script defer src="/site-search.js"></script></body></html>
