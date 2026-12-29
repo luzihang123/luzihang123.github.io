@@ -1,4 +1,4 @@
-const CACHE = 'clarklu-feed-v3';
+const CACHE = 'clarklu-feed-v4';
 const PRECACHE = ['/feed/', '/en/feed/', '/manifest.webmanifest', '/clark-wind.svg'];
 
 self.addEventListener('install', (event) => {
@@ -16,7 +16,11 @@ self.addEventListener('activate', (event) => {
     caches
       .keys()
       .then((keys) =>
-        Promise.all(keys.filter((key) => key !== CACHE).map((key) => caches.delete(key))),
+        Promise.all(
+          keys
+            .filter((key) => key.startsWith('clarklu-feed-') && key !== CACHE)
+            .map((key) => caches.delete(key)),
+        ),
       )
       .then(() => self.clients.claim()),
   );
