@@ -1,4 +1,4 @@
-const CACHE = 'clarklu-feed-v1';
+const CACHE = 'clarklu-feed-v3';
 const PRECACHE = ['/feed/', '/en/feed/', '/manifest.webmanifest', '/clark-wind.svg'];
 
 self.addEventListener('install', (event) => {
@@ -15,7 +15,9 @@ self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches
       .keys()
-      .then((keys) => Promise.all(keys.filter((key) => key !== CACHE).map((key) => caches.delete(key))))
+      .then((keys) =>
+        Promise.all(keys.filter((key) => key !== CACHE).map((key) => caches.delete(key))),
+      )
       .then(() => self.clients.claim()),
   );
 });
@@ -26,7 +28,8 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
   const path = url.pathname;
-  const feedPage = path === '/feed/' || path === '/feed' || path === '/en/feed/' || path === '/en/feed';
+  const feedPage =
+    path === '/feed/' || path === '/feed' || path === '/en/feed/' || path === '/en/feed';
   const feedAsset =
     path === '/manifest.webmanifest' ||
     path === '/feed-sw.js' ||
@@ -38,7 +41,10 @@ self.addEventListener('fetch', (event) => {
     fetch(request)
       .then((response) => {
         const copy = response.clone();
-        caches.open(CACHE).then((cache) => cache.put(request, copy)).catch(() => {});
+        caches
+          .open(CACHE)
+          .then((cache) => cache.put(request, copy))
+          .catch(() => {});
         return response;
       })
       .catch(() => caches.match(request).then((cached) => cached || caches.match('/feed/'))),
