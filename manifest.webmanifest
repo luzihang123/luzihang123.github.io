@@ -1,0 +1,26 @@
+{
+  "name": "克拉克手记 · 视频流",
+  "short_name": "视频流",
+  "description": "克拉克手记日报视频流：上下滑动浏览近期 YouTube、B站与文字日报。",
+  "start_url": "/feed/",
+  "scope": "/feed/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#07090d",
+  "theme_color": "#07090d",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "/feed-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/feed-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
