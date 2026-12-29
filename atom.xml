@@ -41,6 +41,55 @@ md2pdf 可在无需安装 LaTeX 或浏览器的情况下将 Markdown 文件转�
 &lt;h3&gt;&lt;a href="https://github.com/zhinea/tinydroid"&gt;tinydroid：仅占 50 MB 内存的轻量 Android 11 模拟器&lt;/a&gt;&lt;/h3&gt;
 &lt;p&gt;来源：zhinea/tinydroid ｜ 语言：C ｜ 北京时间 2026-12-28 12:20
 tinydroid 使用 C 语言实现，在无需虚拟机的前提下以单进程方式运行 Android 11 应用，内存占用仅约 50 MB。它支持 Windows、Linux 以及浏览器端运行，为轻量级测试与跨平台演示提供了新的思路。&lt;/p&gt;
+</content></entry><entry><title>V2EX 日报 · 12 月 30 日：Claude 隐患、LumosPDF 与轻静</title><id>https://clarklu.com/p/v2ex-daily-2026-12-30.html</id><link href="https://clarklu.com/p/v2ex-daily-2026-12-30.html"/><published>2026-12-30T00:00:00Z</published><updated>2026-12-30T00:00:00Z</updated><content type="html">&lt;a href="https://clarklu.com/uploads/v2ex-daily-2026-12-30.mp3"&gt;本期音频&lt;/a&gt;&lt;p&gt;2026 年 12 月 30 日的 V2EX 社区讨论兼顾了安全警觉与独立创造。热门区里，本地 PDF 编辑器 LumosPDF 收获高热度，Claude Desktop 被曝曾植入特定模块引发关注，职场复盘与春节返乡议题同样引发共鸣；AI 与效率工具方向则涌现了 A 股模拟券商 TickSim、AI 短剧管线招聘、微信小游戏实践、国产大模型年度实测，以及多款轻量原生与开源小工具。&lt;/p&gt;
+&lt;!-- cat:hot --&gt;
+&lt;h4&gt;热门&lt;/h4&gt;
+&lt;h3&gt;&lt;a href="https://www.v2ex.com/t/1268435"&gt;LumosPDF：浏览器本地编辑 PDF 工具，打磨半年送 20 个终身授权&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：V2EX · 分享创造 · 174 条回复 · 2026-12-30（北京时间）
+针对免费或开源在线 PDF 工具常见的排版错乱与字体变形问题，开发者耗时半年打磨出 LumosPDF，完全在浏览器本地运行且不上传文件。目前自评达到 90% 可用度，并在社区送出 20 个终身 License。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.v2ex.com/t/1268337"&gt;Claude Desktop 被曝曾植入 umber-finch.bin 模块引发讨论&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：V2EX · Claude · 78 条回复 · 2026-12-30（北京时间）
+帖子转发了 Hacker News 原帖讨论，指出 Claude Desktop 中曾植入 &lt;code&gt;umber-finch.bin&lt;/code&gt; 模块。文中同步整理了外部回应、开源检测脚本 &lt;code&gt;Umber-Finch-check&lt;/code&gt;，以及移除了该模块的第三方桌面端项目地址。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.v2ex.com/t/1268403"&gt;北京 35+ 前端被裁两月复盘：面试 3 家与心态调整&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：V2EX · 职场话题 · 96 条回复 · 2026-12-30（北京时间）
+开发者在被裁两个整月后更新求职下篇，记录自己从焦虑想转行到逐步调整心态的过程，并具体复盘了这两个月内参加的 3 家公司面试经历与年度感悟。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.v2ex.com/t/1268535"&gt;过年回哪里起争执：异地夫妻的春节归途分歧&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：V2EX · 情感问题 · 97 条回复 · 2026-12-30（北京时间）
+一对在深圳上班、老家分别位于江西与福建（相距约 600 公里、车程约 6 小时）的夫妻，因春节回谁家过年产生冷战。围绕“一边一年”与“除夕夜先回男方家、初二再回娘家”的折中方案，社区展开了大量讨论。&lt;/p&gt;
+&lt;!-- cat:ai --&gt;
+&lt;h4&gt;AI&lt;/h4&gt;
+&lt;h3&gt;&lt;a href="https://www.v2ex.com/t/1268271"&gt;TickSim：按交易所规则撮合的 A 股模拟券商，开放 API 支持自部署&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：V2EX · 0 条回复 · 2026-12-30（北京时间）
+为解决回测与实盘表现差异大的痛点，TickSim 使用实时行情并按整手、涨跌停、T+1 与盘口逐档成交等交易所规则撮合结算，不碰真钱。接口全开放，支持 Python 程序下单、多账户并行验证及定时或常驻运行，支持 Cloud 版注册与自部署，目前公测中。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.v2ex.com/t/1268620"&gt;杭州团队月薪 3-10 万招聘 AI 应用算法工程师，聚焦 AI 短剧&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：V2EX · 酷工作 · 0 条回复 · 2026-12-30（北京时间）
+该团队位于杭州，主攻 AI 短剧全流程，覆盖网文与海内外短剧数据分析、非标剧本与漫画理解解析，以及剧本创作、分镜、图像视频生成和自动剪辑等环节，寻找习惯亲手折腾新模型与开源项目的工程师。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.v2ex.com/t/1268385"&gt;用 AI 将移车出库玩具改成微信小游戏「小车借个道」&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：V2EX · 0 条回复 · 2026-12-30（北京时间）
+开发者以 4 岁孩子喜欢的移车出库玩具为原型，借助 AI 制作并迭代了两版微信小游戏《小车借个道》。帖中特别对比称，相比 &lt;code&gt;6.2Astra&lt;/code&gt;，&lt;code&gt;gpt6.3Astra&lt;/code&gt; 在设计与高保真还原上的表现明显更强。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.v2ex.com/t/1268626"&gt;国产 AI 大模型 2026 年度观察：9 家厂商、16 款模型工程实测&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：V2EX · 分享发现 · 0 条回复 · 2026-12-30（北京时间）
+作者整理了《国产 AI 大模型发展现状调查报告》，基于 9 家厂商、8 次工程实测和 16 款模型数据展开分析，并探讨了 12 月 8 日 Artificial Analysis 综合智能指数榜与截至 11 月底 OpenRouter 开放权重模型 Token 用量统计之间的差异。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.v2ex.com/t/1268616"&gt;Coding Agent 长期记忆选型：从外挂向量库退回本地 Markdown&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：V2EX · 分享发现 · 2 条回复 · 2026-12-30（北京时间）
+在同时管理十来个本地项目并使用 Hindsight、Mem0 等外挂插件后，开发者发现向量检索容易误召回作废或无关项目记忆，且不便于随时手工修正。因此分享了回归本地 Markdown 管理长期记忆的实际体会。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.v2ex.com/t/1268623"&gt;MAGI-2.5 在线页上线：支持 4-30 秒 1080p 原生音画生成&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：V2EX · 推广 · 0 条回复 · 2026-12-30（北京时间）
+帖子提及 482B 参数的 MAGI-2 开源 BF16 权重达 965 GB，官方说明需 8 张 240 GB 显存卡直接运行，原生分辨率为 540p/720p 且为非商许可。MAGI-2.5 则支持 4-30 秒 1080p 原生音画，以及最多 50 张图片、10 段视频和 10 段音频参考。&lt;/p&gt;
+&lt;!-- cat:tricks --&gt;
+&lt;h4&gt;奇技淫巧&lt;/h4&gt;
+&lt;h3&gt;&lt;a href="https://www.v2ex.com/t/1268585"&gt;轻静 Calmio：WinUI 3 原生白噪音软件，上架微软商店送兑换码&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：V2EX · 分享创造 · 13 条回复 · 2026-12-30（北京时间）
+针对 Windows 常见白噪音软件多为 Electron 套壳占内存、带广告或按月订阅的问题，开发者使用 WinUI 3、Win2D 与 Windows.UI.Composition 从头构建了「轻静 Calmio」，现已上架 Microsoft Store 并在站内送出 20 个兑换码。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.v2ex.com/t/1268609"&gt;SkillScene：用 Rust 按场景聚合 AI Skill，减少上下文占用&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：V2EX · 程序员 · 3 条回复 · 2026-12-30（北京时间）
+为解决平时积攒的 Skill 过多导致占用上下文和频繁误触发的困扰，开发者用 Rust 写了一个本地聚合小工具 SkillScene。它可将低频 Skill 打包成场景 Skill，同时保留常用 Skill 独立放置在外层。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.v2ex.com/t/1268593"&gt;EasySend：3.7M 的 iOS/Mac 隔空投送传文本工具，核心协议开源&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：V2EX · Apple · 3 条回复 · 2026-12-30（北京时间）
+因系统隔空投送发送文本需先打开备忘录中转，开发者让 AI 编写了 iOS 与 Mac 双端应用 EasySend。安装包仅 3.7M、无服务器，支持附近设备与蓝牙传输，核心传输协议 EasySendCore 已开源。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.v2ex.com/t/1268628"&gt;零修改二进制：用原生 NTFS ACL 禁用 WorkBuddy 指纹采集&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：V2EX · 分享创造 · 0 条回复 · 2026-12-30（北京时间）
+开发者实测 WorkBuddy v5.13.2 内嵌的 &lt;code&gt;TuringShieldSDK.dll&lt;/code&gt; 与 &lt;code&gt;qimei.dll&lt;/code&gt; 会在后台活跃运行，&lt;code&gt;main.log&lt;/code&gt; 显示每 5 分钟刷新一次设备令牌、单日上百次。为此开源了基于原生 NTFS ACL 的零侵入体检与拦截小工具。&lt;/p&gt;
 </content></entry><entry><title>YouTube 日报 · 12 月 30 日：RTX算力、AI动漫与游戏</title><id>https://clarklu.com/p/youtube-daily-2026-12-30.html</id><link href="https://clarklu.com/p/youtube-daily-2026-12-30.html"/><published>2026-12-30T00:00:00Z</published><updated>2026-12-30T00:00:00Z</updated><content type="html">&lt;a href="https://clarklu.com/uploads/youtube-daily-2026-12-30.mp3"&gt;本期音频&lt;/a&gt;&lt;p&gt;过去 40 小时里，YouTube 科技与影像圈的新内容集中在三大主线：一是对云端大模型可靠性的反思与地端大显存算力设备的实测，二是 AI 在量化交易、短视频制作与游戏开发等垂直场景的工作流落地，三是年末相机盘点与新镜头、家庭影院硬件的集中体验。本期精选 13 条值得一看的视频，帮你快速掌握最新动态。&lt;/p&gt;
 &lt;!-- cat:ai --&gt;
 &lt;h4&gt;AI&lt;/h4&gt;
