@@ -89,7 +89,8 @@
       } catch {}
     };
     let muted = readMuted();
-    let soundUnlocked = false;
+    // Preference and a per-card autoplay failure are separate states.
+    let soundNeedsTap = false;
     let settleTimer = 0;
     let pendingCard = null;
     let advancing = false;
@@ -122,14 +123,25 @@
         .map((btn) => btn.dataset.feedDate)
         .filter((value) => value && value !== 'all');
 
-    function syncSoundUi(hint) {
-      const label = muted ? (en ? 'Muted' : '静音') : en ? 'Sound' : '有声';
-      soundBtn.setAttribute('aria-pressed', String(!muted));
+    function syncSoundUi(hint = false) {
+      soundNeedsTap = Boolean(hint && !muted);
+      const label = soundNeedsTap
+        ? en
+          ? 'Tap for sound'
+          : '点按开声'
+        : muted
+          ? en
+            ? 'Muted'
+            : '静音'
+          : en
+            ? 'Sound'
+            : '有声';
+      soundBtn.setAttribute('aria-pressed', String(!muted && !soundNeedsTap));
       soundBtn.setAttribute('aria-label', label);
-      soundBtn.title = hint ? (en ? 'Tap for sound' : '点按开声') : label;
-      soundLabel.textContent = hint ? (en ? 'Unmute' : '开声') : label;
-      soundBtn.classList.toggle('is-muted', muted);
-      soundBtn.classList.toggle('is-hint', Boolean(hint));
+      soundBtn.title = label;
+      soundLabel.textContent = label;
+      soundBtn.classList.toggle('is-muted', muted || soundNeedsTap);
+      soundBtn.classList.toggle('is-hint', soundNeedsTap);
     }
 
     function playerSrc(card) {
@@ -141,14 +153,14 @@
           id +
           '?autoplay=1&mute=' +
           muteFlag +
-          '&playsinline=1&rel=0&enablejsapi=1&origin=' +
+          '&playsinline=1&controls=1&rel=0&enablejsapi=1&origin=' +
           encodeURIComponent(location.origin)
         );
       }
       return (
         'https://player.bilibili.com/player.html?bvid=' +
         id +
-        '&page=1&high_quality=1&danmaku=0&autoplay=1&muted=' +
+        '&p=1&danmaku=0&autoplay=1&muted=' +
         muteFlag
       );
     }
@@ -209,6 +221,51 @@
       } catch {}
     }
 
+    function youtubeSoundFallback(card) {
+      if (active !== card || muted || card._ytMutedFallback || !card._ytPlayer) return false;
+      card._ytMutedFallback = true;
+      syncSoundUi(true);
+      playerStatus(
+        card,
+        en
+          ? 'Browser blocked sound. Trying muted playback; tap for sound or use the native player.'
+          : '浏览器拦截有声自动播放，正在尝试静音起播；点按开声或直接操作播放器。',
+        true,
+      );
+      try {
+        card._ytPlayer.mute();
+        card._ytPlayer.playVideo();
+      } catch {}
+      return true;
+    }
+
+    function youtubeAutoplayTimeout(card, stillActive) {
+      clearTimeout(card._playerTimer);
+      card._playerTimer = setTimeout(() => {
+        if (!stillActive() || card._ytPlaying) return;
+        if (card._ytReady && youtubeSoundFallback(card)) {
+          // One fallback only, then leave the original player usable.
+          youtubeAutoplayTimeout(card, stillActive);
+        } else {
+          playerBlocked(card);
+        }
+      }, 8000);
+    }
+
+    function bilibiliHint(card) {
+      // Bilibili's mobile redirect does not expose a documented playback-state API.
+      // Do not infer actual playback from iframe load, or endlessly remount.
+      if (matchMedia('(pointer: coarse)').matches || navigator.maxTouchPoints > 0) {
+        playerStatus(
+          card,
+          en
+            ? 'Autoplay requested. If the video stays at 0:00, tap Play in the Bilibili player.'
+            : '已请求自动播放；若 B站停在 0:00，请直接点击播放器的播放按钮。',
+          true,
+        );
+      }
+    }
+
     function advanceAfterEnd(card) {
       if (!card || card !== active || advancing) return;
       if (!sheet.hidden) return;
@@ -227,12 +284,16 @@
       const iframe = card.querySelector('[data-feed-frame] iframe');
       if (!iframe) return;
       iframe.src = playerSrc(card);
+      bilibiliHint(card);
     }
 
     function stopCard(card) {
       if (!card) return;
       clearTimeout(card._playerTimer);
       card._ytPlaying = false;
+      card._ytReady = false;
+      card._ytMutedFallback = false;
+      card._audioAttempt = (card._audioAttempt || 0) + 1;
       const player = card._ytPlayer;
       card._ytPlayer = null;
       if (player) {
@@ -267,24 +328,24 @@
       const frame = card.querySelector('[data-feed-frame]');
       if (!frame || !card.dataset.videoId) return;
       const iframe = document.createElement('iframe');
-      iframe.src = playerSrc(card);
       iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
       iframe.allowFullscreen = true;
       iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+      iframe.src = playerSrc(card);
       iframe.title = card.querySelector('h2')?.textContent || 'video';
       // Keep third-party native controls clickable. Swipes use the surrounding card / navigation bar.
       frame.replaceChildren(iframe);
       frame.hidden = false;
       card.querySelector('[data-feed-play]').hidden = true;
       playerStatus(card);
-      if (card.dataset.platform !== 'youtube') return;
+      if (card.dataset.platform !== 'youtube') {
+        bilibiliHint(card);
+        return;
+      }
+      card._ytReady = false;
+      card._ytMutedFallback = false;
       const stillActive = () => active === card && frame.contains(iframe);
-      card._playerTimer = setTimeout(() => {
-        if (stillActive() && !card._ytPlaying) {
-          playerBlocked(card);
-          if (!muted) syncSoundUi(true);
-        }
-      }, 10000);
+      youtubeAutoplayTimeout(card, stillActive);
       loadYouTubeApi()
         .then((YT) => {
           if (!stillActive()) return;
@@ -293,14 +354,31 @@
             events: {
               onReady: (event) => {
                 if (!current(event)) return;
-                applyYoutubeMute(card, true);
+                card._ytReady = true;
+                if (!card._ytMutedFallback) applyYoutubeMute(card, true);
               },
               onStateChange: (event) => {
                 if (!current(event)) return;
                 if (event.data === 1) {
                   clearTimeout(card._playerTimer);
                   card._ytPlaying = true;
-                  playerStatus(card);
+                  const actualMuted =
+                    typeof event.target.isMuted === 'function'
+                      ? event.target.isMuted()
+                      : card._ytMutedFallback;
+                  if (!muted && actualMuted) {
+                    card._ytMutedFallback = true;
+                    syncSoundUi(true);
+                    playerStatus(
+                      card,
+                      en ? 'Playing muted. Tap for sound.' : '视频已静音起播，点按开声。',
+                      true,
+                    );
+                  } else {
+                    card._ytMutedFallback = false;
+                    syncSoundUi(false);
+                    playerStatus(card);
+                  }
                 } else if (event.data === 0 && card._ytPlaying) {
                   card._ytPlaying = false;
                   advanceAfterEnd(card);
@@ -313,7 +391,8 @@
               },
               onAutoplayBlocked: (event) => {
                 if (!current(event)) return;
-                playerBlocked(card);
+                if (!youtubeSoundFallback(card)) playerBlocked(card);
+                // A second block never triggers another silent retry.
                 if (!muted) syncSoundUi(true);
               },
             },
@@ -421,36 +500,24 @@
     async function playAudio(card) {
       const audio = card.querySelector('audio');
       if (!audio) return;
+      const attempt = (card._audioAttempt || 0) + 1;
+      card._audioAttempt = attempt;
       audio.muted = muted;
+      const toggle = card.querySelector('[data-audio-toggle]');
       try {
         await audio.play();
-        if (active !== card) {
-          audio.pause();
+        if (active !== card || card._audioAttempt !== attempt) {
+          if (active !== card) audio.pause();
           return;
         }
-        const toggle = card.querySelector('[data-audio-toggle]');
         if (toggle) toggle.textContent = en ? 'Pause' : '暂停';
-        if (!muted) {
-          soundUnlocked = true;
-          syncSoundUi(false);
-        }
+        syncSoundUi(false);
       } catch {
-        if (active !== card) return;
-        // Keep the global preference unmuted. Mobile browsers may block
-        // audible autoplay until a tap; play muted locally and ask for a tap.
-        if (!muted) {
-          audio.muted = true;
-          try {
-            await audio.play();
-            if (active !== card) {
-              audio.pause();
-              return;
-            }
-            const toggle = card.querySelector('[data-audio-toggle]');
-            if (toggle) toggle.textContent = en ? 'Pause' : '暂停';
-          } catch {}
-        }
-        if (active === card && !muted && !soundUnlocked) syncSoundUi(true);
+        if (active !== card || card._audioAttempt !== attempt) return;
+        if (toggle) toggle.textContent = en ? 'Play' : '播放';
+        // Silent narration is not useful: wait for a direct tap rather than
+        // consuming an episode silently and then skipping to the next one.
+        if (!muted) syncSoundUi(true);
       }
     }
 
@@ -458,6 +525,7 @@
       if (!card || card.hidden || active === card) return;
       if (active) stopCard(active);
       active = card;
+      syncSoundUi(false);
       if (card.dataset.kind === 'video') {
         const frame = card.querySelector('[data-feed-frame]');
         if (!frame?.querySelector('iframe')) mountPlayer(card);
@@ -480,27 +548,54 @@
     function applySoundToActive() {
       if (!active) return;
       const audio = active.querySelector('audio');
-      if (audio) audio.muted = muted;
-      if (active.dataset.platform === 'youtube') applyYoutubeMute(active, !muted);
-      else if (active.dataset.platform === 'bilibili') remountBilibili(active);
-    }
-
-    function unlockSound() {
-      if (soundUnlocked) return;
-      soundUnlocked = true;
-      if (muted) return;
-      syncSoundUi(false);
-      applySoundToActive();
-      if (active?.dataset.kind === 'text') playAudio(active);
+      if (audio) {
+        audio.muted = muted;
+        if (!muted) playAudio(active);
+      }
+      if (active.dataset.platform === 'youtube') {
+        active._ytMutedFallback = false;
+        applyYoutubeMute(active, !muted);
+        if (muted) playerStatus(active);
+        else {
+          const card = active;
+          const player = card._ytPlayer;
+          // A running, muted iframe may not fire another PLAYING event after
+          // unmuting; reconcile the displayed hint with the real player.
+          setTimeout(() => {
+            if (
+              active !== card ||
+              muted ||
+              card._ytPlayer !== player ||
+              !card._ytPlaying ||
+              !player
+            )
+              return;
+            try {
+              if (typeof player.isMuted === 'function' && !player.isMuted()) {
+                card._ytMutedFallback = false;
+                syncSoundUi(false);
+                playerStatus(card);
+              } else if (card._ytMutedFallback) syncSoundUi(true);
+            } catch {}
+          }, 700);
+        }
+      } else if (active.dataset.platform === 'bilibili') {
+        remountBilibili(active);
+      }
     }
 
     function toggleSound() {
+      // A hint says "tap for sound", so the next tap retries sound.
+      // It must not invert the user's default-on preference to muted.
+      if (soundNeedsTap && !muted) {
+        syncSoundUi(false);
+        applySoundToActive();
+        return;
+      }
       muted = !muted;
-      soundUnlocked = true;
       writeMuted();
       syncSoundUi(false);
       applySoundToActive();
-      if (!muted && active?.dataset.kind === 'text') playAudio(active);
     }
 
     function syncDateUi() {
@@ -554,17 +649,36 @@
     }
 
     function currentIndex() {
-      return Math.max(
-        0,
-        Math.min(cards().length - 1, Math.round(scroller.scrollTop / scroller.clientHeight)),
-      );
+      const visible = cards();
+      const top = scroller.scrollTop;
+      // clientHeight is rounded, while fractional mobile viewport sizes accumulate.
+      // Use measured card offsets so hundreds of slides never drift out of alignment.
+      let best = 0;
+      let distance = Infinity;
+      for (let i = 0; i < visible.length; i++) {
+        const d = Math.abs(visible[i].offsetTop - top);
+        if (d < distance) {
+          best = i;
+          distance = d;
+        } else break;
+      }
+      return best;
     }
 
-    function go(delta) {
+    function go(delta, fromGesture = false) {
       const visible = cards();
       const next = Math.max(0, Math.min(visible.length - 1, currentIndex() + delta));
-      if (visible[next]) {
-        scroller.scrollTo({ top: next * scroller.clientHeight, behavior: 'smooth' });
+      const target = visible[next];
+      if (!target || target === active) return;
+      if (fromGesture) {
+        // Mount inside the actual click/touchend handler. Browser permissions
+        // still apply, but do not lose transient activation in a debounce.
+        clearTimeout(settleTimer);
+        pendingCard = target;
+        scroller.scrollTo({ top: target.offsetTop, behavior: 'instant' });
+        activateCard(target);
+      } else {
+        scroller.scrollTo({ top: target.offsetTop, behavior: 'smooth' });
       }
     }
 
@@ -632,7 +746,7 @@
         const dy = point.clientY - start.y;
         if (Math.abs(dy) >= 45 && Math.abs(dy) > 1.2 * Math.abs(point.clientX - start.x)) {
           if (event.cancelable) event.preventDefault();
-          go(dy < 0 ? 1 : -1);
+          go(dy < 0 ? 1 : -1, true);
         }
       },
       { passive: false },
@@ -671,9 +785,8 @@
     });
 
     soundBtn.addEventListener('click', toggleSound);
-    app.addEventListener('pointerdown', unlockSound);
-    app.querySelector('[data-feed-prev]').addEventListener('click', () => go(-1));
-    app.querySelector('[data-feed-next]').addEventListener('click', () => go(1));
+    app.querySelector('[data-feed-prev]').addEventListener('click', () => go(-1, true));
+    app.querySelector('[data-feed-next]').addEventListener('click', () => go(1, true));
 
     scroller.addEventListener('click', (event) => {
       const card = event.target.closest('[data-feed-card]');
@@ -701,6 +814,7 @@
         stopAll(card);
         stopCard(card);
         active = card;
+        syncSoundUi(false);
         mountPlayer(card);
       }
       if (event.target.closest('[data-feed-detail]')) openDetail(card);
@@ -727,6 +841,7 @@
         if (audio.paused) {
           playAudio(card);
         } else {
+          card._audioAttempt = (card._audioAttempt || 0) + 1;
           audio.pause();
           btn.textContent = en ? 'Play' : '播放';
         }
@@ -793,11 +908,11 @@
         return;
       if (event.key === 'ArrowDown' || event.key === 'j' || event.key === 'J') {
         event.preventDefault();
-        go(1);
+        go(1, true);
       }
       if (event.key === 'ArrowUp' || event.key === 'k' || event.key === 'K') {
         event.preventDefault();
-        go(-1);
+        go(-1, true);
       }
       if (event.key === 'm' || event.key === 'M') toggleSound();
       if (event.key === 'Escape') closeDetail();
