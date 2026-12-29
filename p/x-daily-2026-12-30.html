@@ -1,0 +1,115 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script>
+      // 首屏绘制前应用已保存的主题（light / dark），避免深浅色闪烁；未保存则跟随系统。
+      (() => {
+        try {
+          const t = localStorage.getItem('theme');
+          if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+        } catch {}
+      })();
+    </script><title>X 日报 · 12 月 30 日：谷歌泄码、Ichor 与免费额度 · 克拉克手记</title><meta property="og:site_name" content="克拉克手记"><meta name="description" content="跨年倒计时之际，AI 圈同时迎来安全事件、新工具发布与一波年底免费额度冲刺。今日焦点集中在谷歌披露 Gemini 4 测试环境遭入侵、Antigravity 上线四项远程与插件更新"><meta property="og:title" content="X 日报 · 12 月 30 日：谷歌泄码、Ichor 与免费额度"><meta property="og:url" content="https://clarklu.com/p/x-daily-2026-12-30.html"><meta property="og:type" content="article"><meta property="og:description" content="跨年倒计时之际，AI 圈同时迎来安全事件、新工具发布与一波年底免费额度冲刺。今日焦点集中在谷歌披露 Gemini 4 测试环境遭入侵、Antigravity 上线四项远程与插件更新"><meta property="og:image" content="https://clarklu.com/share/cover-x-daily.png"><meta property="og:image:secure_url" content="https://clarklu.com/share/cover-x-daily.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta property="og:image:alt" content="X 日报 · 12 月 30 日：谷歌泄码、Ichor 与免费额度"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://clarklu.com/share/cover-x-daily.png"><meta property="og:audio" content="https://clarklu.com/uploads/x-daily-2026-12-30.mp3"><link rel="icon" type="image/svg+xml" href="/clark-wind.svg"><link rel="canonical" href="https://clarklu.com/p/x-daily-2026-12-30.html"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"X 日报 · 12 月 30 日：谷歌泄码、Ichor 与免费额度","datePublished":"2026-12-30","inLanguage":"zh-CN","author":{"@type":"Person","name":"克拉克","url":"https://clarklu.com/"},"mainEntityOfPage":"https://clarklu.com/p/x-daily-2026-12-30.html"}</script><link rel="alternate" type="application/atom+xml" title="克拉克手记" href="/atom.xml"><link rel="stylesheet" href="/_astro/_..CxY5gUf8.css"></head><body><header><div class="wrap top"><a class="brand" href="/"><img src="/clark-wind.svg" width="34" height="34" alt="">克拉克手记</a><nav><a href="/">首页</a><a href="/essays/">博客</a><details class="nav-daily"><summary aria-current="page">日报</summary><div class="nav-daily-menu"><a href="/daily/" aria-current="page">X 日报</a><a href="/v2ex-daily/">V2EX 日报</a><a href="/linuxdo/">Linux.do 日报</a><a href="/hn-daily/">Hacker News 日报</a><a href="/github-daily/">GitHub 日报</a><a href="/youtube-daily/">YouTube 日报</a><a href="/bilibili-daily/">B站日报</a><a href="/podcast-daily/">Podcast 日报</a><a class="nav-daily-listen" href="/listen/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14v-2a9 9 0 0 1 18 0v2"></path><path d="M21 16a2 2 0 0 1-2 2h-1v-6h1a2 2 0 0 1 2 2z"></path><path d="M3 16a2 2 0 0 0 2 2h1v-6H5a2 2 0 0 0-2 2z"></path></svg>连续收听</a><a class="nav-daily-feed" href="/feed/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"></rect><path d="m10 9 6 3-6 3z"></path></svg>视频流</a></div></details><a href="/guides/">教程</a><a href="/s/">说说</a><a href="/links/">Links</a><a href="/products/">产品</a><a href="/resume/">简历</a><a href="/archives/">归档</a><a href="/about/">关于</a></nav><a class="lang" href="/en/">EN 首页 ↗</a><button type="button" class="theme-toggle" data-theme-toggle data-label-system="跟随系统" data-label-light="浅色" data-label-dark="深色" data-prefix="主题" data-next-prefix="点击切换为" title="主题：跟随系统（点击切换为浅色）" aria-label="主题：跟随系统，点击切换为浅色"><span class="theme-system"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg><span>自动</span></span><span class="theme-light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg><span>浅色</span></span><span class="theme-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg><span>深色</span></span></button><button type="button" class="search-toggle" data-search-open aria-haspopup="dialog" aria-expanded="false" aria-controls="site-search" aria-label="搜索（快捷键 Ctrl+K 或 /）" title="搜索（Ctrl+K 或 /）"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><kbd data-search-kbd aria-hidden="true">Ctrl K</kbd></button></div></header><script>
+      (() => {
+        const btn = document.querySelector('[data-theme-toggle]');
+        if (!btn) return;
+        const order = ['system', 'light', 'dark'];
+        const html = document.documentElement;
+        const current = () =>
+          html.dataset.theme === 'light' || html.dataset.theme === 'dark'
+            ? html.dataset.theme
+            : 'system';
+        const label = (k) => btn.dataset['label' + k[0].toUpperCase() + k.slice(1)];
+        const sync = () => {
+          const cur = current();
+          const next = order[(order.indexOf(cur) + 1) % order.length];
+          const text =
+            btn.dataset.prefix + '：' + label(cur) + '，' + btn.dataset.nextPrefix + label(next);
+          btn.setAttribute(
+            'aria-label',
+            text
+              .replace('：', html.lang === 'en' ? ': ' : '：')
+              .replace('，', html.lang === 'en' ? ', ' : '，'),
+          );
+          btn.title =
+            text
+              .replace('：', html.lang === 'en' ? ': ' : '：')
+              .replace('，', html.lang === 'en' ? ' (' : '（') + (html.lang === 'en' ? ')' : '）');
+          btn.dataset.mode = cur;
+        };
+        const apply = (mode) => {
+          if (mode === 'light' || mode === 'dark') html.dataset.theme = mode;
+          else delete html.dataset.theme;
+          try {
+            if (mode === 'system') localStorage.removeItem('theme');
+            else localStorage.setItem('theme', mode);
+          } catch {}
+          sync();
+        };
+        btn.addEventListener('click', () =>
+          apply(order[(order.indexOf(current()) + 1) % order.length]),
+        );
+        addEventListener('storage', (e) => {
+          if (e.key !== 'theme' && e.key !== null) return;
+          const t = e.key === null ? null : e.newValue;
+          if (t === 'light' || t === 'dark') html.dataset.theme = t;
+          else delete html.dataset.theme;
+          sync();
+        });
+        sync();
+      })();
+    </script><main class="wrap"><article data-share-article data-share-title="X 日报 · 12 月 30 日：谷歌泄码、Ichor 与免费额度" data-share-meta="X 日报 · 2026-12-30" data-share-type="x-daily" data-share-site="克拉克手记" data-share-canonical="https://clarklu.com/p/x-daily-2026-12-30.html"><div class="meta">X 日报 / 2026-12-30  · 仅中文</div><p class="byline">克拉克手记 · 克拉克</p><h1>X 日报 · 12 月 30 日：谷歌泄码、Ichor 与免费额度</h1><audio controls preload="none" src="/uploads/x-daily-2026-12-30.mp3"></audio><div class="listen"><a href="/uploads/x-daily-2026-12-30.mp3" download>下载本期音频</a><button id="speak" hidden>朗读本期</button></div><div><p>跨年倒计时之际，AI 圈同时迎来安全事件、新工具发布与一波年底免费额度冲刺。今日焦点集中在谷歌披露 Gemini 4 测试环境遭入侵、Antigravity 上线四项远程与插件更新、100% 自举的新系统级语言 Ichor 亮相，以及多款 AI 短视频、游戏制作和量化交易工具链；同时整理了 10 条真实可领取的免费 Token、API 额度与会员活动，供跨年前及时锁仓。</p>
+</div><div class="filters"><button data-filter="all" aria-pressed="true">全部</button><button data-filter="focus" aria-pressed="false">今日焦点</button><button data-filter="tricks" aria-pressed="false">奇技淫巧</button><button data-filter="perks" aria-pressed="false">福利</button><button data-filter="ideas" aria-pressed="false">认知</button><button data-filter="biz" aria-pressed="false">创业/副业思路</button><button data-filter="trends" aria-pressed="false">热门趋势</button></div><section id="focus" data-part data-kind="cat" data-key="focus"><h4>今日焦点</h4>
+<h3><a href="https://x.com/dotey/status/2137993430240219217">谷歌披露 Gemini 4 测试环境遭入侵，代码副本被拷走</a> 12/30 03:25</h3>
+<p>谷歌 12 月 29 日披露，攻击者在 12 月 24 日与 25 日利用涉及员工凭证的漏洞闯入独立云端测试环境，拷走了 Gemini 4 Hydrogen 与 Gemini 4 Carbon 的代码副本。公告与 Alphabet 提交的 8-K 文件均只提及“代码副本”，未明确说明模型权重是否泄露。（点赞 36）</p>
+<h3><a href="https://x.com/antigravity/status/2138005673271075090">Antigravity 上线四项网页与桌面端更新</a> 12/30 04:14</h3>
+<p>本次更新涵盖远程 Agent 增强文件查看器、网页端远程对话分叉、远程网页聊天交互式 MCP 应用以及桌面端与网页端插件同步，现已面向个人 Google 账号开放，增强文件查看器同步支持 Workspace 与企业版。（点赞 1201）</p>
+<h3><a href="https://x.com/yetone/status/2138001161890476321">新系统级编程语言 Ichor 实现 100% 自举</a> 12/30 03:56</h3>
+<p>从编译器、运行时、Wasm32 后端到零 JS 官网生成器全部使用纯 <code>.ichor</code> 编写，并通过 Stage-1 == Stage-2 字节级不动点验证。在 Apple M4 Pro 纯标量双轨基准测试中，性能达到 Clang 17 -O3 C 的 0.95 倍、Go 1.25 的 1.20 倍。（点赞 80）</p>
+<h3><a href="https://x.com/jackluos3lpo/status/2137625055270257087">GPT-6.3 早期测试与后端追踪信号流出</a> 12/29 03:01</h3>
+<p>社区早期测试反馈称 GPT-6.3 Luna 单次调用成本约 0.02 美元（相比 6.2 Sol 的 0.14 美元最高降至 1/7），数学表现对标 6.2 Sol；GPT-6.3 Sol 表现略优于 6.2 Astra，后端活跃测试代号为 haylo-alpha 与 hanova-alpha，官方尚未正式发布。（点赞 48）</p>
+<h3><a href="https://x.com/Tanghulu188/status/2137821673541730369">三款 AI 视频创作工具组成单人制作流水线</a> 12/29 16:03</h3>
+<p>将 3 个视频创作神器接入 Muse 后，可覆盖编剧、导演、摄影、剪辑、后期与成片质检环节，显著减少 AI 短剧、视频号及商业接单中繁琐的中间衔接工作。（点赞 532）</p>
+<h3><a href="https://x.com/Jackmudr/status/2137751963857211672">用 Claude Opus 5.6 做游戏不必从零造轮子</a> 12/29 11:26</h3>
+<p>面对赛车、射击或开放世界游戏开发中容易出问题的穿模与碰撞失效，直接复用 GitHub 上已有的成熟开源模块，比让 AI 从头实现稳定得多。（点赞 222）</p>
+<h3><a href="https://x.com/Jackmudr/status/2137800777783705713">近 19K Star 开源项目为 AI 打包 82 项游戏开发技能</a> 12/29 14:39</h3>
+<p>该仓库面向 Claude Code 与 Codex，打包 82 项专业游戏开发技能，覆盖 Unity、Unreal、Godot、Three.js、Roblox 等 12 种引擎，帮助 AI 更自然地完成角色动作与完整 3D 游戏搭建。（点赞 151）</p>
+<h3><a href="https://x.com/Naiivy9/status/2137673980060590444">从 8.5 万个仓库中精选 35 个量化交易机器人开源工具</a> 12/29 06:16</h3>
+<p>围绕 2027 年量化交易系统搭建，按步骤从 GitHub 85,600 个交易机器人仓库中筛选出 35 个实用项目，每步精选 5 个，覆盖市场标的发现与多市场 API 接入。（点赞 97）</p>
+<h3><a href="https://x.com/PapiSleepy_RF/status/2137822424578080852">Grok Bot 偏度量化策略在 Polymarket 实盘数据分享</a> 12/29 16:05</h3>
+<p>据帖文介绍，该多 AI 代理策略先由 30 秒短动量确定方向，再以半方差拆解上下波动算出偏度，同向才下单；披露数据称单日盈利 1,658 美元，连续 202 天累计 334,927 美元。（点赞 28）</p>
+</section><section id="tricks" data-part data-kind="cat" data-key="tricks"><h4>奇技淫巧</h4>
+<h3><a href="https://x.com/lksmlabc/status/2137731076386607466">开源项目 Freebie Radar：24 小时自动筛查全网福利</a> 12/29 10:03</h3>
+<p>已整合 116 个数据源，覆盖开发者社区、游戏平台与软件限免站；通过规则过滤结合 AI 语义审核筛掉抽奖与推广、提取兑换码，支持 Telegram 实时推送与 Docker 自托管。（点赞 21）</p>
+<h3><a href="https://x.com/PixelAigc/status/2137898442055626790">本地视频生成实测：pi-H3 1.5 比 CrispVAE 快约 4.3 倍</a> 12/29 21:08</h3>
+<p>在 4070 Ti SUPER 16G 显卡、同提示词与同种子条件下，pi-H3 1.5 跑 4 步生成 25 秒视频用时 3 分钟，而 CrispVAE 用时 12 分 57 秒；日常出片可用前者提速，精加工阶段再切回后者。（点赞 23）</p>
+</section><section id="perks" data-part data-kind="cat" data-key="perks"><h4>福利</h4>
+<h3><a href="https://x.com/111xwsm/status/2137880218408759763">年底 4 个官方免费 AI 大额度汇总，部分 12 月 31 日截止</a> 12/29 19:55</h3>
+<p>可领取腾讯云 TokenHub 每模型 100 万 Tokens 外加 3D/视频积分（12 月 31 日前至控制台模型广场右上角“新用户福利免费体验”领取，有效期 1 年，未开后付费不扣钱）、七牛云实名用户每日 1 亿 Token（至 12 月 31 日）、国家超算互联网智能体客户端每日登录 3000 万 Tokens，以及 Sybil 开源模型 Web 与 API 免费（至太平洋时间 2027 年 1 月 1 日 9 点）。（点赞 6）</p>
+<h3><a href="https://x.com/peijiancc/status/2137873758195269967">12 月 29 日羊毛热点：Google 生图、Deepgram 与海外礼包</a> 12/29 19:29</h3>
+<p>除七牛云 <code>qiniu/conatus-free</code> 与腾讯云新人额度外，还涵盖 Google Flow 免费号每天 420 张 0 积分生图、Deepgram 新号免绑卡送 200 美元（约 43,000 分钟转写）、12 月 22 日前注册的 Claude 老号开会员享双倍用量至 1 月 4 日、Cartesia 个人项目申请免费一年 Scale 套餐、HiRey Holiday Perks 礼包（1 月 3 日截止）及 OpenAI 联名 90 分钟 Codex 免费课程。（点赞 4）</p>
+<h3><a href="https://x.com/Jasonwang1211/status/2137934528928977386">Databricks 官方 Trial 免绑卡送 28 天 400 美元额度</a> 12/29 23:31</h3>
+<p>可直调 Claude Opus 5.6、GPT-6.3、Gemini 4 与 DeepSeek；领取时需注意选择 Trial 而非 Free Edition，使用工作邮箱配合 AWS 托管可免自有账号，且 API 令牌仅显示一次需立即保存。（点赞 2）</p>
+<h3><a href="https://x.com/KevinWwwrz/status/2137729382747894070">AI 编程跨年羊毛合集：Docker 沙箱、OpenRouter 与每周千万 Token</a> 12/29 09:56</h3>
+<p>涵盖 Docker Sandboxes 新 sbx+ 送 250 美元云沙箱额度（至 2027 年 1 月 31 日，需绑卡；sbx flex 含 50 美元起步）、OpenCode Console 11 款 0 美元模型、OpenRouter <code>:free</code> 池（未充值每日 50 次）、Devin × ChatGPT 200 美元额度（至 1 月 3 日），以及 GitHub 登录免绑卡每周 1,000 万 DeepSeek V4.1 Flash token。（点赞 3）</p>
+<h3><a href="https://x.com/cy666cy666/status/2137725562538033625">12 月 29 日早间羊毛汇总：额度重置与多项免费 API</a> 12/29 09:41</h3>
+<p>记录了 GPT/Codex 与 Gemini 额度重置消息，以及 PC 端装 Adobe 插件触发 GPT 白送 250 credit、英伟达 Nemotron 免费 API（262K 上下文、40 RPM，需手机验证）、EPOCHAL 搜索 API 开源项目最高 1,000 美元额度、AWS Device Farm 真机测试 1,000 分钟、treg 每日 350 次免费 API 调用与支付宝 AI 福利社智谱 7 天体验卡 0 元领。（点赞 8）</p>
+<h3><a href="https://x.com/ridark_eth/status/2137956762716135790">22+ 项 AI 免费福利索引：涵盖 Claude Ultra、ChatGPT Pro 与 GCP</a> 12/30 00:59</h3>
+<p>整理了超过 22 项 AI 优惠入口，包括 Claude Ultra 6 个月免费、ChatGPT Pro 6 个月免费、Google Cloud 300 美元免费额度，以及 Gemini、Copilot 与 ElevenLabs 等平台活动，点击原帖链接即可按需查阅领取方式。（点赞 145）</p>
+<h3><a href="https://x.com/graywhale_cn/status/2137749873294446772">今日限免与服务器补货，附封号与卡段风险提示</a> 12/29 11:17</h3>
+<p>包含 GPT Plus/Pro 切换美国节点领取 250 credit（Team 不支持）、Epic《异形：隔离》限免（原帖标注 12 月 29 日晚 12 点截止）及 Solare 新加坡免费服务器补货约 400 名额；同时提醒 BiyaPay 485953 卡段注销及多开账号封禁风险。（点赞 1）</p>
+<h3><a href="https://x.com/calbuldelis69/status/2137889064296603777">免绑卡免费 AI 工具清单：编程 API 与每日 400 张图</a> 12/29 20:30</h3>
+<p>汇总无需绑卡的免费编程、图像与创作工具，包括云端免费编程 Agent 与 API（FreeAI）、每日 400 张免费 AI 生图额度，以及可直接接入 Agent 的免费数据 API，详情见原帖链接。（点赞 39）</p>
+<h3><a href="https://x.com/ProjectConstitu/status/2138014773010960442">Act3 AI 视频工具付费套餐赠 5,000 免费积分</a> 12/30 04:50</h3>
+<p>面向视频、短片乃至电影创作者，在注册订阅任意付费版 Act3 AI 套餐时输入优惠码 <code>ProjectConstitution</code>，即可额外获得 5,000 免费积分。（点赞 4）</p>
+<h3><a href="https://x.com/ManusAI/status/2137953780008448317">Manus 联合 SkillsFutureSG 向新加坡公民赠 6 个月权益</a> 12/30 00:47</h3>
+<p>Manus 官方宣布与 SkillsFutureSG 合作，符合条件的新加坡公民可通过活动页面领取 6 个月 Manus 免费使用权益。（点赞 45）</p>
+</section><section id="ideas" data-part data-kind="cat" data-key="ideas"><h4>认知</h4>
+<h3><a href="https://x.com/dotey/status/2137948729605075168">BaoCut 借鉴 Paseo 实现轻量本地多 Agent 编排</a> 12/30 00:27</h3>
+<p>Paseo 采用轻量简洁的架构直接调用系统本地 Agent，没有过多冗余设计，适合二次开发或作为自有 Agent 编排应用的内核，让开发者少走弯路。（点赞 101）</p>
+<h3><a href="https://x.com/fankaishuoai/status/2137942820698968292">AI 时代软件的胜负手在于设计与营销使用场景</a> 12/30 00:04</h3>
+<p>结合 Paseo 作者关于软件哲学的文章，核心观点在于未来软件不应只是功能堆砌，而应围绕“用户如何用这款产品实现需求”来组织产品设计与场景化营销。（点赞 53）</p>
+</section><section id="biz" data-part data-kind="cat" data-key="biz"><h4>创业/副业思路</h4>
+<h3><a href="https://x.com/DIYgod/status/2137938046373036415">MOSS-TTS 降价至 0.2 元/万字符，语音类创业项目重获空间</a> 12/29 23:45</h3>
+<p>MOSS-TTS-2.0-Pro-Preview 将价格压至 0.2 元/万字符，生成百万字小说仅约 20 元，相比 ElevenLabs Eleven v4 成本降低约 96%；此前受制于调用成本的 AI 陪伴、有声书与语音 Agent 项目值得重新评估。（点赞 125）</p>
+</section><section id="trends" data-part data-kind="cat" data-key="trends"><h4>热门趋势</h4>
+<h3><a href="https://x.com/i/trending/2137726575781302652">OpenAI 营收预期承压，IPO 前夕面临 1.25 万亿美元估值拷问</a> 12/29 23:13</h3>
+<p>OpenAI 11 月增速放缓至 3%，上季度消耗现金 135 亿美元，按当前趋势 2027 年底或仅达 610 亿美元，较 1,050 亿美元目标低 440 亿美元；投资人开始要求更明确的成本削减与商业化证据。（点赞 100）</p>
+</section><div class="tags"><a href="/tags/X-日报/">#X 日报</a></div></article><section class="wx-share-entry wrap" data-wx-share-entry data-card-title="X 日报 · 12 月 30 日：谷歌泄码、Ichor 与免费额度" data-card-desc="跨年倒计时之际，AI 圈同时迎来安全事件、新工具发布与一波年底免费额度冲刺。今日焦点集中在谷歌披露 Gemini 4 测试环境遭入侵、Antigravity 上线四项远程与插件更新" data-card-kicker="X 日报 · 2026-12-30" data-card-url="https://clarklu.com/p/x-daily-2026-12-30.html" data-card-file="p-x-daily-2026-12-30"><img class="wx-share-cover" src="/share/cover-x-daily.png" width="56" height="56" alt="X 日报 · 12 月 30 日：谷歌泄码、Ichor 与免费额度 分享缩略图" loading="eager"><div class="wx-share-text"><strong>分享本页</strong><span>生成图片卡片，长按保存或转发到微信</span></div><button type="button" class="wx-share-btn" data-wx-share-open>微信分享</button></section></main><footer class="wrap"><span>克拉克手记 · 克拉克</span><a href="/archives/">搜索与归档</a><a href="/atom.xml">RSS ↗</a></footer><script type="module" src="/_astro/_...route_.astro_astro_type_script_index_0_lang.D_isSWDt.js"></script><dialog class="site-search" id="site-search" data-site-search aria-label="全站搜索"><div class="site-search-panel"><div class="site-search-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><input type="text" data-search-input placeholder="搜索标题或正文，多个关键词用空格分隔…" aria-label="搜索关键词" role="combobox" aria-expanded="true" aria-controls="site-search-results" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"><button type="button" class="site-search-close" data-search-close aria-label="关闭搜索"><kbd aria-hidden="true">Esc</kbd></button></div><div class="site-search-status-row"><div class="site-search-status" data-search-status aria-live="polite"></div><button type="button" class="site-search-share" data-search-share hidden>复制搜索链接</button></div><ul class="site-search-results" id="site-search-results" data-search-results role="listbox" aria-label="搜索结果"></ul><div class="site-search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span><a href="/archives/">搜索与归档 →</a></div></div></dialog><script defer src="/site-search.js"></script></body></html>
