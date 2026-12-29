@@ -1,0 +1,98 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script>
+      // 首屏绘制前应用已保存的主题（light / dark），避免深浅色闪烁；未保存则跟随系统。
+      (() => {
+        try {
+          const t = localStorage.getItem('theme');
+          if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+        } catch {}
+      })();
+    </script><title>GitHub 日报 · 12 月 30 日：OpenCode 与星启引擎 · 克拉克手记</title><meta property="og:site_name" content="克拉克手记"><meta name="description" content="今天的开源动态集中在智能体权限治理、底层推理性能以及多模态创作工具上。OpenCode 与 oh-my-openagent 分别收紧并细化了 API 调用与项目信任边界，llama"><meta property="og:title" content="GitHub 日报 · 12 月 30 日：OpenCode 与星启引擎"><meta property="og:url" content="https://clarklu.com/p/github-daily-2026-12-30.html"><meta property="og:type" content="article"><meta property="og:description" content="今天的开源动态集中在智能体权限治理、底层推理性能以及多模态创作工具上。OpenCode 与 oh-my-openagent 分别收紧并细化了 API 调用与项目信任边界，llama"><meta property="og:image" content="https://clarklu.com/share/cover-github-daily.png"><meta property="og:image:secure_url" content="https://clarklu.com/share/cover-github-daily.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta property="og:image:alt" content="GitHub 日报 · 12 月 30 日：OpenCode 与星启引擎"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://clarklu.com/share/cover-github-daily.png"><meta property="og:audio" content="https://clarklu.com/uploads/github-daily-2026-12-30.mp3"><link rel="icon" type="image/svg+xml" href="/clark-wind.svg"><link rel="canonical" href="https://clarklu.com/p/github-daily-2026-12-30.html"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"GitHub 日报 · 12 月 30 日：OpenCode 与星启引擎","datePublished":"2026-12-30","inLanguage":"zh-CN","author":{"@type":"Person","name":"克拉克","url":"https://clarklu.com/"},"mainEntityOfPage":"https://clarklu.com/p/github-daily-2026-12-30.html"}</script><link rel="alternate" type="application/atom+xml" title="克拉克手记" href="/atom.xml"><link rel="stylesheet" href="/_astro/_..CxY5gUf8.css"></head><body><header><div class="wrap top"><a class="brand" href="/"><img src="/clark-wind.svg" width="34" height="34" alt="">克拉克手记</a><nav><a href="/">首页</a><a href="/essays/">博客</a><details class="nav-daily"><summary aria-current="page">日报</summary><div class="nav-daily-menu"><a href="/daily/">X 日报</a><a href="/v2ex-daily/">V2EX 日报</a><a href="/linuxdo/">Linux.do 日报</a><a href="/hn-daily/">Hacker News 日报</a><a href="/github-daily/" aria-current="page">GitHub 日报</a><a href="/youtube-daily/">YouTube 日报</a><a href="/bilibili-daily/">B站日报</a><a href="/podcast-daily/">Podcast 日报</a><a class="nav-daily-listen" href="/listen/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14v-2a9 9 0 0 1 18 0v2"></path><path d="M21 16a2 2 0 0 1-2 2h-1v-6h1a2 2 0 0 1 2 2z"></path><path d="M3 16a2 2 0 0 0 2 2h1v-6H5a2 2 0 0 0-2 2z"></path></svg>连续收听</a><a class="nav-daily-feed" href="/feed/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"></rect><path d="m10 9 6 3-6 3z"></path></svg>视频流</a></div></details><a href="/guides/">教程</a><a href="/s/">说说</a><a href="/links/">Links</a><a href="/products/">产品</a><a href="/resume/">简历</a><a href="/archives/">归档</a><a href="/about/">关于</a></nav><a class="lang" href="/en/">EN 首页 ↗</a><button type="button" class="theme-toggle" data-theme-toggle data-label-system="跟随系统" data-label-light="浅色" data-label-dark="深色" data-prefix="主题" data-next-prefix="点击切换为" title="主题：跟随系统（点击切换为浅色）" aria-label="主题：跟随系统，点击切换为浅色"><span class="theme-system"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg><span>自动</span></span><span class="theme-light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg><span>浅色</span></span><span class="theme-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg><span>深色</span></span></button><button type="button" class="search-toggle" data-search-open aria-haspopup="dialog" aria-expanded="false" aria-controls="site-search" aria-label="搜索（快捷键 Ctrl+K 或 /）" title="搜索（Ctrl+K 或 /）"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><kbd data-search-kbd aria-hidden="true">Ctrl K</kbd></button></div></header><script>
+      (() => {
+        const btn = document.querySelector('[data-theme-toggle]');
+        if (!btn) return;
+        const order = ['system', 'light', 'dark'];
+        const html = document.documentElement;
+        const current = () =>
+          html.dataset.theme === 'light' || html.dataset.theme === 'dark'
+            ? html.dataset.theme
+            : 'system';
+        const label = (k) => btn.dataset['label' + k[0].toUpperCase() + k.slice(1)];
+        const sync = () => {
+          const cur = current();
+          const next = order[(order.indexOf(cur) + 1) % order.length];
+          const text =
+            btn.dataset.prefix + '：' + label(cur) + '，' + btn.dataset.nextPrefix + label(next);
+          btn.setAttribute(
+            'aria-label',
+            text
+              .replace('：', html.lang === 'en' ? ': ' : '：')
+              .replace('，', html.lang === 'en' ? ', ' : '，'),
+          );
+          btn.title =
+            text
+              .replace('：', html.lang === 'en' ? ': ' : '：')
+              .replace('，', html.lang === 'en' ? ' (' : '（') + (html.lang === 'en' ? ')' : '）');
+          btn.dataset.mode = cur;
+        };
+        const apply = (mode) => {
+          if (mode === 'light' || mode === 'dark') html.dataset.theme = mode;
+          else delete html.dataset.theme;
+          try {
+            if (mode === 'system') localStorage.removeItem('theme');
+            else localStorage.setItem('theme', mode);
+          } catch {}
+          sync();
+        };
+        btn.addEventListener('click', () =>
+          apply(order[(order.indexOf(current()) + 1) % order.length]),
+        );
+        addEventListener('storage', (e) => {
+          if (e.key !== 'theme' && e.key !== null) return;
+          const t = e.key === null ? null : e.newValue;
+          if (t === 'light' || t === 'dark') html.dataset.theme = t;
+          else delete html.dataset.theme;
+          sync();
+        });
+        sync();
+      })();
+    </script><main class="wrap"><article data-share-article data-share-title="GitHub 日报 · 12 月 30 日：OpenCode 与星启引擎" data-share-meta="GitHub 日报 · 2026-12-30" data-share-type="github-daily" data-share-site="克拉克手记" data-share-canonical="https://clarklu.com/p/github-daily-2026-12-30.html"><div class="meta">GitHub 日报 / 2026-12-30  · 仅中文</div><p class="byline">克拉克手记 · 克拉克</p><h1>GitHub 日报 · 12 月 30 日：OpenCode 与星启引擎</h1><audio controls preload="none" src="/uploads/github-daily-2026-12-30.mp3"></audio><div class="listen"><a href="/uploads/github-daily-2026-12-30.mp3" download>下载本期音频</a><button id="speak" hidden>朗读本期</button></div><div><p>今天的开源动态集中在智能体权限治理、底层推理性能以及多模态创作工具上。OpenCode 与 oh-my-openagent 分别收紧并细化了 API 调用与项目信任边界，llama.cpp 继续打磨 HIP 后端内核；与此同时，AI 驱动的量化终端、短视频动效素材库以及 Rust 游戏引擎和可编程音频引擎也带来了不少值得关注的进展。</p>
+</div><div class="filters"><button data-filter="all" aria-pressed="true">全部</button><button data-filter="ai" aria-pressed="false">AI</button><button data-filter="tech" aria-pressed="false">技术与开发</button><button data-filter="tools" aria-pressed="false">工具与效率</button></div><section id="ai" data-part data-kind="cat" data-key="ai"><h4>AI</h4>
+<h3><a href="https://github.com/anomalyco/opencode/releases/tag/v2.7.0">OpenCode v2.7.0 开放受控 API 调用能力</a></h3>
+<p>来源：anomalyco/opencode ｜ 版本：v2.7.0 ｜ 北京时间 2026-12-29 16:51
+Code Mode 脚本现在可以通过 <code>fetch("opencode:///api/...")</code> 调用白名单内的 OpenCode API 路由，并由新增的 <code>opencode_api</code> 权限统一控制。这让自动化脚本在保持权限边界清晰的前提下，能够更灵活地联动 OpenCode 的内部接口。</p>
+<h3><a href="https://github.com/code-yeongyu/oh-my-openagent/releases/tag/v5.1.203">oh-my-openagent v5.1.203 拆分工具调用与项目信任</a></h3>
+<p>来源：code-yeongyu/oh-my-openagent ｜ 版本：v5.1.203 ｜ 北京时间 2026-12-29 19:51
+新版本将“完全访问”权限限定为仅针对工具调用生效，项目级信任成为独立决策。使用者只需执行一次 <code>/trust</code> 并重启，或在单次启动时加上 <code>--approve</code> 参数，即可更细粒度地控制对未知项目及其配置的放行范围。</p>
+<h3><a href="https://github.com/ggml-org/llama.cpp/releases/tag/b13806">llama.cpp b13806 优化 HIP wmma 内核并移植至 CDNA</a></h3>
+<p>来源：ggml-org/llama.cpp ｜ 版本：b13806 ｜ 北京时间 2026-12-30 05:25
+本次构建改进了 HIP 后端的 <code>wmma</code> <code>mmq-few</code> 内核，并将其移植至 CDNA 架构的 <code>mfma</code> 指令集。对于依赖 AMD GPU 运行本地量化模型推理的团队而言，这类底层内核优化有助于持续压榨硬件吞吐。</p>
+<h3><a href="https://github.com/Toklove/SelfEvolvingTrader">SelfEvolvingTrader：具备经验记忆的 AI 量化交易终端</a></h3>
+<p>来源：Toklove/SelfEvolvingTrader ｜ 语言：Python ｜ 北京时间 2026-12-23 14:40
+该项目构建了一个面向价格行为分析的自演化 AI 交易终端，内置大语言模型经验卡记忆机制、可插拔策略包、MCP 服务、多交易所适配器及离线演示模式。它将回测、策略迭代与智能体记忆整合到同一工作台中，适合用于研究 AI 辅助交易框架的设计。</p>
+<h3><a href="https://github.com/Aaryan6/ai-video-library">ai-video-library：面向 AI 视频工作流的 490+ 动态素材库</a></h3>
+<p>来源：Aaryan6/ai-video-library ｜ 语言：HTML ｜ 北京时间 2026-12-25 20:38
+这是一个开源的实时 HTML、CSS 与 GSAP 动效集合，包含 490 多套字幕样式、动画、主题、代码背景、合成音效以及 AI 纯音乐，专为 AI 视频制作工作流设计。创作者可以直接复用这些可编程视觉与音频组件，加快短视频合成与后期节奏把控。</p>
+<h3><a href="https://github.com/ZSeven-W/op-nova/releases/tag/v0.3.2">OP Nova · 星启 v0.3.2：Rust 构建的 AI 原生游戏引擎</a></h3>
+<p>来源：ZSeven-W/op-nova ｜ 版本：v0.3.2 ｜ 北京时间 2026-12-29 16:39
+OP Nova · 星启是一款支持 macOS、Windows 与 Linux 的 AI 原生游戏引擎，基于 Rust 编写以兼顾执行效率与内存安全。0.3.2 版本强调开箱即玩：在空项目中按 F5 即可启动并体验游戏，按 Esc 回到编辑器将目标数量从 12 调整为 3 后再按 F5，便会立即按新规则计分，且无需登录账号或调用模型。</p>
+<h3><a href="https://github.com/zaffre001/synthdive/releases/tag/v0.2.0">SynthDive v0.2.0：可由 AI 直接操作的游戏音频引擎</a></h3>
+<p>来源：zaffre001/synthdive ｜ 版本：v0.2.0 ｜ 北京时间 2026-12-29 21:53
+SynthDive 是一款支持 AI 直接操控的游戏音频引擎兼可编程数字音频工作站（DAW）。v0.2.0 是其首次发布到 PyPI 的版本，不仅渲染速度更快、支持将乐谱导出至 DAW，还附带了能让智能体自主发现并使用该引擎的技能模块。</p>
+</section><section id="tech" data-part data-kind="cat" data-key="tech"><h4>技术与开发</h4>
+<h3><a href="https://github.com/PrefectHQ/fastmcp/releases/tag/v4.2.12">fastmcp v4.2.12 修复 OAuth 登录与 FastAPI 依赖安全问题</a></h3>
+<p>来源：PrefectHQ/fastmcp ｜ 版本：v4.2.12 ｜ 北京时间 2026-12-29 06:05
+本次版本修复了客户端中保存的 OAuth 登录相关的安全隐患，解决了 FastAPI 依赖项可能被客户端填充的问题，并确保 HTTP 服务器在停止时能正确执行清理。同时还涵盖多项 OpenAPI、代理与 OAuth 兼容性修复，建议在生产环境中尽快升级。</p>
+<h3><a href="https://github.com/vercel/ai/releases/tag/ai%407.1.22">Vercel AI SDK ai@7.1.22 优化工具审批回放性能</a></h3>
+<p>来源：vercel/ai ｜ 版本：<a href="mailto:ai@7.1.22">ai@7.1.22</a> ｜ 北京时间 2026-12-29 10:12
+在 <code>processUIMessageStream</code> 中对工具部分建立索引，避免在工具审批回放过程中出现平方级的查找开销，同时将 <code>@ai-sdk/gateway</code> 更新至 4.0.182。对于交互轮次较长、工具调用频繁的聊天应用，这项补丁能显著降低流式处理延迟。</p>
+<h3><a href="https://github.com/facebookresearch/spdl/releases/tag/v0.10.0">SPDL v0.10.0 优化 IO 函数并降低流水线开销</a></h3>
+<p>来源：facebookresearch/spdl ｜ 版本：v0.10.0 ｜ 北京时间 2026-12-30 03:58
+SPDL 在 0.10.0 版本中对 IO 函数进行了优化，并进一步削减了数据流水线的额外开销。在训练与推理数据加载成为瓶颈的场景里，这类轻量级吞吐改进能直接提升管线效率。</p>
+</section><section id="tools" data-part data-kind="cat" data-key="tools"><h4>工具与效率</h4>
+<h3><a href="https://github.com/Goshka49/md2pdf/releases/tag/v0.6.0">md2pdf v0.6.0 推出独立桌面应用</a></h3>
+<p>来源：Goshka49/md2pdf ｜ 版本：v0.6.0 ｜ 北京时间 2026-12-30 03:18
+md2pdf 可在无需安装 LaTeX 或浏览器的情况下将 Markdown 文件转换为排版精美的 PDF 文档。0.6.0 版本正式带来桌面客户端，打开或拖入 Markdown 文件即可选择模板并实时预览页面效果。</p>
+<h3><a href="https://github.com/zhinea/tinydroid">tinydroid：仅占 50 MB 内存的轻量 Android 11 模拟器</a></h3>
+<p>来源：zhinea/tinydroid ｜ 语言：C ｜ 北京时间 2026-12-28 12:20
+tinydroid 使用 C 语言实现，在无需虚拟机的前提下以单进程方式运行 Android 11 应用，内存占用仅约 50 MB。它支持 Windows、Linux 以及浏览器端运行，为轻量级测试与跨平台演示提供了新的思路。</p>
+</section><div class="tags"><a href="/tags/GitHub-日报/">#GitHub 日报</a></div></article><section class="wx-share-entry wrap" data-wx-share-entry data-card-title="GitHub 日报 · 12 月 30 日：OpenCode 与星启引擎" data-card-desc="今天的开源动态集中在智能体权限治理、底层推理性能以及多模态创作工具上。OpenCode 与 oh-my-openagent 分别收紧并细化了 API 调用与项目信任边界，llama" data-card-kicker="GitHub 日报 · 2026-12-30" data-card-url="https://clarklu.com/p/github-daily-2026-12-30.html" data-card-file="p-github-daily-2026-12-30"><img class="wx-share-cover" src="/share/cover-github-daily.png" width="56" height="56" alt="GitHub 日报 · 12 月 30 日：OpenCode 与星启引擎 分享缩略图" loading="eager"><div class="wx-share-text"><strong>分享本页</strong><span>生成图片卡片，长按保存或转发到微信</span></div><button type="button" class="wx-share-btn" data-wx-share-open>微信分享</button></section></main><footer class="wrap"><span>克拉克手记 · 克拉克</span><a href="/archives/">搜索与归档</a><a href="/atom.xml">RSS ↗</a></footer><script type="module" src="/_astro/_...route_.astro_astro_type_script_index_0_lang.D_isSWDt.js"></script><dialog class="site-search" id="site-search" data-site-search aria-label="全站搜索"><div class="site-search-panel"><div class="site-search-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><input type="text" data-search-input placeholder="搜索标题或正文，多个关键词用空格分隔…" aria-label="搜索关键词" role="combobox" aria-expanded="true" aria-controls="site-search-results" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"><button type="button" class="site-search-close" data-search-close aria-label="关闭搜索"><kbd aria-hidden="true">Esc</kbd></button></div><div class="site-search-status-row"><div class="site-search-status" data-search-status aria-live="polite"></div><button type="button" class="site-search-share" data-search-share hidden>复制搜索链接</button></div><ul class="site-search-results" id="site-search-results" data-search-results role="listbox" aria-label="搜索结果"></ul><div class="site-search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span><a href="/archives/">搜索与归档 →</a></div></div></dialog><script defer src="/site-search.js"></script></body></html>

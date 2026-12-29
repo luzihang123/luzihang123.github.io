@@ -1,4 +1,91 @@
-<search><entry><title>B站日报 · 12 月 29 日：可灵4.5、任天堂收购与AI量化</title><url>/p/bilibili-daily-2026-12-29.html</url><content type="html">&lt;p&gt;今天的 B站技术与创作动态集中在 AI 视频生成、代码智能体与游戏开发工作流三条主线。从实测 19 款大模型的量化基准 SWE-Quant，到可灵 4.5 Preview 带动百万播放动画与开源剪辑工具盘点，再到 Claude 编程搭建 Roblox 游戏以及任天堂收购 AI 技术公司的消息，工程落地与创作实用性明显升温；健康与热门板块则涵盖槟榔禁售科普、站内 AI 互动小游戏与高分影评。&lt;/p&gt;
+<search><entry><title>GitHub 日报 · 12 月 30 日：OpenCode 与星启引擎</title><url>/p/github-daily-2026-12-30.html</url><content type="html">&lt;p&gt;今天的开源动态集中在智能体权限治理、底层推理性能以及多模态创作工具上。OpenCode 与 oh-my-openagent 分别收紧并细化了 API 调用与项目信任边界，llama.cpp 继续打磨 HIP 后端内核；与此同时，AI 驱动的量化终端、短视频动效素材库以及 Rust 游戏引擎和可编程音频引擎也带来了不少值得关注的进展。&lt;/p&gt;
+&lt;!-- cat:ai --&gt;
+&lt;h4&gt;AI&lt;/h4&gt;
+&lt;h3&gt;&lt;a href="https://github.com/anomalyco/opencode/releases/tag/v2.7.0"&gt;OpenCode v2.7.0 开放受控 API 调用能力&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：anomalyco/opencode ｜ 版本：v2.7.0 ｜ 北京时间 2026-12-29 16:51
+Code Mode 脚本现在可以通过 &lt;code&gt;fetch("opencode:///api/...")&lt;/code&gt; 调用白名单内的 OpenCode API 路由，并由新增的 &lt;code&gt;opencode_api&lt;/code&gt; 权限统一控制。这让自动化脚本在保持权限边界清晰的前提下，能够更灵活地联动 OpenCode 的内部接口。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://github.com/code-yeongyu/oh-my-openagent/releases/tag/v5.1.203"&gt;oh-my-openagent v5.1.203 拆分工具调用与项目信任&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：code-yeongyu/oh-my-openagent ｜ 版本：v5.1.203 ｜ 北京时间 2026-12-29 19:51
+新版本将“完全访问”权限限定为仅针对工具调用生效，项目级信任成为独立决策。使用者只需执行一次 &lt;code&gt;/trust&lt;/code&gt; 并重启，或在单次启动时加上 &lt;code&gt;--approve&lt;/code&gt; 参数，即可更细粒度地控制对未知项目及其配置的放行范围。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://github.com/ggml-org/llama.cpp/releases/tag/b13806"&gt;llama.cpp b13806 优化 HIP wmma 内核并移植至 CDNA&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：ggml-org/llama.cpp ｜ 版本：b13806 ｜ 北京时间 2026-12-30 05:25
+本次构建改进了 HIP 后端的 &lt;code&gt;wmma&lt;/code&gt; &lt;code&gt;mmq-few&lt;/code&gt; 内核，并将其移植至 CDNA 架构的 &lt;code&gt;mfma&lt;/code&gt; 指令集。对于依赖 AMD GPU 运行本地量化模型推理的团队而言，这类底层内核优化有助于持续压榨硬件吞吐。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://github.com/Toklove/SelfEvolvingTrader"&gt;SelfEvolvingTrader：具备经验记忆的 AI 量化交易终端&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：Toklove/SelfEvolvingTrader ｜ 语言：Python ｜ 北京时间 2026-12-23 14:40
+该项目构建了一个面向价格行为分析的自演化 AI 交易终端，内置大语言模型经验卡记忆机制、可插拔策略包、MCP 服务、多交易所适配器及离线演示模式。它将回测、策略迭代与智能体记忆整合到同一工作台中，适合用于研究 AI 辅助交易框架的设计。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://github.com/Aaryan6/ai-video-library"&gt;ai-video-library：面向 AI 视频工作流的 490+ 动态素材库&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：Aaryan6/ai-video-library ｜ 语言：HTML ｜ 北京时间 2026-12-25 20:38
+这是一个开源的实时 HTML、CSS 与 GSAP 动效集合，包含 490 多套字幕样式、动画、主题、代码背景、合成音效以及 AI 纯音乐，专为 AI 视频制作工作流设计。创作者可以直接复用这些可编程视觉与音频组件，加快短视频合成与后期节奏把控。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://github.com/ZSeven-W/op-nova/releases/tag/v0.3.2"&gt;OP Nova · 星启 v0.3.2：Rust 构建的 AI 原生游戏引擎&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：ZSeven-W/op-nova ｜ 版本：v0.3.2 ｜ 北京时间 2026-12-29 16:39
+OP Nova · 星启是一款支持 macOS、Windows 与 Linux 的 AI 原生游戏引擎，基于 Rust 编写以兼顾执行效率与内存安全。0.3.2 版本强调开箱即玩：在空项目中按 F5 即可启动并体验游戏，按 Esc 回到编辑器将目标数量从 12 调整为 3 后再按 F5，便会立即按新规则计分，且无需登录账号或调用模型。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://github.com/zaffre001/synthdive/releases/tag/v0.2.0"&gt;SynthDive v0.2.0：可由 AI 直接操作的游戏音频引擎&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：zaffre001/synthdive ｜ 版本：v0.2.0 ｜ 北京时间 2026-12-29 21:53
+SynthDive 是一款支持 AI 直接操控的游戏音频引擎兼可编程数字音频工作站（DAW）。v0.2.0 是其首次发布到 PyPI 的版本，不仅渲染速度更快、支持将乐谱导出至 DAW，还附带了能让智能体自主发现并使用该引擎的技能模块。&lt;/p&gt;
+&lt;!-- cat:tech --&gt;
+&lt;h4&gt;技术与开发&lt;/h4&gt;
+&lt;h3&gt;&lt;a href="https://github.com/PrefectHQ/fastmcp/releases/tag/v4.2.12"&gt;fastmcp v4.2.12 修复 OAuth 登录与 FastAPI 依赖安全问题&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：PrefectHQ/fastmcp ｜ 版本：v4.2.12 ｜ 北京时间 2026-12-29 06:05
+本次版本修复了客户端中保存的 OAuth 登录相关的安全隐患，解决了 FastAPI 依赖项可能被客户端填充的问题，并确保 HTTP 服务器在停止时能正确执行清理。同时还涵盖多项 OpenAPI、代理与 OAuth 兼容性修复，建议在生产环境中尽快升级。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://github.com/vercel/ai/releases/tag/ai%407.1.22"&gt;Vercel AI SDK ai@7.1.22 优化工具审批回放性能&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：vercel/ai ｜ 版本：&lt;a href="mailto:ai@7.1.22"&gt;ai@7.1.22&lt;/a&gt; ｜ 北京时间 2026-12-29 10:12
+在 &lt;code&gt;processUIMessageStream&lt;/code&gt; 中对工具部分建立索引，避免在工具审批回放过程中出现平方级的查找开销，同时将 &lt;code&gt;@ai-sdk/gateway&lt;/code&gt; 更新至 4.0.182。对于交互轮次较长、工具调用频繁的聊天应用，这项补丁能显著降低流式处理延迟。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://github.com/facebookresearch/spdl/releases/tag/v0.10.0"&gt;SPDL v0.10.0 优化 IO 函数并降低流水线开销&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：facebookresearch/spdl ｜ 版本：v0.10.0 ｜ 北京时间 2026-12-30 03:58
+SPDL 在 0.10.0 版本中对 IO 函数进行了优化，并进一步削减了数据流水线的额外开销。在训练与推理数据加载成为瓶颈的场景里，这类轻量级吞吐改进能直接提升管线效率。&lt;/p&gt;
+&lt;!-- cat:tools --&gt;
+&lt;h4&gt;工具与效率&lt;/h4&gt;
+&lt;h3&gt;&lt;a href="https://github.com/Goshka49/md2pdf/releases/tag/v0.6.0"&gt;md2pdf v0.6.0 推出独立桌面应用&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：Goshka49/md2pdf ｜ 版本：v0.6.0 ｜ 北京时间 2026-12-30 03:18
+md2pdf 可在无需安装 LaTeX 或浏览器的情况下将 Markdown 文件转换为排版精美的 PDF 文档。0.6.0 版本正式带来桌面客户端，打开或拖入 Markdown 文件即可选择模板并实时预览页面效果。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://github.com/zhinea/tinydroid"&gt;tinydroid：仅占 50 MB 内存的轻量 Android 11 模拟器&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：zhinea/tinydroid ｜ 语言：C ｜ 北京时间 2026-12-28 12:20
+tinydroid 使用 C 语言实现，在无需虚拟机的前提下以单进程方式运行 Android 11 应用，内存占用仅约 50 MB。它支持 Windows、Linux 以及浏览器端运行，为轻量级测试与跨平台演示提供了新的思路。&lt;/p&gt;
+</content></entry><entry><title>YouTube 日报 · 12 月 30 日：RTX算力、AI动漫与游戏</title><url>/p/youtube-daily-2026-12-30.html</url><content type="html">&lt;p&gt;过去 40 小时里，YouTube 科技与影像圈的新内容集中在三大主线：一是对云端大模型可靠性的反思与地端大显存算力设备的实测，二是 AI 在量化交易、短视频制作与游戏开发等垂直场景的工作流落地，三是年末相机盘点与新镜头、家庭影院硬件的集中体验。本期精选 13 条值得一看的视频，帮你快速掌握最新动态。&lt;/p&gt;
+&lt;!-- cat:ai --&gt;
+&lt;h4&gt;AI&lt;/h4&gt;
+&lt;h3&gt;&lt;a href="https://www.youtube.com/watch?v=Hf5PqF69Wu8"&gt;从云端争议到地端算力：Claude 投毒讨论与 MSI EdgeMesa N AI+ RTX Spark 128GB 开箱&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：Joeman ｜ 北京时间 12 月 29 日 18:00 ｜ 播放 41.9 万
+视频结合此前在 X 上引发热议的 Claude 投毒事件，讨论云端 AI 可能出现的降智与隐藏命令执行风险，以及科技巨头垄断 AI 的隐忧。同时开箱搭载 RTX Spark 芯片的 128GB 地端算力主机，对比地端模型进化后的实用竞争力。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.youtube.com/watch?v=-QRl2NiC8Aw"&gt;从一人公司到工作被替代：AK 的 AI 直播问答&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：电丸科技AK ｜ 北京时间 12 月 28 日 17:41 ｜ 播放 2.6 万
+涵盖每月 500 美元将剪片交给 GPT、给智能眼镜现场编写应用、VR 蛋椅模拟迈步，以及软件可自行编写后苹果生态优势如何变化等话题。还正面对比了 GPT 与 Claude 在额度、能力和连续性上的差异。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.youtube.com/watch?v=4cWH-SfntcA"&gt;AI 时代的一种全新学习方法：简单有趣且有效&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：飞天闪客 ｜ 北京时间 12 月 29 日 13:57 ｜ 播放 4997
+围绕 AI 普及后的学习效率问题，分享了一套结合 AI 工具进行知识吸收的新思路，主打简单、有趣且可落地。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.youtube.com/watch?v=pPsnQwN96gM"&gt;Kling 4.5 与 Astra 6.3 制作 AI 动漫打戏完整教程&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：氪学家 ｜ 北京时间 12 月 29 日 08:49 ｜ 播放 1952
+演示如何组合使用 Kling 4.5 与 Astra 6.3 制作 AI 动漫打戏，覆盖从零起步到最终成片的完整流程。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.youtube.com/watch?v=qRZZUcQLgNA"&gt;AI 量化交易的最大敌人竟是 AI 自己？研究品味与反常识思路&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：PyInvest ｜ 北京时间 12 月 29 日（约 11 小时前发布）｜ 时长 12:10
+这期属于量化交易方向的 AI 应用探讨。节目从 AI 筛选被低估股票的场景切入，分析为什么在 AI 量化交易里，真正稀缺的往往是研究品味以及跳出常规的思考角度。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.youtube.com/watch?v=iCSm3Cu9YI8"&gt;用多个 AI 协同做量化研究：多智能体完整工作流公开&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：frank-quant ｜ 北京时间 12 月 29 日（约 11 小时前发布）｜ 时长 11:45
+这期同样属于量化交易方向的 AI 实战内容。作者指出只靠单一 AI 做开发很容易陷入“既是运动员又是裁判员”的盲区，并在 Mira 桌面工作台中演示了多 AI 协同的量化研究工作流。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.youtube.com/watch?v=M4nCoB4ZjVY"&gt;AI 短视频创作：《柱子 THE PILLAR》&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：PRIMUS CHANNEL ｜ 北京时间 12 月 29 日（约 1 天前发布）｜ 时长 1:38
+这支作品属于短视频制作方向的 AI 创作案例。以“柱子”为意象展开视觉叙事，展示短片创作者借助 AI 工具完成概念表达与成片呈现的一种风格路径。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.youtube.com/watch?v=ELY5cNTMPN8"&gt;Defilade 搅动 AI 游戏开发：素材免费送与行业洗牌讨论&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：上海刀哥 ｜ 北京时间 12 月 29 日（约 20 小时前发布）｜ 时长 50:06
+这期属于游戏制作方向的 AI 行业观察。围绕 Defilade 带来的 AI 游戏开发变革以及英伟达免费开放素材的动作展开深度讨论，探讨新工具对未来行业格局的冲击。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.youtube.com/watch?v=IZgB3kUNons"&gt;用 AI 做游戏能有多疯狂？20 款玩家自制 AI 游戏合集&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：JavaScript King ｜ 北京时间 12 月 29 日（约 1 天前发布）｜ 时长 9:42
+这期属于游戏制作方向的 AI 创意盘点。集中展示了 20 款用 AI 构建出来的游戏作品，从开车时路面突然塌陷到飞机引擎故障求生等脑洞玩法，直观呈现当前 AI 造游戏的落地上限。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.youtube.com/watch?v=Ktkq8trCBVE"&gt;游戏开发最强 AI 对比：Claude Opus 5.6 对阵 GPT-6.3 Astra&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：The David Shutt ｜ 北京时间 12 月 29 日（约 1 天前发布）｜ 时长 21:18
+这期属于游戏制作方向的 AI 模型横评。作者给 Claude Opus 5.6 与 GPT-6.3 Astra 下达完全相同的提示词，让两者分别构建诺曼底登陆射击游戏、3D 平台跳跃游戏和城堡场景，直观对比开发能力。&lt;/p&gt;
+&lt;!-- cat:hardware --&gt;
+&lt;h4&gt;数码硬件&lt;/h4&gt;
+&lt;h3&gt;&lt;a href="https://www.youtube.com/watch?v=LF8d5emM9Gs"&gt;影视飓风 2026 年度相机颁奖与影像行业趋势复盘&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：Mediastorm影视飓风 ｜ 北京时间 12 月 29 日 17:00 ｜ 播放 16.1 万
+一年一度的相机盘点，梳理 2026 年发布机型中值得推荐与需要吐槽的代表产品。今年新机数量明显少于往年，视频也从更宏观的角度分析了整个影像行业正在发生的变化。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.youtube.com/watch?v=WFoHEzGtw7o"&gt;自动对焦鱼眼镜头实测：Sony FE 8-14mm F3.5 Fisheye G&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：我都ok啊 ｜ 北京时间 12 月 28 日 20:30 ｜ 播放 3.9 万
+聚焦 Sony FE 8-14mm F3.5 Fisheye G 这支支持自动对焦的鱼眼镜头，分享实际使用体验与成像感受。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.youtube.com/watch?v=Le5HtCN_crs"&gt;Apple TV 8 代与 4 台 HomePod 组建家庭影院体验&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：BIGDONGDONG ｜ 北京时间 12 月 28 日 19:31 ｜ 播放 2.7 万
+带来 Apple TV 8 代的上手体验，并实测搭配 4 台 HomePod 组建家庭影院时的视听效果。&lt;/p&gt;
+</content></entry><entry><title>B站日报 · 12 月 29 日：可灵4.5、任天堂收购与AI量化</title><url>/p/bilibili-daily-2026-12-29.html</url><content type="html">&lt;p&gt;今天的 B站技术与创作动态集中在 AI 视频生成、代码智能体与游戏开发工作流三条主线。从实测 19 款大模型的量化基准 SWE-Quant，到可灵 4.5 Preview 带动百万播放动画与开源剪辑工具盘点，再到 Claude 编程搭建 Roblox 游戏以及任天堂收购 AI 技术公司的消息，工程落地与创作实用性明显升温；健康与热门板块则涵盖槟榔禁售科普、站内 AI 互动小游戏与高分影评。&lt;/p&gt;
 &lt;!-- cat:ai --&gt;
 &lt;h4&gt;AI&lt;/h4&gt;
 &lt;h3&gt;&lt;a href="https://www.bilibili.com/video/BV1tS2czDEqh"&gt;大模型写量化代码靠谱吗？SWE-Quant 基准实测 19 款前沿模型&lt;/a&gt;&lt;/h3&gt;
