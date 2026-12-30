@@ -1,0 +1,94 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script>
+      // 首屏绘制前应用已保存的主题（light / dark），避免深浅色闪烁；未保存则跟随系统。
+      (() => {
+        try {
+          const t = localStorage.getItem('theme');
+          if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+        } catch {}
+      })();
+    </script><title>B站日报 · 12 月 31 日：可灵AI、MiniMax H3与三体 · 克拉克手记</title><meta property="og:site_name" content="克拉克手记"><meta name="description" content="今天是 2026 年 12 月 31 日。今日 B站动态与热门内容里，AI 在量化交易实盘、长视频串联、原创动画与独立游戏开发中继续下沉落地，可灵 AI 动画与 MiniMax H"><meta property="og:title" content="B站日报 · 12 月 31 日：可灵AI、MiniMax H3与三体"><meta property="og:url" content="https://clarklu.com/p/bilibili-daily-2026-12-31.html"><meta property="og:type" content="article"><meta property="og:description" content="今天是 2026 年 12 月 31 日。今日 B站动态与热门内容里，AI 在量化交易实盘、长视频串联、原创动画与独立游戏开发中继续下沉落地，可灵 AI 动画与 MiniMax H"><meta property="og:image" content="https://clarklu.com/share/cover-bilibili-daily.png"><meta property="og:image:secure_url" content="https://clarklu.com/share/cover-bilibili-daily.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta property="og:image:alt" content="B站日报 · 12 月 31 日：可灵AI、MiniMax H3与三体"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://clarklu.com/share/cover-bilibili-daily.png"><meta property="og:audio" content="https://clarklu.com/uploads/bilibili-daily-2026-12-31.mp3"><link rel="icon" type="image/svg+xml" href="/clark-wind.svg"><link rel="canonical" href="https://clarklu.com/p/bilibili-daily-2026-12-31.html"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"B站日报 · 12 月 31 日：可灵AI、MiniMax H3与三体","datePublished":"2026-12-31","inLanguage":"zh-CN","author":{"@type":"Person","name":"克拉克","url":"https://clarklu.com/"},"mainEntityOfPage":"https://clarklu.com/p/bilibili-daily-2026-12-31.html"}</script><link rel="alternate" type="application/atom+xml" title="克拉克手记" href="/atom.xml"><link rel="stylesheet" href="/digest-video.css"><script defer src="/digest-video.js"></script><link rel="stylesheet" href="/_astro/_..5hYLmLJN.css"></head><body><header><div class="wrap top"><a class="brand" href="/"><img src="/clark-wind.svg" width="34" height="34" alt="">克拉克手记</a><nav><a href="/">首页</a><a href="/essays/">博客</a><details class="nav-daily"><summary aria-current="page">日报</summary><div class="nav-daily-menu"><a href="/daily/">X 日报</a><a href="/v2ex-daily/">V2EX 日报</a><a href="/linuxdo/">Linux.do 日报</a><a href="/hn-daily/">Hacker News 日报</a><a href="/github-daily/">GitHub 日报</a><a href="/youtube-daily/">YouTube 日报</a><a href="/bilibili-daily/" aria-current="page">B站日报</a><a href="/podcast-daily/">Podcast 日报</a><a class="nav-daily-listen" href="/listen/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14v-2a9 9 0 0 1 18 0v2"></path><path d="M21 16a2 2 0 0 1-2 2h-1v-6h1a2 2 0 0 1 2 2z"></path><path d="M3 16a2 2 0 0 0 2 2h1v-6H5a2 2 0 0 0-2 2z"></path></svg>连续收听</a><a class="nav-daily-feed" href="/feed/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"></rect><path d="m10 9 6 3-6 3z"></path></svg>视频流</a></div></details><a href="/guides/">教程</a><a href="/s/">说说</a><a href="/links/">Links</a><a href="/products/">产品</a><a href="/resume/">简历</a><a href="/archives/">归档</a><a href="/about/">关于</a></nav><a class="lang" href="/en/">EN 首页 ↗</a><button type="button" class="theme-toggle" data-theme-toggle data-label-system="跟随系统" data-label-light="浅色" data-label-dark="深色" data-prefix="主题" data-next-prefix="点击切换为" title="主题：跟随系统（点击切换为浅色）" aria-label="主题：跟随系统，点击切换为浅色"><span class="theme-system"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg><span>自动</span></span><span class="theme-light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg><span>浅色</span></span><span class="theme-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg><span>深色</span></span></button><button type="button" class="search-toggle" data-search-open aria-haspopup="dialog" aria-expanded="false" aria-controls="site-search" aria-label="搜索（快捷键 Ctrl+K 或 /）" title="搜索（Ctrl+K 或 /）"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><kbd data-search-kbd aria-hidden="true">Ctrl K</kbd></button></div></header><script>
+      (() => {
+        const btn = document.querySelector('[data-theme-toggle]');
+        if (!btn) return;
+        const order = ['system', 'light', 'dark'];
+        const html = document.documentElement;
+        const current = () =>
+          html.dataset.theme === 'light' || html.dataset.theme === 'dark'
+            ? html.dataset.theme
+            : 'system';
+        const label = (k) => btn.dataset['label' + k[0].toUpperCase() + k.slice(1)];
+        const sync = () => {
+          const cur = current();
+          const next = order[(order.indexOf(cur) + 1) % order.length];
+          const text =
+            btn.dataset.prefix + '：' + label(cur) + '，' + btn.dataset.nextPrefix + label(next);
+          btn.setAttribute(
+            'aria-label',
+            text
+              .replace('：', html.lang === 'en' ? ': ' : '：')
+              .replace('，', html.lang === 'en' ? ', ' : '，'),
+          );
+          btn.title =
+            text
+              .replace('：', html.lang === 'en' ? ': ' : '：')
+              .replace('，', html.lang === 'en' ? ' (' : '（') + (html.lang === 'en' ? ')' : '）');
+          btn.dataset.mode = cur;
+        };
+        const apply = (mode) => {
+          if (mode === 'light' || mode === 'dark') html.dataset.theme = mode;
+          else delete html.dataset.theme;
+          try {
+            if (mode === 'system') localStorage.removeItem('theme');
+            else localStorage.setItem('theme', mode);
+          } catch {}
+          sync();
+        };
+        btn.addEventListener('click', () =>
+          apply(order[(order.indexOf(current()) + 1) % order.length]),
+        );
+        addEventListener('storage', (e) => {
+          if (e.key !== 'theme' && e.key !== null) return;
+          const t = e.key === null ? null : e.newValue;
+          if (t === 'light' || t === 'dark') html.dataset.theme = t;
+          else delete html.dataset.theme;
+          sync();
+        });
+        sync();
+      })();
+    </script><main class="wrap"><article data-share-article data-share-title="B站日报 · 12 月 31 日：可灵AI、MiniMax H3与三体" data-share-meta="B站日报 · 2026-12-31" data-share-type="bilibili-daily" data-share-site="克拉克手记" data-share-canonical="https://clarklu.com/p/bilibili-daily-2026-12-31.html"><div class="meta">B站日报 / 2026-12-31  · 仅中文</div><p class="byline">克拉克手记 · 克拉克</p><h1>B站日报 · 12 月 31 日：可灵AI、MiniMax H3与三体</h1><audio controls preload="none" src="/uploads/bilibili-daily-2026-12-31.mp3"></audio><div class="listen"><a href="/uploads/bilibili-daily-2026-12-31.mp3" download>下载本期音频</a><button id="speak" hidden>朗读本期</button></div><div><p>今天是 2026 年 12 月 31 日。今日 B站动态与热门内容里，AI 在量化交易实盘、长视频串联、原创动画与独立游戏开发中继续下沉落地，可灵 AI 动画与 MiniMax H3 本地工作流各有新样本；热门分区则聚焦智驾安全解析、国创《三体短篇集》更新与人文话题。以下按分组整理 11 条精选内容。</p>
+</div><div class="filters"><button data-filter="all" aria-pressed="true">全部</button><button data-filter="ai" aria-pressed="false">AI</button><button data-filter="hot" aria-pressed="false">热门</button></div><section id="ai" data-part data-kind="cat" data-key="ai"><h4>AI</h4>
+<h3><a href="https://www.bilibili.com/video/BV1Wg2kzbEqw">为了薅交易所羊毛，我用AI写了个高频交易策略</a></h3>
+<p>发明者量化 · 野生技能协会 · 时长 4:10 · 播放 116 · 北京时间 12 月 30 日 14:50</p>
+<p>作者用 AI 助手编写了一套高频交易策略参与活动，以 300 U 本金实际成交 560 笔、滚出 6.5 万 U 成交额，并安排在凌晨 2 点自动运行。最终因活动在 19:30 提前结束、距第二档还差 800 U，小幅倒贴 8 块多，是一个真实的 AI 交易实测避坑案例。</p>
+<h3><a href="https://www.bilibili.com/video/BV1qm2rz5EMo">不会写代码也能做量化？Agent+PTrade，手把手带你跑通第一个策略</a></h3>
+<p>Bob量化工坊 · 时长 04:56 · 约 14 小时前（北京时间 12 月 30 日）</p>
+<p>面向零编程基础的量化入门演示，展示如何借助 Agent 配合 PTrade 工具链跑通首个量化策略流程。</p>
+<h3><a href="https://www.bilibili.com/video/BV1sd2yziEBK">无缝串联！MiniMax H3长视频本地实测：Nexus节点串联不断片，3段拼20秒零剪辑！</a></h3>
+<p>大凯AI · 野生技能协会 · 时长 5:40 · 播放 150 · 北京时间 12 月 31 日 01:21</p>
+<p>实测将 MiniMax H3 的片段串联流程集成到单个 ComfyUI 节点 Nexus 中，实现 3 段视频拼接成 20 秒连贯画面，并附本地整合包信息。</p>
+<h3><a href="https://www.bilibili.com/video/BV1JU2wz3Exb">她每一次突破极限，都是我在突破劳动法《主角光环制造局》【可灵AI动画百万挑战赛】</a></h3>
+<p>卡曼来福 · 原创音乐 · 时长 8:37 · 播放 133.9 万</p>
+<p>可灵 AI 动画百万挑战赛参赛作品，以「主角光环其实是我的全职工作」为叙事设定，在热门分区获得百万级播放。</p>
+<h3><a href="https://www.bilibili.com/video/BV1je2WzcEtq">个人原创志怪动画《成仙》开番了</a></h3>
+<p>夏等魅树 · 影视剪辑 · 时长 7:53 · 播放 111.3 万</p>
+<p>原创志怪 IP 动画《成仙》第一集，围绕朝廷、修行世家与阴司择妖敕封的设定展开，片中使用商汤 Seko 平台的 Kling 4.5 Preview 模型创作。</p>
+<h3><a href="https://www.bilibili.com/video/BV1nu2mzvES1">我做的独立游戏《3D Ai女友》实机演示</a></h3>
+<p>Joker_Dogo愿望单 · 时长 01:26 · 约 1 小时前（北京时间 12 月 31 日）</p>
+<p>独立游戏实机演示视频，亮点在于游戏内部嵌入了作者自行训练的 60 万参数 SNN 仿生神经网络模型，为此前数字人项目的游戏化版本。</p>
+<h3><a href="https://www.bilibili.com/video/BV1ZN2CzDEwC">用GPT-6.3 Astra和虚幻5做一款类高达动作游戏</a></h3>
+<p>消失在阴暗中 · 时长 06:52 · 约 9 小时前（北京时间 12 月 30 日）</p>
+<p>展示结合 GPT-6.3 Astra 与虚幻 5 引擎制作类高达动作游戏的序章过场动画实机录制效果，呈现 AI 辅助 3D 游戏开发的新尝试。</p>
+</section><section id="hot" data-part data-kind="cat" data-key="hot"><h4>热门</h4>
+<h3><a href="https://www.bilibili.com/video/BV1sg2kzbErV">还原一场没发生的车祸：智驾看见了，为什么还有可能会撞？</a></h3>
+<p>老奇好好奇 · 日常 · 时长 9:55 · 播放 91.4 万</p>
+<p>围绕高速夜路障碍物与激光雷达感知展开分析，探讨即便提前看见障碍为何仍可能来不及避让，并结合美国召回报告、空白训练集、AlphaGo 第 37 手与罗素的鸡解读背后逻辑。</p>
+<h3><a href="https://www.bilibili.com/video/BV14PSKzBEpX">【独家】《三体短篇集：平行之境》第3集 弥望塔【12月国创】</a></h3>
+<p>哔哩哔哩国创 · 国产动画 · 时长 35:40 · 播放 95.5 万</p>
+<p>12 月国创《三体短篇集：平行之境》更新第 3 集《弥望塔》，单集时长超过 35 分钟，聚焦一个关于信念的故事。</p>
+<h3><a href="https://www.bilibili.com/video/BV1jH2KzLEki">《原神》特别EP -「雪落」MV</a></h3>
+<p>原神 · MV · 时长 3:12 · 播放 173.4 万</p>
+<p>特别 EP《雪落 And the Snow Falls》由 HOYO-MiX 制作、李洋作曲、Marina Alexandrova 表演、polnalyubvi 演唱，上线后播放量达 173.4 万。</p>
+<h3><a href="https://www.bilibili.com/video/BV1gE1ZzLE8B">不会有更强的阵容了！唐诗宋词大决战，李白苏轼李清照开麦硬刚</a></h3>
+<p>六神磊磊 · 人文历史 · 时长 11:43 · 播放 196.4 万</p>
+<p>以轻松对决的形式串联唐诗宋词经典人物李白、苏轼与李清照，位列今日精选热门条目播放量首位。</p>
+</section><div class="tags"><a href="/tags/B站日报/">#B站日报</a></div></article><section class="wx-share-entry wrap" data-wx-share-entry data-card-title="B站日报 · 12 月 31 日：可灵AI、MiniMax H3与三体" data-card-desc="今天是 2026 年 12 月 31 日。今日 B站动态与热门内容里，AI 在量化交易实盘、长视频串联、原创动画与独立游戏开发中继续下沉落地，可灵 AI 动画与 MiniMax H" data-card-kicker="B站日报 · 2026-12-31" data-card-url="https://clarklu.com/p/bilibili-daily-2026-12-31.html" data-card-file="p-bilibili-daily-2026-12-31"><img class="wx-share-cover" src="/share/cover-bilibili-daily.png" width="56" height="56" alt="B站日报 · 12 月 31 日：可灵AI、MiniMax H3与三体 分享缩略图" loading="eager"><div class="wx-share-text"><strong>分享本页</strong><span>生成图片卡片，长按保存或转发到微信</span></div><button type="button" class="wx-share-btn" data-wx-share-open>微信分享</button></section></main><footer class="wrap"><span>克拉克手记 · 克拉克</span><a href="/archives/">搜索与归档</a><a href="/atom.xml">RSS ↗</a></footer><script type="module" src="/_astro/_...route_.astro_astro_type_script_index_0_lang.DVM0MMjG.js"></script><dialog class="site-search" id="site-search" data-site-search aria-label="全站搜索"><div class="site-search-panel"><div class="site-search-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><input type="text" data-search-input placeholder="搜索标题或正文，多个关键词用空格分隔…" aria-label="搜索关键词" role="combobox" aria-expanded="true" aria-controls="site-search-results" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"><button type="button" class="site-search-close" data-search-close aria-label="关闭搜索"><kbd aria-hidden="true">Esc</kbd></button></div><div class="site-search-status-row"><div class="site-search-status" data-search-status aria-live="polite"></div><button type="button" class="site-search-share" data-search-share hidden>复制搜索链接</button></div><ul class="site-search-results" id="site-search-results" data-search-results role="listbox" aria-label="搜索结果"></ul><div class="site-search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span><a href="/archives/">搜索与归档 →</a></div></div></dialog><script defer src="/site-search.js"></script></body></html>
