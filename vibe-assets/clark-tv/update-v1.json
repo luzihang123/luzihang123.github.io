@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "packageName": "com.clarklu.tv.preview",
-  "versionCode": 4,
-  "versionName": "0.1.3",
-  "apkURL": "https://clarklu.com/vibe-assets/clark-tv/clark-tv-android-beta-0.1.3-20261230.apk",
-  "sha256": "71df6d9b862f43aff5124e9ce21cb684725cfa69cc4348f9d28065d77806b93b",
-  "sizeBytes": 298348,
-  "notesZh": "观看队列、手动标记已看与继续待看；YouTube 官方精确入口及备选原生TV链接/网页，B站优先电脑网页；原有新闻稿字幕与筛选保留。",
-  "notesEn": "Watch queue, manual completion, continue pending; explicit YouTube TV link options and Bilibili desktop web route. Existing synchronized transcripts and filters preserved."
+  "versionCode": 5,
+  "versionName": "0.1.4",
+  "apkURL": "https://clarklu.com/vibe-assets/clark-tv/clark-tv-android-beta-0.1.4-20261230.apk",
+  "sha256": "f206b8320c474ae361de329a8125dfb32b32cf81f4900b23bfc5f17ec2055226",
+  "sizeBytes": 234032,
+  "notesZh": "YouTube 主播放优先 TV Bro 浏览器同标签页，沿用现有会话；不可用时回退官方应用，保留其他播放方式与观看队列。B站网页、语音字幕和筛选不变。",
+  "notesEn": "YouTube prefers TV Bro in the same tab, using its existing session; falls back to the official app if unavailable. Alternative routes and watch queue remain; Bilibili web, audio transcripts and filters unchanged."
 }
