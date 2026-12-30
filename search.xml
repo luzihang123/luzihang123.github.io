@@ -136,6 +136,58 @@
 &lt;h3&gt;&lt;a href="https://linux.do/t/topic/3452499"&gt;速维云美国 100M 三网优化线路首月免费体验&lt;/a&gt;&lt;/h3&gt;
 &lt;p&gt;福利羊毛 · 49 个帖子 · 28 位参与者 · 北京时间 12-30 08:31&lt;/p&gt;
 &lt;p&gt;有社区成员实测分享了速维云提供的美国节点资源，标注为 100M 带宽、三网 CN2 9929 CMI 线路、约 500G 流量，首月免费且次月续费 21 元，需要实名认证。实测反馈高峰时段稳定性尚可且未出现丢包。&lt;/p&gt;
+</content></entry><entry><title>V2EX 日报 · 12 月 31 日：AnyRemote、潜影台与云宝奇遇</title><url>/p/v2ex-daily-2026-12-31.html</url><content type="html">&lt;p&gt;2026 年最后一天，V2EX 社区的技术与生活讨论依然活跃。今天「分享创造」板块集中涌现了一批完成度颇高的独立工具与开源项目，涵盖窗口级远程桌面、物理光谱模拟桌面暗房、低功耗 3D 养宠应用以及桌面级 Agent；与此同时，围绕 AI 游戏引擎、AI 视频生成与远程岗位的讨论也颇具参考价值，热门话题则聚焦在年底换车、手机备份与职场调薪等日常议题。&lt;/p&gt;
+&lt;!-- cat:hot --&gt;
+&lt;h4&gt;热门&lt;/h4&gt;
+&lt;h3&gt;&lt;a href="https://www.v2ex.com/t/1268725"&gt;小米 YU7、理想 i6 与 Model Y 最低配怎么选&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;V2EX · 问与答 · 103 条回复（北京时间 2026 年 12 月 31 日）
+一名开了 11 年多美系油车的车主遇到发动机和变速箱双漏油、年油费超 8000 元的困扰，虽侥幸通过年审，但已在计划置换新能源车。帖子在小米 YU7、理想 i6 与 Model Y 最低配三款热门车型之间征求选型建议，引发社区广泛讨论。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.v2ex.com/t/1268677"&gt;512GB iPhone 15 Pro Max 仅剩 10GB 空间求助&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;V2EX · iPhone · 140 条回复（北京时间 2026 年 12 月 31 日）
+iPhone 15 Pro Max 512GB 存储告急仅剩 10GB，清理资料担心误删，而使用爱思助手整机备份预计需要 14 小时。大量网友围绕高效率本地备份方案与空间瘦身技巧展开支招。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.v2ex.com/t/1268757"&gt;年初调薪后再次进入普涨名单的职场好消息&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;V2EX · 职场话题 · 154 条回复（北京时间 2026 年 12 月 31 日）
+在年末充满裁员与焦虑情绪的讨论氛围中，有发帖者分享自己继年初获得不到 10% 的个人调薪后，又意外进入年底公司普涨名单，引发百余条祝贺与接好运回复。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.v2ex.com/t/1268683"&gt;使用 Codex 时开启 TUN 模式引发网络与重连异常&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;V2EX · OpenAI · 61 条回复（北京时间 2026 年 12 月 31 日）
+为降低账号风控风险而在使用 Codex 时开启 TUN 模式，结果导致微信无法正常收发图片和消息，且 Codex 仍频繁提示「正在重新连接」。改用系统代理模式后恢复正常，相关经验引发开发者共鸣。&lt;/p&gt;
+&lt;!-- cat:ai --&gt;
+&lt;h4&gt;AI&lt;/h4&gt;
+&lt;h3&gt;&lt;a href="https://www.v2ex.com/t/1268879"&gt;用 C++20 从零构建类 LÖVE 的 AI 游戏引擎&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;V2EX · 程序员 · 9 条回复（北京时间 2026 年 12 月 31 日）
+一位开发者正在推进基于 C++20 的自研 AI 游戏引擎，灵感来自轻量舒适的 LÖVE（Love2D）设计理念，希望让开发者只需几行脚本就能快速加载资源并跑起游戏。帖内向社区发出共建与交流邀请。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.v2ex.com/t/1268824"&gt;EVA 上线 MAGI-2.5 视频模型，1080P 按次 2.5 元/条&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;V2EX · 0 条回复（北京时间 2026 年 12 月 31 日）
+视频生成聚合服务 EVA 宣布接入 MAGI-2.5，推出 1080P 按次特价 2.5 元/条、4 至 30 秒同价（30 秒折合每秒 0.083 元）。同时还更新了 Seedance 2.6、可灵 4.5、海螺 H3 与 GPT Image 2 的价格表与实测成功率。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.v2ex.com/t/1268671"&gt;一周 AI 视频创作实测：单条成本 100 至 500 元&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;V2EX · 0 条回复（北京时间 2026 年 12 月 31 日）
+有创作者利用富余订阅额度尝试了一周 AI 视频创作，单条成片花费在 100 至 500 元之间，目标并非盈利而是探索 AI 的视频能力上限。通过集成多套工作流与自研 Skill，目前人工介入环节已大幅压缩。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.v2ex.com/t/1268887"&gt;AI 视频剪辑与短剧制作远程岗位开放大量 HC&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;V2EX · 酷工作 · 2 条回复（北京时间 2026 年 12 月 31 日）
+社区出现多则纯线上远程 AI 视频相关招聘信息，包括 AI 内容生成专员（视频剪辑，8–20K，160 个 HC）、AI 内容编辑（短剧画面生成方向，15–18K）以及 AI 短剧制作（8–22K），反映出 AIGC 视频落地的用人需求。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.v2ex.com/t/1268908"&gt;Windows 桌面级 CUA「Commi」：看屏操控键鼠跨软件干活&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;V2EX · 分享创造 · 0 条回复（北京时间 2026 年 12 月 31 日）
+开发者展示了自研的 Windows 桌面 Computer Use Agent「Commi」，能够直接理解屏幕画面并执行键盘输入与鼠标点击，跨软件完成任务。文中还对照了 SkyDive 以及 QwenDive 千跃、ZeroDive 等开源重实现的设计取舍。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.v2ex.com/t/1268897"&gt;开源 AI 聚合邮箱客户端 onemail，集成 Agent 与自动化规则&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;V2EX · 分享创造 · 2 条回复（北京时间 2026 年 12 月 31 日）
+开发者借助 Vibe Coding 开源了日常自用的 AI 聚合邮箱客户端 onemail。在传统邮箱聚合功能之外，该客户端还融合了 Agent 交互、IM 消息集成、自动化规则、主题换肤和插件市场。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.v2ex.com/t/1268906"&gt;用 Astra、Neon 与 Opus 重玩 12 年前 V2EX 坦克大战编程赛&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;V2EX · 分享发现 · 0 条回复（北京时间 2026 年 12 月 31 日）
+受社区近期机甲竞技场帖子启发，有开发者翻出了 2014 年 V2EX 坦克大战编程比赛的源码与当年手写的坦克 AI 脚本，并分别让 Astra、Neon 与 Opus 编写新一代坦克 AI，来了一场跨越十二年的同场对决。&lt;/p&gt;
+&lt;!-- cat:tricks --&gt;
+&lt;h4&gt;奇技淫巧&lt;/h4&gt;
+&lt;h3&gt;&lt;a href="https://www.v2ex.com/t/1268869"&gt;AnyRemote：历时三个月打造的窗口级远程桌面&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;V2EX · 分享创造 · 23 条回复（北京时间 2026 年 12 月 31 日）
+历经 Sol、Astra、Neon、Carbon 等多代模型辅助开发，AnyRemote 的 Windows 版本终于可用。它主打窗口级映射而非整屏桌面，支持多远端融合，并实现了输入法桥接、托盘图标映射与系统通知映射。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.v2ex.com/t/1268868"&gt;开源桌面暗房软件「LUTFILMS · 潜影台」基于物理光谱模拟胶片&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;V2EX · 分享创造 · 2 条回复（北京时间 2026 年 12 月 31 日）
+「LUTFILMS · 潜影台」以 Apache-2.0 协议在 GitHub 正式开源，提供 Windows 与 macOS 原生客户端。软件摒弃了简单的 RGB 滤镜叠加，从 380nm–780nm 共 81 波段朗伯-比尔物理光谱出发，模拟 16 款胶片乳剂、C-41/ECN-2 药水工艺与 16-bit 原生 RAW 直解。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.v2ex.com/t/1268883"&gt;独立 iOS 应用「云宝奇遇」：后台地图迷雾与 3D 养宠&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;V2EX · 分享创造 · 22 条回复（北京时间 2026 年 12 月 31 日）
+独立开发的 iOS 应用「云宝奇遇（Pufflet Odyssey）」今日上架 Product Hunt，结合了后台低功耗地图迷雾与 RealityKit 3D 养宠玩法，主打纯本地无账号隐私保护、低于 2% 的后台耗电定位以及 GPX 导出，并面向社区送出 10 个永久 Pro 兑换码。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.v2ex.com/t/1268898"&gt;「红研」插件开源零 Cookie 本地 MCP，支持跨五端内容分析&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;V2EX · 分享创造 · 0 条回复（北京时间 2026 年 12 月 31 日）
+浏览器侧栏插件「红研」宣布开源配套的零 Cookie 本地 MCP，让 Claude Code、Cursor 与豆包等工具可直接分析内容数据。新版同时将支持范围扩展至小红书、抖音、B 站与 YouTube，并提供多 P 分集隔离与黑马倍数等实用指标。&lt;/p&gt;
 </content></entry><entry><title>YouTube 日报 · 12 月 31 日：Qwen4 开源与 PHP 纪录片</title><url>/p/youtube-daily-2026-12-31.html</url><content type="html">&lt;p&gt;今日精选 14 条视频内容，聚焦开源大模型本地部署、AI 量化与视频游戏开发实战、加密货币安全风向，以及 Web 基础设施纪录片和跨境出金对比。&lt;/p&gt;
 &lt;!-- cat:ai --&gt;
 &lt;h4&gt;AI&lt;/h4&gt;

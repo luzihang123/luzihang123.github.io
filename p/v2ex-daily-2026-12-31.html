@@ -1,0 +1,107 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script>
+      // 首屏绘制前应用已保存的主题（light / dark），避免深浅色闪烁；未保存则跟随系统。
+      (() => {
+        try {
+          const t = localStorage.getItem('theme');
+          if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+        } catch {}
+      })();
+    </script><title>V2EX 日报 · 12 月 31 日：AnyRemote、潜影台与云宝奇遇 · 克拉克手记</title><meta property="og:site_name" content="克拉克手记"><meta name="description" content="2026 年最后一天，V2EX 社区的技术与生活讨论依然活跃。今天「分享创造」板块集中涌现了一批完成度颇高的独立工具与开源项目，涵盖窗口级远程桌面、物理光谱模拟桌面暗房、低功耗 3"><meta property="og:title" content="V2EX 日报 · 12 月 31 日：AnyRemote、潜影台与云宝奇遇"><meta property="og:url" content="https://clarklu.com/p/v2ex-daily-2026-12-31.html"><meta property="og:type" content="article"><meta property="og:description" content="2026 年最后一天，V2EX 社区的技术与生活讨论依然活跃。今天「分享创造」板块集中涌现了一批完成度颇高的独立工具与开源项目，涵盖窗口级远程桌面、物理光谱模拟桌面暗房、低功耗 3"><meta property="og:image" content="https://clarklu.com/share/cover-v2ex-daily.png"><meta property="og:image:secure_url" content="https://clarklu.com/share/cover-v2ex-daily.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta property="og:image:alt" content="V2EX 日报 · 12 月 31 日：AnyRemote、潜影台与云宝奇遇"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://clarklu.com/share/cover-v2ex-daily.png"><meta property="og:audio" content="https://clarklu.com/uploads/v2ex-daily-2026-12-31.mp3"><link rel="icon" type="image/svg+xml" href="/clark-wind.svg"><link rel="canonical" href="https://clarklu.com/p/v2ex-daily-2026-12-31.html"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"V2EX 日报 · 12 月 31 日：AnyRemote、潜影台与云宝奇遇","datePublished":"2026-12-31","inLanguage":"zh-CN","author":{"@type":"Person","name":"克拉克","url":"https://clarklu.com/"},"mainEntityOfPage":"https://clarklu.com/p/v2ex-daily-2026-12-31.html"}</script><link rel="alternate" type="application/atom+xml" title="克拉克手记" href="/atom.xml"><link rel="stylesheet" href="/_astro/_..5hYLmLJN.css"></head><body><header><div class="wrap top"><a class="brand" href="/"><img src="/clark-wind.svg" width="34" height="34" alt="">克拉克手记</a><nav><a href="/">首页</a><a href="/essays/">博客</a><details class="nav-daily"><summary aria-current="page">日报</summary><div class="nav-daily-menu"><a href="/daily/">X 日报</a><a href="/v2ex-daily/" aria-current="page">V2EX 日报</a><a href="/linuxdo/">Linux.do 日报</a><a href="/hn-daily/">Hacker News 日报</a><a href="/github-daily/">GitHub 日报</a><a href="/youtube-daily/">YouTube 日报</a><a href="/bilibili-daily/">B站日报</a><a href="/podcast-daily/">Podcast 日报</a><a class="nav-daily-listen" href="/listen/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14v-2a9 9 0 0 1 18 0v2"></path><path d="M21 16a2 2 0 0 1-2 2h-1v-6h1a2 2 0 0 1 2 2z"></path><path d="M3 16a2 2 0 0 0 2 2h1v-6H5a2 2 0 0 0-2 2z"></path></svg>连续收听</a><a class="nav-daily-feed" href="/feed/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"></rect><path d="m10 9 6 3-6 3z"></path></svg>视频流</a></div></details><a href="/guides/">教程</a><a href="/s/">说说</a><a href="/links/">Links</a><a href="/products/">产品</a><a href="/resume/">简历</a><a href="/archives/">归档</a><a href="/about/">关于</a></nav><a class="lang" href="/en/">EN 首页 ↗</a><button type="button" class="theme-toggle" data-theme-toggle data-label-system="跟随系统" data-label-light="浅色" data-label-dark="深色" data-prefix="主题" data-next-prefix="点击切换为" title="主题：跟随系统（点击切换为浅色）" aria-label="主题：跟随系统，点击切换为浅色"><span class="theme-system"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg><span>自动</span></span><span class="theme-light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg><span>浅色</span></span><span class="theme-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg><span>深色</span></span></button><button type="button" class="search-toggle" data-search-open aria-haspopup="dialog" aria-expanded="false" aria-controls="site-search" aria-label="搜索（快捷键 Ctrl+K 或 /）" title="搜索（Ctrl+K 或 /）"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><kbd data-search-kbd aria-hidden="true">Ctrl K</kbd></button></div></header><script>
+      (() => {
+        const btn = document.querySelector('[data-theme-toggle]');
+        if (!btn) return;
+        const order = ['system', 'light', 'dark'];
+        const html = document.documentElement;
+        const current = () =>
+          html.dataset.theme === 'light' || html.dataset.theme === 'dark'
+            ? html.dataset.theme
+            : 'system';
+        const label = (k) => btn.dataset['label' + k[0].toUpperCase() + k.slice(1)];
+        const sync = () => {
+          const cur = current();
+          const next = order[(order.indexOf(cur) + 1) % order.length];
+          const text =
+            btn.dataset.prefix + '：' + label(cur) + '，' + btn.dataset.nextPrefix + label(next);
+          btn.setAttribute(
+            'aria-label',
+            text
+              .replace('：', html.lang === 'en' ? ': ' : '：')
+              .replace('，', html.lang === 'en' ? ', ' : '，'),
+          );
+          btn.title =
+            text
+              .replace('：', html.lang === 'en' ? ': ' : '：')
+              .replace('，', html.lang === 'en' ? ' (' : '（') + (html.lang === 'en' ? ')' : '）');
+          btn.dataset.mode = cur;
+        };
+        const apply = (mode) => {
+          if (mode === 'light' || mode === 'dark') html.dataset.theme = mode;
+          else delete html.dataset.theme;
+          try {
+            if (mode === 'system') localStorage.removeItem('theme');
+            else localStorage.setItem('theme', mode);
+          } catch {}
+          sync();
+        };
+        btn.addEventListener('click', () =>
+          apply(order[(order.indexOf(current()) + 1) % order.length]),
+        );
+        addEventListener('storage', (e) => {
+          if (e.key !== 'theme' && e.key !== null) return;
+          const t = e.key === null ? null : e.newValue;
+          if (t === 'light' || t === 'dark') html.dataset.theme = t;
+          else delete html.dataset.theme;
+          sync();
+        });
+        sync();
+      })();
+    </script><main class="wrap"><article data-share-article data-share-title="V2EX 日报 · 12 月 31 日：AnyRemote、潜影台与云宝奇遇" data-share-meta="V2EX 日报 · 2026-12-31" data-share-type="v2ex-daily" data-share-site="克拉克手记" data-share-canonical="https://clarklu.com/p/v2ex-daily-2026-12-31.html"><div class="meta">V2EX 日报 / 2026-12-31  · 仅中文</div><p class="byline">克拉克手记 · 克拉克</p><h1>V2EX 日报 · 12 月 31 日：AnyRemote、潜影台与云宝奇遇</h1><audio controls preload="none" src="/uploads/v2ex-daily-2026-12-31.mp3"></audio><div class="listen"><a href="/uploads/v2ex-daily-2026-12-31.mp3" download>下载本期音频</a><button id="speak" hidden>朗读本期</button></div><div><p>2026 年最后一天，V2EX 社区的技术与生活讨论依然活跃。今天「分享创造」板块集中涌现了一批完成度颇高的独立工具与开源项目，涵盖窗口级远程桌面、物理光谱模拟桌面暗房、低功耗 3D 养宠应用以及桌面级 Agent；与此同时，围绕 AI 游戏引擎、AI 视频生成与远程岗位的讨论也颇具参考价值，热门话题则聚焦在年底换车、手机备份与职场调薪等日常议题。</p>
+</div><div class="filters"><button data-filter="all" aria-pressed="true">全部</button><button data-filter="hot" aria-pressed="false">热门</button><button data-filter="ai" aria-pressed="false">AI</button><button data-filter="tricks" aria-pressed="false">奇技淫巧</button></div><section id="hot" data-part data-kind="cat" data-key="hot"><h4>热门</h4>
+<h3><a href="https://www.v2ex.com/t/1268725">小米 YU7、理想 i6 与 Model Y 最低配怎么选</a></h3>
+<p>V2EX · 问与答 · 103 条回复（北京时间 2026 年 12 月 31 日）
+一名开了 11 年多美系油车的车主遇到发动机和变速箱双漏油、年油费超 8000 元的困扰，虽侥幸通过年审，但已在计划置换新能源车。帖子在小米 YU7、理想 i6 与 Model Y 最低配三款热门车型之间征求选型建议，引发社区广泛讨论。</p>
+<h3><a href="https://www.v2ex.com/t/1268677">512GB iPhone 15 Pro Max 仅剩 10GB 空间求助</a></h3>
+<p>V2EX · iPhone · 140 条回复（北京时间 2026 年 12 月 31 日）
+iPhone 15 Pro Max 512GB 存储告急仅剩 10GB，清理资料担心误删，而使用爱思助手整机备份预计需要 14 小时。大量网友围绕高效率本地备份方案与空间瘦身技巧展开支招。</p>
+<h3><a href="https://www.v2ex.com/t/1268757">年初调薪后再次进入普涨名单的职场好消息</a></h3>
+<p>V2EX · 职场话题 · 154 条回复（北京时间 2026 年 12 月 31 日）
+在年末充满裁员与焦虑情绪的讨论氛围中，有发帖者分享自己继年初获得不到 10% 的个人调薪后，又意外进入年底公司普涨名单，引发百余条祝贺与接好运回复。</p>
+<h3><a href="https://www.v2ex.com/t/1268683">使用 Codex 时开启 TUN 模式引发网络与重连异常</a></h3>
+<p>V2EX · OpenAI · 61 条回复（北京时间 2026 年 12 月 31 日）
+为降低账号风控风险而在使用 Codex 时开启 TUN 模式，结果导致微信无法正常收发图片和消息，且 Codex 仍频繁提示「正在重新连接」。改用系统代理模式后恢复正常，相关经验引发开发者共鸣。</p>
+</section><section id="ai" data-part data-kind="cat" data-key="ai"><h4>AI</h4>
+<h3><a href="https://www.v2ex.com/t/1268879">用 C++20 从零构建类 LÖVE 的 AI 游戏引擎</a></h3>
+<p>V2EX · 程序员 · 9 条回复（北京时间 2026 年 12 月 31 日）
+一位开发者正在推进基于 C++20 的自研 AI 游戏引擎，灵感来自轻量舒适的 LÖVE（Love2D）设计理念，希望让开发者只需几行脚本就能快速加载资源并跑起游戏。帖内向社区发出共建与交流邀请。</p>
+<h3><a href="https://www.v2ex.com/t/1268824">EVA 上线 MAGI-2.5 视频模型，1080P 按次 2.5 元/条</a></h3>
+<p>V2EX · 0 条回复（北京时间 2026 年 12 月 31 日）
+视频生成聚合服务 EVA 宣布接入 MAGI-2.5，推出 1080P 按次特价 2.5 元/条、4 至 30 秒同价（30 秒折合每秒 0.083 元）。同时还更新了 Seedance 2.6、可灵 4.5、海螺 H3 与 GPT Image 2 的价格表与实测成功率。</p>
+<h3><a href="https://www.v2ex.com/t/1268671">一周 AI 视频创作实测：单条成本 100 至 500 元</a></h3>
+<p>V2EX · 0 条回复（北京时间 2026 年 12 月 31 日）
+有创作者利用富余订阅额度尝试了一周 AI 视频创作，单条成片花费在 100 至 500 元之间，目标并非盈利而是探索 AI 的视频能力上限。通过集成多套工作流与自研 Skill，目前人工介入环节已大幅压缩。</p>
+<h3><a href="https://www.v2ex.com/t/1268887">AI 视频剪辑与短剧制作远程岗位开放大量 HC</a></h3>
+<p>V2EX · 酷工作 · 2 条回复（北京时间 2026 年 12 月 31 日）
+社区出现多则纯线上远程 AI 视频相关招聘信息，包括 AI 内容生成专员（视频剪辑，8–20K，160 个 HC）、AI 内容编辑（短剧画面生成方向，15–18K）以及 AI 短剧制作（8–22K），反映出 AIGC 视频落地的用人需求。</p>
+<h3><a href="https://www.v2ex.com/t/1268908">Windows 桌面级 CUA「Commi」：看屏操控键鼠跨软件干活</a></h3>
+<p>V2EX · 分享创造 · 0 条回复（北京时间 2026 年 12 月 31 日）
+开发者展示了自研的 Windows 桌面 Computer Use Agent「Commi」，能够直接理解屏幕画面并执行键盘输入与鼠标点击，跨软件完成任务。文中还对照了 SkyDive 以及 QwenDive 千跃、ZeroDive 等开源重实现的设计取舍。</p>
+<h3><a href="https://www.v2ex.com/t/1268897">开源 AI 聚合邮箱客户端 onemail，集成 Agent 与自动化规则</a></h3>
+<p>V2EX · 分享创造 · 2 条回复（北京时间 2026 年 12 月 31 日）
+开发者借助 Vibe Coding 开源了日常自用的 AI 聚合邮箱客户端 onemail。在传统邮箱聚合功能之外，该客户端还融合了 Agent 交互、IM 消息集成、自动化规则、主题换肤和插件市场。</p>
+<h3><a href="https://www.v2ex.com/t/1268906">用 Astra、Neon 与 Opus 重玩 12 年前 V2EX 坦克大战编程赛</a></h3>
+<p>V2EX · 分享发现 · 0 条回复（北京时间 2026 年 12 月 31 日）
+受社区近期机甲竞技场帖子启发，有开发者翻出了 2014 年 V2EX 坦克大战编程比赛的源码与当年手写的坦克 AI 脚本，并分别让 Astra、Neon 与 Opus 编写新一代坦克 AI，来了一场跨越十二年的同场对决。</p>
+</section><section id="tricks" data-part data-kind="cat" data-key="tricks"><h4>奇技淫巧</h4>
+<h3><a href="https://www.v2ex.com/t/1268869">AnyRemote：历时三个月打造的窗口级远程桌面</a></h3>
+<p>V2EX · 分享创造 · 23 条回复（北京时间 2026 年 12 月 31 日）
+历经 Sol、Astra、Neon、Carbon 等多代模型辅助开发，AnyRemote 的 Windows 版本终于可用。它主打窗口级映射而非整屏桌面，支持多远端融合，并实现了输入法桥接、托盘图标映射与系统通知映射。</p>
+<h3><a href="https://www.v2ex.com/t/1268868">开源桌面暗房软件「LUTFILMS · 潜影台」基于物理光谱模拟胶片</a></h3>
+<p>V2EX · 分享创造 · 2 条回复（北京时间 2026 年 12 月 31 日）
+「LUTFILMS · 潜影台」以 Apache-2.0 协议在 GitHub 正式开源，提供 Windows 与 macOS 原生客户端。软件摒弃了简单的 RGB 滤镜叠加，从 380nm–780nm 共 81 波段朗伯-比尔物理光谱出发，模拟 16 款胶片乳剂、C-41/ECN-2 药水工艺与 16-bit 原生 RAW 直解。</p>
+<h3><a href="https://www.v2ex.com/t/1268883">独立 iOS 应用「云宝奇遇」：后台地图迷雾与 3D 养宠</a></h3>
+<p>V2EX · 分享创造 · 22 条回复（北京时间 2026 年 12 月 31 日）
+独立开发的 iOS 应用「云宝奇遇（Pufflet Odyssey）」今日上架 Product Hunt，结合了后台低功耗地图迷雾与 RealityKit 3D 养宠玩法，主打纯本地无账号隐私保护、低于 2% 的后台耗电定位以及 GPX 导出，并面向社区送出 10 个永久 Pro 兑换码。</p>
+<h3><a href="https://www.v2ex.com/t/1268898">「红研」插件开源零 Cookie 本地 MCP，支持跨五端内容分析</a></h3>
+<p>V2EX · 分享创造 · 0 条回复（北京时间 2026 年 12 月 31 日）
+浏览器侧栏插件「红研」宣布开源配套的零 Cookie 本地 MCP，让 Claude Code、Cursor 与豆包等工具可直接分析内容数据。新版同时将支持范围扩展至小红书、抖音、B 站与 YouTube，并提供多 P 分集隔离与黑马倍数等实用指标。</p>
+</section><div class="tags"><a href="/tags/V2EX-日报/">#V2EX 日报</a></div></article><section class="wx-share-entry wrap" data-wx-share-entry data-card-title="V2EX 日报 · 12 月 31 日：AnyRemote、潜影台与云宝奇遇" data-card-desc="2026 年最后一天，V2EX 社区的技术与生活讨论依然活跃。今天「分享创造」板块集中涌现了一批完成度颇高的独立工具与开源项目，涵盖窗口级远程桌面、物理光谱模拟桌面暗房、低功耗 3" data-card-kicker="V2EX 日报 · 2026-12-31" data-card-url="https://clarklu.com/p/v2ex-daily-2026-12-31.html" data-card-file="p-v2ex-daily-2026-12-31"><img class="wx-share-cover" src="/share/cover-v2ex-daily.png" width="56" height="56" alt="V2EX 日报 · 12 月 31 日：AnyRemote、潜影台与云宝奇遇 分享缩略图" loading="eager"><div class="wx-share-text"><strong>分享本页</strong><span>生成图片卡片，长按保存或转发到微信</span></div><button type="button" class="wx-share-btn" data-wx-share-open>微信分享</button></section></main><footer class="wrap"><span>克拉克手记 · 克拉克</span><a href="/archives/">搜索与归档</a><a href="/atom.xml">RSS ↗</a></footer><script type="module" src="/_astro/_...route_.astro_astro_type_script_index_0_lang.DVM0MMjG.js"></script><dialog class="site-search" id="site-search" data-site-search aria-label="全站搜索"><div class="site-search-panel"><div class="site-search-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><input type="text" data-search-input placeholder="搜索标题或正文，多个关键词用空格分隔…" aria-label="搜索关键词" role="combobox" aria-expanded="true" aria-controls="site-search-results" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"><button type="button" class="site-search-close" data-search-close aria-label="关闭搜索"><kbd aria-hidden="true">Esc</kbd></button></div><div class="site-search-status-row"><div class="site-search-status" data-search-status aria-live="polite"></div><button type="button" class="site-search-share" data-search-share hidden>复制搜索链接</button></div><ul class="site-search-results" id="site-search-results" data-search-results role="listbox" aria-label="搜索结果"></ul><div class="site-search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span><a href="/archives/">搜索与归档 →</a></div></div></dialog><script defer src="/site-search.js"></script></body></html>
