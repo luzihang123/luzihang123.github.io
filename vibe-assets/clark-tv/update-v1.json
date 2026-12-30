@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "packageName": "com.clarklu.tv.preview",
-  "versionCode": 3,
-  "versionName": "0.1.2",
-  "apkURL": "https://clarklu.com/vibe-assets/clark-tv/clark-tv-android-beta-0.1.2-20261230.apk",
-  "sha256": "8519a981c592572cdf77c23ae4f00c7908bdf54e9c675f468f17a821a35c82ce",
-  "sizeBytes": 286648,
-  "notesZh": "新增检查更新（确认下载、校验、系统安装）；YouTube 优先精确跳转官方 App；保留句段同步新闻稿、深色筛选和收藏。",
-  "notesEn": "In-app update discovery and verified system installation; direct YouTube app links; synchronized sentence captions, dark selectors and favorites."
+  "versionCode": 4,
+  "versionName": "0.1.3",
+  "apkURL": "https://clarklu.com/vibe-assets/clark-tv/clark-tv-android-beta-0.1.3-20261230.apk",
+  "sha256": "71df6d9b862f43aff5124e9ce21cb684725cfa69cc4348f9d28065d77806b93b",
+  "sizeBytes": 298348,
+  "notesZh": "观看队列、手动标记已看与继续待看；YouTube 官方精确入口及备选原生TV链接/网页，B站优先电脑网页；原有新闻稿字幕与筛选保留。",
+  "notesEn": "Watch queue, manual completion, continue pending; explicit YouTube TV link options and Bilibili desktop web route. Existing synchronized transcripts and filters preserved."
 }
