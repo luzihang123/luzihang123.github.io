@@ -1,4 +1,4 @@
-const CACHE = 'clarklu-feed-v8';
+const CACHE = 'clarklu-feed-v9';
 const PRECACHE = ['/feed/', '/en/feed/', '/manifest.webmanifest', '/clark-wind.svg'];
 
 self.addEventListener('install', (event) => {
@@ -51,6 +51,6 @@ self.addEventListener('fetch', (event) => {
           .catch(() => {});
         return response;
       })
-      .catch(() => caches.match(request).then((cached) => cached || caches.match('/feed/'))),
+      .catch(() => caches.match(request).then((cached) => cached || caches.match(path.startsWith('/en/') ? '/en/feed/' : '/feed/'))),
   );
 });
