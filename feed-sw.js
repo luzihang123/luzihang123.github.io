@@ -1,4 +1,4 @@
-const CACHE = 'clarklu-feed-v9';
+const CACHE = 'clarklu-feed-v10';
 const PRECACHE = ['/feed/', '/en/feed/', '/manifest.webmanifest', '/clark-wind.svg'];
 
 self.addEventListener('install', (event) => {
