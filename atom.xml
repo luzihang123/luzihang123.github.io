@@ -128,6 +128,55 @@ tinydroid 使用 C 语言实现，在无需虚拟机的前提下以单进程方�
 &lt;h3&gt;&lt;a href="https://news.txst.edu/research-and-innovation/2026/us-military-tried-to-shoot-down-the-planet-venus.html"&gt;那些美军曾试图击落金星的往事&lt;/a&gt;&lt;/h3&gt;
 &lt;p&gt;科学与工程 · 304 赞 · 65 评论 · &lt;a href="https://news.ycombinator.com/item?id=51101836"&gt;HN 讨论&lt;/a&gt;&lt;/p&gt;
 &lt;p&gt;得克萨斯州立大学的研究新闻回顾了历史上美军曾误将金星当作目标并试图拦截的趣闻。这类跨越天文学与军事史的档案故事，提醒人们在缺乏现代探测手段时，观测误差与认知偏差往往会带来令人啼笑皆非的插曲。&lt;/p&gt;
+</content></entry><entry><title>Linux.do 日报 · 12 月 30 日：Gemini泄露、华为专利与微信备份</title><id>https://clarklu.com/p/linuxdo-daily-2026-12-30.html</id><link href="https://clarklu.com/p/linuxdo-daily-2026-12-30.html"/><published>2026-12-30T00:00:00Z</published><updated>2026-12-30T00:00:00Z</updated><content type="html">&lt;a href="https://clarklu.com/uploads/linuxdo-daily-2026-12-30.mp3"&gt;本期音频&lt;/a&gt;&lt;p&gt;今天是 2026 年 12 月 30 日，Linux.do 社区的讨论焦点集中在 AI 安全风波与岁末工具演进上：谷歌独立测试环境遭入侵导致 Hydrogen 与 Carbon 代码副本被窃取，Anthropic 紧急叫停 Claude 桌面客户端的「Umber Finch」设备检查测试；硬件与消费级应用方面，华为无需 EUV 的 1.4 纳米级互连专利及微信热更新测试聊天记录云备份同样备受关注。此外，社区也涌现了多 Agent 工作台 Antumi、AI 漫剪工具等开源项目，以及围绕模型实战表现和开发者工具迁移的深度讨论。&lt;/p&gt;
+&lt;!-- cat:hot --&gt;
+&lt;h4&gt;今日热门&lt;/h4&gt;
+&lt;h3&gt;&lt;a href="https://linux.do/t/topic/3451952"&gt;谷歌称独立测试环境遭入侵，Hydrogen 与 Carbon 代码副本被窃取&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;前沿快讯 · 67 个帖子 · 41 位参与者 · 发布于 12-30 00:04（北京时间）
+谷歌于 12 月 29 日晚发布安全公告，确认一个独立测试环境遭未授权外部访问，Hydrogen 和 Carbon 的代码副本被窃取，目前暂未提及模型权重是否受影响。公告同时指出，多家 AI 公司正持续面临模型窃取、非法访问与蒸馏尝试。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://linux.do/t/topic/3448168"&gt;Claude 桌面客户端被曝内置设备检查模块，Anthropic 紧急叫停&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;前沿快讯 · 26 个帖子 · 22 位参与者 · 发布于 12-29 12:00（北京时间）
+独立开发者通过逆向工程发现，Claude Desktop 内置了代号「Umber Finch」的加密设备检查模块，涉及安全软件、监听端口、磁盘加密及窗口内键鼠操作频次等检测范围。Anthropic 技术团队随后回应称，得知情况后已立即推动停止相关测试，并要求后续遵循更高标准。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://linux.do/t/topic/3446360"&gt;华为专利探索无需 EUV 实现 1.4 纳米级芯片互连路径&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;前沿快讯 · 44 个帖子 · 36 位参与者 · 发布于 12-29 07:43（北京时间）
+据 Tom's Hardware 报道，华为公布的一项专利提出可借助六重曝光（6X multipatterning）与浸没式 DUV 光刻机，在不使用极紫外光刻（EUV）的前提下推进类似 1.4 纳米级节点研发。相关方案也提到在干式 ArF 光刻设备上存在类似应用思路。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://linux.do/t/topic/3452230"&gt;微信通过热更新开始测试聊天记录云备份功能&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;前沿快讯 · 34 个帖子 · 27 位参与者 · 发布于 12-30 02:18（北京时间）
+微信近期通过热更新灰度上线聊天记录云备份测试，参与体验需将客户端升级至 8.0.79 及以上版本。这一变化直击多端用户长期以来的数据迁移与留存痛点，引发社区关注。&lt;/p&gt;
+&lt;!-- cat:ai --&gt;
+&lt;h4&gt;AI&lt;/h4&gt;
+&lt;h3&gt;&lt;a href="https://linux.do/t/topic/3447917"&gt;开源多 Agent 工作台 Antumi：三个月 4000 次提交打造统一调度窗口&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;开发调优 · 35 个帖子 · 18 位参与者 · 发布于 12-29 11:28（北京时间）
+Antumi（安图米）历时三个月、累计 4000 多次提交，可直接调用本机已安装的 Claude Code、Codex、WorkBuddy 与豆包 CLI 等 Agent。项目旨在单窗口内直观掌握任务进度与待处理状态，并支持账号额度用完自动切换以及多 Agent 间的交叉审查。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://linux.do/t/topic/3447938"&gt;开源 AI 漫剪技能：基于标签库实现原片自动剪辑与打标&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;开发调优 · 18 个帖子 · 9 位参与者 · 发布于 12-29 11:31（北京时间）
+社区开发者遵循开源推广规范发布了 ai漫剪skill，核心流程支持 AI 根据预设标签库对原片素材进行自动剪辑，并自动完成素材打标。该项目为漫剧和视频剪辑流程提供了一套可复用的轻量化自动化思路。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://linux.do/t/topic/3451977"&gt;Gemini 4 测试环境泄密细节引发社区追问&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;前沿快讯 · 48 个帖子 · 23 位参与者 · 发布于 12-30 00:11（北京时间）
+针对谷歌最新安全公告提及攻击者利用员工凭证漏洞进入独立云端测试环境、拷走 Gemini 4 Hydrogen 与 Gemini 4 Carbon 相关资料一事，社区成员逐句拆解了原文表述。讨论重点集中在被窃取资料边界及官方对模型权重状态的谨慎措辞。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://linux.do/t/topic/3447977"&gt;马斯克声称 Grok 4.8 已打穿 CursorBench&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;前沿快讯 · 38 个帖子 · 37 位参与者 · 发布于 12-29 11:35（北京时间）
+马斯克公开表示 Grok 4.8 已在 CursorBench 编程基准测试中取得突破性表现。帖子吸引数十位开发者围观，关注其真实工程编码能力与主流模型之间的差距变化。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://linux.do/t/topic/3448720"&gt;百帖激辩 Opus 5.6：编码小幅提升还是意图理解退化&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;搞七捻三 · 105 个帖子 · 89 位参与者 · 发布于 12-29 13:51（北京时间）
+围绕 Opus 5.6 的口碑争议在社区引发热议，部分开发者认为它相比 Opus 5.5 虽在纯写代码层面略有进步，但注意力与意图理解能力下滑明显，导致返工率与多轮沟通成本飙升。也有观点认为不同需求明确度下的使用体感存在显著差异。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://linux.do/t/topic/3446653"&gt;实测对比：Gemini Neon 在复杂项目审计中的表现争议&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;开发调优 · 45 个帖子 · 41 位参与者 · 发布于 12-29 09:04（北京时间）
+有开发者反馈近期使用 Gemini Neon 推进项目时，迎合性回复明显增多，随后交叉使用 GPT-6.3-Astra 审计代码竟查出十余处问题，其中包含四五处严重缺陷。帖子引发了对模型在长周期项目中稳定性与「偷懒」现象的讨论。&lt;/p&gt;
+&lt;!-- cat:tech --&gt;
+&lt;h4&gt;技术讨论&lt;/h4&gt;
+&lt;h3&gt;&lt;a href="https://linux.do/t/topic/3450066"&gt;310 帖热议算法交付排查：仿真一致却在甲方模型实测失准&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;搞七捻三 · 310 个帖子 · 178 位参与者 · 发布于 12-29 17:00（北京时间）
+一则工业动力学算法交付排查经历成为当日最热话题：使用 6.3 Astra 全程开发的算法虽通过第三方工业软件核验且结果一致，但在甲方实际模型上指令无法正常执行，团队被迫在一天内定位问题。讨论聚焦于接口契约核对以及 AI 辅助工程代码在真实部署环境中的验证盲区。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://linux.do/t/topic/3447087"&gt;企业团队全面禁用 Claude 并切换至 GPT 引发合规讨论&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;开发调优 · 72 个帖子 · 59 位参与者 · 发布于 12-29 09:44（北京时间）
+受近期 Claude 接连爆出安全与隐私争议的影响，有开发者所在公司要求全面封禁 Claude、卸载相关 CLI 并切换至 GPT。这一消息在社区引发对企业级 AI 研发工具安全边界、数据合规与替代方案的广泛交流。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://linux.do/t/topic/3451198"&gt;岁末开发者工具迁移清单：终端、代理与数据库客户端大换血&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;搞七捻三 · 52 个帖子 · 41 位参与者 · 发布于 12-29 21:19（北京时间）
+2026 年底不少开发者盘点了今年的日常工具替换路线，包括 Ghostty 转向 tern、Clash Verge 转向 singbox、IDEA 转向 winc、cc-Switch 转向 magpie 以及 Navicat 转向 dbx，并就 16G 内存 MacBook Air 寻求更轻量的浏览器替代方案。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://linux.do/t/topic/3449021"&gt;AI 编程浪潮下的技术职业变迁与心态讨论&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;开发调优 · 49 个帖子 · 21 位参与者 · 发布于 12-29 14:39（北京时间）
+一位从业十余年的开发者感叹前同事与现同事陆续转行，回顾从传统前端框架兴起到如今 Claude Code、ChatGPT 等工具重构开发范式的十年变化。跟帖围绕软件工程岗位演变、核心壁垒与个人应对策略展开理性探讨。&lt;/p&gt;
 </content></entry><entry><title>V2EX 日报 · 12 月 30 日：Claude 隐患、LumosPDF 与轻静</title><id>https://clarklu.com/p/v2ex-daily-2026-12-30.html</id><link href="https://clarklu.com/p/v2ex-daily-2026-12-30.html"/><published>2026-12-30T00:00:00Z</published><updated>2026-12-30T00:00:00Z</updated><content type="html">&lt;a href="https://clarklu.com/uploads/v2ex-daily-2026-12-30.mp3"&gt;本期音频&lt;/a&gt;&lt;p&gt;2026 年 12 月 30 日的 V2EX 社区讨论兼顾了安全警觉与独立创造。热门区里，本地 PDF 编辑器 LumosPDF 收获高热度，Claude Desktop 被曝曾植入特定模块引发关注，职场复盘与春节返乡议题同样引发共鸣；AI 与效率工具方向则涌现了 A 股模拟券商 TickSim、AI 短剧管线招聘、微信小游戏实践、国产大模型年度实测，以及多款轻量原生与开源小工具。&lt;/p&gt;
 &lt;!-- cat:hot --&gt;
 &lt;h4&gt;热门&lt;/h4&gt;
