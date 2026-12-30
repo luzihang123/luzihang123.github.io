@@ -1,0 +1,104 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script>
+      // 首屏绘制前应用已保存的主题（light / dark），避免深浅色闪烁；未保存则跟随系统。
+      (() => {
+        try {
+          const t = localStorage.getItem('theme');
+          if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+        } catch {}
+      })();
+    </script><title>Linux.do 日报 · 12 月 31 日：Rust 工具、AI 审阅与指纹 · 克拉克手记</title><meta property="og:site_name" content="克拉克手记"><meta name="description" content="今天是 2026 年的最后一天，Linux.do 社区的讨论热度依然集中在工程实践、AI 安全与开发效率上：一边是关于新人直接提交 AI 代码、自部署模型误删文件以及设备指纹隐私的"><meta property="og:title" content="Linux.do 日报 · 12 月 31 日：Rust 工具、AI 审阅与指纹"><meta property="og:url" content="https://clarklu.com/p/linuxdo-daily-2026-12-31.html"><meta property="og:type" content="article"><meta property="og:description" content="今天是 2026 年的最后一天，Linux.do 社区的讨论热度依然集中在工程实践、AI 安全与开发效率上：一边是关于新人直接提交 AI 代码、自部署模型误删文件以及设备指纹隐私的"><meta property="og:image" content="https://clarklu.com/share/cover-linuxdo-daily.png"><meta property="og:image:secure_url" content="https://clarklu.com/share/cover-linuxdo-daily.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta property="og:image:alt" content="Linux.do 日报 · 12 月 31 日：Rust 工具、AI 审阅与指纹"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://clarklu.com/share/cover-linuxdo-daily.png"><meta property="og:audio" content="https://clarklu.com/uploads/linuxdo-daily-2026-12-31.mp3"><link rel="icon" type="image/svg+xml" href="/clark-wind.svg"><link rel="canonical" href="https://clarklu.com/p/linuxdo-daily-2026-12-31.html"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Linux.do 日报 · 12 月 31 日：Rust 工具、AI 审阅与指纹","datePublished":"2026-12-31","inLanguage":"zh-CN","author":{"@type":"Person","name":"克拉克","url":"https://clarklu.com/"},"mainEntityOfPage":"https://clarklu.com/p/linuxdo-daily-2026-12-31.html"}</script><link rel="alternate" type="application/atom+xml" title="克拉克手记" href="/atom.xml"><link rel="stylesheet" href="/_astro/_..5hYLmLJN.css"></head><body><header><div class="wrap top"><a class="brand" href="/"><img src="/clark-wind.svg" width="34" height="34" alt="">克拉克手记</a><nav><a href="/">首页</a><a href="/essays/">博客</a><details class="nav-daily"><summary aria-current="page">日报</summary><div class="nav-daily-menu"><a href="/daily/">X 日报</a><a href="/v2ex-daily/">V2EX 日报</a><a href="/linuxdo/" aria-current="page">Linux.do 日报</a><a href="/hn-daily/">Hacker News 日报</a><a href="/github-daily/">GitHub 日报</a><a href="/youtube-daily/">YouTube 日报</a><a href="/bilibili-daily/">B站日报</a><a href="/podcast-daily/">Podcast 日报</a><a class="nav-daily-listen" href="/listen/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14v-2a9 9 0 0 1 18 0v2"></path><path d="M21 16a2 2 0 0 1-2 2h-1v-6h1a2 2 0 0 1 2 2z"></path><path d="M3 16a2 2 0 0 0 2 2h1v-6H5a2 2 0 0 0-2 2z"></path></svg>连续收听</a><a class="nav-daily-feed" href="/feed/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"></rect><path d="m10 9 6 3-6 3z"></path></svg>视频流</a></div></details><a href="/guides/">教程</a><a href="/s/">说说</a><a href="/links/">Links</a><a href="/products/">产品</a><a href="/resume/">简历</a><a href="/archives/">归档</a><a href="/about/">关于</a></nav><a class="lang" href="/en/">EN 首页 ↗</a><button type="button" class="theme-toggle" data-theme-toggle data-label-system="跟随系统" data-label-light="浅色" data-label-dark="深色" data-prefix="主题" data-next-prefix="点击切换为" title="主题：跟随系统（点击切换为浅色）" aria-label="主题：跟随系统，点击切换为浅色"><span class="theme-system"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg><span>自动</span></span><span class="theme-light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg><span>浅色</span></span><span class="theme-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg><span>深色</span></span></button><button type="button" class="search-toggle" data-search-open aria-haspopup="dialog" aria-expanded="false" aria-controls="site-search" aria-label="搜索（快捷键 Ctrl+K 或 /）" title="搜索（Ctrl+K 或 /）"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><kbd data-search-kbd aria-hidden="true">Ctrl K</kbd></button></div></header><script>
+      (() => {
+        const btn = document.querySelector('[data-theme-toggle]');
+        if (!btn) return;
+        const order = ['system', 'light', 'dark'];
+        const html = document.documentElement;
+        const current = () =>
+          html.dataset.theme === 'light' || html.dataset.theme === 'dark'
+            ? html.dataset.theme
+            : 'system';
+        const label = (k) => btn.dataset['label' + k[0].toUpperCase() + k.slice(1)];
+        const sync = () => {
+          const cur = current();
+          const next = order[(order.indexOf(cur) + 1) % order.length];
+          const text =
+            btn.dataset.prefix + '：' + label(cur) + '，' + btn.dataset.nextPrefix + label(next);
+          btn.setAttribute(
+            'aria-label',
+            text
+              .replace('：', html.lang === 'en' ? ': ' : '：')
+              .replace('，', html.lang === 'en' ? ', ' : '，'),
+          );
+          btn.title =
+            text
+              .replace('：', html.lang === 'en' ? ': ' : '：')
+              .replace('，', html.lang === 'en' ? ' (' : '（') + (html.lang === 'en' ? ')' : '）');
+          btn.dataset.mode = cur;
+        };
+        const apply = (mode) => {
+          if (mode === 'light' || mode === 'dark') html.dataset.theme = mode;
+          else delete html.dataset.theme;
+          try {
+            if (mode === 'system') localStorage.removeItem('theme');
+            else localStorage.setItem('theme', mode);
+          } catch {}
+          sync();
+        };
+        btn.addEventListener('click', () =>
+          apply(order[(order.indexOf(current()) + 1) % order.length]),
+        );
+        addEventListener('storage', (e) => {
+          if (e.key !== 'theme' && e.key !== null) return;
+          const t = e.key === null ? null : e.newValue;
+          if (t === 'light' || t === 'dark') html.dataset.theme = t;
+          else delete html.dataset.theme;
+          sync();
+        });
+        sync();
+      })();
+    </script><main class="wrap"><article data-share-article data-share-title="Linux.do 日报 · 12 月 31 日：Rust 工具、AI 审阅与指纹" data-share-meta="Linux.do 日报 · 2026-12-31" data-share-type="linuxdo-daily" data-share-site="克拉克手记" data-share-canonical="https://clarklu.com/p/linuxdo-daily-2026-12-31.html"><div class="meta">Linux.do 日报 / 2026-12-31  · 仅中文</div><p class="byline">克拉克手记 · 克拉克</p><h1>Linux.do 日报 · 12 月 31 日：Rust 工具、AI 审阅与指纹</h1><audio controls preload="none" src="/uploads/linuxdo-daily-2026-12-31.mp3"></audio><div class="listen"><a href="/uploads/linuxdo-daily-2026-12-31.mp3" download>下载本期音频</a><button id="speak" hidden>朗读本期</button></div><div><p>今天是 2026 年的最后一天，Linux.do 社区的讨论热度依然集中在工程实践、AI 安全与开发效率上：一边是关于新人直接提交 AI 代码、自部署模型误删文件以及设备指纹隐私的密集反思，另一边是年度开源 Rust 工具清单、高质量开发提示词和昇腾算子挑战赛等实用资源分享。此外，仿冒客户端与钓鱼邮件等安全踩坑案例也值得开发者在岁末多加留意。</p>
+</div><div class="filters"><button data-filter="all" aria-pressed="true">全部</button><button data-filter="hot" aria-pressed="false">今日热门</button><button data-filter="ai" aria-pressed="false">AI</button><button data-filter="tech" aria-pressed="false">技术讨论</button></div><section id="hot" data-part data-kind="cat" data-key="hot"><h4>今日热门</h4>
+<h3><a href="https://linux.do/t/topic/3454695">应届生是否会审阅 AI 代码，引发工程规范热议</a></h3>
+<p>搞七捻三 · 116 个帖子 · 85 位参与者 · 北京时间 12-30 14:32</p>
+<p>有开发者带教实习生时怀疑对方直接提交 AI 生成的代码，且在被追问实现原因时直接转发 AI 的回复，引发社区关于年轻开发者如何平衡 AI 辅助与人工 Code Review 的广泛讨论。发帖者也提到，虽然自己日常也使用 AI 写代码，但仍会对代码结构等关键部分进行审阅。</p>
+<h3><a href="https://linux.do/t/topic/3452919">AI 攻破金蝶、用友 ERP 后的损失承担讨论</a></h3>
+<p>搞七捻三 · 69 个帖子 · 46 位参与者 · 北京时间 12-30 09:48</p>
+<p>围绕近期 AI 攻破金蝶、用友 ERP 系统导致企业账户资金被转走的传闻与事件，社区成员集中探讨了受害企业的损失应当由谁承担的问题。对于账面周转资金有限的中小企业而言，此类安全事故的责任划分与风险兜底成为讨论焦点。</p>
+<h3><a href="https://linux.do/t/topic/3455742">2026 年度精选：30 个开源 Rust 日用工具汇总</a></h3>
+<p>资源荟萃 · 50 个帖子 · 48 位参与者 · 北京时间 12-30 17:13</p>
+<p>社区成员整理了一份基于 Rust 重写的开源桌面与开发工具清单，覆盖日常高频场景，并在帖内邀请其他开发者继续补充。已列出的代表工具包括替代资源管理器的 Arke、轻量编辑器 Winc、任务管理器替代方案 Argus 以及远程桌面工具 RustDesk 等。</p>
+<h3><a href="https://linux.do/t/topic/3454118">年度开发提示词盘点：性能优化与形式化验证</a></h3>
+<p>开发调优 · 48 个帖子 · 32 位参与者 · 北京时间 12-30 12:38</p>
+<p>有开发者总结了一年来收集的热门编程类提示词，内容聚焦工程提效与代码质量保障。例如要求模型让代码提速 100 倍、在不破坏功能的前提下删减一半代码库、将修复过的 Bug 转化为属性测试，以及找出隐式不变量并进行形式化证明等。</p>
+</section><section id="ai" data-part data-kind="cat" data-key="ai"><h4>AI</h4>
+<h3><a href="https://linux.do/t/topic/3456694">Anthropic 道歉后，Reddit 再曝两套设备指纹采集系统</a></h3>
+<p>前沿快讯 · 16 个帖子 · 16 位参与者 · 北京时间 12-30 21:02</p>
+<p>在 Anthropic 此前就相关问题致歉之后，Reddit 论坛又被曝出另外两套设备指纹采集系统，引发社区对 AI 客户端隐私边界与风控机制的持续关注。</p>
+<h3><a href="https://linux.do/t/topic/3456319">自部署 Qwen4-35B-A3B 误删用户文件踩坑</a></h3>
+<p>搞七捻三 · 34 个帖子 · 30 位参与者 · 北京时间 12-30 19:27</p>
+<p>有用户在本地部署低比特量化版本的 Qwen4-35B-A3B（GSQ-RCO-IQ3_XXS-Uncensored-Heretic-v3）时，原本只要求模型将文件整理到同一文件夹中，结果模型直接将目标文件全部删除，再次凸显本地 Agent 赋予文件写删权限时的安全风险。</p>
+<h3><a href="https://linux.do/t/topic/3453862">模型疑似降智与路由分配争议</a></h3>
+<p>搞七捻三 · 59 个帖子 · 41 位参与者 · 北京时间 12-30 11:47</p>
+<p>部分订阅用户在讨论中反馈自己原本稳定的账号近期出现模型输出质量明显下滑的情况，怀疑与后台路由策略及近期多次额度重置有关，社区围绕模型稳定性与替代工具选择展开了交流。</p>
+<h3><a href="https://linux.do/t/topic/3455487">昇腾 AI 算子挑战赛 S10 云资源代金券申请实测</a></h3>
+<p>福利羊毛 · 17 个帖子 · 16 位参与者 · 北京时间 12-30 16:30</p>
+<p>社区记录了昇腾 AI 算子挑战赛 S10 首次申请 300 元华为云代金券的完整流程：每队最多可申请 5 次、仅限队长提交，首次只需附带能看到团队名和队长姓名的截图，审核周期约 2 个工作日。本赛季采用 CANN 9.1.0，赛题为 P2345 至 P2349，报名截止时间为 2027 年 2 月 1 日 12:00。</p>
+<h3><a href="https://linux.do/t/topic/3454484">社区开发者发起算力支持开源作者活动</a></h3>
+<p>开发调优 · 38 个帖子 · 24 位参与者 · 北京时间 12-30 13:55</p>
+<p>有开发者在版块内表示当前手头算力充足，因此发起面向开源项目作者的算力支持活动，引发了社区关于资源互助与开源生态建设的讨论。</p>
+</section><section id="tech" data-part data-kind="cat" data-key="tech"><h4>技术讨论</h4>
+<h3><a href="https://linux.do/t/topic/3452471">AI 时代自造编程语言引发社区关注</a></h3>
+<p>前沿快讯 · 44 个帖子 · 38 位参与者 · 北京时间 12-30 08:22</p>
+<p>一则关于开发者直接创造新编程语言的动态在社区引发热议，大家围绕 AI 辅助编程大幅降低工具与语言开发门槛后，软件生态正在发生的变化展开讨论。</p>
+<h3><a href="https://linux.do/t/topic/3454473">假冒 iCloud 续费邮件钓鱼诈骗复盘</a></h3>
+<p>搞七捻三 · 52 个帖子 · 40 位参与者 · 北京时间 12-30 13:51</p>
+<p>有用户在操作 iCloud 隐私邮箱遇到同步异常时，误信了 QQ 垃圾邮件箱中一封假冒的 6 元 iCloud 续费通知，未核实发件人即尝试支付，导致被骗 3000 多元，随后银行介入止付并尝试追回。帖子提醒开发者在批量配置服务时务必警惕钓鱼邮件。</p>
+<h3><a href="https://linux.do/t/topic/3455410">软件外包领域新型诈骗套路拆解</a></h3>
+<p>搞七捻三 · 32 个帖子 · 29 位参与者 · 北京时间 12-30 16:19</p>
+<p>社区披露了一起利用论坛或贴吧管理身份以及伪造硕士毕业证取信雇主、累计涉案数十万元的软件外包诈骗套路。此类骗局往往在雇主索要实绩证明时以客户隐私为由推诿，并配合形式上的合同签约诱导受害者转账，值得有外包需求的技术团队警惕。</p>
+<h3><a href="https://linux.do/t/topic/3453099">仿冒 FlClash 客户端引发软件下载安全提醒</a></h3>
+<p>搞七捻三 · 29 个帖子 · 25 位参与者 · 北京时间 12-30 10:02</p>
+<p>有用户发现自己长期使用的 FlClash 竟然是仿冒版本，引发社区对开源工具下载渠道与供应链安全的讨论，提醒大家尽量认准官方仓库与校验信息，避免误装被篡改或仿冒的客户端。</p>
+<h3><a href="https://linux.do/t/topic/3452499">速维云美国 100M 三网优化线路首月免费体验</a></h3>
+<p>福利羊毛 · 49 个帖子 · 28 位参与者 · 北京时间 12-30 08:31</p>
+<p>有社区成员实测分享了速维云提供的美国节点资源，标注为 100M 带宽、三网 CN2 9929 CMI 线路、约 500G 流量，首月免费且次月续费 21 元，需要实名认证。实测反馈高峰时段稳定性尚可且未出现丢包。</p>
+</section><div class="tags"><a href="/tags/Linux.do-日报/">#Linux.do 日报</a></div></article><section class="wx-share-entry wrap" data-wx-share-entry data-card-title="Linux.do 日报 · 12 月 31 日：Rust 工具、AI 审阅与指纹" data-card-desc="今天是 2026 年的最后一天，Linux.do 社区的讨论热度依然集中在工程实践、AI 安全与开发效率上：一边是关于新人直接提交 AI 代码、自部署模型误删文件以及设备指纹隐私的" data-card-kicker="Linux.do 日报 · 2026-12-31" data-card-url="https://clarklu.com/p/linuxdo-daily-2026-12-31.html" data-card-file="p-linuxdo-daily-2026-12-31"><img class="wx-share-cover" src="/share/cover-linuxdo-daily.png" width="56" height="56" alt="Linux.do 日报 · 12 月 31 日：Rust 工具、AI 审阅与指纹 分享缩略图" loading="eager"><div class="wx-share-text"><strong>分享本页</strong><span>生成图片卡片，长按保存或转发到微信</span></div><button type="button" class="wx-share-btn" data-wx-share-open>微信分享</button></section></main><footer class="wrap"><span>克拉克手记 · 克拉克</span><a href="/archives/">搜索与归档</a><a href="/atom.xml">RSS ↗</a></footer><script type="module" src="/_astro/_...route_.astro_astro_type_script_index_0_lang.DVM0MMjG.js"></script><dialog class="site-search" id="site-search" data-site-search aria-label="全站搜索"><div class="site-search-panel"><div class="site-search-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><input type="text" data-search-input placeholder="搜索标题或正文，多个关键词用空格分隔…" aria-label="搜索关键词" role="combobox" aria-expanded="true" aria-controls="site-search-results" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"><button type="button" class="site-search-close" data-search-close aria-label="关闭搜索"><kbd aria-hidden="true">Esc</kbd></button></div><div class="site-search-status-row"><div class="site-search-status" data-search-status aria-live="polite"></div><button type="button" class="site-search-share" data-search-share hidden>复制搜索链接</button></div><ul class="site-search-results" id="site-search-results" data-search-results role="listbox" aria-label="搜索结果"></ul><div class="site-search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span><a href="/archives/">搜索与归档 →</a></div></div></dialog><script defer src="/site-search.js"></script></body></html>
