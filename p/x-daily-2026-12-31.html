@@ -1,0 +1,114 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script>
+      // 首屏绘制前应用已保存的主题（light / dark），避免深浅色闪烁；未保存则跟随系统。
+      (() => {
+        try {
+          const t = localStorage.getItem('theme');
+          if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+        } catch {}
+      })();
+    </script><title>X 日报 · 12 月 31 日：Kimi泄露、DeerFlow与额度 · 克拉克手记</title><meta property="og:site_name" content="克拉克手记"><meta name="description" content="2026 年的最后一天，AI 圈与开源社区依旧热闹：Kimi K3.2 Flash 参数量疑似意外曝光，字节跳动开源的多智能体团队项目 DeerFlow 冲上 GitHub 热榜，"><meta property="og:title" content="X 日报 · 12 月 31 日：Kimi泄露、DeerFlow与额度"><meta property="og:url" content="https://clarklu.com/p/x-daily-2026-12-31.html"><meta property="og:type" content="article"><meta property="og:description" content="2026 年的最后一天，AI 圈与开源社区依旧热闹：Kimi K3.2 Flash 参数量疑似意外曝光，字节跳动开源的多智能体团队项目 DeerFlow 冲上 GitHub 热榜，"><meta property="og:image" content="https://clarklu.com/share/cover-x-daily.png"><meta property="og:image:secure_url" content="https://clarklu.com/share/cover-x-daily.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta property="og:image:alt" content="X 日报 · 12 月 31 日：Kimi泄露、DeerFlow与额度"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://clarklu.com/share/cover-x-daily.png"><meta property="og:audio" content="https://clarklu.com/uploads/x-daily-2026-12-31.mp3"><link rel="icon" type="image/svg+xml" href="/clark-wind.svg"><link rel="canonical" href="https://clarklu.com/p/x-daily-2026-12-31.html"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"X 日报 · 12 月 31 日：Kimi泄露、DeerFlow与额度","datePublished":"2026-12-31","inLanguage":"zh-CN","author":{"@type":"Person","name":"克拉克","url":"https://clarklu.com/"},"mainEntityOfPage":"https://clarklu.com/p/x-daily-2026-12-31.html"}</script><link rel="alternate" type="application/atom+xml" title="克拉克手记" href="/atom.xml"><link rel="stylesheet" href="/_astro/_..5hYLmLJN.css"></head><body><header><div class="wrap top"><a class="brand" href="/"><img src="/clark-wind.svg" width="34" height="34" alt="">克拉克手记</a><nav><a href="/">首页</a><a href="/essays/">博客</a><details class="nav-daily"><summary aria-current="page">日报</summary><div class="nav-daily-menu"><a href="/daily/" aria-current="page">X 日报</a><a href="/v2ex-daily/">V2EX 日报</a><a href="/linuxdo/">Linux.do 日报</a><a href="/hn-daily/">Hacker News 日报</a><a href="/github-daily/">GitHub 日报</a><a href="/youtube-daily/">YouTube 日报</a><a href="/bilibili-daily/">B站日报</a><a href="/podcast-daily/">Podcast 日报</a><a class="nav-daily-listen" href="/listen/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14v-2a9 9 0 0 1 18 0v2"></path><path d="M21 16a2 2 0 0 1-2 2h-1v-6h1a2 2 0 0 1 2 2z"></path><path d="M3 16a2 2 0 0 0 2 2h1v-6H5a2 2 0 0 0-2 2z"></path></svg>连续收听</a><a class="nav-daily-feed" href="/feed/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"></rect><path d="m10 9 6 3-6 3z"></path></svg>视频流</a></div></details><a href="/guides/">教程</a><a href="/s/">说说</a><a href="/links/">Links</a><a href="/products/">产品</a><a href="/resume/">简历</a><a href="/archives/">归档</a><a href="/about/">关于</a></nav><a class="lang" href="/en/">EN 首页 ↗</a><button type="button" class="theme-toggle" data-theme-toggle data-label-system="跟随系统" data-label-light="浅色" data-label-dark="深色" data-prefix="主题" data-next-prefix="点击切换为" title="主题：跟随系统（点击切换为浅色）" aria-label="主题：跟随系统，点击切换为浅色"><span class="theme-system"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg><span>自动</span></span><span class="theme-light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg><span>浅色</span></span><span class="theme-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg><span>深色</span></span></button><button type="button" class="search-toggle" data-search-open aria-haspopup="dialog" aria-expanded="false" aria-controls="site-search" aria-label="搜索（快捷键 Ctrl+K 或 /）" title="搜索（Ctrl+K 或 /）"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><kbd data-search-kbd aria-hidden="true">Ctrl K</kbd></button></div></header><script>
+      (() => {
+        const btn = document.querySelector('[data-theme-toggle]');
+        if (!btn) return;
+        const order = ['system', 'light', 'dark'];
+        const html = document.documentElement;
+        const current = () =>
+          html.dataset.theme === 'light' || html.dataset.theme === 'dark'
+            ? html.dataset.theme
+            : 'system';
+        const label = (k) => btn.dataset['label' + k[0].toUpperCase() + k.slice(1)];
+        const sync = () => {
+          const cur = current();
+          const next = order[(order.indexOf(cur) + 1) % order.length];
+          const text =
+            btn.dataset.prefix + '：' + label(cur) + '，' + btn.dataset.nextPrefix + label(next);
+          btn.setAttribute(
+            'aria-label',
+            text
+              .replace('：', html.lang === 'en' ? ': ' : '：')
+              .replace('，', html.lang === 'en' ? ', ' : '，'),
+          );
+          btn.title =
+            text
+              .replace('：', html.lang === 'en' ? ': ' : '：')
+              .replace('，', html.lang === 'en' ? ' (' : '（') + (html.lang === 'en' ? ')' : '）');
+          btn.dataset.mode = cur;
+        };
+        const apply = (mode) => {
+          if (mode === 'light' || mode === 'dark') html.dataset.theme = mode;
+          else delete html.dataset.theme;
+          try {
+            if (mode === 'system') localStorage.removeItem('theme');
+            else localStorage.setItem('theme', mode);
+          } catch {}
+          sync();
+        };
+        btn.addEventListener('click', () =>
+          apply(order[(order.indexOf(current()) + 1) % order.length]),
+        );
+        addEventListener('storage', (e) => {
+          if (e.key !== 'theme' && e.key !== null) return;
+          const t = e.key === null ? null : e.newValue;
+          if (t === 'light' || t === 'dark') html.dataset.theme = t;
+          else delete html.dataset.theme;
+          sync();
+        });
+        sync();
+      })();
+    </script><main class="wrap"><article data-share-article data-share-title="X 日报 · 12 月 31 日：Kimi泄露、DeerFlow与额度" data-share-meta="X 日报 · 2026-12-31" data-share-type="x-daily" data-share-site="克拉克手记" data-share-canonical="https://clarklu.com/p/x-daily-2026-12-31.html"><div class="meta">X 日报 / 2026-12-31  · 仅中文</div><p class="byline">克拉克手记 · 克拉克</p><h1>X 日报 · 12 月 31 日：Kimi泄露、DeerFlow与额度</h1><audio controls preload="none" src="/uploads/x-daily-2026-12-31.mp3"></audio><div class="listen"><a href="/uploads/x-daily-2026-12-31.mp3" download>下载本期音频</a><button id="speak" hidden>朗读本期</button></div><div><p>2026 年的最后一天，AI 圈与开源社区依旧热闹：Kimi K3.2 Flash 参数量疑似意外曝光，字节跳动开源的多智能体团队项目 DeerFlow 冲上 GitHub 热榜，LiteLLM 更新至 v1.117.0-rc.1；与此同时，桌面端语音控屏、AI 造游戏、潜空间视频编程与全天候量化研究团队等应用持续升温，年底也有一批免费 Token 额度与官方会员计划进入收官窗口。以下是今日精选。</p>
+</div><div class="filters"><button data-filter="all" aria-pressed="true">全部</button><button data-filter="focus" aria-pressed="false">今日焦点</button><button data-filter="tricks" aria-pressed="false">奇技淫巧</button><button data-filter="perks" aria-pressed="false">福利</button><button data-filter="ideas" aria-pressed="false">认知</button><button data-filter="trends" aria-pressed="false">热门趋势</button></div><section id="focus" data-part data-kind="cat" data-key="focus"><h4>今日焦点</h4>
+<h3><a href="https://x.com/Lovislexus/status/2138390924644462603">Kimi K3.2 Flash 参数量疑似泄露：335B MoE 性能追平 Pro</a> 12/31 05:45</h3>
+<p>Fireworks AI 被指提前曝光了 Kimi K3.2 Flash 的模型规模后迅速删除相关描述。据披露数据，该模型为 3350 亿参数 MoE，仅为 K3.1 Pro 的 12%，支持 100 万 Token 上下文，AA 智能指数达 43 分追平 Pro。（点赞 3）</p>
+<h3><a href="https://x.com/dongps88/status/2138396712314220681">字节跳动开源 AI 团队项目 DeerFlow，星数冲上 8.7 万</a> 12/31 06:08</h3>
+<p>字节跳动将一整套多智能体协作框架 DeerFlow 以 MIT 协议开源并允许免费商用，且未绑定自家模型，目前在 GitHub 斩获 8.7 万星、1.2 万 Fork 与 789 位贡献者。适合一人公司、自媒体及独立开发者参考。（点赞 1）</p>
+<h3><a href="https://x.com/liuren/status/2138394768820642152">LiteLLM 发布 v1.117.0-rc.1：MCP 目录扩至 62 个并新增审批</a> 12/31 06:00</h3>
+<p>BerriAI 上线的预发布版合并了 1016 个 PR，将 MCP 目录从 36 个扩充至 62 个（含 25 个免 OAuth 一键安装服务），并新增 Agent 变更审批回滚与配置热重载。同时修复了缓存命中误计限流、思考模式计费等多项故障，升级前需留意 LDAP 同步与 <code>latest</code> 指向变更等 4 项改动。（点赞 1）</p>
+<h3><a href="https://x.com/i/trending/2137964227000455406">OpenAI 推出桌面语音控屏工具 Skydive，速度提升 17 至 26 倍</a> 12/31 06:00</h3>
+<p>已上线 ChatGPT macOS 应用（Windows 版即将跟进）的 Skydive 可实时接收屏幕视频与语音指令，直接替用户点击、输入和切换应用。尽管任务执行期间会接管电脑，但不少开发者反馈它能节省数小时重复操作。（点赞 100）</p>
+<h3><a href="https://x.com/i/trending/2138262344891564397">Claude Opus 5.6 数小时造出完整拉力赛车游戏</a> 12/31 06:00</h3>
+<p>Claude Opus 5.6 协同助手 Agent 在数小时内完成了一款可玩拉力赛车游戏，引发行业对「软件工厂」模式的讨论，有预测认为到 2027 年 AI 或承担 10% 至 15% 的新软件功能开发。但也有人担忧初级岗位自动化可能造成技能断层。（点赞 100）</p>
+<h3><a href="https://x.com/i/trending/2137630295801401468">OpenAI 支持通过 ChatGPT 在手机端开发 iPhone 应用与游戏</a> 12/31 06:00</h3>
+<p>拥有 Codex Cloud 权限的 ChatGPT Plus、Pro 和 Business 订阅用户，现可在手机或浏览器上直接构建 iPhone/iPad 应用并实时预览修改。展示案例包括带即时翻转按钮的滑雪游戏与基于 GPT-6.3 Astra 的沉浸式音频场景。（点赞 100）</p>
+<h3><a href="https://x.com/Lovislexus/status/2138394711039811870">潜空间编程新技术：无需训练直接用代码修改视频物理规律</a> 12/31 06:00</h3>
+<p>名为 Latent Space Programming 的新技术让大语言模型直接进入生成模型的内部表示空间，在生成过程中编写代码修改潜变量。无需额外训练即可改变视频场景中的物理规律，或将普通照片变为可交互世界。（点赞 1）</p>
+<h3><a href="https://x.com/ToolsDar/status/2138392034365120541">全年浏览第一的 AI 视频工具盘点：按口播与短剧场景分类</a> 12/31 05:49</h3>
+<p>在全年工具站浏览量统计中，AI 视频工具类别断层领跑。创作者按口播、短剧、混剪等需求实测整理了 4 款国产 AI 视频工具，其中口播与自媒体场景首选花生 AI，支持输入文案自动匹配素材、AI 配音、加字幕与动效。（点赞 1）</p>
+<h3><a href="https://x.com/poxxwavve/status/2138382004647559306">用 GPT-6.3 Astra 搭建全天候 AI 交易研究团队</a> 12/31 05:09</h3>
+<p>有实践者分享了基于 GPT-6.3 Astra 的 24/7 自动量化研究系统，可在夜间持续扫描市场、回测策略并淘汰无效想法。其整套搭建流程被拆解为 8 页文档，涵盖公式、示例与提示词。（点赞 9）</p>
+<h3><a href="https://x.com/herman_m8/status/2138391420968837209">专赌大模型发布日期的量化台，在 Polymarket 净赚 11.35 万美元</a> 12/31 05:46</h3>
+<p>一个聚焦 OpenAI、Google 与 Anthropic 新模型发布时间的量化研究台，通过在 Polymarket 布局 111 组日期阶梯合约，扣费后累计盈利 11.35 万美元，16 个月中有 15 个月录得正收益。（点赞 4）</p>
+</section><section id="tricks" data-part data-kind="cat" data-key="tricks"><h4>奇技淫巧</h4>
+<h3><a href="https://x.com/guochen622/status/2138396963691192400">开源多 Agent 群聊工具，支持指挥官与接力四种协作模式</a> 12/31 06:09</h3>
+<p>GitHub 开源项目 Multi-Agent Account Manager 支持把多个 AI 拉进同一工作群，提供指挥官、接力、评审、并行四种协作模式。支持独立账号登录、查看剩余额度与重置时间，并覆盖 Windows、macOS、Android 和 iOS 四端。（点赞 1）</p>
+<h3><a href="https://x.com/PyTorch/status/2138320024209142140">Meta 与 AMD 开源 TLX 内核，MI350X 推理耗时降 19% 至 62%</a> 12/31 01:03</h3>
+<p>Meta 与 AMD 工程师基于硬件原生 Triton 扩展 TLX 编写定制内核，在 8 张 AMD MI350X GPU 上将 Muse Spark Open 在 SGLang 中的单 token 输出耗时降低了 19% 至 62%。所有内核及复现配方已在开源仓库公开。（点赞 47）</p>
+<h3><a href="https://x.com/dotey/status/2138373951344853121">在 Codex 中配置定时任务，每日自动排查 Cloudflare 费用</a> 12/31 04:37</h3>
+<p>通过连接 Cloudflare 插件并使用 <code>/loop</code> 定时指令，可让 Codex 每天上午 9 点拉取前一日实际用量与预估费用，输出 Worker 请求量、CPU 消耗及 R2/D1 环比表格。只做只读分析并给出优化建议，便于及时发现账单异常。（点赞 19）</p>
+<h3><a href="https://x.com/ckbrox13/status/2138345800396861502">Google Antigravity 多智能体 Swarm 协作机制解析</a> 12/31 02:45</h3>
+<p>Google Antigravity 的 Swarm 模式采用三层结构：协调器负责拆解任务并指派工作节点，各工作节点通过共享消息板沟通协作，最后由可指定模型的验证节点统一核查结果。（点赞 133）</p>
+</section><section id="perks" data-part data-kind="cat" data-key="perks"><h4>福利</h4>
+<h3><a href="https://x.com/Arishndr2y/status/2138391668902826333">年底一批免费 AI 额度收口：SCNet、腾讯 TokenHub 与小程序计划</a> 12/31 05:47</h3>
+<p>经核实，12 月 31 日多笔免费额度进入截止期：国家超算 SCNet 新客免费领取 1000 万 Token（1 亿为 0.1 元首单包），今晚 23:59 截止，领后 30 天有效，用完会自动扣现金余额需设上限；腾讯 TokenHub 每模型可领 100 万 Token，今日前领取后可用 1 年；微信小程序成长计划 10 亿 Token 今日报名截止且仅限小程序内使用。另有七牛每日 1 亿 Token 活动已延期至 2027 年 1 月 31 日，可按需通过原帖说明前往官方页面核对领取。（点赞 1）</p>
+<h3><a href="https://x.com/zafkiv/status/2138394703116525579">Google Flow 每日 50 点与 Runway Free 125 点免费额度</a> 12/31 06:00</h3>
+<p>想在年底前体验 AI 视频生成的用户可优先消耗易过期额度：Google Flow 为符合条件的用户提供每日 50 点免费额度，当日不用即作废；Runway Free 则一次性赠送 125 点免费额度，剩余点数不会过期。打开原帖内链接即可查看对应免费方案。（点赞 0）</p>
+<h3><a href="https://x.com/i/trending/2137301444902437095">Anthropic、OpenAI 与 Google 面向开源及学生的免费高级会员</a> 12/31 06:00</h3>
+<p>三大厂商均设有官方免费申请通道：Anthropic 向符合条件的 GitHub 活跃开源贡献者赠送 6 个月月费 200 美元的 Claude Ultra；OpenAI 通过 Codex 计划为核心维护者提供 6 个月 ChatGPT Pro；Google 在 2026 年底前向美国大学生免费提供 1 年 Google AI Pro。符合资格者可通过原帖汇总的官方入口提交申请。（点赞 100）</p>
+<h3><a href="https://x.com/Huahuazo/status/2138394447046184984">按电脑配置整理的 5 款免费本地无审查模型下载清单</a> 12/31 05:59</h3>
+<p>针对不同硬件整理了可免费在 LM Studio 运行的社区修改版模型：8GB 内存笔记本对应 Qwen3.5 2B（1.27 GB），8GB 显存对应 Qwen3.5 9B（5.63 GB），12GB 显存对应 Qwen3.5 9B 不羁版（6.83 GB），16GB 内存 Mac 对应 Inkling 2 Mini（8.67 GB），24GB 显存或 32GB 内存 Mac 对应 Qwen3.8 27B 异端版（16.55 GB）。点击原帖内对应链接即可获取下载。（点赞 1）</p>
+<h3><a href="https://x.com/clcoding/status/2138375824797573122">449 页机器学习经典教材免费 PDF 下载</a> 12/31 04:45</h3>
+<p>《Understanding Machine Learning: From Theory to Algorithms》全书共 449 页，系统讲解机器学习的数学基础、核心算法与关键概念，现可通过原帖附带链接免费获取 PDF，适合学生、研究者及工程师查阅学习。（点赞 9）</p>
+<h3><a href="https://x.com/github/status/2138017920097960309">GitHub 官方抽奖倒计时：赢取 200 美元商店抵用金</a> 12/30 05:02</h3>
+<p>GitHub 官方发起的 CopilotFusionSweepstakes 抽奖活动仅剩最后几天，参与即有机会赢取 200 美元 GitHub Shop 抵用金，具体规则与参与入口见原帖链接。（点赞 191）</p>
+</section><section id="ideas" data-part data-kind="cat" data-key="ideas"><h4>认知</h4>
+<h3><a href="https://x.com/i/trending/2138390203459109239">设计师共识：AI 能加速原型，但精细判断仍离不开人工</a> 12/31 06:00</h3>
+<p>多位设计师表示，虽然 Claude 等工具在创意发散和原型搭建上大幅提速，但视觉层级、间距与字体排版的微妙直觉仍需数十年经验积累。未来的主流协作模式仍是 AI 生成初稿、人类把关收尾。（点赞 100）</p>
+<h3><a href="https://x.com/dotey/status/2138343685464948914">从全自动循环回归「人在回路」：慢下来才能保留思考</a> 12/31 02:37</h3>
+<p>有开发者在尝试全自动 loop 工作流后选择放弃，原因是自动产出的 PR 容易让人直接合并而忽略背后决策逻辑。手工逐条与 Agent 协同处理 Issue 和 PR，不仅更可控，还能在过程中不断激发新的灵感。（点赞 34）</p>
+</section><section id="trends" data-part data-kind="cat" data-key="trends"><h4>热门趋势</h4>
+<h3><a href="https://x.com/i/trending/2138394635919610120">Claude 桌面端被曝收集不到 10% 用户设备信息，引发争议后移除</a> 12/31 06:00</h3>
+<p>尽管 Claude 的 Projects 等功能深受重度用户好评，但其桌面应用在 12 月 15 日至 27 日间被发现含有隐藏代码，用于采集不到 10% 用户的按键等设备细节以反欺诈。Anthropic 随后移除代码并承诺删除数据。（点赞 100）</p>
+<h3><a href="https://x.com/BitcoinMagazine/status/2138387114303893780">比特币开发者发布 3 项新 BIP，强烈建议钱包升级密码学签名</a> 12/31 05:29</h3>
+<p>比特币开发者发布了 3 项新的比特币改进提案（BIP）以升级底层密码学，并强烈建议所有钱包切换至更强壮的签名方案，以防范未来潜在的安全攻击。（点赞 201）</p>
+<h3><a href="https://x.com/CoinMarketCap/status/2138390431150821562">纽约州金融服务部通过 GENIUS 法案配套稳定币新规</a> 12/31 05:43</h3>
+<p>纽约州金融服务部已正式采纳与 GENIUS 法案对齐的稳定币监管规则，相关新规将于 2027 年 1 月 18 日起正式生效。（点赞 29）</p>
+</section><div class="tags"><a href="/tags/X-日报/">#X 日报</a></div></article><section class="wx-share-entry wrap" data-wx-share-entry data-card-title="X 日报 · 12 月 31 日：Kimi泄露、DeerFlow与额度" data-card-desc="2026 年的最后一天，AI 圈与开源社区依旧热闹：Kimi K3.2 Flash 参数量疑似意外曝光，字节跳动开源的多智能体团队项目 DeerFlow 冲上 GitHub 热榜，" data-card-kicker="X 日报 · 2026-12-31" data-card-url="https://clarklu.com/p/x-daily-2026-12-31.html" data-card-file="p-x-daily-2026-12-31"><img class="wx-share-cover" src="/share/cover-x-daily.png" width="56" height="56" alt="X 日报 · 12 月 31 日：Kimi泄露、DeerFlow与额度 分享缩略图" loading="eager"><div class="wx-share-text"><strong>分享本页</strong><span>生成图片卡片，长按保存或转发到微信</span></div><button type="button" class="wx-share-btn" data-wx-share-open>微信分享</button></section></main><footer class="wrap"><span>克拉克手记 · 克拉克</span><a href="/archives/">搜索与归档</a><a href="/atom.xml">RSS ↗</a></footer><script type="module" src="/_astro/_...route_.astro_astro_type_script_index_0_lang.DVM0MMjG.js"></script><dialog class="site-search" id="site-search" data-site-search aria-label="全站搜索"><div class="site-search-panel"><div class="site-search-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><input type="text" data-search-input placeholder="搜索标题或正文，多个关键词用空格分隔…" aria-label="搜索关键词" role="combobox" aria-expanded="true" aria-controls="site-search-results" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"><button type="button" class="site-search-close" data-search-close aria-label="关闭搜索"><kbd aria-hidden="true">Esc</kbd></button></div><div class="site-search-status-row"><div class="site-search-status" data-search-status aria-live="polite"></div><button type="button" class="site-search-share" data-search-share hidden>复制搜索链接</button></div><ul class="site-search-results" id="site-search-results" data-search-results role="listbox" aria-label="搜索结果"></ul><div class="site-search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span><a href="/archives/">搜索与归档 →</a></div></div></dialog><script defer src="/site-search.js"></script></body></html>
