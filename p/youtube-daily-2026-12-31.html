@@ -1,0 +1,105 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script>
+      // 首屏绘制前应用已保存的主题（light / dark），避免深浅色闪烁；未保存则跟随系统。
+      (() => {
+        try {
+          const t = localStorage.getItem('theme');
+          if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+        } catch {}
+      })();
+    </script><title>YouTube 日报 · 12 月 31 日：Qwen4 开源与 PHP 纪录片 · 克拉克手记</title><meta property="og:site_name" content="克拉克手记"><meta name="description" content="今日精选 14 条视频内容，聚焦开源大模型本地部署、AI 量化与视频游戏开发实战、加密货币安全风向，以及 Web 基础设施纪录片和跨境出金对比。"><meta property="og:title" content="YouTube 日报 · 12 月 31 日：Qwen4 开源与 PHP 纪录片"><meta property="og:url" content="https://clarklu.com/p/youtube-daily-2026-12-31.html"><meta property="og:type" content="article"><meta property="og:description" content="今日精选 14 条视频内容，聚焦开源大模型本地部署、AI 量化与视频游戏开发实战、加密货币安全风向，以及 Web 基础设施纪录片和跨境出金对比。"><meta property="og:image" content="https://clarklu.com/share/cover-youtube-daily.png"><meta property="og:image:secure_url" content="https://clarklu.com/share/cover-youtube-daily.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta property="og:image:alt" content="YouTube 日报 · 12 月 31 日：Qwen4 开源与 PHP 纪录片"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://clarklu.com/share/cover-youtube-daily.png"><meta property="og:audio" content="https://clarklu.com/uploads/youtube-daily-2026-12-31.mp3"><link rel="icon" type="image/svg+xml" href="/clark-wind.svg"><link rel="canonical" href="https://clarklu.com/p/youtube-daily-2026-12-31.html"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"YouTube 日报 · 12 月 31 日：Qwen4 开源与 PHP 纪录片","datePublished":"2026-12-31","inLanguage":"zh-CN","author":{"@type":"Person","name":"克拉克","url":"https://clarklu.com/"},"mainEntityOfPage":"https://clarklu.com/p/youtube-daily-2026-12-31.html"}</script><link rel="alternate" type="application/atom+xml" title="克拉克手记" href="/atom.xml"><link rel="stylesheet" href="/digest-video.css"><script defer src="/digest-video.js"></script><link rel="stylesheet" href="/_astro/_..5hYLmLJN.css"></head><body><header><div class="wrap top"><a class="brand" href="/"><img src="/clark-wind.svg" width="34" height="34" alt="">克拉克手记</a><nav><a href="/">首页</a><a href="/essays/">博客</a><details class="nav-daily"><summary aria-current="page">日报</summary><div class="nav-daily-menu"><a href="/daily/">X 日报</a><a href="/v2ex-daily/">V2EX 日报</a><a href="/linuxdo/">Linux.do 日报</a><a href="/hn-daily/">Hacker News 日报</a><a href="/github-daily/">GitHub 日报</a><a href="/youtube-daily/" aria-current="page">YouTube 日报</a><a href="/bilibili-daily/">B站日报</a><a href="/podcast-daily/">Podcast 日报</a><a class="nav-daily-listen" href="/listen/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14v-2a9 9 0 0 1 18 0v2"></path><path d="M21 16a2 2 0 0 1-2 2h-1v-6h1a2 2 0 0 1 2 2z"></path><path d="M3 16a2 2 0 0 0 2 2h1v-6H5a2 2 0 0 0-2 2z"></path></svg>连续收听</a><a class="nav-daily-feed" href="/feed/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"></rect><path d="m10 9 6 3-6 3z"></path></svg>视频流</a></div></details><a href="/guides/">教程</a><a href="/s/">说说</a><a href="/links/">Links</a><a href="/products/">产品</a><a href="/resume/">简历</a><a href="/archives/">归档</a><a href="/about/">关于</a></nav><a class="lang" href="/en/">EN 首页 ↗</a><button type="button" class="theme-toggle" data-theme-toggle data-label-system="跟随系统" data-label-light="浅色" data-label-dark="深色" data-prefix="主题" data-next-prefix="点击切换为" title="主题：跟随系统（点击切换为浅色）" aria-label="主题：跟随系统，点击切换为浅色"><span class="theme-system"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg><span>自动</span></span><span class="theme-light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg><span>浅色</span></span><span class="theme-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg><span>深色</span></span></button><button type="button" class="search-toggle" data-search-open aria-haspopup="dialog" aria-expanded="false" aria-controls="site-search" aria-label="搜索（快捷键 Ctrl+K 或 /）" title="搜索（Ctrl+K 或 /）"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><kbd data-search-kbd aria-hidden="true">Ctrl K</kbd></button></div></header><script>
+      (() => {
+        const btn = document.querySelector('[data-theme-toggle]');
+        if (!btn) return;
+        const order = ['system', 'light', 'dark'];
+        const html = document.documentElement;
+        const current = () =>
+          html.dataset.theme === 'light' || html.dataset.theme === 'dark'
+            ? html.dataset.theme
+            : 'system';
+        const label = (k) => btn.dataset['label' + k[0].toUpperCase() + k.slice(1)];
+        const sync = () => {
+          const cur = current();
+          const next = order[(order.indexOf(cur) + 1) % order.length];
+          const text =
+            btn.dataset.prefix + '：' + label(cur) + '，' + btn.dataset.nextPrefix + label(next);
+          btn.setAttribute(
+            'aria-label',
+            text
+              .replace('：', html.lang === 'en' ? ': ' : '：')
+              .replace('，', html.lang === 'en' ? ', ' : '，'),
+          );
+          btn.title =
+            text
+              .replace('：', html.lang === 'en' ? ': ' : '：')
+              .replace('，', html.lang === 'en' ? ' (' : '（') + (html.lang === 'en' ? ')' : '）');
+          btn.dataset.mode = cur;
+        };
+        const apply = (mode) => {
+          if (mode === 'light' || mode === 'dark') html.dataset.theme = mode;
+          else delete html.dataset.theme;
+          try {
+            if (mode === 'system') localStorage.removeItem('theme');
+            else localStorage.setItem('theme', mode);
+          } catch {}
+          sync();
+        };
+        btn.addEventListener('click', () =>
+          apply(order[(order.indexOf(current()) + 1) % order.length]),
+        );
+        addEventListener('storage', (e) => {
+          if (e.key !== 'theme' && e.key !== null) return;
+          const t = e.key === null ? null : e.newValue;
+          if (t === 'light' || t === 'dark') html.dataset.theme = t;
+          else delete html.dataset.theme;
+          sync();
+        });
+        sync();
+      })();
+    </script><main class="wrap"><article data-share-article data-share-title="YouTube 日报 · 12 月 31 日：Qwen4 开源与 PHP 纪录片" data-share-meta="YouTube 日报 · 2026-12-31" data-share-type="youtube-daily" data-share-site="克拉克手记" data-share-canonical="https://clarklu.com/p/youtube-daily-2026-12-31.html"><div class="meta">YouTube 日报 / 2026-12-31  · 仅中文</div><p class="byline">克拉克手记 · 克拉克</p><h1>YouTube 日报 · 12 月 31 日：Qwen4 开源与 PHP 纪录片</h1><audio controls preload="none" src="/uploads/youtube-daily-2026-12-31.mp3"></audio><div class="listen"><a href="/uploads/youtube-daily-2026-12-31.mp3" download>下载本期音频</a><button id="speak" hidden>朗读本期</button></div><div><p>今日精选 14 条视频内容，聚焦开源大模型本地部署、AI 量化与视频游戏开发实战、加密货币安全风向，以及 Web 基础设施纪录片和跨境出金对比。</p>
+</div><div class="filters"><button data-filter="all" aria-pressed="true">全部</button><button data-filter="ai" aria-pressed="false">AI</button><button data-filter="crypto" aria-pressed="false">数字货币</button><button data-filter="tech" aria-pressed="false">技术与开发</button><button data-filter="tools" aria-pressed="false">跨境与工具</button></div><section id="ai" data-part data-kind="cat" data-key="ai"><h4>AI</h4>
+<h3><a href="https://www.youtube.com/watch?v=KBMSsnTHSes">Qwen4 35B 开源模型实测：Unsloth Dynamic v3.5 加持，低显存本地运行</a></h3>
+<p>零度解说 · 北京时间 12-30 20:38 · 播放 2.6 万</p>
+<p>视频实测开源模型 Qwen4-35B-A3B，重点介绍其在 Unsloth Dynamic v3.5 加持下的编程能力表现，以及低显存环境本地部署运行方案。</p>
+<h3><a href="https://www.youtube.com/watch?v=uytPoAG1cYM">对话高见龙：AI 写代码时代，非科班背景如何靠工程架构力破局</a></h3>
+<p>Kelly Tsai · 北京时间 12-29 20:00 · 播放 3.5 万</p>
+<p>Kelly Tsai 邀请拥有近 30 年编程经验的高见龙，探讨 AI 普遍具备写代码能力后，非科班出身者如何借助工程思维、判断力与 SHIP 工程架构驾驭 AI。</p>
+<h3><a href="https://www.youtube.com/watch?v=ZTdd4QFwk-o">拆解 load_case 函数：用 AI 做量化行情数据读取与整理</a></h3>
+<p>AI量化邹老师 · 北京时间约 9 小时前发布 · 时长 11:40</p>
+<p>属于量化交易方向。课程从文件路径追踪到 read_csv，演示列名统一与数据查看器检查返回表格的流程，解释为何将行情读取与整理封装进同一函数。</p>
+<h3><a href="https://www.youtube.com/watch?v=67JR_LcjKFU">量化交易员的完整 AI 工具栈：研究与创业场景分工</a></h3>
+<p>JS Financials · 北京时间约 9 小时前发布 · 时长 19:06</p>
+<p>属于量化交易方向。作者盘点了自己作为量化交易员兼创业者在交易研究、日常业务与创业项目中所使用的全部 AI 工具，并逐一说明各自的适用场景与使用边界。</p>
+<h3><a href="https://www.youtube.com/watch?v=QNiEwnrmRZA">Agnes Video Generator 上手：网页直出 720P 带声 AI 短视频</a></h3>
+<p>三十槽 · 北京时间约 11 小时前发布 · 时长 10:54</p>
+<p>属于短视频制作方向。本期介绍 GitHub 开源项目 Agnes Video Generator，无需本地独立显卡也不必绑卡，在浏览器网页端即可直出 720P 带声音频视频并领取免费 API。</p>
+<h3><a href="https://www.youtube.com/watch?v=H9Iy7VqqeLk">首次做游戏代码几乎全由 AI 编写：28 岁开发者 7 天卖出 133 万美元</a></h3>
+<p>老秦说AI和油管 · 北京时间约 18 小时前发布 · 时长 8:28</p>
+<p>属于游戏制作方向。视频拆解了一位 28 岁开发者首次做游戏、代码几乎全交给 AI 编写的案例：无团队、无投资且未花广告费，上架 7 天销售额达到 133 万美元。</p>
+<h3><a href="https://www.youtube.com/watch?v=fB8Ks7Fsj5Q">AI 游戏开发反思：为什么真正有创造力的创作者仍会胜出</a></h3>
+<p>Thomas Brush · 北京时间约 1 天前发布 · 时长 15:49</p>
+<p>属于游戏制作方向。独立游戏开发者 Thomas Brush 结合行业变化讨论 AI 辅助游戏开发，阐述为何具备原创表达与审美创造力的开发者无需被工具替代所焦虑。</p>
+</section><section id="crypto" data-part data-kind="cat" data-key="crypto"><h4>数字货币</h4>
+<h3><a href="https://www.youtube.com/watch?v=-FWgYozcC7U">对话 Coinbase 资安长：AI 机器人「影响力即服务」与市场安全</a></h3>
+<p>邦妮區塊鏈 Bonnie Blockchain · 北京时间 12-29 20:45 · 播放 3.2 万</p>
+<p>本期访谈 Coinbase 资安长 Jeff Lunglhofer，剖析 AI 时代黑客攻击手段与隐私挑战，并揭露数千个 AI 机器人如何在「影响力即服务」模式下瞬间改写市场风向。</p>
+<h3><a href="https://www.youtube.com/watch?v=4k-yyQadWY8">比特币底部信号解读</a></h3>
+<p>區塊鏈日報 Blockchain Daily · 北京时间 12-30 08:00 · 播放 2.6 万</p>
+<p>频道围绕比特币（BTC）近期行情走势展开分析，聚焦市场关注的底部信号与阶段性参考。</p>
+</section><section id="tech" data-part data-kind="cat" data-key="tech"><h4>技术与开发</h4>
+<h3><a href="https://www.youtube.com/watch?v=rIb9s-U4ijc">PHP 官方纪录片预告：诞生三十余年，互联网的意外基石</a></h3>
+<p>CultRepo · 北京时间 12-30 02:01 · 播放 2.9 万</p>
+<p>《PHP: The Documentary》官方预告片发布，回顾 PHP 从三十多年前的临时项目成长为支撑 WordPress 及众多大型 Web 出版平台底层支柱的历程。</p>
+<h3><a href="https://www.youtube.com/watch?v=eo7Wp85eSc0">AI 加持的「大破解时代」：复活老 Kindle、给 iPad 装 macOS</a></h3>
+<p>橙红Iris · 北京时间 12-29 15:19 · 播放 4.5 万</p>
+<p>视频盘点近期的硬核折腾案例：即便不懂编程，借助 AI 也能给电视去广告、复活旧 Kindle、把 AirPods 变成鼠标，甚至尝试给 iPad 装上 macOS。</p>
+<h3><a href="https://www.youtube.com/watch?v=pSUERyKBWfs">DuoFridge 3.1 更新：新增超大屏 iPad 版与饮水追踪功能</a></h3>
+<p>大耳朵TV · 北京时间 12-30 12:04 · 播放 3.8 万</p>
+<p>介绍 iPhone 与 iPad 锁屏壁纸及饮水追踪应用 DuoFridge 3.1 的新版本特性，重点展示新增的超大屏 iPad 适配以及饮品记录等日常功能。</p>
+<h3><a href="https://www.youtube.com/watch?v=X6XfgDl1aoA">数学教授罗伯深解答烧脑问题：乐透概率与无限大的本质</a></h3>
+<p>GQ Taiwan · 北京时间 12-30 20:04 · 播放 3.4 万</p>
+<p>数学家兼教授罗伯深（Po-Shen Loh）解答网络热门数学疑问，包括数学是否能提高乐透中奖概率、无限大是不是数字、为何不能除以零等基础又有趣的问题。</p>
+</section><section id="tools" data-part data-kind="cat" data-key="tools"><h4>跨境与工具</h4>
+<h3><a href="https://www.youtube.com/watch?v=dvBo2DEH0Ag">小额出金方案对比：Neverless 免费汇款 Wise/iFAST 与 Kraken 怎么选</a></h3>
+<p>洋拉图 · 北京时间 12-30 16:47 · 播放 1921</p>
+<p>针对跨境小额出金场景，对比 Neverless 免费汇款至 Wise 或 iFAST 的路径，以及与 Kraken 之间的差异和选择思路。</p>
+</section><div class="tags"><a href="/tags/YouTube-日报/">#YouTube 日报</a></div></article><section class="wx-share-entry wrap" data-wx-share-entry data-card-title="YouTube 日报 · 12 月 31 日：Qwen4 开源与 PHP 纪录片" data-card-desc="今日精选 14 条视频内容，聚焦开源大模型本地部署、AI 量化与视频游戏开发实战、加密货币安全风向，以及 Web 基础设施纪录片和跨境出金对比。" data-card-kicker="YouTube 日报 · 2026-12-31" data-card-url="https://clarklu.com/p/youtube-daily-2026-12-31.html" data-card-file="p-youtube-daily-2026-12-31"><img class="wx-share-cover" src="/share/cover-youtube-daily.png" width="56" height="56" alt="YouTube 日报 · 12 月 31 日：Qwen4 开源与 PHP 纪录片 分享缩略图" loading="eager"><div class="wx-share-text"><strong>分享本页</strong><span>生成图片卡片，长按保存或转发到微信</span></div><button type="button" class="wx-share-btn" data-wx-share-open>微信分享</button></section></main><footer class="wrap"><span>克拉克手记 · 克拉克</span><a href="/archives/">搜索与归档</a><a href="/atom.xml">RSS ↗</a></footer><script type="module" src="/_astro/_...route_.astro_astro_type_script_index_0_lang.DVM0MMjG.js"></script><dialog class="site-search" id="site-search" data-site-search aria-label="全站搜索"><div class="site-search-panel"><div class="site-search-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><input type="text" data-search-input placeholder="搜索标题或正文，多个关键词用空格分隔…" aria-label="搜索关键词" role="combobox" aria-expanded="true" aria-controls="site-search-results" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"><button type="button" class="site-search-close" data-search-close aria-label="关闭搜索"><kbd aria-hidden="true">Esc</kbd></button></div><div class="site-search-status-row"><div class="site-search-status" data-search-status aria-live="polite"></div><button type="button" class="site-search-share" data-search-share hidden>复制搜索链接</button></div><ul class="site-search-results" id="site-search-results" data-search-results role="listbox" aria-label="搜索结果"></ul><div class="site-search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span><a href="/archives/">搜索与归档 →</a></div></div></dialog><script defer src="/site-search.js"></script></body></html>
