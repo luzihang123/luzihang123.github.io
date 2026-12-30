@@ -624,7 +624,7 @@ function plainText(root) {
   if (!root) return '';
   const clone = root.cloneNode(true);
   for (const el of clone.querySelectorAll(
-    'script, style, noscript, audio, video, iframe, button, .listen, .ai-open, .reader-tools, svg',
+    'script, style, noscript, audio, video, iframe, button, .listen, .episode-preview, .ai-open, .reader-tools, svg',
   ))
     el.remove();
   // 用块级元素换行，保证列表 / 段落之间有分隔。
