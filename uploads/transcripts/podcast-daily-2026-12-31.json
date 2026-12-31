@@ -118,5 +118,73 @@
       "end": 210.55,
       "text": "以上就是今天 5 期节目的收听导览，祝大家新年快乐，我们下期再见。"
     }
-  ]
+  ],
+  "topics": [
+    {
+      "fromCue": 4,
+      "toCue": 7,
+      "start": 28.65,
+      "end": 70.987,
+      "items": [
+        {
+          "id": "1d8e0c84844363df6173",
+          "title": "406. 50 吉瓦已成行业共识：SemiAnalysis 对 2027 算力市场的三大赌约",
+          "url": "https://www.xiaoyuzhoufm.com/episode/6b33711043f8cfef378a63ff"
+        }
+      ]
+    },
+    {
+      "fromCue": 8,
+      "toCue": 11,
+      "start": 70.987,
+      "end": 111.325,
+      "items": [
+        {
+          "id": "00b72b12a4473bb62766",
+          "title": "Vol.146｜人人都想做的 Personal Agent，是一门好生意吗？",
+          "url": "https://www.xiaoyuzhoufm.com/episode/6b337ffe43f8cfef378a8c17"
+        }
+      ]
+    },
+    {
+      "fromCue": 13,
+      "toCue": 15,
+      "start": 113.75,
+      "end": 144.162,
+      "items": [
+        {
+          "id": "4010fcc8ff72117e5bb0",
+          "title": "No.59 年终震楼机｜中奖引发摩擦、AI 能演能骂、冷门生意开花、千年故人仍牵挂",
+          "url": "https://www.xiaoyuzhoufm.com/episode/6b3360c543f8cfef378a3f16"
+        }
+      ]
+    },
+    {
+      "fromCue": 16,
+      "toCue": 18,
+      "start": 144.162,
+      "end": 176.775,
+      "items": [
+        {
+          "id": "636e19c4e24b2b7c20d6",
+          "title": "100.离开小米 466 天，王腾新创业的访谈：大睡之年，比以往清醒",
+          "url": "https://www.xiaoyuzhoufm.com/episode/6b3355829f0fd4d03805fa95"
+        }
+      ]
+    },
+    {
+      "fromCue": 19,
+      "toCue": 21,
+      "start": 176.775,
+      "end": 204.675,
+      "items": [
+        {
+          "id": "f9b6f3ebf44b0f1c361a",
+          "title": "234.不胖 血脂也飘红？吃一年鱼油，胆固醇为啥纹丝不动！",
+          "url": "https://www.xiaoyuzhoufm.com/episode/6b33124143f8cfef3789a37a"
+        }
+      ]
+    }
+  ],
+  "topicSchemaVersion": 1
 }

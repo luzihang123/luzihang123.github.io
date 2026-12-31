@@ -183,5 +183,325 @@
       "end": 393.394,
       "text": "以上就是今天的 X 日报，感谢收听，祝大家新年快乐，我们明天见。"
     }
-  ]
+  ],
+  "topics": [
+    {
+      "fromCue": 4,
+      "toCue": 5,
+      "start": 16.25,
+      "end": 39.425,
+      "items": [
+        {
+          "id": "0cd4da5e8d8d5d321bf8",
+          "title": "Kimi K3.2 Flash 参数量疑似泄露：335B MoE 性能追平 Pro",
+          "url": "https://x.com/Lovislexus/status/2138390924644462603"
+        }
+      ]
+    },
+    {
+      "fromCue": 6,
+      "toCue": 6,
+      "start": 39.425,
+      "end": 56.275,
+      "items": [
+        {
+          "id": "2afc2da377acdb351d8f",
+          "title": "字节跳动开源 AI 团队项目 DeerFlow，星数冲上 8.7 万",
+          "url": "https://x.com/dongps88/status/2138396712314220681"
+        }
+      ]
+    },
+    {
+      "fromCue": 7,
+      "toCue": 7,
+      "start": 56.275,
+      "end": 77.225,
+      "items": [
+        {
+          "id": "6ac5f958853f2a548660",
+          "title": "LiteLLM 发布 v1.117.0-rc.1：MCP 目录扩至 62 个并新增审批",
+          "url": "https://x.com/liuren/status/2138394768820642152"
+        }
+      ]
+    },
+    {
+      "fromCue": 9,
+      "toCue": 9,
+      "start": 82.85,
+      "end": 99.187,
+      "items": [
+        {
+          "id": "d7e5e354464f338d74ff",
+          "title": "OpenAI 推出桌面语音控屏工具 Skydive，速度提升 17 至 26 倍",
+          "url": "https://x.com/i/trending/2137964227000455406"
+        }
+      ]
+    },
+    {
+      "fromCue": 10,
+      "toCue": 10,
+      "start": 99.187,
+      "end": 111.7,
+      "items": [
+        {
+          "id": "4112675fd70b0d52d122",
+          "title": "OpenAI 支持通过 ChatGPT 在手机端开发 iPhone 应用与游戏",
+          "url": "https://x.com/i/trending/2137630295801401468"
+        }
+      ]
+    },
+    {
+      "fromCue": 11,
+      "toCue": 11,
+      "start": 111.7,
+      "end": 129.087,
+      "items": [
+        {
+          "id": "1c88b5dd79acb027ec0e",
+          "title": "Claude Opus 5.6 数小时造出完整拉力赛车游戏",
+          "url": "https://x.com/i/trending/2138262344891564397"
+        }
+      ]
+    },
+    {
+      "fromCue": 12,
+      "toCue": 12,
+      "start": 129.087,
+      "end": 142.587,
+      "items": [
+        {
+          "id": "9251ea5c4de37e575698",
+          "title": "潜空间编程新技术：无需训练直接用代码修改视频物理规律",
+          "url": "https://x.com/Lovislexus/status/2138394711039811870"
+        }
+      ]
+    },
+    {
+      "fromCue": 13,
+      "toCue": 13,
+      "start": 142.587,
+      "end": 154.662,
+      "items": [
+        {
+          "id": "5973dd9a9c0ee901fb3a",
+          "title": "全年浏览第一的 AI 视频工具盘点：按口播与短剧场景分类",
+          "url": "https://x.com/ToolsDar/status/2138392034365120541"
+        }
+      ]
+    },
+    {
+      "fromCue": 15,
+      "toCue": 15,
+      "start": 158.65,
+      "end": 171.125,
+      "items": [
+        {
+          "id": "4b3fa982096194e62927",
+          "title": "用 GPT-6.3 Astra 搭建全天候 AI 交易研究团队",
+          "url": "https://x.com/poxxwavve/status/2138382004647559306"
+        }
+      ]
+    },
+    {
+      "fromCue": 16,
+      "toCue": 16,
+      "start": 171.125,
+      "end": 187.475,
+      "items": [
+        {
+          "id": "33530ed51d7f6899fe06",
+          "title": "专赌大模型发布日期的量化台，在 Polymarket 净赚 11.35 万美元",
+          "url": "https://x.com/herman_m8/status/2138391420968837209"
+        }
+      ]
+    },
+    {
+      "fromCue": 18,
+      "toCue": 18,
+      "start": 191.35,
+      "end": 203.3,
+      "items": [
+        {
+          "id": "841699ec4a93123eddc6",
+          "title": "开源多 Agent 群聊工具，支持指挥官与接力四种协作模式",
+          "url": "https://x.com/guochen622/status/2138396963691192400"
+        }
+      ]
+    },
+    {
+      "fromCue": 19,
+      "toCue": 19,
+      "start": 203.3,
+      "end": 217.412,
+      "items": [
+        {
+          "id": "807fcd1f97d01fe42d43",
+          "title": "Meta 与 AMD 开源 TLX 内核，MI350X 推理耗时降 19% 至 62%",
+          "url": "https://x.com/PyTorch/status/2138320024209142140"
+        }
+      ]
+    },
+    {
+      "fromCue": 20,
+      "toCue": 20,
+      "start": 217.412,
+      "end": 226.087,
+      "items": [
+        {
+          "id": "e5eb90ce3496be082eb8",
+          "title": "在 Codex 中配置定时任务，每日自动排查 Cloudflare 费用",
+          "url": "https://x.com/dotey/status/2138373951344853121"
+        }
+      ]
+    },
+    {
+      "fromCue": 21,
+      "toCue": 21,
+      "start": 226.087,
+      "end": 237.087,
+      "items": [
+        {
+          "id": "43b1f747f4fd48d5a9ff",
+          "title": "Google Antigravity 多智能体 Swarm 协作机制解析",
+          "url": "https://x.com/ckbrox13/status/2138345800396861502"
+        }
+      ]
+    },
+    {
+      "fromCue": 23,
+      "toCue": 24,
+      "start": 241.006,
+      "end": 279.269,
+      "items": [
+        {
+          "id": "9e044a69952a203d047d",
+          "title": "年底一批免费 AI 额度收口：SCNet、腾讯 TokenHub 与小程序计划",
+          "url": "https://x.com/Arishndr2y/status/2138391668902826333"
+        }
+      ]
+    },
+    {
+      "fromCue": 25,
+      "toCue": 25,
+      "start": 279.269,
+      "end": 292.569,
+      "items": [
+        {
+          "id": "ded2a11d5eb5d98571bd",
+          "title": "Google Flow 每日 50 点与 Runway Free 125 点免费额度",
+          "url": "https://x.com/zafkiv/status/2138394703116525579"
+        }
+      ]
+    },
+    {
+      "fromCue": 26,
+      "toCue": 26,
+      "start": 292.569,
+      "end": 313.794,
+      "items": [
+        {
+          "id": "e325285805f1c3b71263",
+          "title": "Anthropic、OpenAI 与 Google 面向开源及学生的免费高级会员",
+          "url": "https://x.com/i/trending/2137301444902437095"
+        }
+      ]
+    },
+    {
+      "fromCue": 27,
+      "toCue": 27,
+      "start": 313.794,
+      "end": 327.344,
+      "items": [
+        {
+          "id": "4c8015e4a975b562c81e",
+          "title": "按电脑配置整理的 5 款免费本地无审查模型下载清单",
+          "url": "https://x.com/Huahuazo/status/2138394447046184984"
+        }
+      ]
+    },
+    {
+      "fromCue": 28,
+      "toCue": 28,
+      "start": 327.344,
+      "end": 334.256,
+      "items": [
+        {
+          "id": "57980e653ff161b4b0dd",
+          "title": "449 页机器学习经典教材免费 PDF 下载",
+          "url": "https://x.com/clcoding/status/2138375824797573122"
+        }
+      ]
+    },
+    {
+      "fromCue": 29,
+      "toCue": 29,
+      "start": 334.256,
+      "end": 341.544,
+      "items": [
+        {
+          "id": "594e34103d4baab70bf1",
+          "title": "GitHub 官方抽奖倒计时：赢取 200 美元商店抵用金",
+          "url": "https://x.com/github/status/2138017920097960309"
+        }
+      ]
+    },
+    {
+      "fromCue": 31,
+      "toCue": 31,
+      "start": 344.594,
+      "end": 353.319,
+      "items": [
+        {
+          "id": "bf32c5fb53f1e1e29303",
+          "title": "设计师共识：AI 能加速原型，但精细判断仍离不开人工",
+          "url": "https://x.com/i/trending/2138390203459109239"
+        }
+      ]
+    },
+    {
+      "fromCue": 32,
+      "toCue": 32,
+      "start": 353.319,
+      "end": 362.019,
+      "items": [
+        {
+          "id": "92cf2750f227f39bf29c",
+          "title": "从全自动循环回归「人在回路」：慢下来才能保留思考",
+          "url": "https://x.com/dotey/status/2138343685464948914"
+        }
+      ]
+    },
+    {
+      "fromCue": 33,
+      "toCue": 33,
+      "start": 362.019,
+      "end": 373.381,
+      "items": [
+        {
+          "id": "c736c594f13ec1af4918",
+          "title": "Claude 桌面端被曝收集不到 10% 用户设备信息，引发争议后移除",
+          "url": "https://x.com/i/trending/2138394635919610120"
+        }
+      ]
+    },
+    {
+      "fromCue": 34,
+      "toCue": 34,
+      "start": 373.381,
+      "end": 387.831,
+      "items": [
+        {
+          "id": "8e0d279fb755b2c6cf3b",
+          "title": "比特币开发者发布 3 项新 BIP，强烈建议钱包升级密码学签名",
+          "url": "https://x.com/BitcoinMagazine/status/2138387114303893780"
+        },
+        {
+          "id": "8dc7a4a62d62b3763fdd",
+          "title": "纽约州金融服务部通过 GENIUS 法案配套稳定币新规",
+          "url": "https://x.com/CoinMarketCap/status/2138390431150821562"
+        }
+      ]
+    }
+  ],
+  "topicSchemaVersion": 1
 }

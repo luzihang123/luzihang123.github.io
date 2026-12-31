@@ -108,5 +108,187 @@
       "end": 259.625,
       "text": "感谢收听，提前祝大家新年快乐，我们明天再见。"
     }
-  ]
+  ],
+  "topics": [
+    {
+      "fromCue": 4,
+      "toCue": 4,
+      "start": 26.45,
+      "end": 45.137,
+      "items": [
+        {
+          "id": "9da319ea67e6f395b053",
+          "title": "小米 YU7、理想 i6 与 Model Y 最低配怎么选",
+          "url": "https://www.v2ex.com/t/1268725"
+        }
+      ]
+    },
+    {
+      "fromCue": 5,
+      "toCue": 5,
+      "start": 45.137,
+      "end": 60.65,
+      "items": [
+        {
+          "id": "1adf861f6274a3455102",
+          "title": "512GB iPhone 15 Pro Max 仅剩 10GB 空间求助",
+          "url": "https://www.v2ex.com/t/1268677"
+        }
+      ]
+    },
+    {
+      "fromCue": 6,
+      "toCue": 6,
+      "start": 60.65,
+      "end": 73.087,
+      "items": [
+        {
+          "id": "e073bdea24ebb46be3c7",
+          "title": "年初调薪后再次进入普涨名单的职场好消息",
+          "url": "https://www.v2ex.com/t/1268757"
+        }
+      ]
+    },
+    {
+      "fromCue": 7,
+      "toCue": 7,
+      "start": 73.087,
+      "end": 90.15,
+      "items": [
+        {
+          "id": "998aaa30b4c91180e80d",
+          "title": "使用 Codex 时开启 TUN 模式引发网络与重连异常",
+          "url": "https://www.v2ex.com/t/1268683"
+        }
+      ]
+    },
+    {
+      "fromCue": 9,
+      "toCue": 9,
+      "start": 97.312,
+      "end": 113.437,
+      "items": [
+        {
+          "id": "d472e221ed92b14c0100",
+          "title": "用 C++20 从零构建类 LÖVE 的 AI 游戏引擎",
+          "url": "https://www.v2ex.com/t/1268879"
+        }
+      ]
+    },
+    {
+      "fromCue": 10,
+      "toCue": 10,
+      "start": 113.437,
+      "end": 134.975,
+      "items": [
+        {
+          "id": "27a9fb0140b71beb2c01",
+          "title": "EVA 上线 MAGI-2.5 视频模型，1080P 按次 2.5 元/条",
+          "url": "https://www.v2ex.com/t/1268824"
+        }
+      ]
+    },
+    {
+      "fromCue": 11,
+      "toCue": 11,
+      "start": 134.975,
+      "end": 147.587,
+      "items": [
+        {
+          "id": "284f6a31bd552c5bb2d1",
+          "title": "一周 AI 视频创作实测：单条成本 100 至 500 元",
+          "url": "https://www.v2ex.com/t/1268671"
+        }
+      ]
+    },
+    {
+      "fromCue": 12,
+      "toCue": 12,
+      "start": 147.587,
+      "end": 164.062,
+      "items": [
+        {
+          "id": "0039c9dd56c3c897cb2e",
+          "title": "AI 视频剪辑与短剧制作远程岗位开放大量 HC",
+          "url": "https://www.v2ex.com/t/1268887"
+        }
+      ]
+    },
+    {
+      "fromCue": 13,
+      "toCue": 13,
+      "start": 164.062,
+      "end": 194.075,
+      "items": [
+        {
+          "id": "3e2d5d9475a462e37ba8",
+          "title": "Windows 桌面级 CUA「Commi」：看屏操控键鼠跨软件干活",
+          "url": "https://www.v2ex.com/t/1268908"
+        },
+        {
+          "id": "3f54389b42852f11f554",
+          "title": "开源 AI 聚合邮箱客户端 onemail，集成 Agent 与自动化规则",
+          "url": "https://www.v2ex.com/t/1268897"
+        },
+        {
+          "id": "03d152fe7826c6032950",
+          "title": "用 Astra、Neon 与 Opus 重玩 12 年前 V2EX 坦克大战编程赛",
+          "url": "https://www.v2ex.com/t/1268906"
+        }
+      ]
+    },
+    {
+      "fromCue": 15,
+      "toCue": 15,
+      "start": 198.037,
+      "end": 211.9,
+      "items": [
+        {
+          "id": "ef72d908cde6c0d60753",
+          "title": "AnyRemote：历时三个月打造的窗口级远程桌面",
+          "url": "https://www.v2ex.com/t/1268869"
+        }
+      ]
+    },
+    {
+      "fromCue": 16,
+      "toCue": 16,
+      "start": 211.9,
+      "end": 224.3,
+      "items": [
+        {
+          "id": "ced243f5b3a274cfb4c0",
+          "title": "开源桌面暗房软件「LUTFILMS · 潜影台」基于物理光谱模拟胶片",
+          "url": "https://www.v2ex.com/t/1268868"
+        }
+      ]
+    },
+    {
+      "fromCue": 17,
+      "toCue": 17,
+      "start": 224.3,
+      "end": 238.65,
+      "items": [
+        {
+          "id": "f76a6463719a2ea17d82",
+          "title": "独立 iOS 应用「云宝奇遇」：后台地图迷雾与 3D 养宠",
+          "url": "https://www.v2ex.com/t/1268883"
+        }
+      ]
+    },
+    {
+      "fromCue": 18,
+      "toCue": 18,
+      "start": 238.65,
+      "end": 251.537,
+      "items": [
+        {
+          "id": "470a4be165b29c79a46f",
+          "title": "「红研」插件开源零 Cookie 本地 MCP，支持跨五端内容分析",
+          "url": "https://www.v2ex.com/t/1268898"
+        }
+      ]
+    }
+  ],
+  "topicSchemaVersion": 1
 }

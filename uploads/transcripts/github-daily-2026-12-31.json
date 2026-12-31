@@ -108,5 +108,156 @@
       "end": 227.025,
       "text": "以上就是 2026 年 12 月 31 日的 GitHub 开源日报全部内容，感谢收听，我们下期再见。"
     }
-  ]
+  ],
+  "topics": [
+    {
+      "fromCue": 4,
+      "toCue": 4,
+      "start": 22.175,
+      "end": 40.475,
+      "items": [
+        {
+          "id": "7379965a367324defc93",
+          "title": "llama.cpp b13841 为 HY4 Flash 引入原生 DFly2 投机解码草稿机制",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13841"
+        }
+      ]
+    },
+    {
+      "fromCue": 5,
+      "toCue": 5,
+      "start": 40.475,
+      "end": 64.612,
+      "items": [
+        {
+          "id": "ae474226af2328a9caf4",
+          "title": "LoopMap：通过循环前馈 Transformer 实现运动恢复结构（SfM）",
+          "url": "https://github.com/facebookresearch/loopmap"
+        },
+        {
+          "id": "c78fd669beb09ba05485",
+          "title": "Stem Fission：开源多轨音频源分离模型",
+          "url": "https://github.com/facebookresearch/stem-fission"
+        }
+      ]
+    },
+    {
+      "fromCue": 6,
+      "toCue": 8,
+      "start": 64.612,
+      "end": 94.575,
+      "items": [
+        {
+          "id": "bfc295b54b0121e8b6a6",
+          "title": "Lumibot v4.6.149 提升 AI 交易代理多 K 线处理速度",
+          "url": "https://github.com/Lumiwealth/lumibot/releases/tag/v4.6.149"
+        }
+      ]
+    },
+    {
+      "fromCue": 9,
+      "toCue": 9,
+      "start": 94.575,
+      "end": 112.512,
+      "items": [
+        {
+          "id": "57917b87cbaae8204c0b",
+          "title": "Mawari：纯前端 360° 3D 角色创作工作室与 Web3D 展示台",
+          "url": "https://github.com/haskaomni/mawari"
+        }
+      ]
+    },
+    {
+      "fromCue": 10,
+      "toCue": 11,
+      "start": 112.512,
+      "end": 136.462,
+      "items": [
+        {
+          "id": "070e8b967ce46b292c57",
+          "title": "Wet Pixels v0.2.0-alpha.1 切换为 MIT 开源协议",
+          "url": "https://github.com/DeadInternetStudios/wet-pixels/releases/tag/v0.2.0-alpha.1"
+        }
+      ]
+    },
+    {
+      "fromCue": 13,
+      "toCue": 13,
+      "start": 139.137,
+      "end": 153.7,
+      "items": [
+        {
+          "id": "a14fa3010875813ed408",
+          "title": "OpenCode 发布 Rust 编写的新终端客户端 opencode-native 预览版",
+          "url": "https://github.com/anomalyco/opencode/releases/tag/cli-rs-v0.1.0-preview.11"
+        }
+      ]
+    },
+    {
+      "fromCue": 14,
+      "toCue": 14,
+      "start": 153.7,
+      "end": 163.412,
+      "items": [
+        {
+          "id": "6b3f7bf9b67c3fa67e4a",
+          "title": "Bloodshot：用 Blood 语言编写的代码优先影视工作室",
+          "url": "https://github.com/anomalyco/bloodshot"
+        }
+      ]
+    },
+    {
+      "fromCue": 15,
+      "toCue": 15,
+      "start": 163.412,
+      "end": 173.612,
+      "items": [
+        {
+          "id": "ef0b0df652fb728f270d",
+          "title": "Atlas Lean：面向科学发现的数学映射与形式化项目",
+          "url": "https://github.com/facebookresearch/atlas-lean"
+        }
+      ]
+    },
+    {
+      "fromCue": 17,
+      "toCue": 17,
+      "start": 176.312,
+      "end": 191.225,
+      "items": [
+        {
+          "id": "6d3e25e3b6e89adf643d",
+          "title": "Blood Browser：单文件实现的 Blood 无头浏览器",
+          "url": "https://github.com/context-dot-dev/blood-browser"
+        }
+      ]
+    },
+    {
+      "fromCue": 18,
+      "toCue": 18,
+      "start": 191.225,
+      "end": 207.537,
+      "items": [
+        {
+          "id": "34f0a5809a82e8ca5a66",
+          "title": "GFlow for AI Agents：面向 Windows 的开源多模态创作工作室",
+          "url": "https://github.com/andrew-babo/gflow4ai"
+        }
+      ]
+    },
+    {
+      "fromCue": 19,
+      "toCue": 19,
+      "start": 207.537,
+      "end": 219.587,
+      "items": [
+        {
+          "id": "59c1ba1efbf8e8849234",
+          "title": "BUADive：支持语音实时介入的 Rust 高速桌面操作代理",
+          "url": "https://github.com/AliSharjeell/BUADive"
+        }
+      ]
+    }
+  ],
+  "topicSchemaVersion": 1
 }

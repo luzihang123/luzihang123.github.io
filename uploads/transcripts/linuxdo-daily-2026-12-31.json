@@ -123,5 +123,174 @@
       "end": 242.887,
       "text": "以上就是今天的全部内容，祝大家跨年愉快，我们明天再见。"
     }
-  ]
+  ],
+  "topics": [
+    {
+      "fromCue": 4,
+      "toCue": 6,
+      "start": 20.087,
+      "end": 47.362,
+      "items": [
+        {
+          "id": "272eedfc2e3514fba99d",
+          "title": "应届生是否会审阅 AI 代码，引发工程规范热议",
+          "url": "https://linux.do/t/topic/3454695"
+        }
+      ]
+    },
+    {
+      "fromCue": 7,
+      "toCue": 8,
+      "start": 47.362,
+      "end": 67.912,
+      "items": [
+        {
+          "id": "c17f5359be18fb7eb49b",
+          "title": "AI 攻破金蝶、用友 ERP 后的损失承担讨论",
+          "url": "https://linux.do/t/topic/3452919"
+        }
+      ]
+    },
+    {
+      "fromCue": 9,
+      "toCue": 9,
+      "start": 67.912,
+      "end": 86.812,
+      "items": [
+        {
+          "id": "9c7b8c6bd178c50144c3",
+          "title": "2026 年度精选：30 个开源 Rust 日用工具汇总",
+          "url": "https://linux.do/t/topic/3455742"
+        }
+      ]
+    },
+    {
+      "fromCue": 10,
+      "toCue": 10,
+      "start": 86.812,
+      "end": 105.95,
+      "items": [
+        {
+          "id": "f3d8227db526d6f33079",
+          "title": "年度开发提示词盘点：性能优化与形式化验证",
+          "url": "https://linux.do/t/topic/3454118"
+        }
+      ]
+    },
+    {
+      "fromCue": 12,
+      "toCue": 12,
+      "start": 109.05,
+      "end": 121.325,
+      "items": [
+        {
+          "id": "430cc08eedb02a43bed5",
+          "title": "Anthropic 道歉后，Reddit 再曝两套设备指纹采集系统",
+          "url": "https://linux.do/t/topic/3456694"
+        }
+      ]
+    },
+    {
+      "fromCue": 13,
+      "toCue": 13,
+      "start": 121.325,
+      "end": 132.262,
+      "items": [
+        {
+          "id": "0842fe35ff8cdc4748a2",
+          "title": "模型疑似降智与路由分配争议",
+          "url": "https://linux.do/t/topic/3453862"
+        }
+      ]
+    },
+    {
+      "fromCue": 14,
+      "toCue": 16,
+      "start": 132.262,
+      "end": 156.737,
+      "items": [
+        {
+          "id": "7d68ddd7eff06af8e631",
+          "title": "自部署 Qwen4-35B-A3B 误删用户文件踩坑",
+          "url": "https://linux.do/t/topic/3456319"
+        }
+      ]
+    },
+    {
+      "fromCue": 17,
+      "toCue": 17,
+      "start": 156.737,
+      "end": 173.962,
+      "items": [
+        {
+          "id": "55aab0dbca534e0d0f29",
+          "title": "昇腾 AI 算子挑战赛 S10 云资源代金券申请实测",
+          "url": "https://linux.do/t/topic/3455487"
+        }
+      ]
+    },
+    {
+      "fromCue": 18,
+      "toCue": 18,
+      "start": 173.962,
+      "end": 182.1,
+      "items": [
+        {
+          "id": "708fda48604ed6804058",
+          "title": "社区开发者发起算力支持开源作者活动",
+          "url": "https://linux.do/t/topic/3454484"
+        }
+      ]
+    },
+    {
+      "fromCue": 20,
+      "toCue": 20,
+      "start": 185.475,
+      "end": 194.787,
+      "items": [
+        {
+          "id": "807842b851a11e776ef3",
+          "title": "AI 时代自造编程语言引发社区关注",
+          "url": "https://linux.do/t/topic/3452471"
+        }
+      ]
+    },
+    {
+      "fromCue": 21,
+      "toCue": 21,
+      "start": 194.787,
+      "end": 227.237,
+      "items": [
+        {
+          "id": "8efa68101fd59cde1383",
+          "title": "假冒 iCloud 续费邮件钓鱼诈骗复盘",
+          "url": "https://linux.do/t/topic/3454473"
+        },
+        {
+          "id": "cc1e2cf6aec4e4631d4f",
+          "title": "软件外包领域新型诈骗套路拆解",
+          "url": "https://linux.do/t/topic/3455410"
+        },
+        {
+          "id": "62fb9dbf4a6715a195d8",
+          "title": "仿冒 FlClash 客户端引发软件下载安全提醒",
+          "url": "https://linux.do/t/topic/3453099"
+        }
+      ]
+    },
+    {
+      "fromCue": 22,
+      "toCue": 22,
+      "start": 227.237,
+      "end": 237.612,
+      "items": [
+        {
+          "id": "ed25a377d3c5a4885e52",
+          "title": "速维云美国 100M 三网优化线路首月免费体验",
+          "url": "https://linux.do/t/topic/3452499"
+        }
+      ]
+    }
+  ],
+  "topicSchemaVersion": 1
 }

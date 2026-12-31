@@ -88,5 +88,135 @@
       "end": 191.85,
       "text": "以上就是 2026 年 12 月 31 日 的 B站日报，感谢收听，我们明天见。"
     }
-  ]
+  ],
+  "topics": [
+    {
+      "fromCue": 4,
+      "toCue": 5,
+      "start": 24.725,
+      "end": 53.387,
+      "items": [
+        {
+          "id": "fbd494a5320c8f7c358e",
+          "title": "为了薅交易所羊毛，我用AI写了个高频交易策略",
+          "url": "https://www.bilibili.com/video/BV1Wg2kzbEqw"
+        }
+      ]
+    },
+    {
+      "fromCue": 6,
+      "toCue": 6,
+      "start": 53.387,
+      "end": 65.3,
+      "items": [
+        {
+          "id": "7346c2bef74c9ccda9bf",
+          "title": "不会写代码也能做量化？Agent+PTrade，手把手带你跑通第一个策略",
+          "url": "https://www.bilibili.com/video/BV1qm2rz5EMo"
+        }
+      ]
+    },
+    {
+      "fromCue": 8,
+      "toCue": 8,
+      "start": 68.187,
+      "end": 84.887,
+      "items": [
+        {
+          "id": "32abb73c4f8178caf1f2",
+          "title": "无缝串联！MiniMax H3长视频本地实测：Nexus节点串联不断片，3段拼20秒零剪辑！",
+          "url": "https://www.bilibili.com/video/BV1sd2yziEBK"
+        }
+      ]
+    },
+    {
+      "fromCue": 9,
+      "toCue": 9,
+      "start": 84.887,
+      "end": 113.0,
+      "items": [
+        {
+          "id": "06ef3ebe764b6730d47d",
+          "title": "她每一次突破极限，都是我在突破劳动法《主角光环制造局》【可灵AI动画百万挑战赛】",
+          "url": "https://www.bilibili.com/video/BV1JU2wz3Exb"
+        },
+        {
+          "id": "104cdea808c2686ccbbd",
+          "title": "个人原创志怪动画《成仙》开番了",
+          "url": "https://www.bilibili.com/video/BV1je2WzcEtq"
+        }
+      ]
+    },
+    {
+      "fromCue": 10,
+      "toCue": 10,
+      "start": 113.0,
+      "end": 127.45,
+      "items": [
+        {
+          "id": "71e914a709bb8e9e727d",
+          "title": "我做的独立游戏《3D Ai女友》实机演示",
+          "url": "https://www.bilibili.com/video/BV1nu2mzvES1"
+        }
+      ]
+    },
+    {
+      "fromCue": 11,
+      "toCue": 11,
+      "start": 127.45,
+      "end": 140.825,
+      "items": [
+        {
+          "id": "f3e97803bdc622f2b10e",
+          "title": "用GPT-6.3 Astra和虚幻5做一款类高达动作游戏",
+          "url": "https://www.bilibili.com/video/BV1ZN2CzDEwC"
+        }
+      ]
+    },
+    {
+      "fromCue": 13,
+      "toCue": 13,
+      "start": 144.15,
+      "end": 163.012,
+      "items": [
+        {
+          "id": "a9c375032b06949a5e19",
+          "title": "还原一场没发生的车祸：智驾看见了，为什么还有可能会撞？",
+          "url": "https://www.bilibili.com/video/BV1sg2kzbErV"
+        }
+      ]
+    },
+    {
+      "fromCue": 14,
+      "toCue": 14,
+      "start": 163.012,
+      "end": 173.087,
+      "items": [
+        {
+          "id": "f50e42cef2cb8769977b",
+          "title": "【独家】《三体短篇集：平行之境》第3集 弥望塔【12月国创】",
+          "url": "https://www.bilibili.com/video/BV14PSKzBEpX"
+        }
+      ]
+    },
+    {
+      "fromCue": 15,
+      "toCue": 15,
+      "start": 173.087,
+      "end": 185.662,
+      "items": [
+        {
+          "id": "90db9ae6849a4a2179db",
+          "title": "《原神》特别EP -「雪落」MV",
+          "url": "https://www.bilibili.com/video/BV1jH2KzLEki"
+        },
+        {
+          "id": "b0812b559c873736a5f3",
+          "title": "不会有更强的阵容了！唐诗宋词大决战，李白苏轼李清照开麦硬刚",
+          "url": "https://www.bilibili.com/video/BV1gE1ZzLE8B"
+        }
+      ]
+    }
+  ],
+  "topicSchemaVersion": 1
 }

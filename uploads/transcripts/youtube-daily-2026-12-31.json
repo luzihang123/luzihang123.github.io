@@ -113,5 +113,190 @@
       "end": 210.212,
       "text": "以上就是今天的 YouTube 日报，感谢收听，我们明天见。"
     }
-  ]
+  ],
+  "topics": [
+    {
+      "fromCue": 3,
+      "toCue": 3,
+      "start": 20.087,
+      "end": 32.025,
+      "items": [
+        {
+          "id": "07a576dcee8ad815604f",
+          "title": "Qwen4 35B 开源模型实测：Unsloth Dynamic v3.5 加持，低显存本地运行",
+          "url": "https://www.youtube.com/watch?v=KBMSsnTHSes"
+        }
+      ]
+    },
+    {
+      "fromCue": 4,
+      "toCue": 4,
+      "start": 32.025,
+      "end": 47.462,
+      "items": [
+        {
+          "id": "b58319aaece7bcccf87b",
+          "title": "对话高见龙：AI 写代码时代，非科班背景如何靠工程架构力破局",
+          "url": "https://www.youtube.com/watch?v=uytPoAG1cYM"
+        }
+      ]
+    },
+    {
+      "fromCue": 6,
+      "toCue": 6,
+      "start": 51.225,
+      "end": 65.5,
+      "items": [
+        {
+          "id": "5ab542470146ece9d4bb",
+          "title": "拆解 load_case 函数：用 AI 做量化行情数据读取与整理",
+          "url": "https://www.youtube.com/watch?v=ZTdd4QFwk-o"
+        }
+      ]
+    },
+    {
+      "fromCue": 7,
+      "toCue": 7,
+      "start": 65.5,
+      "end": 79.237,
+      "items": [
+        {
+          "id": "7d50f100de7898b9fef5",
+          "title": "量化交易员的完整 AI 工具栈：研究与创业场景分工",
+          "url": "https://www.youtube.com/watch?v=67JR_LcjKFU"
+        }
+      ]
+    },
+    {
+      "fromCue": 8,
+      "toCue": 9,
+      "start": 79.237,
+      "end": 97.187,
+      "items": [
+        {
+          "id": "35679e73174413dc16c8",
+          "title": "Agnes Video Generator 上手：网页直出 720P 带声 AI 短视频",
+          "url": "https://www.youtube.com/watch?v=QNiEwnrmRZA"
+        }
+      ]
+    },
+    {
+      "fromCue": 10,
+      "toCue": 10,
+      "start": 97.187,
+      "end": 113.825,
+      "items": [
+        {
+          "id": "c897f97bdabc7ea0bb15",
+          "title": "首次做游戏代码几乎全由 AI 编写：28 岁开发者 7 天卖出 133 万美元",
+          "url": "https://www.youtube.com/watch?v=H9Iy7VqqeLk"
+        }
+      ]
+    },
+    {
+      "fromCue": 11,
+      "toCue": 11,
+      "start": 113.825,
+      "end": 123.337,
+      "items": [
+        {
+          "id": "be56941f96ac87a51648",
+          "title": "AI 游戏开发反思：为什么真正有创造力的创作者仍会胜出",
+          "url": "https://www.youtube.com/watch?v=fB8Ks7Fsj5Q"
+        }
+      ]
+    },
+    {
+      "fromCue": 13,
+      "toCue": 13,
+      "start": 125.462,
+      "end": 141.012,
+      "items": [
+        {
+          "id": "4965ce7462e24d8d5f7b",
+          "title": "对话 Coinbase 资安长：AI 机器人「影响力即服务」与市场安全",
+          "url": "https://www.youtube.com/watch?v=-FWgYozcC7U"
+        }
+      ]
+    },
+    {
+      "fromCue": 14,
+      "toCue": 14,
+      "start": 141.012,
+      "end": 146.462,
+      "items": [
+        {
+          "id": "0c23c54677242af2c71d",
+          "title": "比特币底部信号解读",
+          "url": "https://www.youtube.com/watch?v=4k-yyQadWY8"
+        }
+      ]
+    },
+    {
+      "fromCue": 15,
+      "toCue": 15,
+      "start": 146.462,
+      "end": 161.425,
+      "items": [
+        {
+          "id": "23e69e274149298c662c",
+          "title": "PHP 官方纪录片预告：诞生三十余年，互联网的意外基石",
+          "url": "https://www.youtube.com/watch?v=rIb9s-U4ijc"
+        }
+      ]
+    },
+    {
+      "fromCue": 16,
+      "toCue": 16,
+      "start": 161.425,
+      "end": 176.25,
+      "items": [
+        {
+          "id": "9dcae5a150b766421cef",
+          "title": "AI 加持的「大破解时代」：复活老 Kindle、给 iPad 装 macOS",
+          "url": "https://www.youtube.com/watch?v=eo7Wp85eSc0"
+        }
+      ]
+    },
+    {
+      "fromCue": 17,
+      "toCue": 17,
+      "start": 176.25,
+      "end": 183.637,
+      "items": [
+        {
+          "id": "9c8fdaa00b7d4985c39d",
+          "title": "DuoFridge 3.1 更新：新增超大屏 iPad 版与饮水追踪功能",
+          "url": "https://www.youtube.com/watch?v=pSUERyKBWfs"
+        }
+      ]
+    },
+    {
+      "fromCue": 18,
+      "toCue": 18,
+      "start": 183.637,
+      "end": 193.712,
+      "items": [
+        {
+          "id": "27593b68cbadc3f75dad",
+          "title": "数学教授罗伯深解答烧脑问题：乐透概率与无限大的本质",
+          "url": "https://www.youtube.com/watch?v=X6XfgDl1aoA"
+        }
+      ]
+    },
+    {
+      "fromCue": 20,
+      "toCue": 20,
+      "start": 195.95,
+      "end": 205.675,
+      "items": [
+        {
+          "id": "b32989707933d31c0f9f",
+          "title": "小额出金方案对比：Neverless 免费汇款 Wise/iFAST 与 Kraken 怎么选",
+          "url": "https://www.youtube.com/watch?v=dvBo2DEH0Ag"
+        }
+      ]
+    }
+  ],
+  "topicSchemaVersion": 1
 }

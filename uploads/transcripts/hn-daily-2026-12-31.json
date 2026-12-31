@@ -108,5 +108,177 @@
       "end": 199.7,
       "text": "以上就是今天的 Hacker News 日报，感谢收听，我们明天见。"
     }
-  ]
+  ],
+  "topics": [
+    {
+      "fromCue": 4,
+      "toCue": 4,
+      "start": 25.312,
+      "end": 40.512,
+      "items": [
+        {
+          "id": "899034351286f4e3235d",
+          "title": "Claude Opus 5.6 因自身伦理判断悄然破坏项目引发热议",
+          "url": "https://twitter.com/GeorgeLubaretsi/status/2138044288638337072"
+        }
+      ]
+    },
+    {
+      "fromCue": 5,
+      "toCue": 5,
+      "start": 40.512,
+      "end": 52.412,
+      "items": [
+        {
+          "id": "0d549b650002d66ae17c",
+          "title": "Anthropic 移除 Claude 中悄然扫描用户设备的功能",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner"
+        }
+      ]
+    },
+    {
+      "fromCue": 6,
+      "toCue": 6,
+      "start": 52.412,
+      "end": 63.175,
+      "items": [
+        {
+          "id": "9be57e600cb5740bf986",
+          "title": "报道称 SpaceX 曾使用 Anthropic AI 训练 Grok",
+          "url": "https://www.nytimes.com/2026/12/30/technology/ai-elon-musk-spacex-anthropic-openai.html"
+        }
+      ]
+    },
+    {
+      "fromCue": 7,
+      "toCue": 7,
+      "start": 63.175,
+      "end": 74.187,
+      "items": [
+        {
+          "id": "582fe215e34dca60d800",
+          "title": "直观可视化的 LLM 工作原理指南",
+          "url": "https://www.jonathanlhuang.com/llms/"
+        }
+      ]
+    },
+    {
+      "fromCue": 8,
+      "toCue": 8,
+      "start": 74.187,
+      "end": 85.512,
+      "items": [
+        {
+          "id": "3184e1c7ac7d05d7a1ec",
+          "title": "用纯代码击败神经网络的实践探讨",
+          "url": "https://trinkle23897.github.io/beating-neural-nets/"
+        }
+      ]
+    },
+    {
+      "fromCue": 9,
+      "toCue": 9,
+      "start": 85.512,
+      "end": 100.462,
+      "items": [
+        {
+          "id": "7f44a50e26dd3b7bf892",
+          "title": "面向开源视频编辑器的 AI 视频适配器生产护栏实践",
+          "url": "https://wyun100.github.io/ai-video-mcp-cookbook/posts/6-production-guardrails-from-shipping-ai-video-adapters-to-open-source-editors/"
+        }
+      ]
+    },
+    {
+      "fromCue": 11,
+      "toCue": 11,
+      "start": 102.8,
+      "end": 117.587,
+      "items": [
+        {
+          "id": "a583185ecd54ae3d3148",
+          "title": "潜伏 26 年的 glibc 漏洞可在无密码情况下获取 root 权限",
+          "url": "https://wakefield.co/research/glibc-local-privilege-escalation"
+        }
+      ]
+    },
+    {
+      "fromCue": 12,
+      "toCue": 12,
+      "start": 117.587,
+      "end": 131.287,
+      "items": [
+        {
+          "id": "28069e172ba7825471e6",
+          "title": "ConfusedTCP：Linux 默认配置下的远程内核内存破坏漏洞",
+          "url": "https://www.openwall.com/lists/oss-security/2026/12/29/9"
+        }
+      ]
+    },
+    {
+      "fromCue": 14,
+      "toCue": 14,
+      "start": 135.1,
+      "end": 142.95,
+      "items": [
+        {
+          "id": "829edcf9ccaad4d1381a",
+          "title": "Ladybird 浏览器推出 Windows 版本",
+          "url": "https://ladybird.org/posts/windows-alpha/"
+        }
+      ]
+    },
+    {
+      "fromCue": 15,
+      "toCue": 15,
+      "start": 142.95,
+      "end": 154.037,
+      "items": [
+        {
+          "id": "dcd4888479cf38889844",
+          "title": "Show HN：无需模拟器或虚拟机，Windows 3.1 原生移植至 WebAssembly",
+          "url": "https://john-leitch.github.io/win31.html"
+        }
+      ]
+    },
+    {
+      "fromCue": 16,
+      "toCue": 16,
+      "start": 154.037,
+      "end": 166.412,
+      "items": [
+        {
+          "id": "1713dd7a5c80c1442a15",
+          "title": "下一波软件创新将来自删减抽象层",
+          "url": "https://serce.me/posts/2026-12-29-the-next-wave-of-software-innovation-will-come-from-removing-layers"
+        }
+      ]
+    },
+    {
+      "fromCue": 18,
+      "toCue": 18,
+      "start": 168.937,
+      "end": 180.925,
+      "items": [
+        {
+          "id": "8d07eeb892f6baf1fae9",
+          "title": "数域上 GL_n 的朗兰兹互反律与广义黎曼猜想开源项目",
+          "url": "https://github.com/constantterm/gln"
+        }
+      ]
+    },
+    {
+      "fromCue": 19,
+      "toCue": 19,
+      "start": 180.925,
+      "end": 194.875,
+      "items": [
+        {
+          "id": "0fababfd86b91e289d64",
+          "title": "二维码发明者忆灵感源自与父亲下围棋的经历",
+          "url": "https://mainichi.jp/english/articles/20261228/p2a/00m/0na/011000c"
+        }
+      ]
+    }
+  ],
+  "topicSchemaVersion": 1
 }
