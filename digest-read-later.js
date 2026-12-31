@@ -31,6 +31,7 @@
   const toolbar = element('div', '', 'digest-read-later-toolbar');
   const link = element('a'); link.href = (en ? '/en/listen/' : '/listen/') + '?inbox=1';
   link.target = '_blank'; link.rel = 'noopener';
+  link.addEventListener('click', e => { if (window.ClarkGlobalInbox && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey) { e.preventDefault(); window.ClarkGlobalInbox.open(); } });
   const status = element('span'); status.setAttribute('role', 'status'); status.setAttribute('aria-live', 'polite');
   toolbar.append(link, status);
   const heading = article.querySelector('h1');
@@ -51,7 +52,7 @@
     if (inbox.length >= 1000) { status.textContent = t('清单已满，请先导出或移除条目。', 'List is full. Export or remove entries.'); return; }
     try {
       localStorage.setItem(KEY, JSON.stringify([{...entry, savedAt: new Date().toISOString()}, ...inbox]));
-      status.textContent = t('已加入待读清单', 'Added to read later'); update();
+      status.textContent = t('已加入待读清单', 'Added to read later'); update(); window.dispatchEvent(new Event('clark-read-later-change'));
     } catch { status.textContent = t('保存失败：浏览器存储不可用。', 'Could not save: browser storage unavailable.'); }
   }
 
@@ -108,10 +109,11 @@
           if (!info) return x;
           changed = true; return {...x, position:info.position};
         });
-        if (changed) try { localStorage.setItem(KEY, JSON.stringify(next)); } catch {}
+        if (changed) try { localStorage.setItem(KEY, JSON.stringify(next)); window.dispatchEvent(new Event('clark-read-later-change')); } catch {}
         update();
       }).catch(() => {});
   }
   addEventListener('storage', e => { if (e.key === KEY || e.key === null) update(); });
   addEventListener('focus', update);
+  addEventListener('clark-read-later-change', update);
 })();

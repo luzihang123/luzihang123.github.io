@@ -547,12 +547,20 @@
   }, 900);
 })();
 
-// The shared reading inbox applies only to daily article pages. Existing and
-// future static pages already load this entry point, so no HTML rewrite is needed.
+// All static pages share this entry point. Load the single inbox renderer for
+// the current page; Listen has its own existing dock and must not duplicate it.
 (() => {
-  if (!document.querySelector('article[data-share-article][data-share-type$="-daily"]')) return;
-  const script = document.createElement('script');
-  script.src = '/digest-read-later.js';
-  script.defer = true;
-  document.head.append(script);
+  function load(src, onload) {
+    const script = document.createElement('script');
+    script.src = src;
+    if (onload) script.addEventListener('load', onload, {once:true});
+    document.head.append(script);
+  }
+  if (document.querySelector('#daily-player #listen-inbox-open')) {
+    const open = document.querySelector('#listen-inbox-open');
+    if (open.firstChild?.nodeType === Node.TEXT_NODE) open.firstChild.nodeValue = document.documentElement.lang === 'en' ? 'Inbox ' : '资讯收件箱 ';
+  } else {
+    load('/listen-inbox.js?v=2', () => load('/global-inbox.js'));
+  }
+  if (document.querySelector('article[data-share-article][data-share-type$="-daily"]')) load('/digest-read-later.js?v=2');
 })();

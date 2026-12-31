@@ -4,6 +4,7 @@
   const KEY = 'clarklu-listen-inbox-v1';
   window.ClarkListenInbox = function createInbox(root, audio, getTrack, trackList, articleUrl, replay, slugOf) {
     const $ = id => root.querySelector('#' + id);
+    const standalone = !audio;
     const isEn = document.documentElement.lang === 'en';
     const t = (zh, en) => isEn ? en : zh;
     const dialog = $('listen-inbox');
@@ -23,7 +24,7 @@
     function button(text, action) { const b = element('button', text); b.type = 'button'; b.addEventListener('click', action); return b; }
     function read() { try { const a = JSON.parse(localStorage.getItem(KEY) || '[]'); return Array.isArray(a) ? a.filter(x => x && typeof x.id === 'string' && typeof x.slug === 'string').slice(0, 1000) : []; } catch { return []; } }
     let inbox = read();
-    function write(next) { try { localStorage.setItem(KEY, JSON.stringify(next)); inbox = next; return true; } catch { status.textContent = t('保存失败：浏览器存储不可用。', 'Could not save: browser storage unavailable.'); return false; } }
+    function write(next) { try { localStorage.setItem(KEY, JSON.stringify(next)); inbox = next; window.dispatchEvent(new Event('clark-read-later-change')); return true; } catch { status.textContent = t('保存失败：浏览器存储不可用。', 'Could not save: browser storage unavailable.'); return false; } }
     function same(a, b) { return a.id === b.id || !!(a.slug && a.slug === b.slug && a.url && b.url && safeURL(a.url) === safeURL(b.url)); }
     function saved(e) { return inbox.some(x => same(x, e)); }
     const hasPosition = e => typeof e.position === 'number' && Number.isFinite(e.position) && e.position >= 0;
@@ -66,7 +67,7 @@
     function render() {
       inbox = read(); if (clearButton) clearButton.disabled = inbox.length === 0; count.textContent = String(inbox.filter(x => !x.read).length); list.replaceChildren();
       const selected = inbox.filter(x => filter.value === 'all' || (filter.value === 'read' ? x.read : !x.read));
-      if (!selected.length) { list.append(element('p', t('暂无条目。听到感兴趣的内容，点一下☆。', 'Nothing here yet. Save an interesting story while listening.'), 'listen-inbox-empty')); return; }
+      if (!selected.length) { list.append(element('p', t('暂无条目。阅读或收听时，点一下☆保存感兴趣的资讯。', 'Nothing here yet. Save interesting stories while reading or listening.'), 'listen-inbox-empty')); return; }
       for (const e of selected) {
         const card = element('article', '', 'listen-inbox-card'); card.dataset.inboxId = e.id;
         card.append(element('small', [e.source, e.date, hasPosition(e) ? format(e.position) : '', e.read ? t('已看', 'Read') : t('待看', 'Unread')].filter(Boolean).join(' · ')), element('h3', e.title || e.episode));
@@ -76,6 +77,7 @@
         if (url) actions.append(anchor(url, t('原链接 ↗', 'Source ↗')));
         if (page) actions.append(anchor(page, t('日报 ↗', 'Digest ↗')));
         if (hasPosition(e) && trackList.some(x => slugOf(x) === e.slug)) actions.append(button(t('重听 ' + format(e.position), 'Replay ' + format(e.position)), () => { dialog.close(); replay(e); }));
+        else if (standalone && hasPosition(e)) actions.append(anchor((isEn ? '/en/listen/' : '/listen/') + '?inbox=1', t('去收听页重听', 'Replay from Listen')));
         actions.append(button(e.read ? t('设为待看', 'Mark unread') : t('标记已看', 'Mark read'), () => modify(e.id, false)), button(t('移除', 'Remove'), () => modify(e.id, true)));
         card.append(actions); list.append(card);
       }
@@ -127,14 +129,17 @@
     $('listen-inbox-export').parentElement.style.flexWrap = 'wrap';
     $('listen-inbox-export').after(clearButton);
     mark.addEventListener('click', () => save(entries())); $('listen-inbox-open').addEventListener('click', () => { render(); if (!dialog.open) dialog.showModal(); }); $('listen-inbox-close').addEventListener('click', () => dialog.close()); filter.addEventListener('change', render); $('listen-inbox-export').addEventListener('click', download);
-    window.addEventListener('storage', e => { if (e.key === KEY || e.key === null) { render(); update(true); chapterButtons(); } });
-    window.addEventListener('keydown', e => { if (e.key.toLowerCase() === 's' && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey && !dialog.open && !e.target.closest?.('input,textarea,select,button,a,[contenteditable]')) { e.preventDefault(); save(entries()); } });
+    function refresh() { render(); update(true); chapterButtons(); }
+    window.addEventListener('storage', e => { if (e.key === KEY || e.key === null) refresh(); });
+    window.addEventListener('clark-read-later-change', refresh);
+    window.addEventListener('focus', refresh);
+    if (!standalone) window.addEventListener('keydown', e => { if (e.key.toLowerCase() === 's' && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey && !dialog.open && !e.target.closest?.('input,textarea,select,button,a,[contenteditable]')) { e.preventDefault(); save(entries()); } });
     render();
     if (new URLSearchParams(location.search).get('inbox') === '1') {
       if (!dialog.open) dialog.showModal();
       const url = new URL(location.href); url.searchParams.delete('inbox');
       history.replaceState(history.state, '', url);
     }
-    return {update, chapter, setTranscript(track, data) { transcriptTrack = track; transcript = data; update(true); }};
+    return {update, chapter, open() { render(); if (!dialog.open) dialog.showModal(); }, setTranscript(track, data) { transcriptTrack = track; transcript = data; update(true); }};
   };
 })();
