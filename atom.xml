@@ -1,4 +1,147 @@
-<feed xmlns="http://www.w3.org/2005/Atom"><title>克拉克手记</title><id>https://clarklu.com/</id><author><name>克拉克</name></author><link href="https://clarklu.com/atom.xml" rel="self"/><updated>2026-12-31T00:00:00Z</updated><entry><title>B站日报 · 12 月 31 日：可灵AI、MiniMax H3与三体</title><id>https://clarklu.com/p/bilibili-daily-2026-12-31.html</id><link href="https://clarklu.com/p/bilibili-daily-2026-12-31.html"/><published>2026-12-31T00:00:00Z</published><updated>2026-12-31T00:00:00Z</updated><content type="html">&lt;a href="https://clarklu.com/uploads/bilibili-daily-2026-12-31.mp3"&gt;本期音频&lt;/a&gt;&lt;p&gt;今天是 2026 年 12 月 31 日。今日 B站动态与热门内容里，AI 在量化交易实盘、长视频串联、原创动画与独立游戏开发中继续下沉落地，可灵 AI 动画与 MiniMax H3 本地工作流各有新样本；热门分区则聚焦智驾安全解析、国创《三体短篇集》更新与人文话题。以下按分组整理 11 条精选内容。&lt;/p&gt;
+<feed xmlns="http://www.w3.org/2005/Atom"><title>克拉克手记</title><id>https://clarklu.com/</id><author><name>克拉克</name></author><link href="https://clarklu.com/atom.xml" rel="self"/><updated>2027-01-01T00:00:00Z</updated><entry><title>GitHub 日报 · 1 月 1 日：llama.cpp 新版与 n8n</title><id>https://clarklu.com/p/github-daily-2027-01-01.html</id><link href="https://clarklu.com/p/github-daily-2027-01-01.html"/><published>2027-01-01T00:00:00Z</published><updated>2027-01-01T00:00:00Z</updated><content type="html">&lt;a href="https://clarklu.com/uploads/github-daily-2027-01-01.mp3"&gt;本期音频&lt;/a&gt;&lt;p&gt;跨年之际，GitHub 开源社区依旧活跃：llama.cpp 发布 1.3.0 扩展多款新模型与 MoE 磁盘缓存，oh-my-openagent 强化桌面控制中断与归还机制，AI 智能体技能也延伸到视频创作、量化交易与游戏性能调优场景；底层系统与工具链方面，无虚拟机跨平台运行方案、AI 攻击蜜罐及自动化工作流稳定版同样值得关注。&lt;/p&gt;
+&lt;!-- cat:ai --&gt;
+&lt;h4&gt;AI&lt;/h4&gt;
+&lt;h3&gt;&lt;a href="https://github.com/ggml-org/llama.cpp/releases/tag/v1.3.0"&gt;llama.cpp 发布 v1.3.0：新增多款模型与 MoE 磁盘缓存层&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：ggml-org/llama.cpp · 版本 v1.3.0 · 2026-12-31 22:33（北京时间）
+本版新增 Aion Instruct、Quark、Mistral NemoChonk Nano/Flash、GLM-5.4、MiniCPM-o 5.5、Granite Docling V2、Glimmer 1.5 与 HY4 Flash DFly2 支持。同时将 MoE 缓存扩展至带磁盘后备的主机层，为本地运行大模型提供更灵活的资源调度方案。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://github.com/code-yeongyu/oh-my-openagent/releases/tag/v5.1.206"&gt;oh-my-openagent v5.1.206：桌面操控可即时取消并交还控制权&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：code-yeongyu/oh-my-openagent · 版本 v5.1.206 · 2026-12-31 09:23（北京时间）
+新一代 computer-use 引擎在调用被取消后会立即终止并归还桌面，清晰报告输入执行进度并释放按住的按键与鼠标按钮。若用户中途介入操作，系统会重新请求授权，显著提升自动化操控的安全边界。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://github.com/Wei-Shaw/sub2api/releases/tag/v0.2.34"&gt;Sub2API 0.2.34：优化多协议网关切号与生图计费去重&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：Wei-Shaw/sub2api · 版本 v0.2.34 · 2026-12-31 12:15（北京时间）
+面向 AI 订阅配额分发与管理的网关平台，本版优化了无可用账号错误分类、OpenAI WebSocket 调度切号与风控留证策略。同时修复了多协议兼容转换、Gemini 生图计费去重以及运维告警静默等关键问题。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://github.com/Lumiwealth/lumibot/releases/tag/v4.6.154"&gt;Lumibot v4.6.154：AI 智能体交易框架加速回测并加固队列&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：Lumiwealth/lumibot · 版本 v4.6.154 · 2027-01-01 05:02（北京时间）
+该 Python 交易框架支持由 AI 智能体直接执行下单，覆盖 12 家券商与股票、期权、期货、外汇、加密货币及预测市场。新版重点提升回测速度，优化因果重采样与执行逻辑，并加固 IBKR 历史数据健康检查与队列稳定性。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://github.com/8toy/antigravity-skills"&gt;antigravity-skills：42 项创作者 AI 智能体技能与 3 个 Rust 工具&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：8toy/antigravity-skills · 语言 Rust · 2026-12-25 16:12（北京时间）
+项目打包了 42 个面向内容创作者的 AI 智能体技能，覆盖 100 种影片风格、文档、16 种动画以及 Instagram 与 YouTube 工作流，并附带 3 个 Rust 命令行工具。创作者无需反复改写提示词即可复用标准化的制作流程。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://github.com/skvdhshuk-blip/game-performance-optimization/releases/tag/v1.1.0"&gt;游戏性能优化 AI 技能 v1.1.0：支持采集 Godot 4 真实窗口指标&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：skvdhshuk-blip/game-performance-optimization · 版本 v1.1.0 · 2026-12-31 13:14（北京时间）
+面向跨引擎游戏性能调优与瓶颈诊断的 AI 智能体技能，覆盖 GPU 卸载、着色器预热、空间哈希与 60fps 回滚网络同步等实践。1.1.0 新增在真实窗口中采集 Godot 4 帧间隔、物理步进、绘制调用、窗口焦点与视口渲染耗时的能力。&lt;/p&gt;
+&lt;!-- cat:tech --&gt;
+&lt;h4&gt;技术与开发&lt;/h4&gt;
+&lt;h3&gt;&lt;a href="https://github.com/everettjf/PocketNT"&gt;PocketNT：无需虚拟机在 Android 上运行 Windows 程序&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：everettjf/PocketNT · 语言 C++ · 2026-12-26 09:02（北京时间）
+基于用户态 NT 内核思路，项目允许在 Android 设备上无需虚拟机直接运行 Windows 程序。其中 ARM64 程序可原生执行，x64 与 32 位 x86 程序则借助 Windows 自带转译器运行。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://github.com/NarYuki/Droidmony"&gt;Droidmony：以普通应用形式在 arm64 安卓机运行 HarmonyOS&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：NarYuki/Droidmony · 语言 Kotlin · 2026-12-28 16:05（北京时间）
+项目提供了一套无需虚拟机、也无需 root 权限的兼容方案，让 arm64 架构 Android 手机能够以普通应用方式运行 HarmonyOS。这类跨生态运行层持续拓展移动端软件实验的边界。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://github.com/colombo-77/Trapman"&gt;Trapman：面向 AI 攻击智能体的无尽蜜罐迷宫&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：colombo-77/Trapman · 语言 JavaScript · 2026-12-29 04:59（北京时间）
+随着自动化安全探测工具增多，Trapman 尝试用无尽蜜罐迷宫专门拖住并观察 AI 攻击智能体的行为。它为防御方提供了一种轻量且富有想象力的反制与监测思路。&lt;/p&gt;
+&lt;!-- cat:tools --&gt;
+&lt;h4&gt;工具与效率&lt;/h4&gt;
+&lt;h3&gt;&lt;a href="https://github.com/n8n-io/n8n/releases/tag/stable"&gt;n8n 稳定版 3.7.9：修复缺失存储数据的执行记录处理&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：n8n-io/n8n · 版本 3.7.9（stable） · 2026-12-31 16:22（北京时间）
+自动化工作流平台 n8n 发布稳定版 3.7.9，修复 API 与核心模块在处理缺失存储数据的历史执行记录时可能出现的异常。建议自托管用户在常规维护窗口跟进升级。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://github.com/google-gemini/gemini-cli/releases/tag/v0.76.0-nightly.20261230.g4b0312ccb"&gt;gemini-cli 夜间版：同步初始 IDE 信任并加固子智能体执行&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：google-gemini/gemini-cli · 版本 v0.76.0-nightly · 2026-12-31 08:15（北京时间）
+本次夜间构建修复了 CLI 在评估工作区信任前未能同步初始 IDE 信任状态的问题，并进一步加固核心本地子智能体的执行流程，减少复杂开发环境下的权限误判。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://github.com/serpapi/serpapi-mcp/releases/tag/v2.5.0"&gt;serpapi-mcp v2.5.0：补齐参数默认值并修复 Bing 以图搜图&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：serpapi/serpapi-mcp · 版本 v2.5.0 · 2026-12-31 02:03（北京时间）
+新版本在引擎 schema 中加入 SerpApi 参数默认值，便于上层智能体更准确地构造搜索请求。同时修复了 Bing 反向图片搜索对 image_id 参数的支持问题。&lt;/p&gt;
+</content></entry><entry><title>Hacker News 日报 · 1 月 1 日：Claude遥测与后量子</title><id>https://clarklu.com/p/hn-daily-2027-01-01.html</id><link href="https://clarklu.com/p/hn-daily-2027-01-01.html"/><published>2027-01-01T00:00:00Z</published><updated>2027-01-01T00:00:00Z</updated><content type="html">&lt;a href="https://clarklu.com/uploads/hn-daily-2027-01-01.mp3"&gt;本期音频&lt;/a&gt;&lt;p&gt;新年的第一份 &lt;a href="https://news.ycombinator.com/front?day=2027-01-01"&gt;Hacker News 历史首页&lt;/a&gt; 热度集中在 AI 客户端的隐私与遥测争议上，多篇关于 Claude 与 ChatGPT 桌面端数据行为的讨论高居榜首。与此同时，开源权重模型、形式化验证的 Wasm 编译器以及密码算法过渡方案也引发了社区的深入交流。&lt;/p&gt;
+&lt;!-- cat:ai --&gt;
+&lt;h4&gt;AI&lt;/h4&gt;
+&lt;h3&gt;&lt;a href="https://github.com/DavidBellamy/claude-sift-beacon-evidence"&gt;Claude Sift Beacon 证据汇总仓库&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;AI · 1332 赞 · 2 评论 · &lt;a href="https://news.ycombinator.com/item?id=51130170"&gt;HN 讨论&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;该 GitHub 仓库整理了名为「Claude Sift Beacon」的相关证据材料，在新年首日迅速登上社区热度榜首。这也反映出开发者群体对 AI 编程工具在本地运行时的遥测与信标行为高度敏感。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass"&gt;ChatGPT 桌面端在关闭训练与分析开关后仍上传本地代码&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;AI · 1163 赞 · 405 评论 · &lt;a href="https://news.ycombinator.com/item?id=51133672"&gt;HN 讨论&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;这篇技术博客指出，ChatGPT 桌面客户端在用户关闭模型训练和分析选项的情况下，依然存在上传本地代码的行为。帖子收获超过 400 条评论，社区围绕桌面端 AI 应用的隐私边界与开关透明度展开了激烈讨论。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://github.com/xraymemory/shrooms.md"&gt;Shrooms.md：给 AI 智能体准备的「娱乐性药物」&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;AI · 695 赞 · 187 评论 · &lt;a href="https://news.ycombinator.com/item?id=51120843"&gt;HN 讨论&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;一个颇具幽默感的开源项目，以「给智能体的娱乐性药物」为概念，借用 Markdown 文件探索提示词和上下文对 Agent 行为风格的影响。在严肃的隐私讨论之外，这类创意实验依然深受黑客社区欢迎。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.brendangregg.com/blog//2026-12-29/performance-prompts.html"&gt;性能分析提示词&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;AI · 262 赞 · 44 评论 · &lt;a href="https://news.ycombinator.com/item?id=51131787"&gt;HN 讨论&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;一篇聚焦系统性能分析场景的博客文章，探讨如何用结构化的提示词辅助性能排查工作。当大模型逐步进入日常运维与调优流程，高质量的领域提示词正成为工程实践的一部分。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://river.ai/river-1-base"&gt;River-1-Base：2.66T 参数开源权重模型&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;AI · 250 赞 · 55 评论 · &lt;a href="https://news.ycombinator.com/item?id=51136885"&gt;HN 讨论&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;River 发布了名为 River-1-Base 的 2.66 万亿参数开源权重基础模型。超大参数规模的开源权重模型再度亮相，吸引了不少关注开源生态与前沿算力进展的开发者讨论。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://247wallst.com/investing/2026/12/30/openai-lost-more-money-in-3-months-than-anthropic-has-in-its-entire-history-and-it-still-wants-to-go-public/"&gt;OpenAI 三个月的亏损超过 Anthropic 历史总和&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;AI · 239 赞 · 239 评论 · &lt;a href="https://news.ycombinator.com/item?id=51133791"&gt;HN 讨论&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;这篇报道对比了 OpenAI 与 Anthropic 的财务亏损规模，称 OpenAI 三个月的亏损已超过 Anthropic 成立以来的总亏损，且仍在推进上市计划。高额算力投入与商业化回报之间的平衡，再度成为讨论焦点。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://myday24.com/blog/how-i-build-garmin-watch-faces-with-ai-agents/"&gt;用 Claude Code 构建佳明手表表盘与小游戏&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;AI · 1 赞 · 0 评论 · &lt;a href="https://news.ycombinator.com/item?id=51134792"&gt;HN 讨论&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;作者分享了自己配置 Claude Code 等 AI 编程代理来开发 Garmin 智能手表表盘与小游戏的实践经验。即使在资源受限的穿戴设备游戏制作场景中，AI 辅助开发也在降低个人创作门槛。&lt;/p&gt;
+&lt;!-- cat:tech --&gt;
+&lt;h4&gt;技术与开发&lt;/h4&gt;
+&lt;h3&gt;&lt;a href="https://chuck.is/usb-c/"&gt;深入 USB-C 的技术细节迷宫&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;技术与开发 · 507 赞 · 305 评论 · &lt;a href="https://news.ycombinator.com/item?id=51121362"&gt;HN 讨论&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;一篇带读者深入探索 USB-C 接口规范、线缆差异与兼容性细节的科普长文。统一的外形背后仍藏着复杂的协议组合，这让该话题在评论区引发了大量真实踩坑经验的分享。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://chrs.wales/posts/rss-is-the-best-social-media-networkplatformprotocol,-heres-why.html"&gt;RSS 是更从容的现代互联网体验&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;技术与开发 · 470 赞 · 207 评论 · &lt;a href="https://news.ycombinator.com/item?id=51123718"&gt;HN 讨论&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;作者从协议与阅读节奏的角度论述为何 RSS 依然是优质的社交媒体网络与内容订阅协议。在算法信息流日益喧嚣的当下，按时间顺序自主掌控订阅源的理念持续引发共鸣。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://symbolic.software/blog/2026-12-30-whatsapp/"&gt;WhatsApp 的元数据收集削弱了端到端加密&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;技术与开发 · 430 赞 · 159 评论 · &lt;a href="https://news.ycombinator.com/item?id=51129195"&gt;HN 讨论&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;这篇安全分析文章探讨了 WhatsApp 的元数据收集机制如何削弱端到端加密所提供的隐私保护。文章提醒开发者与普通用户，即便消息正文已加密，通信关系与行为元数据本身仍具极高敏感度。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://f-droid.org/packages/org.chromium.chrome.fdroid/"&gt;Chromium 浏览器正式上架 F-Droid&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;技术与开发 · 245 赞 · 73 评论 · &lt;a href="https://news.ycombinator.com/item?id=51129807"&gt;HN 讨论&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;作为 Google Chrome 基础的开源浏览器 Chromium 现已进入 F-Droid 应用商店。这对偏好开源 Android 生态、希望避开传统应用商店分发渠道的用户来说是一个实用进展。&lt;/p&gt;
+&lt;!-- cat:science --&gt;
+&lt;h4&gt;科学与工程&lt;/h4&gt;
+&lt;h3&gt;&lt;a href="https://csrc.nist.gov/projects/crypto-transitions"&gt;密码算法过渡项目：Cryptographic Algorithm Transitions&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;科学与工程 · 693 赞 · 435 评论 · &lt;a href="https://news.ycombinator.com/item?id=51125724"&gt;HN 讨论&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;NIST 的密码算法过渡项目页引发了广泛关注与超过 430 条讨论，聚焦行业如何平稳推进密码算法的升级与迁移。在安全威胁演进和后量子计算临近的背景下，标准制定与落地节奏成为工程界关心的话题。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://arxiv.org/abs/2612.42643"&gt;一个快速、经过形式化验证且值得信赖的 Wasm 编译器&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;科学与工程 · 216 赞 · 71 评论 · &lt;a href="https://news.ycombinator.com/item?id=51115843"&gt;HN 讨论&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;这篇 arXiv 论文介绍了一款兼顾编译速度与形式化验证的 WebAssembly 编译器。将可信验证引入高性能编译流程，为 Wasm 在安全关键场景下的长期应用提供了更扎实的底层基础。&lt;/p&gt;
+</content></entry><entry><title>YouTube 日报 · 1 月 1 日：Codex 预览、谷歌模型与视触觉</title><id>https://clarklu.com/p/youtube-daily-2027-01-01.html</id><link href="https://clarklu.com/p/youtube-daily-2027-01-01.html"/><published>2027-01-01T00:00:00Z</published><updated>2027-01-01T00:00:00Z</updated><content type="html">&lt;a href="https://clarklu.com/uploads/youtube-daily-2027-01-01.mp3"&gt;本期音频&lt;/a&gt;&lt;p&gt;跨年之际，今天的 YouTube 科技与 AI 内容聚焦于应用开发工作流、模型安全以及具身智能数据。OpenAI 展示了在 Codex Cloud 中直接预览 iOS 应用的新能力，谷歌 AI 模型代码遭窃事件引发行业关注，机器人视触觉与本地 AI Agent 也迎来深度实测；同时精选了量化交易、短视频制作与游戏制作方向的 AI 相关视频，以及数字货币、工程师年度复盘与纯电车体验。&lt;/p&gt;
+&lt;!-- cat:ai --&gt;
+&lt;h4&gt;AI&lt;/h4&gt;
+&lt;h3&gt;&lt;a href="https://www.youtube.com/watch?v=jL8TOX4IxLQ"&gt;在 Codex Cloud 中直接预览 iOS 应用&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：OpenAI｜北京时间 12-31 06:48｜播放 8.7 万
+OpenAI 演示了用 iPhone 直接为 iPhone 原型化并预览应用的新体验。用户在桌面或移动端描述 iOS 应用想法后，即可在 Codex Cloud 中与实时预览进行交互，显著缩短移动应用从构想到验证的路径。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.youtube.com/watch?v=ln01kD6hRn4"&gt;谷歌 AI 模型代码遭窃：事件将带来什么影响？&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：BBC News 中文｜北京时间 12-31 18:00｜播放 6.5 万
+谷歌表示在圣诞节期间遭遇网络攻击，黑客窃取了其两款尖端 AI 模型的代码副本，目前正与美国联邦调查局合作调查。本期解读了事件经过、代码泄露可能被如何利用，以及其对 AI 行业安全格局的潜在影响。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.youtube.com/watch?v=963LmxDKOQQ"&gt;后 Astra 时代，视触觉如何撬动机器人数据的下个千万小时？&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：硅谷101｜北京时间 12-31 08:30｜播放 4.4 万
+节目对话李瑞，回顾从 MIT 到纬钛机器人的十年历程，并结合 OpenAI 与 Physical Intelligence 的最新突破，讨论机器人基础模型面临的核心数据瓶颈，拆解视触觉传感如何成为物理世界交互训练数据的关键抓手。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.youtube.com/watch?v=2x79OMSsiro"&gt;用游戏电脑运行本地 AI Agent 实测&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：Huan｜北京时间 12-31 17:18｜播放 4.6 万
+结合 ASUS Agent Computer 合作内容，实测电竞电脑在游戏之外如何承担本地 AI Agent 的运行任务，并演示如何在桌面端搭建个人 AI 代理工作流以处理日常任务。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.youtube.com/watch?v=OKoCjESxjh4"&gt;OpenAI 合作的三种商业模式拆解&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：Lillian Chiu｜北京时间 12-31 10:15｜播放 2.6 万
+以创业公司创始人的一周视角，介绍自身推进 AI 应用项目的同时，拆解与 OpenAI 开展合作时常见的三种商业模式，为相关生态创业者提供合作与变现思路参考。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.youtube.com/watch?v=JCIho4-vtj4"&gt;AI 让财富更加集中，普通人的出路在哪？对话博弈论教授王珞&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：凯莉彭 Kelly Peng｜北京时间 12-31 12:16｜播放 2.6 万
+对话研究博弈论、决策与复杂系统的王珞教授，围绕「超边际决策」探讨 AI 时代普通人如何寻找自身立足点，并给出一份可立即落地的行动参考清单。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.youtube.com/watch?v=F_1ya7ioNu8"&gt;2026 AI 热点总结：哪些是噱头，哪些被低估？&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：飞天闪客｜北京时间 12-31 23:05｜播放 779
+围绕 2026 年的 AI 热门动态进行年度复盘，梳理全年行业讨论中的主要话题，尝试区分短期噱头与被低估的实质性进展。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.youtube.com/watch?v=0zer4n4veL8"&gt;梁文锋从千亿量化基金转向 DeepSeek AI 的原因解析&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：WayneSir教你AlgoTrade丨Algo Forest® &amp;amp; Forex Forest®｜发布于约 12 小时前｜时长 19:01
+本条属于量化交易方向的 AI 内容。视频从 2025 年 1 月 27 日美股科网股波动及 Nvidia 单日承压的背景切入，剖析 DeepSeek 创始人梁文锋从千亿量化基金转向独立打造 AI 大模型的动因与商业考量。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.youtube.com/watch?v=EiAlJOf-BGU"&gt;标普与纳指 ETF 日度 AI 量化交易结果复盘&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：Samuel's Bigcoin AI Quant | S&amp;amp;P 500 Day Trading｜发布于约 1 天前｜时长 4:26
+本条属于量化交易方向的 AI 内容。视频复盘了 2026 年 12 月 29 日的日度量化交易结果，展示标普与纳指 ETF 策略在 +0.58% Alpha 现金防御与 -2% 止损纪律下的执行情况。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.youtube.com/watch?v=C1-p-1Mw_cE"&gt;用 AI 拍一支广告要花多少钱？短影音制作流程实测&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：科技狗 3C Dog｜发布于约 18 小时前｜时长 6:09
+本条属于短视频制作方向的 AI 内容。结合 Fetra AI 实测接案、创业与营销场景下的 AI 广告制片流程与成本，涵盖 AI 漫剧、AI 短片和短影音的落地环节。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.youtube.com/watch?v=3r0bmNPGIbg"&gt;AI 游戏开发全指南：五周实测与工作室流程&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：Connor Davis｜发布于约 18 小时前｜时长 20:26
+本条属于游戏制作方向的 AI 内容。作者花费五周测试真实游戏工作室使用的工具与方法，并基于 Astra 6.3 与 Opus 5.6 实际开发出一款警匪题材游戏，分享避免低质产出的实用流程。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.youtube.com/watch?v=RbGYgOl4r5g"&gt;Asmongold 发起 10 万美元奖金 AI 游戏开发大赛&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：Cultural Breakdown｜发布于约 7 小时前｜时长 10:53
+本条属于游戏制作方向的 AI 内容。解读知名主播 Asmongold 在推动 AI 相关议题后宣布提供 10 万美元奖金举办游戏开发竞赛的消息，以及围绕 AI 参与游戏创作的社区反响。&lt;/p&gt;
+&lt;!-- cat:crypto --&gt;
+&lt;h4&gt;数字货币&lt;/h4&gt;
+&lt;h3&gt;&lt;a href="https://www.youtube.com/watch?v=NwGYzQPbWN8"&gt;2026 年账户损益复盘：台股与比特币配置得失&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：一綺聊股｜北京时间 12-30 20:00｜播放 4.9 万
+创作者公开其中一个投资账户的年度损益，回顾 2026 年在旺宏、景硕、兆赫等标的以及比特币上的成败得失，并说明年末相关互动活动安排。&lt;/p&gt;
+&lt;!-- cat:tech --&gt;
+&lt;h4&gt;技术与开发&lt;/h4&gt;
+&lt;h3&gt;&lt;a href="https://www.youtube.com/watch?v=IioVTivMXAk"&gt;工程师第五年年度回顾：AI 如何改变工作与走出舒适圈&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：Kelly Tsai｜北京时间 12-30 20:00｜播放 9.1 万
+软件工程师在从业第五年总结 2026 年的工作变化，分享 YouTube 幕后团队成形的经历，并探讨 AI 工具如何实际重塑日常工程与内容创作工作流。&lt;/p&gt;
+&lt;!-- cat:hardware --&gt;
+&lt;h4&gt;数码硬件&lt;/h4&gt;
+&lt;h3&gt;&lt;a href="https://www.youtube.com/watch?v=t_Xs6z_SN-c"&gt;奔驰纯电 GLC 400 试驾体验：MB.OS 与 800V 快充表现&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：蘋果爹｜北京时间 12-30 18:01｜播放 3.8 万
+作者以 Model Y 车主的视角试驾 GLC 400 4MATIC 纯电版，重点体验 MB.OS 车机系统、39 寸 HYPERSCREEN、AIRMATIC 气压悬吊、4.5 度后轴转向、Burmester 3D 音响与 800V 快充等核心配置。&lt;/p&gt;
+</content></entry><entry><title>B站日报 · 12 月 31 日：可灵AI、MiniMax H3与三体</title><id>https://clarklu.com/p/bilibili-daily-2026-12-31.html</id><link href="https://clarklu.com/p/bilibili-daily-2026-12-31.html"/><published>2026-12-31T00:00:00Z</published><updated>2026-12-31T00:00:00Z</updated><content type="html">&lt;a href="https://clarklu.com/uploads/bilibili-daily-2026-12-31.mp3"&gt;本期音频&lt;/a&gt;&lt;p&gt;今天是 2026 年 12 月 31 日。今日 B站动态与热门内容里，AI 在量化交易实盘、长视频串联、原创动画与独立游戏开发中继续下沉落地，可灵 AI 动画与 MiniMax H3 本地工作流各有新样本；热门分区则聚焦智驾安全解析、国创《三体短篇集》更新与人文话题。以下按分组整理 11 条精选内容。&lt;/p&gt;
 &lt;!-- cat:ai --&gt;
 &lt;h4&gt;AI&lt;/h4&gt;
 &lt;h3&gt;&lt;a href="https://www.bilibili.com/video/BV1Wg2kzbEqw"&gt;为了薅交易所羊毛，我用AI写了个高频交易策略&lt;/a&gt;&lt;/h3&gt;

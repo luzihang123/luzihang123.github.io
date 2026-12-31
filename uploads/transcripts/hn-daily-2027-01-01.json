@@ -1,0 +1,339 @@
+{
+  "slug": "hn-daily-2027-01-01",
+  "duration": 223.368,
+  "generatedDuration": 223.368,
+  "cues": [
+    {
+      "start": 0.1,
+      "end": 4.837,
+      "text": "大家好，这里是 2027 年 1 月 1 日 的 Hacker News 日报。"
+    },
+    {
+      "start": 4.787,
+      "end": 14.0,
+      "text": "今天社区的焦点集中在 AI 客户端隐私、开源大模型以及安全工程上，我们精选了 13 条值得关注的动态。"
+    },
+    {
+      "start": 14.0,
+      "end": 16.062,
+      "text": "先来看 AI 领域。"
+    },
+    {
+      "start": 16.062,
+      "end": 19.9,
+      "text": "首先是 Claude Sift Beacon 证据汇总仓库。"
+    },
+    {
+      "start": 19.9,
+      "end": 33.312,
+      "text": "这个开源仓库整理了名为 Claude Sift Beacon 的相关证据材料，今天拿到一千三百三十二个赞，排在社区热度榜首，体现出开发者对 AI 工具遥测行为的高度敏感。"
+    },
+    {
+      "start": 33.312,
+      "end": 40.3,
+      "text": "紧随其后的是 ChatGPT 桌面端在关闭训练与分析开关后仍上传本地代码。"
+    },
+    {
+      "start": 40.3,
+      "end": 47.9,
+      "text": "一篇技术博客指出，即使用户关掉了训练和分析开关，桌面端依然会上传本地代码。"
+    },
+    {
+      "start": 47.9,
+      "end": 55.725,
+      "text": "这条讨论拿到一千一百六十三个赞和四百零五条评论，大家对隐私开关的透明度争议非常大。"
+    },
+    {
+      "start": 55.725,
+      "end": 61.675,
+      "text": "气氛稍轻松一点的是 Shrooms.md：给 AI 智能体准备的「娱乐性药物」。"
+    },
+    {
+      "start": 61.675,
+      "end": 71.912,
+      "text": "这个颇具幽默感的开源项目用 Markdown 文件做实验，探索提示词和上下文如何改变智能体的行为风格，收获六百九十五个赞。"
+    },
+    {
+      "start": 71.912,
+      "end": 74.4,
+      "text": "接着是性能分析提示词。"
+    },
+    {
+      "start": 74.4,
+      "end": 85.325,
+      "text": "这篇文章探讨了怎么用结构化的提示词辅助系统性能分析，随着大模型融入日常运维，高质量的领域提示词正变得越来越实用。"
+    },
+    {
+      "start": 85.325,
+      "end": 91.462,
+      "text": "大模型方面，今天有 River-1-Base：2.66T 参数开源权重模型。"
+    },
+    {
+      "start": 91.462,
+      "end": 99.537,
+      "text": "River 放出了两万六千六百亿参数规模的开源权重基础模型，吸引了不少关注开源生态的开发者。"
+    },
+    {
+      "start": 99.537,
+      "end": 106.0,
+      "text": "商业视角上，OpenAI 三个月的亏损超过 Anthropic 历史总和引发了激烈争论。"
+    },
+    {
+      "start": 106.0,
+      "end": 116.287,
+      "text": "报道对比了两家公司的亏损规模，提到 OpenAI 仍在推进上市计划，这条帖子收获二百三十九个赞和二百三十九条评论。"
+    },
+    {
+      "start": 116.287,
+      "end": 124.162,
+      "text": "在 AI 游戏开发方向，有作者分享了用 Claude Code 构建佳明手表表盘与小游戏的实践。"
+    },
+    {
+      "start": 124.162,
+      "end": 131.325,
+      "text": "即便在资源受限的穿戴设备上，AI 编程代理也在帮个人开发者降低创作门槛。"
+    },
+    {
+      "start": 131.325,
+      "end": 134.162,
+      "text": "接下来看看技术与开发方向。"
+    },
+    {
+      "start": 134.162,
+      "end": 138.737,
+      "text": "深入 USB-C 的技术细节迷宫拿到了五百零七个赞。"
+    },
+    {
+      "start": 138.737,
+      "end": 147.637,
+      "text": "长文带读者梳理了 USB-C 规范、线缆差异和兼容性问题，评论区里大家纷纷晒出自己的踩坑经历。"
+    },
+    {
+      "start": 147.637,
+      "end": 152.712,
+      "text": "另一篇高赞文章是 RSS 是更从容的现代互联网体验。"
+    },
+    {
+      "start": 152.712,
+      "end": 161.762,
+      "text": "作者认为 RSS 依然是优秀的订阅协议，在算法信息流喧嚣的当下，自主掌控阅读节奏让人格外共鸣。"
+    },
+    {
+      "start": 161.762,
+      "end": 167.05,
+      "text": "安全与隐私方面，WhatsApp 的元数据收集削弱了端到端加密。"
+    },
+    {
+      "start": 167.05,
+      "end": 174.612,
+      "text": "这篇文章提醒大家，即便聊天正文是加密的，通信关系等元数据本身仍然非常敏感。"
+    },
+    {
+      "start": 174.612,
+      "end": 178.75,
+      "text": "好消息是 Chromium 浏览器正式上架 F-Droid。"
+    },
+    {
+      "start": 178.75,
+      "end": 186.487,
+      "text": "对偏好开源安卓生态、想绕开传统应用商店的用户来说，安装开源版 Chromium 方便了不少。"
+    },
+    {
+      "start": 186.487,
+      "end": 189.187,
+      "text": "最后来到科学与工程板块。"
+    },
+    {
+      "start": 189.187,
+      "end": 203.237,
+      "text": "NIST 的密码算法过渡项目：Cryptographic Algorithm Transitions 收获六百九十三个赞和四百三十五条评论，大家围绕行业如何平稳推进密码算法升级与迁移展开了深入交流。"
+    },
+    {
+      "start": 203.237,
+      "end": 209.462,
+      "text": "最后是一篇论文，一个快速、经过形式化验证且值得信赖的 Wasm 编译器。"
+    },
+    {
+      "start": 209.462,
+      "end": 217.725,
+      "text": "研究把形式化验证带进了高速 WebAssembly 编译流程，为安全关键场景打下更可靠的基础。"
+    },
+    {
+      "start": 217.725,
+      "end": 223.312,
+      "text": "以上就是今天的 Hacker News 日报全部内容，感谢收听，我们明天见。"
+    }
+  ],
+  "topics": [
+    {
+      "fromCue": 3,
+      "toCue": 4,
+      "start": 16.062,
+      "end": 33.312,
+      "items": [
+        {
+          "id": "300ec8bf6813561dbbb1",
+          "title": "Claude Sift Beacon 证据汇总仓库",
+          "url": "https://github.com/DavidBellamy/claude-sift-beacon-evidence"
+        }
+      ]
+    },
+    {
+      "fromCue": 5,
+      "toCue": 7,
+      "start": 33.312,
+      "end": 55.725,
+      "items": [
+        {
+          "id": "8bdb9ca319c926bcad17",
+          "title": "ChatGPT 桌面端在关闭训练与分析开关后仍上传本地代码",
+          "url": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass"
+        }
+      ]
+    },
+    {
+      "fromCue": 8,
+      "toCue": 9,
+      "start": 55.725,
+      "end": 71.912,
+      "items": [
+        {
+          "id": "383ae5cb917b4c6b75d3",
+          "title": "Shrooms.md：给 AI 智能体准备的「娱乐性药物」",
+          "url": "https://github.com/xraymemory/shrooms.md"
+        }
+      ]
+    },
+    {
+      "fromCue": 10,
+      "toCue": 11,
+      "start": 71.912,
+      "end": 85.325,
+      "items": [
+        {
+          "id": "d559dc21cea9e160718e",
+          "title": "性能分析提示词",
+          "url": "https://www.brendangregg.com/blog//2026-12-29/performance-prompts.html"
+        }
+      ]
+    },
+    {
+      "fromCue": 12,
+      "toCue": 13,
+      "start": 85.325,
+      "end": 99.537,
+      "items": [
+        {
+          "id": "5cb296a68bbf85c84a28",
+          "title": "River-1-Base：2.66T 参数开源权重模型",
+          "url": "https://river.ai/river-1-base"
+        }
+      ]
+    },
+    {
+      "fromCue": 14,
+      "toCue": 15,
+      "start": 99.537,
+      "end": 116.287,
+      "items": [
+        {
+          "id": "fc603188a254dab5cb09",
+          "title": "OpenAI 三个月的亏损超过 Anthropic 历史总和",
+          "url": "https://247wallst.com/investing/2026/12/30/openai-lost-more-money-in-3-months-than-anthropic-has-in-its-entire-history-and-it-still-wants-to-go-public/"
+        }
+      ]
+    },
+    {
+      "fromCue": 16,
+      "toCue": 17,
+      "start": 116.287,
+      "end": 131.325,
+      "items": [
+        {
+          "id": "e3d169d28cd07eb2433a",
+          "title": "用 Claude Code 构建佳明手表表盘与小游戏",
+          "url": "https://myday24.com/blog/how-i-build-garmin-watch-faces-with-ai-agents/"
+        }
+      ]
+    },
+    {
+      "fromCue": 19,
+      "toCue": 20,
+      "start": 134.162,
+      "end": 147.637,
+      "items": [
+        {
+          "id": "ede6419356f6c5172fe5",
+          "title": "深入 USB-C 的技术细节迷宫",
+          "url": "https://chuck.is/usb-c/"
+        }
+      ]
+    },
+    {
+      "fromCue": 21,
+      "toCue": 22,
+      "start": 147.637,
+      "end": 161.762,
+      "items": [
+        {
+          "id": "676ba432883d05ca712b",
+          "title": "RSS 是更从容的现代互联网体验",
+          "url": "https://chrs.wales/posts/rss-is-the-best-social-media-networkplatformprotocol,-heres-why.html"
+        }
+      ]
+    },
+    {
+      "fromCue": 23,
+      "toCue": 24,
+      "start": 161.762,
+      "end": 174.612,
+      "items": [
+        {
+          "id": "3e0deb3a609c7fdd08dd",
+          "title": "WhatsApp 的元数据收集削弱了端到端加密",
+          "url": "https://symbolic.software/blog/2026-12-30-whatsapp/"
+        }
+      ]
+    },
+    {
+      "fromCue": 25,
+      "toCue": 26,
+      "start": 174.612,
+      "end": 186.487,
+      "items": [
+        {
+          "id": "ec3c45f75a17949c35f0",
+          "title": "Chromium 浏览器正式上架 F-Droid",
+          "url": "https://f-droid.org/packages/org.chromium.chrome.fdroid/"
+        }
+      ]
+    },
+    {
+      "fromCue": 28,
+      "toCue": 28,
+      "start": 189.187,
+      "end": 203.237,
+      "items": [
+        {
+          "id": "2f2ced1dba3748b76944",
+          "title": "密码算法过渡项目：Cryptographic Algorithm Transitions",
+          "url": "https://csrc.nist.gov/projects/crypto-transitions"
+        }
+      ]
+    },
+    {
+      "fromCue": 29,
+      "toCue": 30,
+      "start": 203.237,
+      "end": 217.725,
+      "items": [
+        {
+          "id": "cf01ff52e3f3e51e69c4",
+          "title": "一个快速、经过形式化验证且值得信赖的 Wasm 编译器",
+          "url": "https://arxiv.org/abs/2612.42643"
+        }
+      ]
+    }
+  ],
+  "topicSchemaVersion": 1
+}

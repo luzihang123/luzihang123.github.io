@@ -1,0 +1,108 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script>
+      // 首屏绘制前应用已保存的主题（light / dark），避免深浅色闪烁；未保存则跟随系统。
+      (() => {
+        try {
+          const t = localStorage.getItem('theme');
+          if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+        } catch {}
+      })();
+    </script><title>YouTube 日报 · 1 月 1 日：Codex 预览、谷歌模型与视触觉 · 克拉克手记</title><meta property="og:site_name" content="克拉克手记"><meta name="description" content="跨年之际，今天的 YouTube 科技与 AI 内容聚焦于应用开发工作流、模型安全以及具身智能数据。OpenAI 展示了在 Codex Cloud 中直接预览 iOS 应用的新能力"><meta property="og:title" content="YouTube 日报 · 1 月 1 日：Codex 预览、谷歌模型与视触觉"><meta property="og:url" content="https://clarklu.com/p/youtube-daily-2027-01-01.html"><meta property="og:type" content="article"><meta property="og:description" content="跨年之际，今天的 YouTube 科技与 AI 内容聚焦于应用开发工作流、模型安全以及具身智能数据。OpenAI 展示了在 Codex Cloud 中直接预览 iOS 应用的新能力"><meta property="og:image" content="https://clarklu.com/share/cover-youtube-daily.png"><meta property="og:image:secure_url" content="https://clarklu.com/share/cover-youtube-daily.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta property="og:image:alt" content="YouTube 日报 · 1 月 1 日：Codex 预览、谷歌模型与视触觉"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://clarklu.com/share/cover-youtube-daily.png"><meta property="og:audio" content="https://clarklu.com/uploads/youtube-daily-2027-01-01.mp3"><link rel="icon" type="image/svg+xml" href="/clark-wind.svg"><link rel="canonical" href="https://clarklu.com/p/youtube-daily-2027-01-01.html"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"YouTube 日报 · 1 月 1 日：Codex 预览、谷歌模型与视触觉","datePublished":"2027-01-01","inLanguage":"zh-CN","author":{"@type":"Person","name":"克拉克","url":"https://clarklu.com/"},"mainEntityOfPage":"https://clarklu.com/p/youtube-daily-2027-01-01.html"}</script><link rel="alternate" type="application/atom+xml" title="克拉克手记" href="/atom.xml"><link rel="stylesheet" href="/digest-video.css"><script defer src="/digest-video.js"></script><link rel="stylesheet" href="/_astro/_..DZjncsdi.css"></head><body><header><div class="wrap top"><a class="brand" href="/"><img src="/clark-wind.svg" width="34" height="34" alt="">克拉克手记</a><nav><a href="/">首页</a><a href="/essays/">博客</a><details class="nav-daily"><summary aria-current="page">日报</summary><div class="nav-daily-menu"><a href="/daily/">X 日报</a><a href="/v2ex-daily/">V2EX 日报</a><a href="/linuxdo/">Linux.do 日报</a><a href="/juejin-daily/">掘金日报</a><a href="/hn-daily/">Hacker News 日报</a><a href="/github-daily/">GitHub 日报</a><a href="/youtube-daily/" aria-current="page">YouTube 日报</a><a href="/bilibili-daily/">B站日报</a><a href="/podcast-daily/">Podcast 日报</a><a class="nav-daily-listen" href="/listen/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14v-2a9 9 0 0 1 18 0v2"></path><path d="M21 16a2 2 0 0 1-2 2h-1v-6h1a2 2 0 0 1 2 2z"></path><path d="M3 16a2 2 0 0 0 2 2h1v-6H5a2 2 0 0 0-2 2z"></path></svg>连续收听</a><a class="nav-daily-feed" href="/feed/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"></rect><path d="m10 9 6 3-6 3z"></path></svg>视频流</a></div></details><a href="/guides/">教程</a><a href="/s/">说说</a><a href="/links/">Links</a><a href="/products/">产品</a><a href="/archives/">归档</a><a href="/about/">关于</a></nav><a class="lang" href="/en/">EN 首页 ↗</a><button type="button" class="theme-toggle" data-theme-toggle data-label-system="跟随系统" data-label-light="浅色" data-label-dark="深色" data-prefix="主题" data-next-prefix="点击切换为" title="主题：跟随系统（点击切换为浅色）" aria-label="主题：跟随系统，点击切换为浅色"><span class="theme-system"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg><span>自动</span></span><span class="theme-light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg><span>浅色</span></span><span class="theme-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg><span>深色</span></span></button><button type="button" class="search-toggle" data-search-open aria-haspopup="dialog" aria-expanded="false" aria-controls="site-search" aria-label="搜索（快捷键 Ctrl+K 或 /）" title="搜索（Ctrl+K 或 /）"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><kbd data-search-kbd aria-hidden="true">Ctrl K</kbd></button></div></header><script>
+      (() => {
+        const btn = document.querySelector('[data-theme-toggle]');
+        if (!btn) return;
+        const order = ['system', 'light', 'dark'];
+        const html = document.documentElement;
+        const current = () =>
+          html.dataset.theme === 'light' || html.dataset.theme === 'dark'
+            ? html.dataset.theme
+            : 'system';
+        const label = (k) => btn.dataset['label' + k[0].toUpperCase() + k.slice(1)];
+        const sync = () => {
+          const cur = current();
+          const next = order[(order.indexOf(cur) + 1) % order.length];
+          const text =
+            btn.dataset.prefix + '：' + label(cur) + '，' + btn.dataset.nextPrefix + label(next);
+          btn.setAttribute(
+            'aria-label',
+            text
+              .replace('：', html.lang === 'en' ? ': ' : '：')
+              .replace('，', html.lang === 'en' ? ', ' : '，'),
+          );
+          btn.title =
+            text
+              .replace('：', html.lang === 'en' ? ': ' : '：')
+              .replace('，', html.lang === 'en' ? ' (' : '（') + (html.lang === 'en' ? ')' : '）');
+          btn.dataset.mode = cur;
+        };
+        const apply = (mode) => {
+          if (mode === 'light' || mode === 'dark') html.dataset.theme = mode;
+          else delete html.dataset.theme;
+          try {
+            if (mode === 'system') localStorage.removeItem('theme');
+            else localStorage.setItem('theme', mode);
+          } catch {}
+          sync();
+        };
+        btn.addEventListener('click', () =>
+          apply(order[(order.indexOf(current()) + 1) % order.length]),
+        );
+        addEventListener('storage', (e) => {
+          if (e.key !== 'theme' && e.key !== null) return;
+          const t = e.key === null ? null : e.newValue;
+          if (t === 'light' || t === 'dark') html.dataset.theme = t;
+          else delete html.dataset.theme;
+          sync();
+        });
+        sync();
+      })();
+    </script><main class="wrap"><article data-share-article data-share-title="YouTube 日报 · 1 月 1 日：Codex 预览、谷歌模型与视触觉" data-share-meta="YouTube 日报 · 2027-01-01" data-share-type="youtube-daily" data-share-site="克拉克手记" data-share-canonical="https://clarklu.com/p/youtube-daily-2027-01-01.html"><div class="meta">YouTube 日报 / 2027-01-01  · 仅中文</div><p class="byline">克拉克手记 · 克拉克</p><h1>YouTube 日报 · 1 月 1 日：Codex 预览、谷歌模型与视触觉</h1><audio controls preload="none" src="/uploads/youtube-daily-2027-01-01.mp3"></audio><div class="listen"><a href="/uploads/youtube-daily-2027-01-01.mp3" download>下载本期音频</a><button id="speak" hidden>朗读本期</button></div><div><p>跨年之际，今天的 YouTube 科技与 AI 内容聚焦于应用开发工作流、模型安全以及具身智能数据。OpenAI 展示了在 Codex Cloud 中直接预览 iOS 应用的新能力，谷歌 AI 模型代码遭窃事件引发行业关注，机器人视触觉与本地 AI Agent 也迎来深度实测；同时精选了量化交易、短视频制作与游戏制作方向的 AI 相关视频，以及数字货币、工程师年度复盘与纯电车体验。</p>
+</div><div class="filters"><button data-filter="all" aria-pressed="true">全部</button><button data-filter="ai" aria-pressed="false">AI</button><button data-filter="crypto" aria-pressed="false">数字货币</button><button data-filter="tech" aria-pressed="false">技术与开发</button><button data-filter="hardware" aria-pressed="false">数码硬件</button></div><section id="ai" data-part data-kind="cat" data-key="ai"><h4>AI</h4>
+<h3><a href="https://www.youtube.com/watch?v=jL8TOX4IxLQ">在 Codex Cloud 中直接预览 iOS 应用</a></h3>
+<p>来源：OpenAI｜北京时间 12-31 06:48｜播放 8.7 万
+OpenAI 演示了用 iPhone 直接为 iPhone 原型化并预览应用的新体验。用户在桌面或移动端描述 iOS 应用想法后，即可在 Codex Cloud 中与实时预览进行交互，显著缩短移动应用从构想到验证的路径。</p>
+<h3><a href="https://www.youtube.com/watch?v=ln01kD6hRn4">谷歌 AI 模型代码遭窃：事件将带来什么影响？</a></h3>
+<p>来源：BBC News 中文｜北京时间 12-31 18:00｜播放 6.5 万
+谷歌表示在圣诞节期间遭遇网络攻击，黑客窃取了其两款尖端 AI 模型的代码副本，目前正与美国联邦调查局合作调查。本期解读了事件经过、代码泄露可能被如何利用，以及其对 AI 行业安全格局的潜在影响。</p>
+<h3><a href="https://www.youtube.com/watch?v=963LmxDKOQQ">后 Astra 时代，视触觉如何撬动机器人数据的下个千万小时？</a></h3>
+<p>来源：硅谷101｜北京时间 12-31 08:30｜播放 4.4 万
+节目对话李瑞，回顾从 MIT 到纬钛机器人的十年历程，并结合 OpenAI 与 Physical Intelligence 的最新突破，讨论机器人基础模型面临的核心数据瓶颈，拆解视触觉传感如何成为物理世界交互训练数据的关键抓手。</p>
+<h3><a href="https://www.youtube.com/watch?v=2x79OMSsiro">用游戏电脑运行本地 AI Agent 实测</a></h3>
+<p>来源：Huan｜北京时间 12-31 17:18｜播放 4.6 万
+结合 ASUS Agent Computer 合作内容，实测电竞电脑在游戏之外如何承担本地 AI Agent 的运行任务，并演示如何在桌面端搭建个人 AI 代理工作流以处理日常任务。</p>
+<h3><a href="https://www.youtube.com/watch?v=OKoCjESxjh4">OpenAI 合作的三种商业模式拆解</a></h3>
+<p>来源：Lillian Chiu｜北京时间 12-31 10:15｜播放 2.6 万
+以创业公司创始人的一周视角，介绍自身推进 AI 应用项目的同时，拆解与 OpenAI 开展合作时常见的三种商业模式，为相关生态创业者提供合作与变现思路参考。</p>
+<h3><a href="https://www.youtube.com/watch?v=JCIho4-vtj4">AI 让财富更加集中，普通人的出路在哪？对话博弈论教授王珞</a></h3>
+<p>来源：凯莉彭 Kelly Peng｜北京时间 12-31 12:16｜播放 2.6 万
+对话研究博弈论、决策与复杂系统的王珞教授，围绕「超边际决策」探讨 AI 时代普通人如何寻找自身立足点，并给出一份可立即落地的行动参考清单。</p>
+<h3><a href="https://www.youtube.com/watch?v=F_1ya7ioNu8">2026 AI 热点总结：哪些是噱头，哪些被低估？</a></h3>
+<p>来源：飞天闪客｜北京时间 12-31 23:05｜播放 779
+围绕 2026 年的 AI 热门动态进行年度复盘，梳理全年行业讨论中的主要话题，尝试区分短期噱头与被低估的实质性进展。</p>
+<h3><a href="https://www.youtube.com/watch?v=0zer4n4veL8">梁文锋从千亿量化基金转向 DeepSeek AI 的原因解析</a></h3>
+<p>来源：WayneSir教你AlgoTrade丨Algo Forest® &amp; Forex Forest®｜发布于约 12 小时前｜时长 19:01
+本条属于量化交易方向的 AI 内容。视频从 2025 年 1 月 27 日美股科网股波动及 Nvidia 单日承压的背景切入，剖析 DeepSeek 创始人梁文锋从千亿量化基金转向独立打造 AI 大模型的动因与商业考量。</p>
+<h3><a href="https://www.youtube.com/watch?v=EiAlJOf-BGU">标普与纳指 ETF 日度 AI 量化交易结果复盘</a></h3>
+<p>来源：Samuel's Bigcoin AI Quant | S&amp;P 500 Day Trading｜发布于约 1 天前｜时长 4:26
+本条属于量化交易方向的 AI 内容。视频复盘了 2026 年 12 月 29 日的日度量化交易结果，展示标普与纳指 ETF 策略在 +0.58% Alpha 现金防御与 -2% 止损纪律下的执行情况。</p>
+<h3><a href="https://www.youtube.com/watch?v=C1-p-1Mw_cE">用 AI 拍一支广告要花多少钱？短影音制作流程实测</a></h3>
+<p>来源：科技狗 3C Dog｜发布于约 18 小时前｜时长 6:09
+本条属于短视频制作方向的 AI 内容。结合 Fetra AI 实测接案、创业与营销场景下的 AI 广告制片流程与成本，涵盖 AI 漫剧、AI 短片和短影音的落地环节。</p>
+<h3><a href="https://www.youtube.com/watch?v=3r0bmNPGIbg">AI 游戏开发全指南：五周实测与工作室流程</a></h3>
+<p>来源：Connor Davis｜发布于约 18 小时前｜时长 20:26
+本条属于游戏制作方向的 AI 内容。作者花费五周测试真实游戏工作室使用的工具与方法，并基于 Astra 6.3 与 Opus 5.6 实际开发出一款警匪题材游戏，分享避免低质产出的实用流程。</p>
+<h3><a href="https://www.youtube.com/watch?v=RbGYgOl4r5g">Asmongold 发起 10 万美元奖金 AI 游戏开发大赛</a></h3>
+<p>来源：Cultural Breakdown｜发布于约 7 小时前｜时长 10:53
+本条属于游戏制作方向的 AI 内容。解读知名主播 Asmongold 在推动 AI 相关议题后宣布提供 10 万美元奖金举办游戏开发竞赛的消息，以及围绕 AI 参与游戏创作的社区反响。</p>
+</section><section id="crypto" data-part data-kind="cat" data-key="crypto"><h4>数字货币</h4>
+<h3><a href="https://www.youtube.com/watch?v=NwGYzQPbWN8">2026 年账户损益复盘：台股与比特币配置得失</a></h3>
+<p>来源：一綺聊股｜北京时间 12-30 20:00｜播放 4.9 万
+创作者公开其中一个投资账户的年度损益，回顾 2026 年在旺宏、景硕、兆赫等标的以及比特币上的成败得失，并说明年末相关互动活动安排。</p>
+</section><section id="tech" data-part data-kind="cat" data-key="tech"><h4>技术与开发</h4>
+<h3><a href="https://www.youtube.com/watch?v=IioVTivMXAk">工程师第五年年度回顾：AI 如何改变工作与走出舒适圈</a></h3>
+<p>来源：Kelly Tsai｜北京时间 12-30 20:00｜播放 9.1 万
+软件工程师在从业第五年总结 2026 年的工作变化，分享 YouTube 幕后团队成形的经历，并探讨 AI 工具如何实际重塑日常工程与内容创作工作流。</p>
+</section><section id="hardware" data-part data-kind="cat" data-key="hardware"><h4>数码硬件</h4>
+<h3><a href="https://www.youtube.com/watch?v=t_Xs6z_SN-c">奔驰纯电 GLC 400 试驾体验：MB.OS 与 800V 快充表现</a></h3>
+<p>来源：蘋果爹｜北京时间 12-30 18:01｜播放 3.8 万
+作者以 Model Y 车主的视角试驾 GLC 400 4MATIC 纯电版，重点体验 MB.OS 车机系统、39 寸 HYPERSCREEN、AIRMATIC 气压悬吊、4.5 度后轴转向、Burmester 3D 音响与 800V 快充等核心配置。</p>
+</section><div class="tags"><a href="/tags/YouTube-日报/">#YouTube 日报</a></div></article><section class="wx-share-entry wrap" data-wx-share-entry data-card-title="YouTube 日报 · 1 月 1 日：Codex 预览、谷歌模型与视触觉" data-card-desc="跨年之际，今天的 YouTube 科技与 AI 内容聚焦于应用开发工作流、模型安全以及具身智能数据。OpenAI 展示了在 Codex Cloud 中直接预览 iOS 应用的新能力" data-card-kicker="YouTube 日报 · 2027-01-01" data-card-url="https://clarklu.com/p/youtube-daily-2027-01-01.html" data-card-file="p-youtube-daily-2027-01-01"><img class="wx-share-cover" src="/share/cover-youtube-daily.png" width="56" height="56" alt="YouTube 日报 · 1 月 1 日：Codex 预览、谷歌模型与视触觉 分享缩略图" loading="eager"><div class="wx-share-text"><strong>分享本页</strong><span>生成图片卡片，长按保存或转发到微信</span></div><button type="button" class="wx-share-btn" data-wx-share-open>微信分享</button></section></main><footer class="wrap"><span>克拉克手记 · 克拉克</span><a href="/archives/">搜索与归档</a><a href="/atom.xml">RSS ↗</a></footer><script type="module" src="/_astro/_...route_.astro_astro_type_script_index_0_lang.08AXky_O.js"></script><dialog class="site-search" id="site-search" data-site-search aria-label="全站搜索"><div class="site-search-panel"><div class="site-search-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><input type="text" data-search-input placeholder="搜索标题或正文，多个关键词用空格分隔…" aria-label="搜索关键词" role="combobox" aria-expanded="true" aria-controls="site-search-results" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"><button type="button" class="site-search-close" data-search-close aria-label="关闭搜索"><kbd aria-hidden="true">Esc</kbd></button></div><div class="site-search-status-row"><div class="site-search-status" data-search-status aria-live="polite"></div><button type="button" class="site-search-share" data-search-share hidden>复制搜索链接</button></div><ul class="site-search-results" id="site-search-results" data-search-results role="listbox" aria-label="搜索结果"></ul><div class="site-search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span><a href="/archives/">搜索与归档 →</a></div></div></dialog><script defer src="/site-search.js"></script></body></html>

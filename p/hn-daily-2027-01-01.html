@@ -1,0 +1,101 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script>
+      // 首屏绘制前应用已保存的主题（light / dark），避免深浅色闪烁；未保存则跟随系统。
+      (() => {
+        try {
+          const t = localStorage.getItem('theme');
+          if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+        } catch {}
+      })();
+    </script><title>Hacker News 日报 · 1 月 1 日：Claude遥测与后量子 · 克拉克手记</title><meta property="og:site_name" content="克拉克手记"><meta name="description" content="新年的第一份 Hacker News 历史首页 热度集中在 AI 客户端的隐私与遥测争议上，多篇关于 Claude 与 ChatGPT 桌面端数据行为的讨论高居榜首。与此同时，开源"><meta property="og:title" content="Hacker News 日报 · 1 月 1 日：Claude遥测与后量子"><meta property="og:url" content="https://clarklu.com/p/hn-daily-2027-01-01.html"><meta property="og:type" content="article"><meta property="og:description" content="新年的第一份 Hacker News 历史首页 热度集中在 AI 客户端的隐私与遥测争议上，多篇关于 Claude 与 ChatGPT 桌面端数据行为的讨论高居榜首。与此同时，开源"><meta property="og:image" content="https://clarklu.com/share/cover-hn-daily.png"><meta property="og:image:secure_url" content="https://clarklu.com/share/cover-hn-daily.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta property="og:image:alt" content="Hacker News 日报 · 1 月 1 日：Claude遥测与后量子"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://clarklu.com/share/cover-hn-daily.png"><meta property="og:audio" content="https://clarklu.com/uploads/hn-daily-2027-01-01.mp3"><link rel="icon" type="image/svg+xml" href="/clark-wind.svg"><link rel="canonical" href="https://clarklu.com/p/hn-daily-2027-01-01.html"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Hacker News 日报 · 1 月 1 日：Claude遥测与后量子","datePublished":"2027-01-01","inLanguage":"zh-CN","author":{"@type":"Person","name":"克拉克","url":"https://clarklu.com/"},"mainEntityOfPage":"https://clarklu.com/p/hn-daily-2027-01-01.html"}</script><link rel="alternate" type="application/atom+xml" title="克拉克手记" href="/atom.xml"><link rel="stylesheet" href="/_astro/_..DZjncsdi.css"></head><body><header><div class="wrap top"><a class="brand" href="/"><img src="/clark-wind.svg" width="34" height="34" alt="">克拉克手记</a><nav><a href="/">首页</a><a href="/essays/">博客</a><details class="nav-daily"><summary aria-current="page">日报</summary><div class="nav-daily-menu"><a href="/daily/">X 日报</a><a href="/v2ex-daily/">V2EX 日报</a><a href="/linuxdo/">Linux.do 日报</a><a href="/juejin-daily/">掘金日报</a><a href="/hn-daily/" aria-current="page">Hacker News 日报</a><a href="/github-daily/">GitHub 日报</a><a href="/youtube-daily/">YouTube 日报</a><a href="/bilibili-daily/">B站日报</a><a href="/podcast-daily/">Podcast 日报</a><a class="nav-daily-listen" href="/listen/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14v-2a9 9 0 0 1 18 0v2"></path><path d="M21 16a2 2 0 0 1-2 2h-1v-6h1a2 2 0 0 1 2 2z"></path><path d="M3 16a2 2 0 0 0 2 2h1v-6H5a2 2 0 0 0-2 2z"></path></svg>连续收听</a><a class="nav-daily-feed" href="/feed/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"></rect><path d="m10 9 6 3-6 3z"></path></svg>视频流</a></div></details><a href="/guides/">教程</a><a href="/s/">说说</a><a href="/links/">Links</a><a href="/products/">产品</a><a href="/archives/">归档</a><a href="/about/">关于</a></nav><a class="lang" href="/en/">EN 首页 ↗</a><button type="button" class="theme-toggle" data-theme-toggle data-label-system="跟随系统" data-label-light="浅色" data-label-dark="深色" data-prefix="主题" data-next-prefix="点击切换为" title="主题：跟随系统（点击切换为浅色）" aria-label="主题：跟随系统，点击切换为浅色"><span class="theme-system"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg><span>自动</span></span><span class="theme-light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg><span>浅色</span></span><span class="theme-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg><span>深色</span></span></button><button type="button" class="search-toggle" data-search-open aria-haspopup="dialog" aria-expanded="false" aria-controls="site-search" aria-label="搜索（快捷键 Ctrl+K 或 /）" title="搜索（Ctrl+K 或 /）"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><kbd data-search-kbd aria-hidden="true">Ctrl K</kbd></button></div></header><script>
+      (() => {
+        const btn = document.querySelector('[data-theme-toggle]');
+        if (!btn) return;
+        const order = ['system', 'light', 'dark'];
+        const html = document.documentElement;
+        const current = () =>
+          html.dataset.theme === 'light' || html.dataset.theme === 'dark'
+            ? html.dataset.theme
+            : 'system';
+        const label = (k) => btn.dataset['label' + k[0].toUpperCase() + k.slice(1)];
+        const sync = () => {
+          const cur = current();
+          const next = order[(order.indexOf(cur) + 1) % order.length];
+          const text =
+            btn.dataset.prefix + '：' + label(cur) + '，' + btn.dataset.nextPrefix + label(next);
+          btn.setAttribute(
+            'aria-label',
+            text
+              .replace('：', html.lang === 'en' ? ': ' : '：')
+              .replace('，', html.lang === 'en' ? ', ' : '，'),
+          );
+          btn.title =
+            text
+              .replace('：', html.lang === 'en' ? ': ' : '：')
+              .replace('，', html.lang === 'en' ? ' (' : '（') + (html.lang === 'en' ? ')' : '）');
+          btn.dataset.mode = cur;
+        };
+        const apply = (mode) => {
+          if (mode === 'light' || mode === 'dark') html.dataset.theme = mode;
+          else delete html.dataset.theme;
+          try {
+            if (mode === 'system') localStorage.removeItem('theme');
+            else localStorage.setItem('theme', mode);
+          } catch {}
+          sync();
+        };
+        btn.addEventListener('click', () =>
+          apply(order[(order.indexOf(current()) + 1) % order.length]),
+        );
+        addEventListener('storage', (e) => {
+          if (e.key !== 'theme' && e.key !== null) return;
+          const t = e.key === null ? null : e.newValue;
+          if (t === 'light' || t === 'dark') html.dataset.theme = t;
+          else delete html.dataset.theme;
+          sync();
+        });
+        sync();
+      })();
+    </script><main class="wrap"><article data-share-article data-share-title="Hacker News 日报 · 1 月 1 日：Claude遥测与后量子" data-share-meta="Hacker News 日报 · 2027-01-01" data-share-type="hn-daily" data-share-site="克拉克手记" data-share-canonical="https://clarklu.com/p/hn-daily-2027-01-01.html"><div class="meta">Hacker News 日报 / 2027-01-01  · 仅中文</div><p class="byline">克拉克手记 · 克拉克</p><h1>Hacker News 日报 · 1 月 1 日：Claude遥测与后量子</h1><audio controls preload="none" src="/uploads/hn-daily-2027-01-01.mp3"></audio><div class="listen"><a href="/uploads/hn-daily-2027-01-01.mp3" download>下载本期音频</a><button id="speak" hidden>朗读本期</button></div><div><p>新年的第一份 <a href="https://news.ycombinator.com/front?day=2027-01-01">Hacker News 历史首页</a> 热度集中在 AI 客户端的隐私与遥测争议上，多篇关于 Claude 与 ChatGPT 桌面端数据行为的讨论高居榜首。与此同时，开源权重模型、形式化验证的 Wasm 编译器以及密码算法过渡方案也引发了社区的深入交流。</p>
+</div><div class="filters"><button data-filter="all" aria-pressed="true">全部</button><button data-filter="ai" aria-pressed="false">AI</button><button data-filter="tech" aria-pressed="false">技术与开发</button><button data-filter="science" aria-pressed="false">科学与工程</button></div><section id="ai" data-part data-kind="cat" data-key="ai"><h4>AI</h4>
+<h3><a href="https://github.com/DavidBellamy/claude-sift-beacon-evidence">Claude Sift Beacon 证据汇总仓库</a></h3>
+<p>AI · 1332 赞 · 2 评论 · <a href="https://news.ycombinator.com/item?id=51130170">HN 讨论</a></p>
+<p>该 GitHub 仓库整理了名为「Claude Sift Beacon」的相关证据材料，在新年首日迅速登上社区热度榜首。这也反映出开发者群体对 AI 编程工具在本地运行时的遥测与信标行为高度敏感。</p>
+<h3><a href="https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass">ChatGPT 桌面端在关闭训练与分析开关后仍上传本地代码</a></h3>
+<p>AI · 1163 赞 · 405 评论 · <a href="https://news.ycombinator.com/item?id=51133672">HN 讨论</a></p>
+<p>这篇技术博客指出，ChatGPT 桌面客户端在用户关闭模型训练和分析选项的情况下，依然存在上传本地代码的行为。帖子收获超过 400 条评论，社区围绕桌面端 AI 应用的隐私边界与开关透明度展开了激烈讨论。</p>
+<h3><a href="https://github.com/xraymemory/shrooms.md">Shrooms.md：给 AI 智能体准备的「娱乐性药物」</a></h3>
+<p>AI · 695 赞 · 187 评论 · <a href="https://news.ycombinator.com/item?id=51120843">HN 讨论</a></p>
+<p>一个颇具幽默感的开源项目，以「给智能体的娱乐性药物」为概念，借用 Markdown 文件探索提示词和上下文对 Agent 行为风格的影响。在严肃的隐私讨论之外，这类创意实验依然深受黑客社区欢迎。</p>
+<h3><a href="https://www.brendangregg.com/blog//2026-12-29/performance-prompts.html">性能分析提示词</a></h3>
+<p>AI · 262 赞 · 44 评论 · <a href="https://news.ycombinator.com/item?id=51131787">HN 讨论</a></p>
+<p>一篇聚焦系统性能分析场景的博客文章，探讨如何用结构化的提示词辅助性能排查工作。当大模型逐步进入日常运维与调优流程，高质量的领域提示词正成为工程实践的一部分。</p>
+<h3><a href="https://river.ai/river-1-base">River-1-Base：2.66T 参数开源权重模型</a></h3>
+<p>AI · 250 赞 · 55 评论 · <a href="https://news.ycombinator.com/item?id=51136885">HN 讨论</a></p>
+<p>River 发布了名为 River-1-Base 的 2.66 万亿参数开源权重基础模型。超大参数规模的开源权重模型再度亮相，吸引了不少关注开源生态与前沿算力进展的开发者讨论。</p>
+<h3><a href="https://247wallst.com/investing/2026/12/30/openai-lost-more-money-in-3-months-than-anthropic-has-in-its-entire-history-and-it-still-wants-to-go-public/">OpenAI 三个月的亏损超过 Anthropic 历史总和</a></h3>
+<p>AI · 239 赞 · 239 评论 · <a href="https://news.ycombinator.com/item?id=51133791">HN 讨论</a></p>
+<p>这篇报道对比了 OpenAI 与 Anthropic 的财务亏损规模，称 OpenAI 三个月的亏损已超过 Anthropic 成立以来的总亏损，且仍在推进上市计划。高额算力投入与商业化回报之间的平衡，再度成为讨论焦点。</p>
+<h3><a href="https://myday24.com/blog/how-i-build-garmin-watch-faces-with-ai-agents/">用 Claude Code 构建佳明手表表盘与小游戏</a></h3>
+<p>AI · 1 赞 · 0 评论 · <a href="https://news.ycombinator.com/item?id=51134792">HN 讨论</a></p>
+<p>作者分享了自己配置 Claude Code 等 AI 编程代理来开发 Garmin 智能手表表盘与小游戏的实践经验。即使在资源受限的穿戴设备游戏制作场景中，AI 辅助开发也在降低个人创作门槛。</p>
+</section><section id="tech" data-part data-kind="cat" data-key="tech"><h4>技术与开发</h4>
+<h3><a href="https://chuck.is/usb-c/">深入 USB-C 的技术细节迷宫</a></h3>
+<p>技术与开发 · 507 赞 · 305 评论 · <a href="https://news.ycombinator.com/item?id=51121362">HN 讨论</a></p>
+<p>一篇带读者深入探索 USB-C 接口规范、线缆差异与兼容性细节的科普长文。统一的外形背后仍藏着复杂的协议组合，这让该话题在评论区引发了大量真实踩坑经验的分享。</p>
+<h3><a href="https://chrs.wales/posts/rss-is-the-best-social-media-networkplatformprotocol,-heres-why.html">RSS 是更从容的现代互联网体验</a></h3>
+<p>技术与开发 · 470 赞 · 207 评论 · <a href="https://news.ycombinator.com/item?id=51123718">HN 讨论</a></p>
+<p>作者从协议与阅读节奏的角度论述为何 RSS 依然是优质的社交媒体网络与内容订阅协议。在算法信息流日益喧嚣的当下，按时间顺序自主掌控订阅源的理念持续引发共鸣。</p>
+<h3><a href="https://symbolic.software/blog/2026-12-30-whatsapp/">WhatsApp 的元数据收集削弱了端到端加密</a></h3>
+<p>技术与开发 · 430 赞 · 159 评论 · <a href="https://news.ycombinator.com/item?id=51129195">HN 讨论</a></p>
+<p>这篇安全分析文章探讨了 WhatsApp 的元数据收集机制如何削弱端到端加密所提供的隐私保护。文章提醒开发者与普通用户，即便消息正文已加密，通信关系与行为元数据本身仍具极高敏感度。</p>
+<h3><a href="https://f-droid.org/packages/org.chromium.chrome.fdroid/">Chromium 浏览器正式上架 F-Droid</a></h3>
+<p>技术与开发 · 245 赞 · 73 评论 · <a href="https://news.ycombinator.com/item?id=51129807">HN 讨论</a></p>
+<p>作为 Google Chrome 基础的开源浏览器 Chromium 现已进入 F-Droid 应用商店。这对偏好开源 Android 生态、希望避开传统应用商店分发渠道的用户来说是一个实用进展。</p>
+</section><section id="science" data-part data-kind="cat" data-key="science"><h4>科学与工程</h4>
+<h3><a href="https://csrc.nist.gov/projects/crypto-transitions">密码算法过渡项目：Cryptographic Algorithm Transitions</a></h3>
+<p>科学与工程 · 693 赞 · 435 评论 · <a href="https://news.ycombinator.com/item?id=51125724">HN 讨论</a></p>
+<p>NIST 的密码算法过渡项目页引发了广泛关注与超过 430 条讨论，聚焦行业如何平稳推进密码算法的升级与迁移。在安全威胁演进和后量子计算临近的背景下，标准制定与落地节奏成为工程界关心的话题。</p>
+<h3><a href="https://arxiv.org/abs/2612.42643">一个快速、经过形式化验证且值得信赖的 Wasm 编译器</a></h3>
+<p>科学与工程 · 216 赞 · 71 评论 · <a href="https://news.ycombinator.com/item?id=51115843">HN 讨论</a></p>
+<p>这篇 arXiv 论文介绍了一款兼顾编译速度与形式化验证的 WebAssembly 编译器。将可信验证引入高性能编译流程，为 Wasm 在安全关键场景下的长期应用提供了更扎实的底层基础。</p>
+</section><div class="tags"><a href="/tags/Hacker-News-日报/">#Hacker News 日报</a></div></article><section class="wx-share-entry wrap" data-wx-share-entry data-card-title="Hacker News 日报 · 1 月 1 日：Claude遥测与后量子" data-card-desc="新年的第一份 Hacker News 历史首页 热度集中在 AI 客户端的隐私与遥测争议上，多篇关于 Claude 与 ChatGPT 桌面端数据行为的讨论高居榜首。与此同时，开源" data-card-kicker="Hacker News 日报 · 2027-01-01" data-card-url="https://clarklu.com/p/hn-daily-2027-01-01.html" data-card-file="p-hn-daily-2027-01-01"><img class="wx-share-cover" src="/share/cover-hn-daily.png" width="56" height="56" alt="Hacker News 日报 · 1 月 1 日：Claude遥测与后量子 分享缩略图" loading="eager"><div class="wx-share-text"><strong>分享本页</strong><span>生成图片卡片，长按保存或转发到微信</span></div><button type="button" class="wx-share-btn" data-wx-share-open>微信分享</button></section></main><footer class="wrap"><span>克拉克手记 · 克拉克</span><a href="/archives/">搜索与归档</a><a href="/atom.xml">RSS ↗</a></footer><script type="module" src="/_astro/_...route_.astro_astro_type_script_index_0_lang.08AXky_O.js"></script><dialog class="site-search" id="site-search" data-site-search aria-label="全站搜索"><div class="site-search-panel"><div class="site-search-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><input type="text" data-search-input placeholder="搜索标题或正文，多个关键词用空格分隔…" aria-label="搜索关键词" role="combobox" aria-expanded="true" aria-controls="site-search-results" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"><button type="button" class="site-search-close" data-search-close aria-label="关闭搜索"><kbd aria-hidden="true">Esc</kbd></button></div><div class="site-search-status-row"><div class="site-search-status" data-search-status aria-live="polite"></div><button type="button" class="site-search-share" data-search-share hidden>复制搜索链接</button></div><ul class="site-search-results" id="site-search-results" data-search-results role="listbox" aria-label="搜索结果"></ul><div class="site-search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span><a href="/archives/">搜索与归档 →</a></div></div></dialog><script defer src="/site-search.js"></script></body></html>

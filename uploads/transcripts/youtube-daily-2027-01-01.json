@@ -1,0 +1,395 @@
+{
+  "slug": "youtube-daily-2027-01-01",
+  "duration": 282.048,
+  "generatedDuration": 282.048,
+  "cues": [
+    {
+      "start": 0.1,
+      "end": 4.662,
+      "text": "大家好，这里是 2027 年 1 月 1 日 的 YouTube 日报。"
+    },
+    {
+      "start": 4.612,
+      "end": 23.45,
+      "text": "跨年之际，今天的节目重点关注 AI 应用开发工作流、模型安全、机器人视触觉数据，以及量化交易、短视频制作、游戏制作方向的 AI 实践，同时也会带大家看看数字货币复盘、工程师年度总结和纯电车实测。"
+    },
+    {
+      "start": 23.45,
+      "end": 25.525,
+      "text": "先来看 AI 板块。"
+    },
+    {
+      "start": 25.525,
+      "end": 29.225,
+      "text": "在 Codex Cloud 中直接预览 iOS 应用。"
+    },
+    {
+      "start": 29.225,
+      "end": 46.4,
+      "text": "OpenAI 发布演示视频，介绍现在可以直接在 iPhone 上为 iPhone 制作原型并预览应用，无论在桌面端还是移动端，只要描述应用想法，就能在 Codex Cloud 中看到实时交互预览，大大缩短开发验证周期。"
+    },
+    {
+      "start": 46.4,
+      "end": 50.65,
+      "text": "谷歌 AI 模型代码遭窃：事件将带来什么影响？"
+    },
+    {
+      "start": 50.65,
+      "end": 66.825,
+      "text": "BBC News 中文报道称，谷歌表示在圣诞节期间遭遇网络攻击，黑客窃取了其两款尖端 AI 模型的代码副本，目前正与美国联邦调查局合作调查，节目剖析了事件经过和潜在的行业安全影响。"
+    },
+    {
+      "start": 66.825,
+      "end": 71.987,
+      "text": "后 Astra 时代，视触觉如何撬动机器人数据的下个千万小时？"
+    },
+    {
+      "start": 71.987,
+      "end": 85.762,
+      "text": "硅谷101 对话李瑞，结合 OpenAI 与 Physical Intelligence 的新突破，讨论机器人基础模型面临的训练数据瓶颈，以及视触觉技术如何推动物理世界交互数据的积累。"
+    },
+    {
+      "start": 85.762,
+      "end": 89.487,
+      "text": "用游戏电脑运行本地 AI Agent 实测。"
+    },
+    {
+      "start": 89.487,
+      "end": 99.525,
+      "text": "Huan 带来与 ASUS Agent Computer 的合作内容，实测电竞电脑如何化身本地 AI 代理工具，帮忙处理各种日常任务。"
+    },
+    {
+      "start": 99.525,
+      "end": 102.85,
+      "text": "OpenAI 合作的三种商业模式拆解。"
+    },
+    {
+      "start": 102.85,
+      "end": 111.1,
+      "text": "Lillian Chiu 从创业者的一周视角出发，分享了与 OpenAI 开展生态合作时常见的三种商业模式。"
+    },
+    {
+      "start": 111.1,
+      "end": 115.087,
+      "text": "AI 让财富更加集中，普通人的出路在哪？"
+    },
+    {
+      "start": 115.087,
+      "end": 117.287,
+      "text": "对话博弈论教授王珞。"
+    },
+    {
+      "start": 117.287,
+      "end": 127.55,
+      "text": "凯莉彭 Kelly Peng 邀请王珞教授围绕超边际决策，聊了聊 AI 时代普通人如何找到自身立足点，并整理了可立即执行的清单。"
+    },
+    {
+      "start": 127.55,
+      "end": 132.1,
+      "text": "2026 AI 热点总结：哪些是噱头，哪些被低估？"
+    },
+    {
+      "start": 132.1,
+      "end": 140.55,
+      "text": "飞天闪客对 2026 年的 AI 行业热点做了年度盘点，尝试区分短期噱头和真正被低估的方向。"
+    },
+    {
+      "start": 140.55,
+      "end": 146.475,
+      "text": "接着是量化交易、短视频制作和游戏制作三个方向的 AI 内容。"
+    },
+    {
+      "start": 146.475,
+      "end": 151.325,
+      "text": "梁文锋从千亿量化基金转向 DeepSeek AI 的原因解析。"
+    },
+    {
+      "start": 151.325,
+      "end": 161.512,
+      "text": "WayneSir 教你 AlgoTrade 的这期节目从美股科网股波动切入，分析梁文锋从量化基金转向打造通用 AI 模型背后的考量。"
+    },
+    {
+      "start": 161.512,
+      "end": 166.187,
+      "text": "标普与纳指 ETF 日度 AI 量化交易结果复盘。"
+    },
+    {
+      "start": 166.187,
+      "end": 178.675,
+      "text": "Samuel's Bigcoin AI Quant 复盘了 2026 年 12 月 29 日的日度量化交易结果，展示在正百分之零点五八的 Alpha 现金防御与负百分之二止损纪律下的执行情况。"
+    },
+    {
+      "start": 178.675,
+      "end": 182.137,
+      "text": "用 AI 拍一支广告要花多少钱？"
+    },
+    {
+      "start": 182.137,
+      "end": 184.4,
+      "text": "短影音制作流程实测。"
+    },
+    {
+      "start": 184.4,
+      "end": 195.212,
+      "text": "科技狗 3C Dog 实测了 Fetra AI 在接案、创业与营销场景下的广告制片流程，涵盖 AI 漫剧、AI 短片与短影音应用。"
+    },
+    {
+      "start": 195.212,
+      "end": 199.687,
+      "text": "AI 游戏开发全指南：五周实测与工作室流程。"
+    },
+    {
+      "start": 199.687,
+      "end": 212.037,
+      "text": "Connor Davis 花五周时间测试游戏工作室的工具与方法，并用 Astra 6.3 和 Opus 5.6 做出了一款警匪游戏，分享避免低质量内容的实战经验。"
+    },
+    {
+      "start": 212.037,
+      "end": 216.862,
+      "text": "Asmongold 发起 10 万美元奖金 AI 游戏开发大赛。"
+    },
+    {
+      "start": 216.862,
+      "end": 226.212,
+      "text": "Cultural Breakdown 聊到知名主播 Asmongold 宣布拿出 10 万美元奖金举办游戏开发赛事，以及由此引发的社区讨论。"
+    },
+    {
+      "start": 226.212,
+      "end": 230.987,
+      "text": "最后来看数字货币、技术与开发以及数码硬件板块。"
+    },
+    {
+      "start": 230.987,
+      "end": 235.662,
+      "text": "2026 年账户损益复盘：台股与比特币配置得失。"
+    },
+    {
+      "start": 235.662,
+      "end": 244.462,
+      "text": "一綺聊股公开了一个投资账户的年度损益，复盘旺宏、景硕、兆赫以及比特币等持仓的成败经验。"
+    },
+    {
+      "start": 244.462,
+      "end": 249.662,
+      "text": "工程师第五年年度回顾：AI 如何改变工作与走出舒适圈。"
+    },
+    {
+      "start": 249.662,
+      "end": 258.275,
+      "text": "Kelly Tsai 分享了自己从业第五年的变化、幕后团队成形过程，以及 AI 如何改变她的日常工程工作。"
+    },
+    {
+      "start": 258.275,
+      "end": 264.562,
+      "text": "奔驰纯电 GLC 400 试驾体验：MB.OS 与 800V 快充表现。"
+    },
+    {
+      "start": 264.562,
+      "end": 276.562,
+      "text": "蘋果爹以 Model Y 车主的视角试驾 GLC 400 纯电版，重点聊了 MB.OS 系统、39 寸大屏、气压悬吊与 800V 快充的实际表现。"
+    },
+    {
+      "start": 276.562,
+      "end": 281.987,
+      "text": "以上就是今天 YouTube 日报的全部内容，感谢收听，我们明天见。"
+    }
+  ],
+  "topics": [
+    {
+      "fromCue": 3,
+      "toCue": 4,
+      "start": 25.525,
+      "end": 46.4,
+      "items": [
+        {
+          "id": "04740ac222162196fe5d",
+          "title": "在 Codex Cloud 中直接预览 iOS 应用",
+          "url": "https://www.youtube.com/watch?v=jL8TOX4IxLQ"
+        }
+      ]
+    },
+    {
+      "fromCue": 5,
+      "toCue": 6,
+      "start": 46.4,
+      "end": 66.825,
+      "items": [
+        {
+          "id": "74861adfd288707f4478",
+          "title": "谷歌 AI 模型代码遭窃：事件将带来什么影响？",
+          "url": "https://www.youtube.com/watch?v=ln01kD6hRn4"
+        }
+      ]
+    },
+    {
+      "fromCue": 7,
+      "toCue": 8,
+      "start": 66.825,
+      "end": 85.762,
+      "items": [
+        {
+          "id": "0d4b55cb7a55ff83695d",
+          "title": "后 Astra 时代，视触觉如何撬动机器人数据的下个千万小时？",
+          "url": "https://www.youtube.com/watch?v=963LmxDKOQQ"
+        }
+      ]
+    },
+    {
+      "fromCue": 9,
+      "toCue": 10,
+      "start": 85.762,
+      "end": 99.525,
+      "items": [
+        {
+          "id": "f0c5096482bd92061d23",
+          "title": "用游戏电脑运行本地 AI Agent 实测",
+          "url": "https://www.youtube.com/watch?v=2x79OMSsiro"
+        }
+      ]
+    },
+    {
+      "fromCue": 11,
+      "toCue": 12,
+      "start": 99.525,
+      "end": 111.1,
+      "items": [
+        {
+          "id": "67474577e342253be24d",
+          "title": "OpenAI 合作的三种商业模式拆解",
+          "url": "https://www.youtube.com/watch?v=OKoCjESxjh4"
+        }
+      ]
+    },
+    {
+      "fromCue": 13,
+      "toCue": 15,
+      "start": 111.1,
+      "end": 127.55,
+      "items": [
+        {
+          "id": "059ae6b71854ba6a1df0",
+          "title": "AI 让财富更加集中，普通人的出路在哪？对话博弈论教授王珞",
+          "url": "https://www.youtube.com/watch?v=JCIho4-vtj4"
+        }
+      ]
+    },
+    {
+      "fromCue": 16,
+      "toCue": 17,
+      "start": 127.55,
+      "end": 140.55,
+      "items": [
+        {
+          "id": "208d208ad2d8e0afa422",
+          "title": "2026 AI 热点总结：哪些是噱头，哪些被低估？",
+          "url": "https://www.youtube.com/watch?v=F_1ya7ioNu8"
+        }
+      ]
+    },
+    {
+      "fromCue": 19,
+      "toCue": 20,
+      "start": 146.475,
+      "end": 161.512,
+      "items": [
+        {
+          "id": "fea5f5e86478bcc123c4",
+          "title": "梁文锋从千亿量化基金转向 DeepSeek AI 的原因解析",
+          "url": "https://www.youtube.com/watch?v=0zer4n4veL8"
+        }
+      ]
+    },
+    {
+      "fromCue": 21,
+      "toCue": 22,
+      "start": 161.512,
+      "end": 178.675,
+      "items": [
+        {
+          "id": "f6e294c8566acac3a54e",
+          "title": "标普与纳指 ETF 日度 AI 量化交易结果复盘",
+          "url": "https://www.youtube.com/watch?v=EiAlJOf-BGU"
+        }
+      ]
+    },
+    {
+      "fromCue": 23,
+      "toCue": 25,
+      "start": 178.675,
+      "end": 195.212,
+      "items": [
+        {
+          "id": "27d0d8f15717e1524fdd",
+          "title": "用 AI 拍一支广告要花多少钱？短影音制作流程实测",
+          "url": "https://www.youtube.com/watch?v=C1-p-1Mw_cE"
+        }
+      ]
+    },
+    {
+      "fromCue": 26,
+      "toCue": 27,
+      "start": 195.212,
+      "end": 212.037,
+      "items": [
+        {
+          "id": "6e6a522b5b3a07878b97",
+          "title": "AI 游戏开发全指南：五周实测与工作室流程",
+          "url": "https://www.youtube.com/watch?v=3r0bmNPGIbg"
+        }
+      ]
+    },
+    {
+      "fromCue": 28,
+      "toCue": 29,
+      "start": 212.037,
+      "end": 226.212,
+      "items": [
+        {
+          "id": "97c9f6239cbfce9458fb",
+          "title": "Asmongold 发起 10 万美元奖金 AI 游戏开发大赛",
+          "url": "https://www.youtube.com/watch?v=RbGYgOl4r5g"
+        }
+      ]
+    },
+    {
+      "fromCue": 31,
+      "toCue": 32,
+      "start": 230.987,
+      "end": 244.462,
+      "items": [
+        {
+          "id": "a44eed277f05fab7cbdf",
+          "title": "2026 年账户损益复盘：台股与比特币配置得失",
+          "url": "https://www.youtube.com/watch?v=NwGYzQPbWN8"
+        }
+      ]
+    },
+    {
+      "fromCue": 33,
+      "toCue": 34,
+      "start": 244.462,
+      "end": 258.275,
+      "items": [
+        {
+          "id": "8ae0578c1a0728415f58",
+          "title": "工程师第五年年度回顾：AI 如何改变工作与走出舒适圈",
+          "url": "https://www.youtube.com/watch?v=IioVTivMXAk"
+        }
+      ]
+    },
+    {
+      "fromCue": 35,
+      "toCue": 36,
+      "start": 258.275,
+      "end": 276.562,
+      "items": [
+        {
+          "id": "fd4c01d658debb8b40b4",
+          "title": "奔驰纯电 GLC 400 试驾体验：MB.OS 与 800V 快充表现",
+          "url": "https://www.youtube.com/watch?v=t_Xs6z_SN-c"
+        }
+      ]
+    }
+  ],
+  "topicSchemaVersion": 1
+}
