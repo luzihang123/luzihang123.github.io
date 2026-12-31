@@ -546,3 +546,13 @@
       m.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }, 900);
 })();
+
+// The shared reading inbox applies only to daily article pages. Existing and
+// future static pages already load this entry point, so no HTML rewrite is needed.
+(() => {
+  if (!document.querySelector('article[data-share-article][data-share-type$="-daily"]')) return;
+  const script = document.createElement('script');
+  script.src = '/digest-read-later.js';
+  script.defer = true;
+  document.head.append(script);
+})();
