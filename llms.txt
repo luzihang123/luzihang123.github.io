@@ -11,7 +11,6 @@
 - Links: https://clarklu.com/links/
 - 归档: https://clarklu.com/archives/
 - 关于: https://clarklu.com/about/
-- 简历: https://clarklu.com/resume/
 - X 日报: https://clarklu.com/daily/
 - V2EX 日报: https://clarklu.com/v2ex-daily/
 - Linux.do 日报: https://clarklu.com/linuxdo/
