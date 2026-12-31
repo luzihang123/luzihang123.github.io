@@ -15,6 +15,7 @@
 - X 日报: https://clarklu.com/daily/
 - V2EX 日报: https://clarklu.com/v2ex-daily/
 - Linux.do 日报: https://clarklu.com/linuxdo/
+- 掘金日报: https://clarklu.com/juejin-daily/
 - Hacker News 日报: https://clarklu.com/hn-daily/
 - GitHub 日报: https://clarklu.com/github-daily/
 - YouTube 日报: https://clarklu.com/youtube-daily/

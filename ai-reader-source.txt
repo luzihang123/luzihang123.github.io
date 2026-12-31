@@ -47,6 +47,7 @@ const DIGEST_CHANNELS = [
   { id: 'x', zh: 'X', en: 'X', match: (it) => /^x\s*(日报|daily)/i.test(it.type) || /\/x-daily-/.test(it.path) },
   { id: 'v2ex', zh: 'V2EX', en: 'V2EX', match: (it) => /v2ex/i.test(it.type) || /\/v2ex-daily-/.test(it.path) },
   { id: 'linuxdo', zh: 'Linux.do', en: 'Linux.do', match: (it) => /linux\.?do/i.test(it.type) || /\/linuxdo-daily-/.test(it.path) },
+  { id: 'juejin', zh: '掘金', en: 'Juejin', match: (it) => /掘金|juejin/i.test(it.type) || /\/juejin-daily-/.test(it.path) },
   { id: 'hn', zh: 'HN', en: 'HN', match: (it) => /hacker\s*news|\bhn\b/i.test(it.type) || /\/hn-daily-/.test(it.path) },
   { id: 'github', zh: 'GitHub', en: 'GitHub', match: (it) => /github/i.test(it.type) || /\/github-daily-/.test(it.path) },
   { id: 'youtube', zh: 'YouTube', en: 'YouTube', match: (it) => /youtube/i.test(it.type) || /\/youtube-daily-/.test(it.path) },
@@ -975,6 +976,7 @@ function parseChannels(query) {
   if (/github|\bgh\b/.test(q)) channels.push('github');
   if (/hacker\s*news|hackernews|\bhn\b/.test(q)) channels.push('hn');
   if (/linux\s*\.?\s*do/.test(q)) channels.push('linuxdo');
+  if (/掘金|\bjuejin\b/.test(q)) channels.push('juejin');
   if (/\bpodcasts?\b|播客/.test(q)) channels.push('podcast');
   const wantsDaily = /日报|daily/.test(q);
   const wantsBlog = /博客|原创|essay/.test(q);
@@ -1024,7 +1026,7 @@ function stripFilterTerms(query) {
     .replace(/最近三天|近三天|过去三天|\b(?:last|past)\s+3\s+days\b/gi, ' ')
     .replace(/\bx\s*日报|\bx\s*daily\b|\btwitter\b|推文/gi, ' ')
     .replace(/(?:^|[\s，,。？?])x(?=$|[\s，,。？?])/gi, ' ')
-    .replace(/\bv2ex\b|b\s*站|\bbilibili\b|\byoutube\b|\byt\b|\bgithub\b|\bgh\b|hacker\s*news|\bhackernews\b|\bhn\b|linux\s*\.?\s*do|\bpodcasts?\b|播客/gi, ' ')
+    .replace(/\bv2ex\b|b\s*站|\bbilibili\b|\byoutube\b|\byt\b|\bgithub\b|\bgh\b|hacker\s*news|\bhackernews\b|\bhn\b|linux\s*\.?\s*do|掘金|\bjuejin\b|\bpodcasts?\b|播客/gi, ' ')
     .replace(/日报|\bdaily\b|博客|原创|\bessay\b/gi, ' ');
 }
 

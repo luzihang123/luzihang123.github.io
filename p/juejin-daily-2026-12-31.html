@@ -1,0 +1,106 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script>
+      // 首屏绘制前应用已保存的主题（light / dark），避免深浅色闪烁；未保存则跟随系统。
+      (() => {
+        try {
+          const t = localStorage.getItem('theme');
+          if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+        } catch {}
+      })();
+    </script><title>掘金日报 · 12 月 31 日：元宝搜索、Qwen4 与小游戏 · 克拉克手记</title><meta property="og:site_name" content="克拉克手记"><meta name="description" content="2026 年 12 月 31 日掘金社区日报聚焦 AI 工程化落地与多端开发实践。模型与评测方面，元宝搜索登顶 AA 榜、通义 Qwen4-35B-A3B 本地单卡部署记录及 Ki"><meta property="og:title" content="掘金日报 · 12 月 31 日：元宝搜索、Qwen4 与小游戏"><meta property="og:url" content="https://clarklu.com/p/juejin-daily-2026-12-31.html"><meta property="og:type" content="article"><meta property="og:description" content="2026 年 12 月 31 日掘金社区日报聚焦 AI 工程化落地与多端开发实践。模型与评测方面，元宝搜索登顶 AA 榜、通义 Qwen4-35B-A3B 本地单卡部署记录及 Ki"><meta property="og:image" content="https://clarklu.com/share/cover-juejin-daily.png"><meta property="og:image:secure_url" content="https://clarklu.com/share/cover-juejin-daily.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta property="og:image:alt" content="掘金日报 · 12 月 31 日：元宝搜索、Qwen4 与小游戏"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://clarklu.com/share/cover-juejin-daily.png"><meta property="og:audio" content="https://clarklu.com/uploads/juejin-daily-2026-12-31.mp3"><link rel="icon" type="image/svg+xml" href="/clark-wind.svg"><link rel="canonical" href="https://clarklu.com/p/juejin-daily-2026-12-31.html"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"掘金日报 · 12 月 31 日：元宝搜索、Qwen4 与小游戏","datePublished":"2026-12-31","inLanguage":"zh-CN","author":{"@type":"Person","name":"克拉克","url":"https://clarklu.com/"},"mainEntityOfPage":"https://clarklu.com/p/juejin-daily-2026-12-31.html"}</script><link rel="alternate" type="application/atom+xml" title="克拉克手记" href="/atom.xml"><link rel="stylesheet" href="/_astro/_..BeGcrjcm.css"></head><body><header><div class="wrap top"><a class="brand" href="/"><img src="/clark-wind.svg" width="34" height="34" alt="">克拉克手记</a><nav><a href="/">首页</a><a href="/essays/">博客</a><details class="nav-daily"><summary aria-current="page">日报</summary><div class="nav-daily-menu"><a href="/daily/">X 日报</a><a href="/v2ex-daily/">V2EX 日报</a><a href="/linuxdo/">Linux.do 日报</a><a href="/juejin-daily/" aria-current="page">掘金日报</a><a href="/hn-daily/">Hacker News 日报</a><a href="/github-daily/">GitHub 日报</a><a href="/youtube-daily/">YouTube 日报</a><a href="/bilibili-daily/">B站日报</a><a href="/podcast-daily/">Podcast 日报</a><a class="nav-daily-listen" href="/listen/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14v-2a9 9 0 0 1 18 0v2"></path><path d="M21 16a2 2 0 0 1-2 2h-1v-6h1a2 2 0 0 1 2 2z"></path><path d="M3 16a2 2 0 0 0 2 2h1v-6H5a2 2 0 0 0-2 2z"></path></svg>连续收听</a><a class="nav-daily-feed" href="/feed/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"></rect><path d="m10 9 6 3-6 3z"></path></svg>视频流</a></div></details><a href="/guides/">教程</a><a href="/s/">说说</a><a href="/links/">Links</a><a href="/products/">产品</a><a href="/resume/">简历</a><a href="/archives/">归档</a><a href="/about/">关于</a></nav><a class="lang" href="/en/">EN 首页 ↗</a><button type="button" class="theme-toggle" data-theme-toggle data-label-system="跟随系统" data-label-light="浅色" data-label-dark="深色" data-prefix="主题" data-next-prefix="点击切换为" title="主题：跟随系统（点击切换为浅色）" aria-label="主题：跟随系统，点击切换为浅色"><span class="theme-system"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg><span>自动</span></span><span class="theme-light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg><span>浅色</span></span><span class="theme-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg><span>深色</span></span></button><button type="button" class="search-toggle" data-search-open aria-haspopup="dialog" aria-expanded="false" aria-controls="site-search" aria-label="搜索（快捷键 Ctrl+K 或 /）" title="搜索（Ctrl+K 或 /）"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><kbd data-search-kbd aria-hidden="true">Ctrl K</kbd></button></div></header><script>
+      (() => {
+        const btn = document.querySelector('[data-theme-toggle]');
+        if (!btn) return;
+        const order = ['system', 'light', 'dark'];
+        const html = document.documentElement;
+        const current = () =>
+          html.dataset.theme === 'light' || html.dataset.theme === 'dark'
+            ? html.dataset.theme
+            : 'system';
+        const label = (k) => btn.dataset['label' + k[0].toUpperCase() + k.slice(1)];
+        const sync = () => {
+          const cur = current();
+          const next = order[(order.indexOf(cur) + 1) % order.length];
+          const text =
+            btn.dataset.prefix + '：' + label(cur) + '，' + btn.dataset.nextPrefix + label(next);
+          btn.setAttribute(
+            'aria-label',
+            text
+              .replace('：', html.lang === 'en' ? ': ' : '：')
+              .replace('，', html.lang === 'en' ? ', ' : '，'),
+          );
+          btn.title =
+            text
+              .replace('：', html.lang === 'en' ? ': ' : '：')
+              .replace('，', html.lang === 'en' ? ' (' : '（') + (html.lang === 'en' ? ')' : '）');
+          btn.dataset.mode = cur;
+        };
+        const apply = (mode) => {
+          if (mode === 'light' || mode === 'dark') html.dataset.theme = mode;
+          else delete html.dataset.theme;
+          try {
+            if (mode === 'system') localStorage.removeItem('theme');
+            else localStorage.setItem('theme', mode);
+          } catch {}
+          sync();
+        };
+        btn.addEventListener('click', () =>
+          apply(order[(order.indexOf(current()) + 1) % order.length]),
+        );
+        addEventListener('storage', (e) => {
+          if (e.key !== 'theme' && e.key !== null) return;
+          const t = e.key === null ? null : e.newValue;
+          if (t === 'light' || t === 'dark') html.dataset.theme = t;
+          else delete html.dataset.theme;
+          sync();
+        });
+        sync();
+      })();
+    </script><main class="wrap"><article data-share-article data-share-title="掘金日报 · 12 月 31 日：元宝搜索、Qwen4 与小游戏" data-share-meta="掘金日报 · 2026-12-31" data-share-type="juejin-daily" data-share-site="克拉克手记" data-share-canonical="https://clarklu.com/p/juejin-daily-2026-12-31.html"><div class="meta">掘金日报 / 2026-12-31  · 仅中文</div><p class="byline">克拉克手记 · 克拉克</p><h1>掘金日报 · 12 月 31 日：元宝搜索、Qwen4 与小游戏</h1><audio controls preload="none" src="/uploads/juejin-daily-2026-12-31.mp3"></audio><div class="listen"><a href="/uploads/juejin-daily-2026-12-31.mp3" download>下载本期音频</a><button id="speak" hidden>朗读本期</button></div><div><p>2026 年 12 月 31 日掘金社区日报聚焦 AI 工程化落地与多端开发实践。模型与评测方面，元宝搜索登顶 AA 榜、通义 Qwen4-35B-A3B 本地单卡部署记录及 Kimi K3.2 Flash 案例实测值得关注；AI 编程领域，开发者围绕 MCP 上下文瘦身、Spec Coding 与前端 Harness 验证展开深度复盘，同时涌现出微信小游戏、3D 网页游戏与终端互动创意。技术与开发板块则涵盖 Codex Cloud 预览 iOS App、Go 轻量集群底座、JDK 28 结构化并发转正及 MoonBit 版 markitdown 性能实测。</p>
+</div><div class="filters"><button data-filter="all" aria-pressed="true">全部</button><button data-filter="ai" aria-pressed="false">AI</button><button data-filter="tech" aria-pressed="false">技术与开发</button></div><section id="ai" data-part data-kind="cat" data-key="ai"><h4>AI</h4>
+<h3><a href="https://juejin.cn/post/7723569355498176538">元宝搜索登顶 AA 榜，腾讯摊牌了！</a></h3>
+<p>人工智能 · 阅读 1144 · 赞 8 · 评论 2 · 热度 585
+介绍元宝搜索旗舰版在 Artificial Analysis Search Index 榜单中的表现，覆盖 16 家服务商的 29 款参评产品，反映出国内搜索类 AI 应用的阶段性进展。</p>
+<h3><a href="https://juejin.cn/post/7723619048782020650">AI 写的代码，怎么证明它写对了</a></h3>
+<p>AI 编程 · 阅读 896 · 赞 10 · 评论 9 · 热度 567
+针对 AI 生成代码冗长且难以验证的问题，分享在 Spec Coding 落地中如何用分级 AGENTS.md 与架构门禁管理规范，并通过场景编号、Shadow 网关和场景门禁做证据对账。</p>
+<h3><a href="https://juejin.cn/post/7722767952168484900">几十个 MCP 工具把上下文吃掉一大截，我写了个工具路由器只留 6 个，召回 96%</a></h3>
+<p>人工智能 · 阅读 889 · 赞 8 · 评论 12 · 热度 576
+拆解大量 MCP 工具的 <code>tools/list</code> 对上下文窗口的开销，给出工具路由器的精简思路：将可见工具压缩至 6 个，同时维持 96% 的召回率。</p>
+<h3><a href="https://juejin.cn/post/7723621169451810870">Qwen4-35B-A3B 部署</a></h3>
+<p>开发工具 · 阅读 518 · 赞 4 · 评论 0 · 热度 261
+通义于 2026 年 12 月开源的 MoE 模型 Qwen4-35B-A3B 总参数 35B、每 token 激活约 3B，原生支持 1M 上下文与图像、视频理解，本文记录了本地单卡部署实践。</p>
+<h3><a href="https://juejin.cn/post/7724144925864247350">AI 说“测试通过”，我凭什么信？前端 Harness 的工程实践</a></h3>
+<p>AI 编程 · 阅读 510 · 赞 5 · 评论 4 · 热度 306
+围绕 AI Coding 中常见的“Agent 声称检查通过、实际页面仍空白报错或跑了旧代码”等痛点，梳理前端 Harness 的工程化验收与校验方案。</p>
+<h3><a href="https://juejin.cn/post/7724533532148727851">我用 AI 写了个微信小游戏，做了 66 关，已经上架了</a></h3>
+<p>AI 编程 · 阅读 573 · 赞 6 · 评论 12 · 热度 414
+记录个人借助 AI 独立开发并免费上架微信小游戏《翻滚方块小岛》的历程，已制作 66 关，并结合选关面板交互调整等细节还原真实落地难点。</p>
+<h3><a href="https://juejin.cn/post/7724193024435306536">3 亿 Token，搓出一个能通关的 3D 网页游戏：我们是怎么让 AI Agent 写完《归灯录 · 南阳武侯祠》的</a></h3>
+<p>综合 · 阅读 714 · 赞 4 · 评论 2 · 热度 369
+复盘消耗 3 亿 Token、由 AI Agent 完成超 12000 行代码的 3D 动作解谜网页游戏开发过程，基于 three.js 实现浏览器直玩、主线与隐藏结局，并附技术栈与工程化总结。</p>
+<h3><a href="https://juejin.cn/post/7724614148995022899">测了一把 Kimi K3.2 Flash，依旧国模审美天花板</a></h3>
+<p>人工智能 · 阅读 316 · 赞 2 · 评论 2 · 热度 171
+通过 3D 鹈鹕、蒙娜丽莎、雪国列车与剪辑工作台 4 个实测案例评估 Kimi K3.2 Flash，认为其视觉审美表现突出，但速度与超长链路工程能力较前沿旗舰仍有差距。</p>
+<h3><a href="https://juejin.cn/post/7724636605741219850">抖音一周 200 万播放：我用 TRAE 在终端养了一只“奶蛙”</a></h3>
+<p>人工智能 · 阅读 147 · 赞 2 · 评论 0 · 热度 9
+分享借助 TRAE 在命令行终端中创作流泪“奶蛙”互动效果的创意过程，该内容在抖音一周内获得 200 多万播放，展示了技术内容与创意呈现结合的传播力。</p>
+</section><section id="tech" data-part data-kind="cat" data-key="tech"><h4>技术与开发</h4>
+<h3><a href="https://juejin.cn/post/7724237695069683763">OpenAI 宣布可以用手机开发 iOS App，不用 Xcode 还支持实时交互预览</a></h3>
+<p>综合 · 阅读 753 · 赞 9 · 评论 2 · 热度 432
+OpenAI 宣布 Codex Cloud 在基于 Linux、无需 macOS 与 Xcode 的环境下支持 iOS App 开发及实时交互预览，为移动端云端研发提供新思路。</p>
+<h3><a href="https://juejin.cn/post/7723550381817610240">《HelloGitHub》第 129 期</a></h3>
+<p>开发工具 · 阅读 734 · 赞 8 · 评论 0 · 热度 396
+继续精选 GitHub 上有趣、入门级的开源项目，涵盖实战项目、入门教程、开源书籍与大厂开源项目，涉及 Python、Java、Go、C/C++ 等多种编程语言。</p>
+<h3><a href="https://juejin.cn/post/7723804410741014554">还在使用向日葵远程么？试试这款开源的远程工具 OpenUU</a></h3>
+<p>后端 · 阅读 663 · 赞 5 · 评论 0 · 热度 333
+介绍开源远程控制工具 OpenUU，除常规的全屏远程控制外，还支持更精细地只控制某一个指定软件。</p>
+<h3><a href="https://juejin.cn/post/7722328608325156898">2 人维护 20+ 租户多机集群（上篇）：为什么我们放弃 K8s，用 Go + WireGuard + Portainer 搭了一套底座</a></h3>
+<p>后端 · 阅读 615 · 赞 14 · 评论 4 · 热度 432
+复盘 2 人团队在 AI 时代研发加速背景下的架构取舍：放弃 K8s，转用 Go 单二进制、WireGuard、Portainer 与轻量观测栈搭建多机容器底座，并坦诚分析凭据管理与运维短板。</p>
+<h3><a href="https://juejin.cn/post/7722831957390950441">JDK 28 结构化并发转正：它到底补齐了 CompletableFuture 的哪块短板？</a></h3>
+<p>后端 · 阅读 564 · 赞 3 · 评论 4 · 热度 315
+从订单详情页已超时返回、但查用户与查订单任务仍继续访问数据库的实际故障切入，剖析 <code>cancel(true)</code> 和 <code>orTimeout()</code> 的局限，解读 JDK 28 结构化并发转正的意义。</p>
+<h3><a href="https://juejin.cn/post/7724186505237758015">MoonBit 版 markitdown 比微软版快 39 倍</a></h3>
+<p>阅读 · 阅读 379 · 赞 4 · 评论 3 · 热度 225
+将 MoonBit 社区重写的 <code>markitdown</code> 0.11.0 版本与微软原版放在同一台机器上做实测对比，报告重写版运行速度达到原版的 39 倍。</p>
+</section><div class="tags"><a href="/tags/掘金日报/">#掘金日报</a></div></article><section class="wx-share-entry wrap" data-wx-share-entry data-card-title="掘金日报 · 12 月 31 日：元宝搜索、Qwen4 与小游戏" data-card-desc="2026 年 12 月 31 日掘金社区日报聚焦 AI 工程化落地与多端开发实践。模型与评测方面，元宝搜索登顶 AA 榜、通义 Qwen4-35B-A3B 本地单卡部署记录及 Ki" data-card-kicker="掘金日报 · 2026-12-31" data-card-url="https://clarklu.com/p/juejin-daily-2026-12-31.html" data-card-file="p-juejin-daily-2026-12-31"><img class="wx-share-cover" src="/share/cover-juejin-daily.png" width="56" height="56" alt="掘金日报 · 12 月 31 日：元宝搜索、Qwen4 与小游戏 分享缩略图" loading="eager"><div class="wx-share-text"><strong>分享本页</strong><span>生成图片卡片，长按保存或转发到微信</span></div><button type="button" class="wx-share-btn" data-wx-share-open>微信分享</button></section></main><footer class="wrap"><span>克拉克手记 · 克拉克</span><a href="/archives/">搜索与归档</a><a href="/atom.xml">RSS ↗</a></footer><script type="module" src="/_astro/_...route_.astro_astro_type_script_index_0_lang.CqAnAL3L.js"></script><dialog class="site-search" id="site-search" data-site-search aria-label="全站搜索"><div class="site-search-panel"><div class="site-search-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><input type="text" data-search-input placeholder="搜索标题或正文，多个关键词用空格分隔…" aria-label="搜索关键词" role="combobox" aria-expanded="true" aria-controls="site-search-results" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"><button type="button" class="site-search-close" data-search-close aria-label="关闭搜索"><kbd aria-hidden="true">Esc</kbd></button></div><div class="site-search-status-row"><div class="site-search-status" data-search-status aria-live="polite"></div><button type="button" class="site-search-share" data-search-share hidden>复制搜索链接</button></div><ul class="site-search-results" id="site-search-results" data-search-results role="listbox" aria-label="搜索结果"></ul><div class="site-search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span><a href="/archives/">搜索与归档 →</a></div></div></dialog><script defer src="/site-search.js"></script></body></html>

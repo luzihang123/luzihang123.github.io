@@ -125,6 +125,56 @@
 &lt;h3&gt;&lt;a href="https://mainichi.jp/english/articles/20261228/p2a/00m/0na/011000c"&gt;二维码发明者忆灵感源自与父亲下围棋的经历&lt;/a&gt;&lt;/h3&gt;
 &lt;p&gt;科学与工程 · 391 赞 · 65 评论 · &lt;a href="https://news.ycombinator.com/item?id=51106581"&gt;HN 讨论&lt;/a&gt;&lt;/p&gt;
 &lt;p&gt;日本每日新闻回顾了二维码背后工程师的设计故事，黑白交错的棋盘布局启发了这一改变日常扫码体验的工程发明。&lt;/p&gt;
+</content></entry><entry><title>掘金日报 · 12 月 31 日：元宝搜索、Qwen4 与小游戏</title><id>https://clarklu.com/p/juejin-daily-2026-12-31.html</id><link href="https://clarklu.com/p/juejin-daily-2026-12-31.html"/><published>2026-12-31T00:00:00Z</published><updated>2026-12-31T00:00:00Z</updated><content type="html">&lt;a href="https://clarklu.com/uploads/juejin-daily-2026-12-31.mp3"&gt;本期音频&lt;/a&gt;&lt;p&gt;2026 年 12 月 31 日掘金社区日报聚焦 AI 工程化落地与多端开发实践。模型与评测方面，元宝搜索登顶 AA 榜、通义 Qwen4-35B-A3B 本地单卡部署记录及 Kimi K3.2 Flash 案例实测值得关注；AI 编程领域，开发者围绕 MCP 上下文瘦身、Spec Coding 与前端 Harness 验证展开深度复盘，同时涌现出微信小游戏、3D 网页游戏与终端互动创意。技术与开发板块则涵盖 Codex Cloud 预览 iOS App、Go 轻量集群底座、JDK 28 结构化并发转正及 MoonBit 版 markitdown 性能实测。&lt;/p&gt;
+&lt;!-- cat:ai --&gt;
+&lt;h4&gt;AI&lt;/h4&gt;
+&lt;h3&gt;&lt;a href="https://juejin.cn/post/7723569355498176538"&gt;元宝搜索登顶 AA 榜，腾讯摊牌了！&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;人工智能 · 阅读 1144 · 赞 8 · 评论 2 · 热度 585
+介绍元宝搜索旗舰版在 Artificial Analysis Search Index 榜单中的表现，覆盖 16 家服务商的 29 款参评产品，反映出国内搜索类 AI 应用的阶段性进展。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://juejin.cn/post/7723619048782020650"&gt;AI 写的代码，怎么证明它写对了&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;AI 编程 · 阅读 896 · 赞 10 · 评论 9 · 热度 567
+针对 AI 生成代码冗长且难以验证的问题，分享在 Spec Coding 落地中如何用分级 AGENTS.md 与架构门禁管理规范，并通过场景编号、Shadow 网关和场景门禁做证据对账。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://juejin.cn/post/7722767952168484900"&gt;几十个 MCP 工具把上下文吃掉一大截，我写了个工具路由器只留 6 个，召回 96%&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;人工智能 · 阅读 889 · 赞 8 · 评论 12 · 热度 576
+拆解大量 MCP 工具的 &lt;code&gt;tools/list&lt;/code&gt; 对上下文窗口的开销，给出工具路由器的精简思路：将可见工具压缩至 6 个，同时维持 96% 的召回率。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://juejin.cn/post/7723621169451810870"&gt;Qwen4-35B-A3B 部署&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;开发工具 · 阅读 518 · 赞 4 · 评论 0 · 热度 261
+通义于 2026 年 12 月开源的 MoE 模型 Qwen4-35B-A3B 总参数 35B、每 token 激活约 3B，原生支持 1M 上下文与图像、视频理解，本文记录了本地单卡部署实践。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://juejin.cn/post/7724144925864247350"&gt;AI 说“测试通过”，我凭什么信？前端 Harness 的工程实践&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;AI 编程 · 阅读 510 · 赞 5 · 评论 4 · 热度 306
+围绕 AI Coding 中常见的“Agent 声称检查通过、实际页面仍空白报错或跑了旧代码”等痛点，梳理前端 Harness 的工程化验收与校验方案。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://juejin.cn/post/7724533532148727851"&gt;我用 AI 写了个微信小游戏，做了 66 关，已经上架了&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;AI 编程 · 阅读 573 · 赞 6 · 评论 12 · 热度 414
+记录个人借助 AI 独立开发并免费上架微信小游戏《翻滚方块小岛》的历程，已制作 66 关，并结合选关面板交互调整等细节还原真实落地难点。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://juejin.cn/post/7724193024435306536"&gt;3 亿 Token，搓出一个能通关的 3D 网页游戏：我们是怎么让 AI Agent 写完《归灯录 · 南阳武侯祠》的&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;综合 · 阅读 714 · 赞 4 · 评论 2 · 热度 369
+复盘消耗 3 亿 Token、由 AI Agent 完成超 12000 行代码的 3D 动作解谜网页游戏开发过程，基于 three.js 实现浏览器直玩、主线与隐藏结局，并附技术栈与工程化总结。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://juejin.cn/post/7724614148995022899"&gt;测了一把 Kimi K3.2 Flash，依旧国模审美天花板&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;人工智能 · 阅读 316 · 赞 2 · 评论 2 · 热度 171
+通过 3D 鹈鹕、蒙娜丽莎、雪国列车与剪辑工作台 4 个实测案例评估 Kimi K3.2 Flash，认为其视觉审美表现突出，但速度与超长链路工程能力较前沿旗舰仍有差距。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://juejin.cn/post/7724636605741219850"&gt;抖音一周 200 万播放：我用 TRAE 在终端养了一只“奶蛙”&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;人工智能 · 阅读 147 · 赞 2 · 评论 0 · 热度 9
+分享借助 TRAE 在命令行终端中创作流泪“奶蛙”互动效果的创意过程，该内容在抖音一周内获得 200 多万播放，展示了技术内容与创意呈现结合的传播力。&lt;/p&gt;
+&lt;!-- cat:tech --&gt;
+&lt;h4&gt;技术与开发&lt;/h4&gt;
+&lt;h3&gt;&lt;a href="https://juejin.cn/post/7724237695069683763"&gt;OpenAI 宣布可以用手机开发 iOS App，不用 Xcode 还支持实时交互预览&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;综合 · 阅读 753 · 赞 9 · 评论 2 · 热度 432
+OpenAI 宣布 Codex Cloud 在基于 Linux、无需 macOS 与 Xcode 的环境下支持 iOS App 开发及实时交互预览，为移动端云端研发提供新思路。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://juejin.cn/post/7723550381817610240"&gt;《HelloGitHub》第 129 期&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;开发工具 · 阅读 734 · 赞 8 · 评论 0 · 热度 396
+继续精选 GitHub 上有趣、入门级的开源项目，涵盖实战项目、入门教程、开源书籍与大厂开源项目，涉及 Python、Java、Go、C/C++ 等多种编程语言。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://juejin.cn/post/7723804410741014554"&gt;还在使用向日葵远程么？试试这款开源的远程工具 OpenUU&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;后端 · 阅读 663 · 赞 5 · 评论 0 · 热度 333
+介绍开源远程控制工具 OpenUU，除常规的全屏远程控制外，还支持更精细地只控制某一个指定软件。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://juejin.cn/post/7722328608325156898"&gt;2 人维护 20+ 租户多机集群（上篇）：为什么我们放弃 K8s，用 Go + WireGuard + Portainer 搭了一套底座&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;后端 · 阅读 615 · 赞 14 · 评论 4 · 热度 432
+复盘 2 人团队在 AI 时代研发加速背景下的架构取舍：放弃 K8s，转用 Go 单二进制、WireGuard、Portainer 与轻量观测栈搭建多机容器底座，并坦诚分析凭据管理与运维短板。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://juejin.cn/post/7722831957390950441"&gt;JDK 28 结构化并发转正：它到底补齐了 CompletableFuture 的哪块短板？&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;后端 · 阅读 564 · 赞 3 · 评论 4 · 热度 315
+从订单详情页已超时返回、但查用户与查订单任务仍继续访问数据库的实际故障切入，剖析 &lt;code&gt;cancel(true)&lt;/code&gt; 和 &lt;code&gt;orTimeout()&lt;/code&gt; 的局限，解读 JDK 28 结构化并发转正的意义。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://juejin.cn/post/7724186505237758015"&gt;MoonBit 版 markitdown 比微软版快 39 倍&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;阅读 · 阅读 379 · 赞 4 · 评论 3 · 热度 225
+将 MoonBit 社区重写的 &lt;code&gt;markitdown&lt;/code&gt; 0.11.0 版本与微软原版放在同一台机器上做实测对比，报告重写版运行速度达到原版的 39 倍。&lt;/p&gt;
 </content></entry><entry><title>Linux.do 日报 · 12 月 31 日：Rust 工具、AI 审阅与指纹</title><id>https://clarklu.com/p/linuxdo-daily-2026-12-31.html</id><link href="https://clarklu.com/p/linuxdo-daily-2026-12-31.html"/><published>2026-12-31T00:00:00Z</published><updated>2026-12-31T00:00:00Z</updated><content type="html">&lt;a href="https://clarklu.com/uploads/linuxdo-daily-2026-12-31.mp3"&gt;本期音频&lt;/a&gt;&lt;p&gt;今天是 2026 年的最后一天，Linux.do 社区的讨论热度依然集中在工程实践、AI 安全与开发效率上：一边是关于新人直接提交 AI 代码、自部署模型误删文件以及设备指纹隐私的密集反思，另一边是年度开源 Rust 工具清单、高质量开发提示词和昇腾算子挑战赛等实用资源分享。此外，仿冒客户端与钓鱼邮件等安全踩坑案例也值得开发者在岁末多加留意。&lt;/p&gt;
 &lt;!-- cat:hot --&gt;
 &lt;h4&gt;今日热门&lt;/h4&gt;
