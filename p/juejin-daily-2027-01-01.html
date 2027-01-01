@@ -1,0 +1,107 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script>
+      // 首屏绘制前应用已保存的主题（light / dark），避免深浅色闪烁；未保存则跟随系统。
+      (() => {
+        try {
+          const t = localStorage.getItem('theme');
+          if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+        } catch {}
+      })();
+    </script><title>掘金日报 · 1 月 1 日：大模型破甲、Loffo 与漏洞提醒 · 克拉克手记</title><meta property="og:site_name" content="克拉克手记"><meta name="description" content="新年的第一期掘金日报，社区讨论集中在 AI Agent 的工程落地与安全边界、底层工具与运行时演进，以及几则开发者需要留意的实用信息。本期从综合热榜与各技术分区精选 15 条内容，"><meta property="og:title" content="掘金日报 · 1 月 1 日：大模型破甲、Loffo 与漏洞提醒"><meta property="og:url" content="https://clarklu.com/p/juejin-daily-2027-01-01.html"><meta property="og:type" content="article"><meta property="og:description" content="新年的第一期掘金日报，社区讨论集中在 AI Agent 的工程落地与安全边界、底层工具与运行时演进，以及几则开发者需要留意的实用信息。本期从综合热榜与各技术分区精选 15 条内容，"><meta property="og:image" content="https://clarklu.com/share/cover-juejin-daily.png"><meta property="og:image:secure_url" content="https://clarklu.com/share/cover-juejin-daily.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta property="og:image:alt" content="掘金日报 · 1 月 1 日：大模型破甲、Loffo 与漏洞提醒"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://clarklu.com/share/cover-juejin-daily.png"><meta property="og:audio" content="https://clarklu.com/uploads/juejin-daily-2027-01-01.mp3"><link rel="icon" type="image/svg+xml" href="/clark-wind.svg"><link rel="canonical" href="https://clarklu.com/p/juejin-daily-2027-01-01.html"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"掘金日报 · 1 月 1 日：大模型破甲、Loffo 与漏洞提醒","datePublished":"2027-01-01","inLanguage":"zh-CN","author":{"@type":"Person","name":"克拉克","url":"https://clarklu.com/"},"mainEntityOfPage":"https://clarklu.com/p/juejin-daily-2027-01-01.html"}</script><link rel="alternate" type="application/atom+xml" title="克拉克手记" href="/atom.xml"><link rel="stylesheet" href="/_astro/_..DZjncsdi.css"></head><body><header><div class="wrap top"><a class="brand" href="/"><img src="/clark-wind.svg" width="34" height="34" alt="">克拉克手记</a><nav><a href="/">首页</a><a href="/essays/">博客</a><details class="nav-daily"><summary aria-current="page">日报</summary><div class="nav-daily-menu"><a href="/daily/">X 日报</a><a href="/v2ex-daily/">V2EX 日报</a><a href="/linuxdo/">Linux.do 日报</a><a href="/juejin-daily/" aria-current="page">掘金日报</a><a href="/hn-daily/">Hacker News 日报</a><a href="/github-daily/">GitHub 日报</a><a href="/youtube-daily/">YouTube 日报</a><a href="/bilibili-daily/">B站日报</a><a href="/podcast-daily/">Podcast 日报</a><a class="nav-daily-listen" href="/listen/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14v-2a9 9 0 0 1 18 0v2"></path><path d="M21 16a2 2 0 0 1-2 2h-1v-6h1a2 2 0 0 1 2 2z"></path><path d="M3 16a2 2 0 0 0 2 2h1v-6H5a2 2 0 0 0-2 2z"></path></svg>连续收听</a><a class="nav-daily-feed" href="/feed/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"></rect><path d="m10 9 6 3-6 3z"></path></svg>视频流</a></div></details><a href="/guides/">教程</a><a href="/s/">说说</a><a href="/links/">Links</a><a href="/products/">产品</a><a href="/archives/">归档</a><a href="/about/">关于</a></nav><a class="lang" href="/en/">EN 首页 ↗</a><button type="button" class="theme-toggle" data-theme-toggle data-label-system="跟随系统" data-label-light="浅色" data-label-dark="深色" data-prefix="主题" data-next-prefix="点击切换为" title="主题：跟随系统（点击切换为浅色）" aria-label="主题：跟随系统，点击切换为浅色"><span class="theme-system"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg><span>自动</span></span><span class="theme-light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg><span>浅色</span></span><span class="theme-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg><span>深色</span></span></button><button type="button" class="search-toggle" data-search-open aria-haspopup="dialog" aria-expanded="false" aria-controls="site-search" aria-label="搜索（快捷键 Ctrl+K 或 /）" title="搜索（Ctrl+K 或 /）"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><kbd data-search-kbd aria-hidden="true">Ctrl K</kbd></button></div></header><script>
+      (() => {
+        const btn = document.querySelector('[data-theme-toggle]');
+        if (!btn) return;
+        const order = ['system', 'light', 'dark'];
+        const html = document.documentElement;
+        const current = () =>
+          html.dataset.theme === 'light' || html.dataset.theme === 'dark'
+            ? html.dataset.theme
+            : 'system';
+        const label = (k) => btn.dataset['label' + k[0].toUpperCase() + k.slice(1)];
+        const sync = () => {
+          const cur = current();
+          const next = order[(order.indexOf(cur) + 1) % order.length];
+          const text =
+            btn.dataset.prefix + '：' + label(cur) + '，' + btn.dataset.nextPrefix + label(next);
+          btn.setAttribute(
+            'aria-label',
+            text
+              .replace('：', html.lang === 'en' ? ': ' : '：')
+              .replace('，', html.lang === 'en' ? ', ' : '，'),
+          );
+          btn.title =
+            text
+              .replace('：', html.lang === 'en' ? ': ' : '：')
+              .replace('，', html.lang === 'en' ? ' (' : '（') + (html.lang === 'en' ? ')' : '）');
+          btn.dataset.mode = cur;
+        };
+        const apply = (mode) => {
+          if (mode === 'light' || mode === 'dark') html.dataset.theme = mode;
+          else delete html.dataset.theme;
+          try {
+            if (mode === 'system') localStorage.removeItem('theme');
+            else localStorage.setItem('theme', mode);
+          } catch {}
+          sync();
+        };
+        btn.addEventListener('click', () =>
+          apply(order[(order.indexOf(current()) + 1) % order.length]),
+        );
+        addEventListener('storage', (e) => {
+          if (e.key !== 'theme' && e.key !== null) return;
+          const t = e.key === null ? null : e.newValue;
+          if (t === 'light' || t === 'dark') html.dataset.theme = t;
+          else delete html.dataset.theme;
+          sync();
+        });
+        sync();
+      })();
+    </script><main class="wrap"><article data-share-article data-share-title="掘金日报 · 1 月 1 日：大模型破甲、Loffo 与漏洞提醒" data-share-meta="掘金日报 · 2027-01-01" data-share-type="juejin-daily" data-share-site="克拉克手记" data-share-canonical="https://clarklu.com/p/juejin-daily-2027-01-01.html"><div class="meta">掘金日报 / 2027-01-01  · 仅中文</div><p class="byline">克拉克手记 · 克拉克</p><h1>掘金日报 · 1 月 1 日：大模型破甲、Loffo 与漏洞提醒</h1><audio controls preload="none" src="/uploads/juejin-daily-2027-01-01.mp3"></audio><div class="listen"><a href="/uploads/juejin-daily-2027-01-01.mp3" download>下载本期音频</a><button id="speak" hidden>朗读本期</button></div><div><p>新年的第一期掘金日报，社区讨论集中在 AI Agent 的工程落地与安全边界、底层工具与运行时演进，以及几则开发者需要留意的实用信息。本期从综合热榜与各技术分区精选 15 条内容，覆盖售票 Agent 架构、模型测评、Blender 动画工作流、Android GC 变动、Vite 开发服务器漏洞和 Claude 额度调整等话题。</p>
+</div><div class="filters"><button data-filter="all" aria-pressed="true">全部</button><button data-filter="ai" aria-pressed="false">AI</button><button data-filter="tech" aria-pressed="false">技术与开发</button><button data-filter="perks" aria-pressed="false">福利</button></div><section id="ai" data-part data-kind="cat" data-key="ai"><h4>AI</h4>
+<h3><a href="https://juejin.cn/post/7724248634124517395">用 Spring AI + Vue3 做一个 12306 售票 Agent：让大模型动嘴，但绝不让它碰账本</a></h3>
+<p>后端 · 阅读 530 · 赞 6 · 评论 3 · 热度 315 · 标签 后端、面试、Java
+文章整理了一套 12306 售票 Agent 的落地方案，重点拆解两个核心工程问题：如何限制大模型不直接接触库存与账本，以及如何保证区间座位不超卖。相比单纯调用 API，这种职责隔离更贴近生产环境需求。</p>
+<h3><a href="https://juejin.cn/post/7723143070866243611">DeepSeek-V4.1-Flash-1214，我的测评来了！</a></h3>
+<p>AI 编程 · 阅读 723 · 赞 1 · 评论 0 · 热度 333 · 标签 AI编程
+12 月 14 日推送的 DeepSeek-V4.1-Flash-1214 同步更新了网页、App 与 API，沿用原有接口且定价不变，并同步放出 MIT 协议开源权重。测评聚焦其在非跑分维度上的实际能力补齐。</p>
+<h3><a href="https://juejin.cn/post/7723151542144696355">见词卸甲？5分钟教你明白什么是大模型“破甲”</a></h3>
+<p>人工智能 · 阅读 976 · 赞 5 · 评论 0 · 热度 477 · 标签 人工智能、DeepSeek、Agent
+文章围绕“同一句话换个问法 AI 就肯回答”的现象，拆解大模型“破甲”的三层防护、六种常见方式以及防护变难的原因，帮助开发者理解安全边界并设计更稳健的防护措施。</p>
+<h3><a href="https://juejin.cn/post/7724495753477816346">用 GPT-6.3 Astra 指挥 Mira 搭建 Agent 工厂，太顶了（保姆级教程，建议收藏）</a></h3>
+<p>人工智能 · 阅读 749 · 赞 6 · 评论 3 · 热度 414 · 标签 GPT、Gemini、Agent
+作者在 Mira 中配置 7 位助手，由 GPT-6.3 Astra 担任总调度，以开源项目 SLIM-ARC 为选题，完整跑通从抓取选题、写稿改稿、封面配图到出片的自动化流程，并搭建了排期看板。</p>
+<h3><a href="https://juejin.cn/post/7724265264532340755">Lauren Tan：2027 年，你可能只需要这 3 个 Skill｜土豆姐</a></h3>
+<p>AI 编程 · 阅读 533 · 赞 3 · 评论 1 · 热度 270 · 标签 人工智能
+文章介绍了将 AI 技能从 60 个精简到 3 个的思路，通过明确原则、目标和验收标准，减少 AI 反复向人确认的频率，并附有开源仓库和可直接使用的三句话提示。</p>
+<h3><a href="https://juejin.cn/post/7724279349838741519">手把手训练一个小模型（一）：开工前要想清楚的事</a></h3>
+<p>人工智能 · 阅读 470 · 赞 4 · 评论 4 · 热度 279 · 标签 人工智能、深度学习、AI编程
+作为系列开篇，文章从业务团队希望“给系统加 AI 能力并自训模型”的常见场景出发，梳理在正式投入训练小模型前需要厘清的关键前提。</p>
+<h3><a href="https://juejin.cn/post/7725253849703448602">让 AI 接管 Blender？用 Codex、MCP 和 Skills 做一段仙侠动画</a></h3>
+<p>人工智能 · 阅读 169 · 赞 3 · 评论 0 · 热度 99 · 标签 人工智能
+以制作一段 Q 版仙侠动画为例，文章演示如何结合 Codex、Blender MCP 与 Skills，用自然语言驱动三维建模、角色动画、法术特效、配音和视频渲染，并将整套流程封装为可复用资产。</p>
+</section><section id="tech" data-part data-kind="cat" data-key="tech"><h4>技术与开发</h4>
+<h3><a href="https://juejin.cn/post/7724631263613108251">Android 18 要改 GC 了，又要整大活了</a></h3>
+<p>综合 · 阅读 987 · 赞 11 · 评论 0 · 热度 540 · 标签 前端、Flutter、Android
+文章讨论了 Android 18 在 GC 策略上的新调整：在内存成本上涨背景下，Google 计划让部分 App 默认使用更多内存以换取整体省内存效果，且该默认行为与 targetsdk 无关。</p>
+<h3><a href="https://juejin.cn/post/7724560484246618112">AI 时代的 Mac，为什么一定要选 64G 以上？</a></h3>
+<p>开发工具 · 阅读 740 · 赞 7 · 评论 4 · 热度 423 · 标签 macOS、人工智能、AIGC
+虽然 128G 也无法运行满血大模型，但多任务并发与统一内存池让 64G 成为 AI 时代开发的起步线。文章拆解了内存占用实测、HBM 涨价逻辑与 Mac 选购避坑建议。</p>
+<h3><a href="https://juejin.cn/post/7723947199840321587">为什么我们最终选了PostgreSQL，而不是MySQL</a></h3>
+<p>后端 · 阅读 565 · 赞 6 · 评论 5 · 热度 351 · 标签 MySQL、PostgreSQL
+复盘了团队在 2023 年新系统技术选型时放弃更熟悉的 MySQL、转而采用 PostgreSQL 的争议与决策过程，适合正在做数据库选型评估的后端团队参考。</p>
+<h3><a href="https://juejin.cn/post/7723033911995220031">为什么我们放弃了Kubernetes？</a></h3>
+<p>后端 · 阅读 557 · 赞 5 · 评论 1 · 热度 297 · 标签 Kubernetes
+团队在 2019 年引入 K8s 后，于 2021 年将服务迁回物理机与 Ansible 的组合。文章分享了这一看似“倒退”的决定背后，对团队运维成本与实际收益的权衡。</p>
+<h3><a href="https://juejin.cn/post/7723573279244206080">Java 虚拟线程实战：真正改变的不是速度，而是高并发的写法与容量边界</a></h3>
+<p>后端 · 阅读 363 · 赞 4 · 评论 3 · 热度 225 · 标签 后端、面试、Java
+针对线程池扩容后吞吐不涨反降 P99 失控、切换虚拟线程后数据库反而先承压等问题，文章从线程模型一路讲到生产迁移与背压控制。</p>
+<h3><a href="https://juejin.cn/post/7724349798190661675">开源原生 macOS 审阅器 Loffo v0.2 发布（暗黑模式、AI 审查闭环、零 WebView Mermaid）</a></h3>
+<p>开发工具 · 阅读 116 · 赞 1 · 评论 2 · 热度 72 · 标签 Git、macOS、开源
+基于 Swift 6 的原生只读代码审阅器 Loffo 发布 v0.2，体积 32MB，新增暗黑模式、词级 Diff、内存检查点、AI 批注闭环、原生 Mermaid 与 Trigram 秒搜。</p>
+<h3><a href="https://juejin.cn/post/7724927875980869651">vite 开发服务器暴露漏洞</a></h3>
+<p>前端 · 阅读 217 · 赞 5 · 评论 0 · 热度 135 · 标签 前端、Vite
+提醒前端开发者关注 Vite 开发服务器存在的一处远程代码执行漏洞：该风险不影响线上站点访问者，但会威胁开发者本地环境，建议尚未修复的项目尽快更新。</p>
+</section><section id="perks" data-part data-kind="cat" data-key="perks"><h4>福利</h4>
+<h3><a href="https://juejin.cn/post/7724012861504323624">你的 Claude 额度到 1 月 4 日早上都只算一半：哪些人拿不到，Codex 那边每天在重置</a></h3>
+<p>人工智能 · 阅读 655 · 赞 4 · 评论 1 · 热度 333 · 标签 Claude、AIGC、Agent
+北京时间 1 月 4 日 08:00 前，Claude 部分用户用量仅按一半计算；此外 Codex 在圣诞期间连续重置三次，Antigravity 平安夜也赠送了一次。文章梳理了具体适用范围与排除条件。</p>
+</section><div class="tags"><a href="/tags/掘金日报/">#掘金日报</a></div></article><section class="wx-share-entry wrap" data-wx-share-entry data-card-title="掘金日报 · 1 月 1 日：大模型破甲、Loffo 与漏洞提醒" data-card-desc="新年的第一期掘金日报，社区讨论集中在 AI Agent 的工程落地与安全边界、底层工具与运行时演进，以及几则开发者需要留意的实用信息。本期从综合热榜与各技术分区精选 15 条内容，" data-card-kicker="掘金日报 · 2027-01-01" data-card-url="https://clarklu.com/p/juejin-daily-2027-01-01.html" data-card-file="p-juejin-daily-2027-01-01"><img class="wx-share-cover" src="/share/cover-juejin-daily.png" width="56" height="56" alt="掘金日报 · 1 月 1 日：大模型破甲、Loffo 与漏洞提醒 分享缩略图" loading="eager"><div class="wx-share-text"><strong>分享本页</strong><span>生成图片卡片，长按保存或转发到微信</span></div><button type="button" class="wx-share-btn" data-wx-share-open>微信分享</button></section></main><footer class="wrap"><span>克拉克手记 · 克拉克</span><a href="/archives/">搜索与归档</a><a href="/atom.xml">RSS ↗</a></footer><script type="module" src="/_astro/_...route_.astro_astro_type_script_index_0_lang.08AXky_O.js"></script><dialog class="site-search" id="site-search" data-site-search aria-label="全站搜索"><div class="site-search-panel"><div class="site-search-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><input type="text" data-search-input placeholder="搜索标题或正文，多个关键词用空格分隔…" aria-label="搜索关键词" role="combobox" aria-expanded="true" aria-controls="site-search-results" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"><button type="button" class="site-search-close" data-search-close aria-label="关闭搜索"><kbd aria-hidden="true">Esc</kbd></button></div><div class="site-search-status-row"><div class="site-search-status" data-search-status aria-live="polite"></div><button type="button" class="site-search-share" data-search-share hidden>复制搜索链接</button></div><ul class="site-search-results" id="site-search-results" data-search-results role="listbox" aria-label="搜索结果"></ul><div class="site-search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span><a href="/archives/">搜索与归档 →</a></div></div></dialog><script defer src="/site-search.js"></script></body></html>

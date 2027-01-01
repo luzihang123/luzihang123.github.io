@@ -125,6 +125,58 @@
 &lt;h3&gt;&lt;a href="https://arxiv.org/abs/2612.42643"&gt;一个快速、经过形式化验证且值得信赖的 Wasm 编译器&lt;/a&gt;&lt;/h3&gt;
 &lt;p&gt;科学与工程 · 216 赞 · 71 评论 · &lt;a href="https://news.ycombinator.com/item?id=51115843"&gt;HN 讨论&lt;/a&gt;&lt;/p&gt;
 &lt;p&gt;这篇 arXiv 论文介绍了一款兼顾编译速度与形式化验证的 WebAssembly 编译器。将可信验证引入高性能编译流程，为 Wasm 在安全关键场景下的长期应用提供了更扎实的底层基础。&lt;/p&gt;
+</content></entry><entry><title>掘金日报 · 1 月 1 日：大模型破甲、Loffo 与漏洞提醒</title><id>https://clarklu.com/p/juejin-daily-2027-01-01.html</id><link href="https://clarklu.com/p/juejin-daily-2027-01-01.html"/><published>2027-01-01T00:00:00Z</published><updated>2027-01-01T00:00:00Z</updated><content type="html">&lt;a href="https://clarklu.com/uploads/juejin-daily-2027-01-01.mp3"&gt;本期音频&lt;/a&gt;&lt;p&gt;新年的第一期掘金日报，社区讨论集中在 AI Agent 的工程落地与安全边界、底层工具与运行时演进，以及几则开发者需要留意的实用信息。本期从综合热榜与各技术分区精选 15 条内容，覆盖售票 Agent 架构、模型测评、Blender 动画工作流、Android GC 变动、Vite 开发服务器漏洞和 Claude 额度调整等话题。&lt;/p&gt;
+&lt;!-- cat:ai --&gt;
+&lt;h4&gt;AI&lt;/h4&gt;
+&lt;h3&gt;&lt;a href="https://juejin.cn/post/7724248634124517395"&gt;用 Spring AI + Vue3 做一个 12306 售票 Agent：让大模型动嘴，但绝不让它碰账本&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;后端 · 阅读 530 · 赞 6 · 评论 3 · 热度 315 · 标签 后端、面试、Java
+文章整理了一套 12306 售票 Agent 的落地方案，重点拆解两个核心工程问题：如何限制大模型不直接接触库存与账本，以及如何保证区间座位不超卖。相比单纯调用 API，这种职责隔离更贴近生产环境需求。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://juejin.cn/post/7723143070866243611"&gt;DeepSeek-V4.1-Flash-1214，我的测评来了！&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;AI 编程 · 阅读 723 · 赞 1 · 评论 0 · 热度 333 · 标签 AI编程
+12 月 14 日推送的 DeepSeek-V4.1-Flash-1214 同步更新了网页、App 与 API，沿用原有接口且定价不变，并同步放出 MIT 协议开源权重。测评聚焦其在非跑分维度上的实际能力补齐。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://juejin.cn/post/7723151542144696355"&gt;见词卸甲？5分钟教你明白什么是大模型“破甲”&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;人工智能 · 阅读 976 · 赞 5 · 评论 0 · 热度 477 · 标签 人工智能、DeepSeek、Agent
+文章围绕“同一句话换个问法 AI 就肯回答”的现象，拆解大模型“破甲”的三层防护、六种常见方式以及防护变难的原因，帮助开发者理解安全边界并设计更稳健的防护措施。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://juejin.cn/post/7724495753477816346"&gt;用 GPT-6.3 Astra 指挥 Mira 搭建 Agent 工厂，太顶了（保姆级教程，建议收藏）&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;人工智能 · 阅读 749 · 赞 6 · 评论 3 · 热度 414 · 标签 GPT、Gemini、Agent
+作者在 Mira 中配置 7 位助手，由 GPT-6.3 Astra 担任总调度，以开源项目 SLIM-ARC 为选题，完整跑通从抓取选题、写稿改稿、封面配图到出片的自动化流程，并搭建了排期看板。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://juejin.cn/post/7724265264532340755"&gt;Lauren Tan：2027 年，你可能只需要这 3 个 Skill｜土豆姐&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;AI 编程 · 阅读 533 · 赞 3 · 评论 1 · 热度 270 · 标签 人工智能
+文章介绍了将 AI 技能从 60 个精简到 3 个的思路，通过明确原则、目标和验收标准，减少 AI 反复向人确认的频率，并附有开源仓库和可直接使用的三句话提示。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://juejin.cn/post/7724279349838741519"&gt;手把手训练一个小模型（一）：开工前要想清楚的事&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;人工智能 · 阅读 470 · 赞 4 · 评论 4 · 热度 279 · 标签 人工智能、深度学习、AI编程
+作为系列开篇，文章从业务团队希望“给系统加 AI 能力并自训模型”的常见场景出发，梳理在正式投入训练小模型前需要厘清的关键前提。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://juejin.cn/post/7725253849703448602"&gt;让 AI 接管 Blender？用 Codex、MCP 和 Skills 做一段仙侠动画&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;人工智能 · 阅读 169 · 赞 3 · 评论 0 · 热度 99 · 标签 人工智能
+以制作一段 Q 版仙侠动画为例，文章演示如何结合 Codex、Blender MCP 与 Skills，用自然语言驱动三维建模、角色动画、法术特效、配音和视频渲染，并将整套流程封装为可复用资产。&lt;/p&gt;
+&lt;!-- cat:tech --&gt;
+&lt;h4&gt;技术与开发&lt;/h4&gt;
+&lt;h3&gt;&lt;a href="https://juejin.cn/post/7724631263613108251"&gt;Android 18 要改 GC 了，又要整大活了&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;综合 · 阅读 987 · 赞 11 · 评论 0 · 热度 540 · 标签 前端、Flutter、Android
+文章讨论了 Android 18 在 GC 策略上的新调整：在内存成本上涨背景下，Google 计划让部分 App 默认使用更多内存以换取整体省内存效果，且该默认行为与 targetsdk 无关。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://juejin.cn/post/7724560484246618112"&gt;AI 时代的 Mac，为什么一定要选 64G 以上？&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;开发工具 · 阅读 740 · 赞 7 · 评论 4 · 热度 423 · 标签 macOS、人工智能、AIGC
+虽然 128G 也无法运行满血大模型，但多任务并发与统一内存池让 64G 成为 AI 时代开发的起步线。文章拆解了内存占用实测、HBM 涨价逻辑与 Mac 选购避坑建议。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://juejin.cn/post/7723947199840321587"&gt;为什么我们最终选了PostgreSQL，而不是MySQL&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;后端 · 阅读 565 · 赞 6 · 评论 5 · 热度 351 · 标签 MySQL、PostgreSQL
+复盘了团队在 2023 年新系统技术选型时放弃更熟悉的 MySQL、转而采用 PostgreSQL 的争议与决策过程，适合正在做数据库选型评估的后端团队参考。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://juejin.cn/post/7723033911995220031"&gt;为什么我们放弃了Kubernetes？&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;后端 · 阅读 557 · 赞 5 · 评论 1 · 热度 297 · 标签 Kubernetes
+团队在 2019 年引入 K8s 后，于 2021 年将服务迁回物理机与 Ansible 的组合。文章分享了这一看似“倒退”的决定背后，对团队运维成本与实际收益的权衡。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://juejin.cn/post/7723573279244206080"&gt;Java 虚拟线程实战：真正改变的不是速度，而是高并发的写法与容量边界&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;后端 · 阅读 363 · 赞 4 · 评论 3 · 热度 225 · 标签 后端、面试、Java
+针对线程池扩容后吞吐不涨反降 P99 失控、切换虚拟线程后数据库反而先承压等问题，文章从线程模型一路讲到生产迁移与背压控制。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://juejin.cn/post/7724349798190661675"&gt;开源原生 macOS 审阅器 Loffo v0.2 发布（暗黑模式、AI 审查闭环、零 WebView Mermaid）&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;开发工具 · 阅读 116 · 赞 1 · 评论 2 · 热度 72 · 标签 Git、macOS、开源
+基于 Swift 6 的原生只读代码审阅器 Loffo 发布 v0.2，体积 32MB，新增暗黑模式、词级 Diff、内存检查点、AI 批注闭环、原生 Mermaid 与 Trigram 秒搜。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://juejin.cn/post/7724927875980869651"&gt;vite 开发服务器暴露漏洞&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;前端 · 阅读 217 · 赞 5 · 评论 0 · 热度 135 · 标签 前端、Vite
+提醒前端开发者关注 Vite 开发服务器存在的一处远程代码执行漏洞：该风险不影响线上站点访问者，但会威胁开发者本地环境，建议尚未修复的项目尽快更新。&lt;/p&gt;
+&lt;!-- cat:perks --&gt;
+&lt;h4&gt;福利&lt;/h4&gt;
+&lt;h3&gt;&lt;a href="https://juejin.cn/post/7724012861504323624"&gt;你的 Claude 额度到 1 月 4 日早上都只算一半：哪些人拿不到，Codex 那边每天在重置&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;人工智能 · 阅读 655 · 赞 4 · 评论 1 · 热度 333 · 标签 Claude、AIGC、Agent
+北京时间 1 月 4 日 08:00 前，Claude 部分用户用量仅按一半计算；此外 Codex 在圣诞期间连续重置三次，Antigravity 平安夜也赠送了一次。文章梳理了具体适用范围与排除条件。&lt;/p&gt;
 </content></entry><entry><title>Linux.do 日报 · 1 月 1 日：平板刷 macOS 与盘搜重构</title><id>https://clarklu.com/p/linuxdo-daily-2027-01-01.html</id><link href="https://clarklu.com/p/linuxdo-daily-2027-01-01.html"/><published>2027-01-01T00:00:00Z</published><updated>2027-01-01T00:00:00Z</updated><content type="html">&lt;a href="https://clarklu.com/uploads/linuxdo-daily-2027-01-01.mp3"&gt;本期音频&lt;/a&gt;&lt;p&gt;跨年之际，Linux.do 社区一面复盘了一次从库宕机引发的短暂故障，一面迎来一加平板原生运行 macOS、PanSou 盘搜 Rust 重构版发布等硬核折腾进展；AI 板块则同时出现了免费资助学生额度、公益生图站开放邀请码，以及高权限 AI 工具误删本地硬盘的警示案例。&lt;/p&gt;
 &lt;!-- cat:hot --&gt;
 &lt;h4&gt;今日热门&lt;/h4&gt;
