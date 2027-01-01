@@ -1,4 +1,54 @@
-<search><entry><title>B站日报 · 1 月 1 日：可灵动画、MCP量化回测与AI游戏</title><url>/p/bilibili-daily-2027-01-01.html</url><content type="html">&lt;p&gt;2027 年元旦当天，B站内容呈现鲜明的创作落地趋势：AI 动画长片与新模型短片集中刷屏，AI 量化回测与个人交易系统迭代、AI 辅助游戏开发与行业争议也都有不少一线实录；热门榜单则由动物二创、生活消费盘点、游戏世界观 PV 与硬核科普共同占据。&lt;/p&gt;
+<search><entry><title>掘金日报 · 1 月 2 日：Skydive、Rspack 与 Rust</title><url>/p/juejin-daily-2027-01-02.html</url><content type="html">&lt;p&gt;今天的掘金社区热度集中在桌面端 Agent 与工程落地两条主线：Skydive 及开源平替 freefall 成为讨论焦点，Redis Harness、工业智能体知识分层、AI 自动化测试与视频及游戏资产生成工具也展示了丰富的实践样本；技术与开发板块则覆盖了 Svelte 5、Rust 1.101.0、Rspack 2.4、Android 后量子加密、TinyASR 离线语音识别和原生 WebGL 2.0 拆解。以下精选 15 条内容。&lt;/p&gt;
+&lt;!-- cat:ai --&gt;
+&lt;h4&gt;AI&lt;/h4&gt;
+&lt;h3&gt;&lt;a href="https://juejin.cn/post/7724197178704986154"&gt;为什么越来越多人用Skydive？&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;AI 编程 · 阅读 3427 · 赞 31 · 评论 11 · 热度 1917
+位居今日素材阅读量与热度首位。文章结合近期开发团队技术分享会的讨论，探讨了 Skydive 受到越来越多开发者关注的原因。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://juejin.cn/post/7724673266463588403"&gt;skydive平替freefall做UI自动化，快是真的快...&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;人工智能 · 阅读 549 · 赞 10 · 评论 0 · 热度 333
+围绕 12 月 14 日 OpenAI 为 ChatGPT 桌面版上线的 Agent 功能 Skydive 展开，指出其虽可实时理解屏幕与语音并操控键鼠，但仅限 macOS 且需 Pro/Business 订阅，并介绍了开源平替 freefall 在 UI 自动化上的表现。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://juejin.cn/post/7723581620900610099"&gt;Redis 高并发 + AI Harness工程系列，终章完结！（10 大坑清单、Skill、脚本都分享）&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;AI 编程 · 阅读 466 · 赞 3 · 评论 0 · 热度 234
+将团队在 Redis 高并发使用中踩过的坑沉淀为一套 Redis Harness 工程护栏，包含分级红线、强制审查工作流、确定性静态门禁脚本、Hook 自动拦截以及 ADR 决策留痕。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://juejin.cn/post/7723178707301761075"&gt;Claude 号被封了，我用 agy 手搓了个开源平替 3D Builds（还接上了 Codex）&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;人工智能 · 阅读 457 · 赞 3 · 评论 0 · 热度 225
+介绍了一套基于 agy 的零依赖开源 3D Builds 平替方案：通过单文件网页模拟 CoreXY 打印与装配，并接入本机 agy 与 codex 只读对话生成水密 STL。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://juejin.cn/post/7723417698964897834"&gt;别把“经验上限”写死进规则库：工业智能体知识分层、格式契约与渐进式索引实战&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;人工智能 · 阅读 374 · 赞 6 · 评论 0 · 热度 216
+针对传统 RAG 久用劣化和改规则必须改 Skill 的痛点，详解三级知识水位线、OKF 双层格式与七要素槽、一文多抽分类 Wiki、三维 AI 免手审质检及 SAG2 四级渐进式披露索引。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://juejin.cn/post/7724262372638998554"&gt;AI 写的自动化测试，你敢用吗？&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;人工智能 · 阅读 428 · 赞 2 · 评论 1 · 热度 216
+引用媒体统计的 10 家大厂 AI 测试落地数据指出，AI 生成自动化测试脚本的准确率普遍在 82% 到 94% 之间，并进一步讨论其在用例设计环节的局限与可用边界。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://juejin.cn/post/7724975450510049343"&gt;1.3K Star！真正的开源"导演"工作台，写脚本、分镜、剪辑一条龙！&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;人工智能 · 阅读 279 · 赞 0 · 评论 0 · 热度 117
+在 Seedance、Kling、HappyWan、MiniMax H3、MAGI、Muse 等视频生成模型轮番更新的背景下，介绍了一款覆盖脚本、分镜与剪辑全流程的开源 AI 视频“导演”工作台。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://juejin.cn/post/7725274867470123058"&gt;从 2D 像素画折腾到 3D 体素模型，我给一辆小跑车画了 12 层切片&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;AI 编程 · 阅读 65 · 赞 1 · 评论 0 · 热度 4
+围绕开源像素画工具 PixelForge，分享如何通过语言模型输出绘图指令并由程序执行绘制，用来制作游戏中的道具、角色以及 12 层切片的 3D 体素小跑车。&lt;/p&gt;
+&lt;!-- cat:tech --&gt;
+&lt;h4&gt;技术与开发&lt;/h4&gt;
+&lt;h3&gt;&lt;a href="https://juejin.cn/post/7724707568652271626"&gt;受够了给 React 的设计哲学擦屁股？是时候试试 Svelte 5 了&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;综合 · 阅读 560 · 赞 10 · 评论 7 · 热度 396
+对比 React 中常见的 useEffect 与 Hooks 心智负担，推荐独立项目和小团队尝试 Svelte 5 的编译时响应式设计。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://juejin.cn/post/7724569979962556456"&gt;Android 异步编程反模式：用 while(true) + sleep() 等待异步通知&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;综合 · 阅读 322 · 赞 4 · 评论 7 · 热度 243
+围绕调用接口后等待底层 SDK 发出异步通知的常见需求，剖析了在 Android 开发中使用 while(true) 加 sleep() 轮询等待的反模式问题。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://juejin.cn/post/7724997416512880678"&gt;Android 系统也要跟进后量子加密了，和 Flutter 一样一个都跑不掉&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;综合 · 阅读 331 · 赞 2 · 评论 0 · 热度 162
+关注 Android 系统在默认网络栈中启用后量子密钥交换算法的动向，并与 Flutter 从 3.47.7 升级至 3.47.8 时的相关变化进行了对照。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://juejin.cn/post/7724599390733140006"&gt;圣诞快乐，Rust 1.101.0 平安夜发布&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;后端 · 阅读 278 · 赞 1 · 评论 1 · 热度 135
+记录 Rust 团队在平安夜发布 Rust 1.101.0 版本的消息，继续强调其在构建可靠、高效软件方面的语言定位。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://juejin.cn/post/7725054417531600937"&gt;Rspack 2.4 发布：新的一年，少一点等待&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;前端 · 阅读 209 · 赞 4 · 评论 0 · 热度 126
+Rspack 2.4 正式发布，带来性能提升与产物体积优化，同时改善 HMR 开发体验的稳定性并引入若干新特性。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://juejin.cn/post/7724909124698783782"&gt;离线语音识别库 TinyASR 上手实测：30MB 模型本地转写 75 种语言，浏览器就能跑&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;Android · 阅读 207 · 赞 2 · 评论 0 · 热度 108
+实测开源离线语音识别库 TinyASR（作者来自 Telegram 工程师团队），其 30MB 模型可在本地以及浏览器环境中转写 75 种语言。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://juejin.cn/post/7724934723701194771"&gt;大厂的炫技之作：为了一个 56px 的小图标，Google 居然手写了 100KB+ 原生 WebGL 2.0&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;前端 · 阅读 149 · 赞 1 · 评论 2 · 热度 90
+在不依赖 Three.js 和贴图的前提下，拆解了 Gemini 56px 3D 图标背后的原生 WebGL 2.0 实现，包括防卡死拖拽、解析弹簧、OKLab 混色与双 Pass 软阴影。&lt;/p&gt;
+</content></entry><entry><title>B站日报 · 1 月 1 日：可灵动画、MCP量化回测与AI游戏</title><url>/p/bilibili-daily-2027-01-01.html</url><content type="html">&lt;p&gt;2027 年元旦当天，B站内容呈现鲜明的创作落地趋势：AI 动画长片与新模型短片集中刷屏，AI 量化回测与个人交易系统迭代、AI 辅助游戏开发与行业争议也都有不少一线实录；热门榜单则由动物二创、生活消费盘点、游戏世界观 PV 与硬核科普共同占据。&lt;/p&gt;
 &lt;!-- cat:ai --&gt;
 &lt;h4&gt;AI&lt;/h4&gt;
 &lt;h3&gt;&lt;a href="https://www.bilibili.com/video/BV1tA2MzKEE7"&gt;末日丧尸拍卖行「开番了！可灵原创动画大赛」&lt;/a&gt;&lt;/h3&gt;
