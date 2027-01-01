@@ -1,0 +1,101 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script>
+      // 首屏绘制前应用已保存的主题（light / dark），避免深浅色闪烁；未保存则跟随系统。
+      (() => {
+        try {
+          const t = localStorage.getItem('theme');
+          if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+        } catch {}
+      })();
+    </script><title>YouTube 日报 · 1 月 2 日：AI造清明上河图与Smooth · 克拉克手记</title><meta property="og:site_name" content="克拉克手记"><meta name="description" content="跨年之际，今天的 YouTube 精选聚焦 AI 应用落地与轻量开源工具：一边有用 AI 将《清明上河图》还原为 1:1 立体世界的创意实验、2026 年 AI 产业年终回顾，以及"><meta property="og:title" content="YouTube 日报 · 1 月 2 日：AI造清明上河图与Smooth"><meta property="og:url" content="https://clarklu.com/p/youtube-daily-2027-01-02.html"><meta property="og:type" content="article"><meta property="og:description" content="跨年之际，今天的 YouTube 精选聚焦 AI 应用落地与轻量开源工具：一边有用 AI 将《清明上河图》还原为 1:1 立体世界的创意实验、2026 年 AI 产业年终回顾，以及"><meta property="og:image" content="https://clarklu.com/share/cover-youtube-daily.png"><meta property="og:image:secure_url" content="https://clarklu.com/share/cover-youtube-daily.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta property="og:image:alt" content="YouTube 日报 · 1 月 2 日：AI造清明上河图与Smooth"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://clarklu.com/share/cover-youtube-daily.png"><meta property="og:audio" content="https://clarklu.com/uploads/youtube-daily-2027-01-02.mp3"><link rel="icon" type="image/svg+xml" href="/clark-wind.svg"><link rel="canonical" href="https://clarklu.com/p/youtube-daily-2027-01-02.html"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"YouTube 日报 · 1 月 2 日：AI造清明上河图与Smooth","datePublished":"2027-01-02","inLanguage":"zh-CN","author":{"@type":"Person","name":"克拉克","url":"https://clarklu.com/"},"mainEntityOfPage":"https://clarklu.com/p/youtube-daily-2027-01-02.html"}</script><link rel="alternate" type="application/atom+xml" title="克拉克手记" href="/atom.xml"><link rel="stylesheet" href="/digest-video.css"><script defer src="/digest-video.js"></script><link rel="stylesheet" href="/_astro/_..DZjncsdi.css"></head><body><header><div class="wrap top"><a class="brand" href="/"><img src="/clark-wind.svg" width="34" height="34" alt="">克拉克手记</a><nav><a href="/">首页</a><a href="/essays/">博客</a><details class="nav-daily"><summary aria-current="page">日报</summary><div class="nav-daily-menu"><a href="/daily/">X 日报</a><a href="/v2ex-daily/">V2EX 日报</a><a href="/linuxdo/">Linux.do 日报</a><a href="/juejin-daily/">掘金日报</a><a href="/hn-daily/">Hacker News 日报</a><a href="/github-daily/">GitHub 日报</a><a href="/youtube-daily/" aria-current="page">YouTube 日报</a><a href="/bilibili-daily/">B站日报</a><a href="/podcast-daily/">Podcast 日报</a><a class="nav-daily-listen" href="/listen/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14v-2a9 9 0 0 1 18 0v2"></path><path d="M21 16a2 2 0 0 1-2 2h-1v-6h1a2 2 0 0 1 2 2z"></path><path d="M3 16a2 2 0 0 0 2 2h1v-6H5a2 2 0 0 0-2 2z"></path></svg>连续收听</a><a class="nav-daily-feed" href="/feed/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"></rect><path d="m10 9 6 3-6 3z"></path></svg>视频流</a></div></details><a href="/guides/">教程</a><a href="/s/">说说</a><a href="/links/">Links</a><a href="/products/">产品</a><a href="/archives/">归档</a><a href="/about/">关于</a></nav><a class="lang" href="/en/">EN 首页 ↗</a><button type="button" class="theme-toggle" data-theme-toggle data-label-system="跟随系统" data-label-light="浅色" data-label-dark="深色" data-prefix="主题" data-next-prefix="点击切换为" title="主题：跟随系统（点击切换为浅色）" aria-label="主题：跟随系统，点击切换为浅色"><span class="theme-system"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg><span>自动</span></span><span class="theme-light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg><span>浅色</span></span><span class="theme-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg><span>深色</span></span></button><button type="button" class="search-toggle" data-search-open aria-haspopup="dialog" aria-expanded="false" aria-controls="site-search" aria-label="搜索（快捷键 Ctrl+K 或 /）" title="搜索（Ctrl+K 或 /）"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><kbd data-search-kbd aria-hidden="true">Ctrl K</kbd></button></div></header><script>
+      (() => {
+        const btn = document.querySelector('[data-theme-toggle]');
+        if (!btn) return;
+        const order = ['system', 'light', 'dark'];
+        const html = document.documentElement;
+        const current = () =>
+          html.dataset.theme === 'light' || html.dataset.theme === 'dark'
+            ? html.dataset.theme
+            : 'system';
+        const label = (k) => btn.dataset['label' + k[0].toUpperCase() + k.slice(1)];
+        const sync = () => {
+          const cur = current();
+          const next = order[(order.indexOf(cur) + 1) % order.length];
+          const text =
+            btn.dataset.prefix + '：' + label(cur) + '，' + btn.dataset.nextPrefix + label(next);
+          btn.setAttribute(
+            'aria-label',
+            text
+              .replace('：', html.lang === 'en' ? ': ' : '：')
+              .replace('，', html.lang === 'en' ? ', ' : '，'),
+          );
+          btn.title =
+            text
+              .replace('：', html.lang === 'en' ? ': ' : '：')
+              .replace('，', html.lang === 'en' ? ' (' : '（') + (html.lang === 'en' ? ')' : '）');
+          btn.dataset.mode = cur;
+        };
+        const apply = (mode) => {
+          if (mode === 'light' || mode === 'dark') html.dataset.theme = mode;
+          else delete html.dataset.theme;
+          try {
+            if (mode === 'system') localStorage.removeItem('theme');
+            else localStorage.setItem('theme', mode);
+          } catch {}
+          sync();
+        };
+        btn.addEventListener('click', () =>
+          apply(order[(order.indexOf(current()) + 1) % order.length]),
+        );
+        addEventListener('storage', (e) => {
+          if (e.key !== 'theme' && e.key !== null) return;
+          const t = e.key === null ? null : e.newValue;
+          if (t === 'light' || t === 'dark') html.dataset.theme = t;
+          else delete html.dataset.theme;
+          sync();
+        });
+        sync();
+      })();
+    </script><main class="wrap"><article data-share-article data-share-title="YouTube 日报 · 1 月 2 日：AI造清明上河图与Smooth" data-share-meta="YouTube 日报 · 2027-01-02" data-share-type="youtube-daily" data-share-site="克拉克手记" data-share-canonical="https://clarklu.com/p/youtube-daily-2027-01-02.html"><div class="meta">YouTube 日报 / 2027-01-02  · 仅中文</div><p class="byline">克拉克手记 · 克拉克</p><h1>YouTube 日报 · 1 月 2 日：AI造清明上河图与Smooth</h1><audio controls preload="none" src="/uploads/youtube-daily-2027-01-02.mp3"></audio><div class="listen"><a href="/uploads/youtube-daily-2027-01-02.mp3" download>下载本期音频</a><button id="speak" hidden>朗读本期</button></div><div><p>跨年之际，今天的 YouTube 精选聚焦 AI 应用落地与轻量开源工具：一边有用 AI 将《清明上河图》还原为 1:1 立体世界的创意实验、2026 年 AI 产业年终回顾，以及覆盖量化交易、短视频制作与游戏制作方向的 AI 实践；另一边有体积仅 0.5 MB 的远程工具 TailRemote 和 3 MB 的 Windows 11 外壳 Smooth，搭配苹果触屏版 MacBook Pro 的长测反馈。</p>
+</div><div class="filters"><button data-filter="all" aria-pressed="true">全部</button><button data-filter="ai" aria-pressed="false">AI</button><button data-filter="tech" aria-pressed="false">技术与开发</button><button data-filter="hardware" aria-pressed="false">数码硬件</button></div><section id="ai" data-part data-kind="cat" data-key="ai"><h4>AI</h4>
+<h3><a href="https://www.youtube.com/watch?v=8cnx66d8dJ0">给 AI 丢一张《清明上河图》，把长卷变成 1:1 立体北宋世界</a></h3>
+<p>来源：林亦LYi ｜ 北京时间 12-31 20:00 ｜ 播放 7.2 万
+作者把整幅 5.28 米长的《清明上河图》交给 AI 处理，将其重构为可以亲身走入的 1:1 立体北宋场景。这类二维名画到三维可漫游空间的转化，直观展示了生成式 AI 在场景重建与互动内容创作上的想象空间。</p>
+<h3><a href="https://www.youtube.com/watch?v=KY4A6v7QQ58">2026，AI 超过了人类：硅谷 101 视频年终回顾</a></h3>
+<p>来源：硅谷101 ｜ 北京时间 01-02 00:00 ｜ 播放 2.4 万
+这期年终混剪回顾了 2026 年科技圈的核心事件，涵盖 Anthropic 与 SpaceX 掀起的万亿美元级别 IPO 浪潮、AI 产业链上的财富增长与债务泡沫争议，以及开源大模型的崛起对硅谷前沿模型领先预期的冲击。</p>
+<h3><a href="https://www.youtube.com/watch?v=yrZ_UOu1_nM">用 AI 剪辑的工作室日常视频</a></h3>
+<p>来源：Joeman ｜ 北京时间 01-01 12:30 ｜ 播放 45.8 万
+创作者在《工作室日常廢片 ep18》中尝试使用 AI 完成整支视频剪辑，并与洋蔥、建文、bryce 共同出镜体验服饰合作款。视频本身即是 AI 剪辑工具介入日常娱乐内容生产的直观案例。</p>
+<h3><a href="https://www.youtube.com/watch?v=ziDW7HaQEDY">用 difratio 比较相对变化：AI 量化基础班第 17 讲</a></h3>
+<p>来源：AI量化邹老师 ｜ 发布于 9 小时前 ｜ 时长 10:47
+本条属于量化交易方向。课程通过代码演示如何从收盘价序列构造相对变化指标 difratio，并核查窗口参数与前几行输出，重点说明价格水平不同的品种为何不能直接比较涨跌点数。</p>
+<h3><a href="https://www.youtube.com/watch?v=rMtvUM7oqFk">量化研究与交易系统完整课程：Python、算法交易与 AI</a></h3>
+<p>来源：Manjunaath Quant Lab ｜ 发布于 8 小时前 ｜ 时长 17:55
+本条属于量化交易方向。这期英文教学视频围绕量化研究与交易系统展开，串联了 Python 编程、算法交易框架以及 AI 方法在研究流程中的应用，适合希望系统入门该领域的观众参考。</p>
+<h3><a href="https://www.youtube.com/watch?v=bP3eShNAeqw">标普与纳指 ETF 每日 AI 量化交易复盘：2026 年 12 月 31 日</a></h3>
+<p>来源：Samuel's Bigcoin AI Quant | S&amp;P 500 Day Trading ｜ 发布于 23 小时前 ｜ 时长 4:58
+本条属于量化交易方向。视频复盘了 2026 年最后一个交易日里 SPY 与 QQQ 的 AI 量化交易表现，记录了 +1.38% 的 FLEX 策略盈利、-2% 止损防守机制，以及原油标的 USO 上涨 4.50% 的盘面背景。</p>
+<h3><a href="https://www.youtube.com/watch?v=WwOkj4QnVuY">用 ChatGPT 搭配 CapCut 插件剪辑圣诞短片</a></h3>
+<p>来源：CryptoCareer ｜ 发布于 1 天前 ｜ 时长 7:52
+本条属于短视频制作方向。作者演示如何借助 ChatGPT 结合 CapCut 插件完成圣诞主题短片的剪辑流程，展示了大语言模型与主流短视频剪辑工具联动以降低成片门槛的实操方式。</p>
+<h3><a href="https://www.youtube.com/watch?v=0WuNrPclz8A">2026 跨向 2027 情侣 AI 视频剪辑与 Reels 教程</a></h3>
+<p>来源：Vi Editor ｜ 发布于 1 天前 ｜ 时长 3:26
+本条属于短视频制作方向。视频提供了一套面向新年主题的 Reels 短视频剪辑教程，结合 AI 视频编辑功能制作从 2026 过渡到 2027 的画面效果，节奏紧凑、便于快速复现。</p>
+<h3><a href="https://www.youtube.com/watch?v=2U2KdaRwt7c">盘点 17 款 AI 造出的疯狂游戏与大模型对游戏开发门槛的影响</a></h3>
+<p>来源：进化中的阿陈 ｜ 发布于 1 天前 ｜ 时长 9:13
+本条属于游戏制作方向。作者集中盘点了 17 款借助 AI 制作的游戏案例，并结合 GPT-6.3 Astra 与 Claude Opus 5.6 的登场，探讨 AI 工具链正在如何改变个人开发者制作高质量游戏的门槛与工作流。</p>
+</section><section id="tech" data-part data-kind="cat" data-key="tech"><h4>技术与开发</h4>
+<h3><a href="https://www.youtube.com/watch?v=KkILXS70dpg">0.5 MB 开源远程工具 TailRemote，浏览器直连家中电脑</a></h3>
+<p>来源：PAPAYA 電腦教室 ｜ 北京时间 01-01 10:06 ｜ 播放 11.4 万
+视频完整演示了如何配合 Tailscale 的加密组网，安装体积仅 0.5 MB 的开源工具 TailRemote，实现通过手机、平板或任意浏览器远端操控家中电脑，并支持双端复制文字与文件、休眠唤醒和工具列自定义。</p>
+<h3><a href="https://www.youtube.com/watch?v=vutMIzYXHhc">3 MB 开源系统外壳 Smooth，让老旧电脑上的 Windows 11 更流畅</a></h3>
+<p>来源：零度解说 ｜ 北京时间 01-01 19:52 ｜ 播放 7.7 万
+本期介绍了仅 3 MB 的开源项目 Smooth，该工具通过重写 Windows 11 系统外壳来减轻老旧设备的运行负担，视频中展示了项目资源与打包方式，适合想为旧电脑减负的玩家了解。</p>
+</section><section id="hardware" data-part data-kind="cat" data-key="hardware"><h4>数码硬件</h4>
+<h3><a href="https://www.youtube.com/watch?v=8uOdawdkKWo">苹果 MacBook Pro 触屏版长期使用体验评估</a></h3>
+<p>来源：TESTV ｜ 北京时间 01-01 10:00 ｜ 播放 5.0 万
+在《值不值得买》第 752 期节目中，评测者围绕苹果 2026 年推出的 MacBook Pro 触屏版给出了长时间使用后的反馈，直言在日常笔记本形态下，这块触摸屏的实际用处有限。</p>
+<h3><a href="https://www.youtube.com/watch?v=-m_M1XYuFpI">2027 年首款产品开箱与问答 Vlog</a></h3>
+<p>来源：大耳朵TV ｜ 北京时间 01-01 20:28 ｜ 播放 6.4 万
+这是一期无广告的新年日常 Vlog，前半段记录了 2027 年第一天的生活片段，并在后半段带来年度首款产品开箱及观众问答环节，氛围轻松自然。</p>
+</section><div class="tags"><a href="/tags/YouTube-日报/">#YouTube 日报</a></div></article><section class="wx-share-entry wrap" data-wx-share-entry data-card-title="YouTube 日报 · 1 月 2 日：AI造清明上河图与Smooth" data-card-desc="跨年之际，今天的 YouTube 精选聚焦 AI 应用落地与轻量开源工具：一边有用 AI 将《清明上河图》还原为 1:1 立体世界的创意实验、2026 年 AI 产业年终回顾，以及" data-card-kicker="YouTube 日报 · 2027-01-02" data-card-url="https://clarklu.com/p/youtube-daily-2027-01-02.html" data-card-file="p-youtube-daily-2027-01-02"><img class="wx-share-cover" src="/share/cover-youtube-daily.png" width="56" height="56" alt="YouTube 日报 · 1 月 2 日：AI造清明上河图与Smooth 分享缩略图" loading="eager"><div class="wx-share-text"><strong>分享本页</strong><span>生成图片卡片，长按保存或转发到微信</span></div><button type="button" class="wx-share-btn" data-wx-share-open>微信分享</button></section></main><footer class="wrap"><span>克拉克手记 · 克拉克</span><a href="/archives/">搜索与归档</a><a href="/atom.xml">RSS ↗</a></footer><script type="module" src="/_astro/_...route_.astro_astro_type_script_index_0_lang.08AXky_O.js"></script><dialog class="site-search" id="site-search" data-site-search aria-label="全站搜索"><div class="site-search-panel"><div class="site-search-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><input type="text" data-search-input placeholder="搜索标题或正文，多个关键词用空格分隔…" aria-label="搜索关键词" role="combobox" aria-expanded="true" aria-controls="site-search-results" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"><button type="button" class="site-search-close" data-search-close aria-label="关闭搜索"><kbd aria-hidden="true">Esc</kbd></button></div><div class="site-search-status-row"><div class="site-search-status" data-search-status aria-live="polite"></div><button type="button" class="site-search-share" data-search-share hidden>复制搜索链接</button></div><ul class="site-search-results" id="site-search-results" data-search-results role="listbox" aria-label="搜索结果"></ul><div class="site-search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span><a href="/archives/">搜索与归档 →</a></div></div></dialog><script defer src="/site-search.js"></script></body></html>

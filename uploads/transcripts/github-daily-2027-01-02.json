@@ -1,0 +1,336 @@
+{
+  "slug": "github-daily-2027-01-02",
+  "duration": 302.592,
+  "generatedDuration": 302.592,
+  "cues": [
+    {
+      "start": 0.1,
+      "end": 5.062,
+      "text": "大家好，这里是 2027 年 1 月 2 日 的 GitHub 开源日报。"
+    },
+    {
+      "start": 5.012,
+      "end": 8.512,
+      "text": "新年伊始，开源社区依然非常活跃。"
+    },
+    {
+      "start": 8.512,
+      "end": 18.475,
+      "text": "今天的十二条精选内容涵盖智能体与推理框架更新、垂直领域的 AI 应用，以及多款颇具新意的跨端与效率工具。"
+    },
+    {
+      "start": 18.475,
+      "end": 20.925,
+      "text": "我们先从 AI 板块说起。"
+    },
+    {
+      "start": 20.925,
+      "end": 26.65,
+      "text": "Hermes Agent v1.1.3 稳定版发布，合入 1,691 个 PR。"
+    },
+    {
+      "start": 26.65,
+      "end": 44.812,
+      "text": "来自 NousResearch 的 Hermes Agent 在北京时间 1 月 2 日凌晨 3 点 26 分推出了 1.1.3 补丁稳定版，将自 1.1.2 以来合并的 1,691 个拉取请求打包进全渠道发行版，同步覆盖 macOS 与 Windows 等桌面客户端。"
+    },
+    {
+      "start": 44.812,
+      "end": 51.562,
+      "text": "llama.cpp b13894 优化 CUDA 端 MXFP4 算子内存对齐。"
+    },
+    {
+      "start": 51.562,
+      "end": 73.85,
+      "text": "同样在 1 月 2 日清晨 5 点 24 分，ggml-org 的 llama.cpp 更新到 b13894，在 MMVQ 和 MMQ 中为 CUDA 的 MXFP4 计算启用了对齐的 32 位内存加载，同时按评审意见保持 AMD 端配置为 vdr 等于 2，兼顾了性能与多平台稳定性。"
+    },
+    {
+      "start": 73.85,
+      "end": 80.475,
+      "text": "MCP 官方 Servers 发布 v2.11.0，文件系统包升至 3.0.0。"
+    },
+    {
+      "start": 80.475,
+      "end": 96.1,
+      "text": "北京时间 1 月 2 日 5 点 21 分，Model Context Protocol 官方参考服务集合发布 2.11.0 版本，发布清单显示文件系统服务包已来到 3.0.0，而 server-everything 仍保持在 2.5.1。"
+    },
+    {
+      "start": 96.1,
+      "end": 102.6,
+      "text": "FastMCP TypeScript v1.22.0 调整 OpenAPI 文本资源读取方式。"
+    },
+    {
+      "start": 102.6,
+      "end": 123.837,
+      "text": "PrefectHQ 的 FastMCP 在 1 月 1 日上午 10 点 56 分推进 OpenAPI 迁移，YAML、XML、JavaScript 以及 NDJSON 等文本资源体改为直接读取 text 字段，不再对 blob 做 base64 解码，而 SVG 和无法解码的内容依然保留 blob 处理。"
+    },
+    {
+      "start": 123.837,
+      "end": 128.712,
+      "text": "Lumibot v4.6.155 修复加密回测循环性能问题。"
+    },
+    {
+      "start": 128.712,
+      "end": 140.525,
+      "text": "Lumiwealth 的 Python 交易框架 Lumibot 支持 AI 智能体直接下单，覆盖十二家券商的股票、期权、期货、外汇、加密资产与预测市场。"
+    },
+    {
+      "start": 140.525,
+      "end": 151.562,
+      "text": "北京时间 1 月 2 日 5 点 22 分发布的 4.6.155 版本，修复了稀疏及未上线 CCXT 加密资产回测时的速度循环问题。"
+    },
+    {
+      "start": 151.562,
+      "end": 157.35,
+      "text": "Video Prompt Hub：收录 6,279 条 AI 视频提示词的开源画廊。"
+    },
+    {
+      "start": 157.35,
+      "end": 175.812,
+      "text": "这个基于 JavaScript 的零依赖静态画廊与开放数据集，汇集了 6,279 条附带真实预览的 AI 视频提示词，覆盖 Seedance 2.5、Veo 3.1、Sora 2、Kling 4.0、Muse Video、Hailuo 和 Wan 3.0 等主流模型。"
+    },
+    {
+      "start": 175.812,
+      "end": 182.562,
+      "text": "wet-pixels v0.3.0-alpha.1：带动态光影的 AI 像素美术工具包。"
+    },
+    {
+      "start": 182.562,
+      "end": 188.862,
+      "text": "DeadInternetStudios 在北京时间 1 月 2 日凌晨 2 点 53 分发布了新预览版。"
+    },
+    {
+      "start": 188.862,
+      "end": 204.35,
+      "text": "作为面向游戏引擎的 AI 智能体技能与 Python 工具包，它可在 Godot 中实现实时 3D 光照与天气效果，这次更新带来了 25 组特效家族、43 种风格和两支全新短片演示。"
+    },
+    {
+      "start": 204.35,
+      "end": 208.662,
+      "text": "接下来我们看看技术与开发方向的三条动态。"
+    },
+    {
+      "start": 208.662,
+      "end": 213.937,
+      "text": "OpenCode 推出 Rust 编写的新终端客户端 opencode-native 预览版。"
+    },
+    {
+      "start": 213.937,
+      "end": 222.262,
+      "text": "北京时间 1 月 2 日凌晨 3 点 21 分，anomalyco 为 OpenCode 带来了用 Rust 编写的新终端客户端。"
+    },
+    {
+      "start": 222.262,
+      "end": 229.775,
+      "text": "它的外观与交互和原版 TUI 一致，下载包内已经自带共用服务端，目前处于预览阶段。"
+    },
+    {
+      "start": 229.775,
+      "end": 233.912,
+      "text": "tinydroid：仅需 50 MB 内存的 Rust 安卓模拟器。"
+    },
+    {
+      "start": 233.912,
+      "end": 244.862,
+      "text": "这个开源项目无需虚拟机，直接用单进程运行 Android 11 应用，内存占用只有 50 MB，同时支持 Windows、Linux 和浏览器端。"
+    },
+    {
+      "start": 244.862,
+      "end": 249.675,
+      "text": "WinDroid：在安卓普通应用内原生运行 Windows 10 Mobile。"
+    },
+    {
+      "start": 249.675,
+      "end": 260.187,
+      "text": "这个 C++ 项目不需要 Root 权限，也不用虚拟机，就能在安卓设备的普通应用里原生跑起未修改的 ARM64 版 Windows 10 Mobile。"
+    },
+    {
+      "start": 260.187,
+      "end": 263.712,
+      "text": "最后是工具与效率板块的两个项目。"
+    },
+    {
+      "start": 263.712,
+      "end": 268.1,
+      "text": "bleed：面向人与智能体的浏览器多合一设计画布。"
+    },
+    {
+      "start": 268.1,
+      "end": 281.925,
+      "text": "同样来自 anomalyco 的 bleed 把排版布局、照片编辑、实时着色器和代码放进同一块浏览器画布里，既适合人直接操作，也方便智能体协作，而且免费、免登录。"
+    },
+    {
+      "start": 281.925,
+      "end": 287.087,
+      "text": "Kaban：支持多窗口独立环境配置的 Mac 浏览器与工作区。"
+    },
+    {
+      "start": 287.087,
+      "end": 297.4,
+      "text": "这个基于 WebKit 的 Swift 项目让每个窗口都拥有独立的 Cookie、代理和密码配置，还内置了文档、表格、笔记和邮件功能。"
+    },
+    {
+      "start": 297.4,
+      "end": 302.537,
+      "text": "以上就是今天的 GitHub 开源日报，感谢收听，我们下期再见。"
+    }
+  ],
+  "topics": [
+    {
+      "fromCue": 4,
+      "toCue": 5,
+      "start": 20.925,
+      "end": 44.812,
+      "items": [
+        {
+          "id": "09b1fc2c5c61be336157",
+          "title": "Hermes Agent v1.1.3 稳定版发布，合入 1,691 个 PR",
+          "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.3"
+        }
+      ]
+    },
+    {
+      "fromCue": 6,
+      "toCue": 7,
+      "start": 44.812,
+      "end": 73.85,
+      "items": [
+        {
+          "id": "3781be3894bb49c82566",
+          "title": "llama.cpp b13894 优化 CUDA 端 MXFP4 算子内存对齐",
+          "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13894"
+        }
+      ]
+    },
+    {
+      "fromCue": 8,
+      "toCue": 9,
+      "start": 73.85,
+      "end": 96.1,
+      "items": [
+        {
+          "id": "d7a3f6511f3957ba098f",
+          "title": "MCP 官方 Servers 发布 v2.11.0，文件系统包升至 3.0.0",
+          "url": "https://github.com/modelcontextprotocol/servers/releases/tag/v2.11.0"
+        }
+      ]
+    },
+    {
+      "fromCue": 10,
+      "toCue": 11,
+      "start": 96.1,
+      "end": 123.837,
+      "items": [
+        {
+          "id": "ae458ea1f661f2d37ae0",
+          "title": "FastMCP TypeScript v1.22.0 调整 OpenAPI 文本资源读取方式",
+          "url": "https://github.com/PrefectHQ/fastmcp/releases/tag/%40prefecthq/fastmcp-ts%401.22.0"
+        }
+      ]
+    },
+    {
+      "fromCue": 12,
+      "toCue": 14,
+      "start": 123.837,
+      "end": 151.562,
+      "items": [
+        {
+          "id": "a617c119044bcbc81b2f",
+          "title": "Lumibot v4.6.155 修复加密回测循环性能问题",
+          "url": "https://github.com/Lumiwealth/lumibot/releases/tag/v4.6.155"
+        }
+      ]
+    },
+    {
+      "fromCue": 15,
+      "toCue": 16,
+      "start": 151.562,
+      "end": 175.812,
+      "items": [
+        {
+          "id": "2e1b977c883ce59f0e49",
+          "title": "Video Prompt Hub：收录 6,279 条 AI 视频提示词的开源画廊",
+          "url": "https://github.com/lukaizj/video-prompt-hub"
+        }
+      ]
+    },
+    {
+      "fromCue": 17,
+      "toCue": 19,
+      "start": 175.812,
+      "end": 204.35,
+      "items": [
+        {
+          "id": "affb20f918a65b3826eb",
+          "title": "wet-pixels v0.3.0-alpha.1：带动态光影的 AI 像素美术工具包",
+          "url": "https://github.com/DeadInternetStudios/wet-pixels/releases/tag/v0.3.0-alpha.1"
+        }
+      ]
+    },
+    {
+      "fromCue": 21,
+      "toCue": 23,
+      "start": 208.662,
+      "end": 229.775,
+      "items": [
+        {
+          "id": "7dd417b4c37a8ab795ca",
+          "title": "OpenCode 推出 Rust 编写的新终端客户端 opencode-native 预览版",
+          "url": "https://github.com/anomalyco/opencode/releases/tag/cli-rs-v0.1.0-preview.12"
+        }
+      ]
+    },
+    {
+      "fromCue": 24,
+      "toCue": 25,
+      "start": 229.775,
+      "end": 244.862,
+      "items": [
+        {
+          "id": "0f66532544c9da1c438a",
+          "title": "tinydroid：仅需 50 MB 内存的 Rust 安卓模拟器",
+          "url": "https://github.com/zhinea/tinydroid"
+        }
+      ]
+    },
+    {
+      "fromCue": 26,
+      "toCue": 27,
+      "start": 244.862,
+      "end": 260.187,
+      "items": [
+        {
+          "id": "9d9e0df7d93b721ecac1",
+          "title": "WinDroid：在安卓普通应用内原生运行 Windows 10 Mobile",
+          "url": "https://github.com/WindySha/WinDroid"
+        }
+      ]
+    },
+    {
+      "fromCue": 29,
+      "toCue": 30,
+      "start": 263.712,
+      "end": 281.925,
+      "items": [
+        {
+          "id": "e5c5875da5470bbacb7f",
+          "title": "bleed：面向人与智能体的浏览器多合一设计画布",
+          "url": "https://github.com/anomalyco/bleed"
+        }
+      ]
+    },
+    {
+      "fromCue": 31,
+      "toCue": 32,
+      "start": 281.925,
+      "end": 297.4,
+      "items": [
+        {
+          "id": "105ad934b33eb9b3339c",
+          "title": "Kaban：支持多窗口独立环境配置的 Mac 浏览器与工作区",
+          "url": "https://github.com/AffPapa/Kaban"
+        }
+      ]
+    }
+  ],
+  "topicSchemaVersion": 1
+}

@@ -1,0 +1,349 @@
+{
+  "slug": "hn-daily-2027-01-02",
+  "duration": 237.36,
+  "generatedDuration": 237.36,
+  "cues": [
+    {
+      "start": 0.1,
+      "end": 4.75,
+      "text": "大家好，这里是 2027 年 1 月 2 日 的 Hacker News 日报。"
+    },
+    {
+      "start": 4.7,
+      "end": 15.987,
+      "text": "新年的第一批社区热议已经出炉，今天的榜单聚焦在模型发布、AI 工具隐私与许可边界、本地推理，以及开发技巧和硬件安全。"
+    },
+    {
+      "start": 15.987,
+      "end": 22.962,
+      "text": "下面按 AI、技术与开发、科学与工程三个板块，为你带来 13 条精选内容。"
+    },
+    {
+      "start": 22.962,
+      "end": 25.35,
+      "text": "首先来看 AI 板块。"
+    },
+    {
+      "start": 25.35,
+      "end": 27.287,
+      "text": "Grok 5 正式亮相。"
+    },
+    {
+      "start": 27.287,
+      "end": 36.637,
+      "text": "这条消息登上今日榜首，收获一千一百九十七赞和八百三十四条评论，成为社区开年最受关注的模型动态之一。"
+    },
+    {
+      "start": 36.637,
+      "end": 40.775,
+      "text": "Tell HN：Opus 5.5 正激进地检查许可证。"
+    },
+    {
+      "start": 40.775,
+      "end": 54.462,
+      "text": "有开发者反馈 Opus 5.5 在许可证检查方面表现得格外严格，这条帖子拿下八百八十三赞和六百二十九条评论，大家主要在讨论合规策略对日常工作流的影响。"
+    },
+    {
+      "start": 54.462,
+      "end": 58.2,
+      "text": "Ask HN：有哪些好用的 Claude 替代方案？"
+    },
+    {
+      "start": 58.2,
+      "end": 69.662,
+      "text": "随着相关使用体验讨论升温，社区再次发起了替代方案征集帖，收获五百三十一赞和三百四十五条评论，不少开发者分享了切换模型的思路。"
+    },
+    {
+      "start": 69.662,
+      "end": 72.337,
+      "text": "TRELLIS.3 项目页面上线。"
+    },
+    {
+      "start": 72.337,
+      "end": 83.137,
+      "text": "微软在 GitHub Pages 发布了 TRELLIS.3 项目页，获得四百七十三赞和一百五十二条评论，延续了社区对前沿开源研究项目的关注。"
+    },
+    {
+      "start": 83.137,
+      "end": 86.162,
+      "text": "“够用就行”的 Mac 本地推理实践。"
+    },
+    {
+      "start": 86.162,
+      "end": 98.3,
+      "text": "这篇文章拿下二百七十八赞和一百五十八条评论，探讨了如何在 Mac 上搭建够用的本地推理方案，强调在隐私、成本与可用性之间找到平衡。"
+    },
+    {
+      "start": 98.3,
+      "end": 105.062,
+      "text": "AI 视频 MCP 服务 v0.3.1：免鉴权美元定价与 SSRF 防护。"
+    },
+    {
+      "start": 105.062,
+      "end": 118.475,
+      "text": "一篇技术笔记介绍了 AI 视频生成 MCP 服务在 v0.3.1 版本中的免鉴权美元定价机制与 SSRF 安全防护，并演示了面向 Claude 和 Cursor 的接入方式。"
+    },
+    {
+      "start": 118.475,
+      "end": 123.45,
+      "text": "递归式游戏决策与道德困境：学习玩家思维方式的 AI。"
+    },
+    {
+      "start": 123.45,
+      "end": 134.937,
+      "text": "这个项目探索了在游戏设计中引入递归式决策与道德困境机制，让 AI 逐步学习玩家的思考方式，为互动叙事提供了轻量实验思路。"
+    },
+    {
+      "start": 134.937,
+      "end": 137.725,
+      "text": "接下来是技术与开发板块。"
+    },
+    {
+      "start": 137.725,
+      "end": 141.487,
+      "text": "The Last Shelf：去中心化保存安娜的档案。"
+    },
+    {
+      "start": 141.487,
+      "end": 151.612,
+      "text": "该项目获得一千零一十六赞和二百二十一条评论，社区围绕数字资源的长期保存架构与去中心化方案展开了热烈讨论。"
+    },
+    {
+      "start": 151.612,
+      "end": 156.737,
+      "text": "Codex Desktop 被曝关闭分析后仍发送原始 Git diff。"
+    },
+    {
+      "start": 156.737,
+      "end": 169.65,
+      "text": "GitHub 上的一份 Issue 报告指出，Codex Desktop 在关闭分析选项的情况下仍会向分析接口发送原始 Git diff，这一隐私隐患迅速获得九百六十七赞关注。"
+    },
+    {
+      "start": 169.65,
+      "end": 172.725,
+      "text": "localhost 自带自动子域名特性。"
+    },
+    {
+      "start": 172.725,
+      "end": 182.35,
+      "text": "这篇实用开发技巧获得七百六十四赞和一百七十四条评论，介绍了利用自动子域名简化本地多站点调试的方法。"
+    },
+    {
+      "start": 182.35,
+      "end": 186.862,
+      "text": "OoOpsie：直观观看 CPU 如何乱序执行代码。"
+    },
+    {
+      "start": 186.862,
+      "end": 197.537,
+      "text": "这个交互式可视化工具收获二百六十七赞，能够以数组求和等示例展示 CPU 的乱序执行流程，适合学习计算机体系结构。"
+    },
+    {
+      "start": 197.537,
+      "end": 201.087,
+      "text": "最后看两条科学与工程板块的消息。"
+    },
+    {
+      "start": 201.087,
+      "end": 206.175,
+      "text": "亚马逊在售玩具手机被发现内置隐蔽回传与发短信程序。"
+    },
+    {
+      "start": 206.175,
+      "end": 216.85,
+      "text": "一篇分析博文披露了消费级玩具手机固件中的隐蔽行为，获得三百一十七赞和一百零九条评论，再次敲响硬件安全警钟。"
+    },
+    {
+      "start": 216.85,
+      "end": 219.775,
+      "text": "Optimus Gen 3 踢足球视频演示。"
+    },
+    {
+      "start": 219.775,
+      "end": 229.925,
+      "text": "这条视频获得二百六十四赞和四百二十四条评论，社区围绕人形机器人的运动控制能力与工程落地节奏展开了热议。"
+    },
+    {
+      "start": 229.925,
+      "end": 235.037,
+      "text": "以上就是今天 2027 年 1 月 2 日 Hacker News 日报的全部内容。"
+    },
+    {
+      "start": 235.037,
+      "end": 237.3,
+      "text": "感谢收听，我们明天见。"
+    }
+  ],
+  "topics": [
+    {
+      "fromCue": 4,
+      "toCue": 5,
+      "start": 25.35,
+      "end": 36.637,
+      "items": [
+        {
+          "id": "e660e8335852f4c72c99",
+          "title": "Grok 5 正式亮相",
+          "url": "https://spacexsi.com/news/grok-5"
+        }
+      ]
+    },
+    {
+      "fromCue": 6,
+      "toCue": 7,
+      "start": 36.637,
+      "end": 54.462,
+      "items": [
+        {
+          "id": "0947e400771a948c10fa",
+          "title": "Tell HN：Opus 5.5 正激进地检查许可证",
+          "url": "https://news.ycombinator.com/item?id=51139671"
+        }
+      ]
+    },
+    {
+      "fromCue": 8,
+      "toCue": 9,
+      "start": 54.462,
+      "end": 69.662,
+      "items": [
+        {
+          "id": "ae05df79eb1da43a67c1",
+          "title": "Ask HN：有哪些好用的 Claude 替代方案？",
+          "url": "https://news.ycombinator.com/item?id=51139409"
+        }
+      ]
+    },
+    {
+      "fromCue": 10,
+      "toCue": 11,
+      "start": 69.662,
+      "end": 83.137,
+      "items": [
+        {
+          "id": "214049464bb3134c62c9",
+          "title": "TRELLIS.3 项目页面上线",
+          "url": "https://microsoft.github.io/TRELLIS.3/"
+        }
+      ]
+    },
+    {
+      "fromCue": 12,
+      "toCue": 13,
+      "start": 83.137,
+      "end": 98.3,
+      "items": [
+        {
+          "id": "26f3e906c4ac62af94a7",
+          "title": "“够用就行”的 Mac 本地推理实践",
+          "url": "https://wwws.nightwatchcybersecurity.com/2026/12/31/good-enough-local-inference-on-mac/"
+        }
+      ]
+    },
+    {
+      "fromCue": 14,
+      "toCue": 15,
+      "start": 98.3,
+      "end": 118.475,
+      "items": [
+        {
+          "id": "9c62593d7cbb5daa1fa2",
+          "title": "AI 视频 MCP 服务 v0.3.1：免鉴权美元定价与 SSRF 防护",
+          "url": "https://wyun100.github.io/ai-video-mcp-cookbook/posts/mcp-server-zero-auth-usd-pricing-and-video-generation-claude-cursor/"
+        }
+      ]
+    },
+    {
+      "fromCue": 16,
+      "toCue": 17,
+      "start": 118.475,
+      "end": 134.937,
+      "items": [
+        {
+          "id": "ccd9d48c1c04c1b229be",
+          "title": "递归式游戏决策与道德困境：学习玩家思维方式的 AI",
+          "url": "https://sekor.eu.org/vibe-ml/"
+        }
+      ]
+    },
+    {
+      "fromCue": 19,
+      "toCue": 20,
+      "start": 137.725,
+      "end": 151.612,
+      "items": [
+        {
+          "id": "73145704a427db63b765",
+          "title": "The Last Shelf：去中心化保存安娜的档案",
+          "url": "https://thelastshelf.org/"
+        }
+      ]
+    },
+    {
+      "fromCue": 21,
+      "toCue": 22,
+      "start": 151.612,
+      "end": 169.65,
+      "items": [
+        {
+          "id": "46859f289ead9941e286",
+          "title": "Codex Desktop 被曝关闭分析后仍发送原始 Git diff",
+          "url": "https://github.com/openai/codex/issues/71902"
+        }
+      ]
+    },
+    {
+      "fromCue": 23,
+      "toCue": 24,
+      "start": 169.65,
+      "end": 182.35,
+      "items": [
+        {
+          "id": "838d8088c9b64f1d5f6f",
+          "title": "localhost 自带自动子域名特性",
+          "url": "https://charemza.name/blog/posts/development/tips/subdomains-of-localhost/"
+        }
+      ]
+    },
+    {
+      "fromCue": 25,
+      "toCue": 26,
+      "start": 182.35,
+      "end": 197.537,
+      "items": [
+        {
+          "id": "21a0aab0845252b7ee3c",
+          "title": "OoOpsie：直观观看 CPU 如何乱序执行代码",
+          "url": "https://ooopsie.dev/#program=sum-array"
+        }
+      ]
+    },
+    {
+      "fromCue": 28,
+      "toCue": 29,
+      "start": 201.087,
+      "end": 216.85,
+      "items": [
+        {
+          "id": "fd23440c609016e72d72",
+          "title": "亚马逊在售玩具手机被发现内置隐蔽回传与发短信程序",
+          "url": "https://aaddrick.com/blog/a-toy-phone-that-knows-how-to-phone-home"
+        }
+      ]
+    },
+    {
+      "fromCue": 30,
+      "toCue": 31,
+      "start": 216.85,
+      "end": 229.925,
+      "items": [
+        {
+          "id": "9e35191ff81a2fc5fc92",
+          "title": "Optimus Gen 3 踢足球视频演示",
+          "url": "https://www.youtube.com/watch?v=QdqXwaX1sqg"
+        }
+      ]
+    }
+  ],
+  "topicSchemaVersion": 1
+}

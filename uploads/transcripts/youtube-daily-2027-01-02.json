@@ -1,0 +1,414 @@
+{
+  "slug": "youtube-daily-2027-01-02",
+  "duration": 286.92,
+  "generatedDuration": 286.92,
+  "cues": [
+    {
+      "start": 0.1,
+      "end": 4.6,
+      "text": "大家好，这里是 2027 年 1 月 2 日 的 YouTube 日报。"
+    },
+    {
+      "start": 4.55,
+      "end": 21.65,
+      "text": "今天一共有 13 条精选内容，前半段围绕 AI 应用展开，覆盖创意生成、行业回顾、量化交易、短视频制作与游戏制作方向；后半段带来两款极轻量的开源系统工具，以及两则数码硬件体验内容。"
+    },
+    {
+      "start": 21.65,
+      "end": 23.6,
+      "text": "下面我们逐一来看。"
+    },
+    {
+      "start": 23.6,
+      "end": 30.837,
+      "text": "首先看第一条：给 AI 丢一张《清明上河图》，把长卷变成 1:1 立体北宋世界。"
+    },
+    {
+      "start": 30.837,
+      "end": 32.637,
+      "text": "来自林亦LYi。"
+    },
+    {
+      "start": 32.637,
+      "end": 46.487,
+      "text": "作者把整幅 5.28 米长的经典画卷交给 AI 处理，将其重构为可以亲身走入的 1:1 立体北宋场景，让人直观看到生成式 AI 在二维转三维空间上的潜力。"
+    },
+    {
+      "start": 46.487,
+      "end": 52.287,
+      "text": "第二条：2026，AI 超过了人类：硅谷 101 视频年终回顾。"
+    },
+    {
+      "start": 52.287,
+      "end": 69.05,
+      "text": "这期年终混剪梳理了过去一年科技圈的关键节点，包括 Anthropic 与 SpaceX 掀起的万亿美元级别 IPO 浪潮、AI 产业链上的财富与泡沫讨论，以及开源大模型崛起对硅谷前沿模型预期带来的冲击。"
+    },
+    {
+      "start": 69.05,
+      "end": 73.05,
+      "text": "第三条：用 AI 剪辑的工作室日常视频。"
+    },
+    {
+      "start": 73.05,
+      "end": 76.337,
+      "text": "来自 Joeman，播放量达 45.8 万。"
+    },
+    {
+      "start": 76.337,
+      "end": 86.262,
+      "text": "创作者在工作室日常第 18 期里尝试用 AI 完成整支视频剪辑，为日常娱乐内容的剪辑流程提供了一次直观样本。"
+    },
+    {
+      "start": 86.262,
+      "end": 90.25,
+      "text": "接下来是 AI 在量化交易方向的 3 条内容。"
+    },
+    {
+      "start": 90.25,
+      "end": 95.337,
+      "text": "用 difratio 比较相对变化：AI 量化基础班第 17 讲。"
+    },
+    {
+      "start": 95.337,
+      "end": 97.8,
+      "text": "来自 AI量化邹老师。"
+    },
+    {
+      "start": 97.8,
+      "end": 109.437,
+      "text": "课程通过代码从收盘价序列构造相对变化指标，核查窗口参数和输出结果，帮助理解不同价格水平的品种为何不能直接比点数。"
+    },
+    {
+      "start": 109.437,
+      "end": 114.812,
+      "text": "量化研究与交易系统完整课程：Python、算法交易与 AI。"
+    },
+    {
+      "start": 114.812,
+      "end": 117.025,
+      "text": "来自 Manjunaath Quant Lab。"
+    },
+    {
+      "start": 117.025,
+      "end": 125.525,
+      "text": "这期英文教程将 Python、算法交易与 AI 方法串联起来，适合想系统了解量化研究框架的观众。"
+    },
+    {
+      "start": 125.525,
+      "end": 131.862,
+      "text": "标普与纳指 ETF 每日 AI 量化交易复盘：2026 年 12 月 31 日。"
+    },
+    {
+      "start": 131.862,
+      "end": 134.537,
+      "text": "来自 Samuel's Bigcoin AI Quant。"
+    },
+    {
+      "start": 134.537,
+      "end": 148.3,
+      "text": "节目记录了年末最后一个交易日 SPY 与 QQQ 的表现，包括 1.38% 的 FLEX 策略盈利、2% 止损防守，以及原油 USO 上涨 4.50% 的市场背景。"
+    },
+    {
+      "start": 148.3,
+      "end": 152.325,
+      "text": "再来看 AI 在短视频制作方向的 2 条教程。"
+    },
+    {
+      "start": 152.325,
+      "end": 156.837,
+      "text": "用 ChatGPT 搭配 CapCut 插件剪辑圣诞短片。"
+    },
+    {
+      "start": 156.837,
+      "end": 158.737,
+      "text": "来自 CryptoCareer。"
+    },
+    {
+      "start": 158.737,
+      "end": 168.262,
+      "text": "作者演示如何让 ChatGPT 联动 CapCut 插件来完成短片剪辑，展示了大模型配合主流剪辑工具的实操思路。"
+    },
+    {
+      "start": 168.262,
+      "end": 173.475,
+      "text": "2026 跨向 2027 情侣 AI 视频剪辑与 Reels 教程。"
+    },
+    {
+      "start": 173.475,
+      "end": 175.15,
+      "text": "来自 Vi Editor。"
+    },
+    {
+      "start": 175.15,
+      "end": 184.2,
+      "text": "这是一段 3 分多钟的新年主题剪辑教程，借助 AI 视频编辑制作跨年转场效果，步骤简洁易上手。"
+    },
+    {
+      "start": 184.2,
+      "end": 187.725,
+      "text": "然后是 AI 在游戏制作方向的观察。"
+    },
+    {
+      "start": 187.725,
+      "end": 193.9,
+      "text": "盘点 17 款 AI 造出的疯狂游戏与大模型对游戏开发门槛的影响。"
+    },
+    {
+      "start": 193.9,
+      "end": 196.037,
+      "text": "来自进化中的阿陈。"
+    },
+    {
+      "start": 196.037,
+      "end": 209.412,
+      "text": "作者梳理了 17 款 AI 辅助打造的游戏案例，并结合 GPT-6.3 Astra 与 Claude Opus 5.6 的登场，讨论个人开发者做游戏的门槛正在发生怎样的变化。"
+    },
+    {
+      "start": 209.412,
+      "end": 214.6,
+      "text": "来到技术与开发板块，今天有两款非常克制的开源小工具。"
+    },
+    {
+      "start": 214.6,
+      "end": 219.512,
+      "text": "0.5 MB 开源远程工具 TailRemote，浏览器直连家中电脑。"
+    },
+    {
+      "start": 219.512,
+      "end": 223.5,
+      "text": "来自 PAPAYA 電腦教室，播放量 11.4 万。"
+    },
+    {
+      "start": 223.5,
+      "end": 234.65,
+      "text": "教程演示了配合 Tailscale 加密组网，只需打开手机或平板浏览器就能远程控制电脑，并支持双端复制文字与文件、休眠唤醒。"
+    },
+    {
+      "start": 234.65,
+      "end": 240.425,
+      "text": "3 MB 开源系统外壳 Smooth，让老旧电脑上的 Windows 11 更流畅。"
+    },
+    {
+      "start": 240.425,
+      "end": 242.162,
+      "text": "来自零度解说。"
+    },
+    {
+      "start": 242.162,
+      "end": 248.975,
+      "text": "该开源项目通过重写系统外壳来减轻老旧设备负担，并介绍了相关打包方法。"
+    },
+    {
+      "start": 248.975,
+      "end": 252.15,
+      "text": "最后是数码硬件板块的两条内容。"
+    },
+    {
+      "start": 252.15,
+      "end": 256.112,
+      "text": "苹果 MacBook Pro 触屏版长期使用体验评估。"
+    },
+    {
+      "start": 256.112,
+      "end": 260.212,
+      "text": "来自 TESTV《值不值得买》第 752 期。"
+    },
+    {
+      "start": 260.212,
+      "end": 266.912,
+      "text": "经过长时间体验后，评测者认为在传统笔记本形态下，触控屏的实际用处有限。"
+    },
+    {
+      "start": 266.912,
+      "end": 270.662,
+      "text": "2027 年首款产品开箱与问答 Vlog。"
+    },
+    {
+      "start": 270.662,
+      "end": 272.587,
+      "text": "来自大耳朵TV。"
+    },
+    {
+      "start": 272.587,
+      "end": 279.975,
+      "text": "这期无广告新年 Vlog 记录了新年第一天的生活，并在后半段带来开箱和观众问答。"
+    },
+    {
+      "start": 279.975,
+      "end": 286.862,
+      "text": "以上就是今天 2027 年 1 月 2 日 YouTube 日报的全部内容，感谢收听，我们下期见。"
+    }
+  ],
+  "topics": [
+    {
+      "fromCue": 3,
+      "toCue": 5,
+      "start": 23.6,
+      "end": 46.487,
+      "items": [
+        {
+          "id": "e2a79d0b5f85e670716e",
+          "title": "给 AI 丢一张《清明上河图》，把长卷变成 1:1 立体北宋世界",
+          "url": "https://www.youtube.com/watch?v=8cnx66d8dJ0"
+        }
+      ]
+    },
+    {
+      "fromCue": 6,
+      "toCue": 7,
+      "start": 46.487,
+      "end": 69.05,
+      "items": [
+        {
+          "id": "c43e744db13f78cd58b4",
+          "title": "2026，AI 超过了人类：硅谷 101 视频年终回顾",
+          "url": "https://www.youtube.com/watch?v=KY4A6v7QQ58"
+        }
+      ]
+    },
+    {
+      "fromCue": 8,
+      "toCue": 10,
+      "start": 69.05,
+      "end": 86.262,
+      "items": [
+        {
+          "id": "ca57e8cf2c8e28098f95",
+          "title": "用 AI 剪辑的工作室日常视频",
+          "url": "https://www.youtube.com/watch?v=yrZ_UOu1_nM"
+        }
+      ]
+    },
+    {
+      "fromCue": 12,
+      "toCue": 14,
+      "start": 90.25,
+      "end": 109.437,
+      "items": [
+        {
+          "id": "52934eb48492982b503f",
+          "title": "用 difratio 比较相对变化：AI 量化基础班第 17 讲",
+          "url": "https://www.youtube.com/watch?v=ziDW7HaQEDY"
+        }
+      ]
+    },
+    {
+      "fromCue": 15,
+      "toCue": 17,
+      "start": 109.437,
+      "end": 125.525,
+      "items": [
+        {
+          "id": "93d997cec7412fe2b535",
+          "title": "量化研究与交易系统完整课程：Python、算法交易与 AI",
+          "url": "https://www.youtube.com/watch?v=rMtvUM7oqFk"
+        }
+      ]
+    },
+    {
+      "fromCue": 18,
+      "toCue": 20,
+      "start": 125.525,
+      "end": 148.3,
+      "items": [
+        {
+          "id": "49a4a9582fd02e2bd094",
+          "title": "标普与纳指 ETF 每日 AI 量化交易复盘：2026 年 12 月 31 日",
+          "url": "https://www.youtube.com/watch?v=bP3eShNAeqw"
+        }
+      ]
+    },
+    {
+      "fromCue": 22,
+      "toCue": 24,
+      "start": 152.325,
+      "end": 168.262,
+      "items": [
+        {
+          "id": "db237fd8daf9cd9b1da4",
+          "title": "用 ChatGPT 搭配 CapCut 插件剪辑圣诞短片",
+          "url": "https://www.youtube.com/watch?v=WwOkj4QnVuY"
+        }
+      ]
+    },
+    {
+      "fromCue": 25,
+      "toCue": 27,
+      "start": 168.262,
+      "end": 184.2,
+      "items": [
+        {
+          "id": "997a5731ed0262a6e21b",
+          "title": "2026 跨向 2027 情侣 AI 视频剪辑与 Reels 教程",
+          "url": "https://www.youtube.com/watch?v=0WuNrPclz8A"
+        }
+      ]
+    },
+    {
+      "fromCue": 29,
+      "toCue": 31,
+      "start": 187.725,
+      "end": 209.412,
+      "items": [
+        {
+          "id": "6a97765d74140a2be4e8",
+          "title": "盘点 17 款 AI 造出的疯狂游戏与大模型对游戏开发门槛的影响",
+          "url": "https://www.youtube.com/watch?v=2U2KdaRwt7c"
+        }
+      ]
+    },
+    {
+      "fromCue": 33,
+      "toCue": 35,
+      "start": 214.6,
+      "end": 234.65,
+      "items": [
+        {
+          "id": "83a2d617192607e71974",
+          "title": "0.5 MB 开源远程工具 TailRemote，浏览器直连家中电脑",
+          "url": "https://www.youtube.com/watch?v=KkILXS70dpg"
+        }
+      ]
+    },
+    {
+      "fromCue": 36,
+      "toCue": 38,
+      "start": 234.65,
+      "end": 248.975,
+      "items": [
+        {
+          "id": "c517c13d95fd8c39a0ac",
+          "title": "3 MB 开源系统外壳 Smooth，让老旧电脑上的 Windows 11 更流畅",
+          "url": "https://www.youtube.com/watch?v=vutMIzYXHhc"
+        }
+      ]
+    },
+    {
+      "fromCue": 40,
+      "toCue": 42,
+      "start": 252.15,
+      "end": 266.912,
+      "items": [
+        {
+          "id": "7956e4fcfa5cee49c4c2",
+          "title": "苹果 MacBook Pro 触屏版长期使用体验评估",
+          "url": "https://www.youtube.com/watch?v=8uOdawdkKWo"
+        }
+      ]
+    },
+    {
+      "fromCue": 43,
+      "toCue": 45,
+      "start": 266.912,
+      "end": 279.975,
+      "items": [
+        {
+          "id": "77694a11fee2e7f4256b",
+          "title": "2027 年首款产品开箱与问答 Vlog",
+          "url": "https://www.youtube.com/watch?v=-m_M1XYuFpI"
+        }
+      ]
+    }
+  ],
+  "topicSchemaVersion": 1
+}

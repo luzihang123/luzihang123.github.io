@@ -1,4 +1,93 @@
-<search><entry><title>掘金日报 · 1 月 2 日：Skydive、Rspack 与 Rust</title><url>/p/juejin-daily-2027-01-02.html</url><content type="html">&lt;p&gt;今天的掘金社区热度集中在桌面端 Agent 与工程落地两条主线：Skydive 及开源平替 freefall 成为讨论焦点，Redis Harness、工业智能体知识分层、AI 自动化测试与视频及游戏资产生成工具也展示了丰富的实践样本；技术与开发板块则覆盖了 Svelte 5、Rust 1.101.0、Rspack 2.4、Android 后量子加密、TinyASR 离线语音识别和原生 WebGL 2.0 拆解。以下精选 15 条内容。&lt;/p&gt;
+<search><entry><title>GitHub 日报 · 1 月 2 日：Hermes 大更与像素光影工具</title><url>/p/github-daily-2027-01-02.html</url><content type="html">&lt;p&gt;跨年后的第一份开源动态依然分量十足：智能体与推理基础设施迎来一批重要版本更新，AI 在量化交易、视频提示词与像素游戏制作等垂直场景持续落地，跨端模拟与浏览器画布工具也出现了不少让人眼前一亮的新项目。&lt;/p&gt;
+&lt;!-- cat:ai --&gt;
+&lt;h4&gt;AI&lt;/h4&gt;
+&lt;h3&gt;&lt;a href="https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.3"&gt;Hermes Agent v1.1.3 稳定版发布，合入 1,691 个 PR&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：NousResearch/hermes-agent · 版本 v1.1.3 · 2027 年 1 月 2 日 03:26（北京时间）&lt;/p&gt;
+&lt;p&gt;这次补丁版将自 v1.1.2 以来合并的 1,691 个 PR 汇总为面向全渠道的稳定发行版，同步覆盖 macOS（.dmg 与 .zip）和 Windows 安装包等桌面客户端。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://github.com/ggml-org/llama.cpp/releases/tag/b13894"&gt;llama.cpp b13894 优化 CUDA 端 MXFP4 算子内存对齐&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：ggml-org/llama.cpp · 版本 b13894 · 2027 年 1 月 2 日 05:24（北京时间）&lt;/p&gt;
+&lt;p&gt;该版本在 MMVQ 和 MMQ 中为 CUDA 的 MXFP4 计算启用了对齐的 32 位内存加载（PR #36172），同时按评审意见将 AMD MXFP4 MMVQ 配置保持在 vdr=2，兼顾不同硬件路径的稳定性。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://github.com/modelcontextprotocol/servers/releases/tag/v2.11.0"&gt;MCP 官方 Servers 发布 v2.11.0，文件系统包升至 3.0.0&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：modelcontextprotocol/servers · 版本 v2.11.0 · 2027 年 1 月 2 日 05:21（北京时间）&lt;/p&gt;
+&lt;p&gt;Model Context Protocol 官方参考服务集合发布新版本，发布清单显示 npm 上的 @modelcontextprotocol/server-filesystem 已列出 3.0.0，而 server-everything 保持在 2.5.1。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://github.com/PrefectHQ/fastmcp/releases/tag/%40prefecthq/fastmcp-ts%401.22.0"&gt;FastMCP TypeScript v1.22.0 调整 OpenAPI 文本资源读取方式&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：PrefectHQ/fastmcp · 版本 @prefecthq/&lt;a href="mailto:fastmcp-ts@1.22.0"&gt;fastmcp-ts@1.22.0&lt;/a&gt; · 2027 年 1 月 1 日 10:56（北京时间）&lt;/p&gt;
+&lt;p&gt;此次更新推进 OpenAPI 迁移，YAML、以 +xml 结尾的 XML、JavaScript 以及 NDJSON 资源体改为直接读取 .text 而不再对 .blob 做 base64 解码；SVG 与无法解码的内容仍保留 .blob 处理。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://github.com/Lumiwealth/lumibot/releases/tag/v4.6.155"&gt;Lumibot v4.6.155 修复加密回测循环性能问题&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：Lumiwealth/lumibot · 版本 v4.6.155 · 2027 年 1 月 2 日 05:22（北京时间）&lt;/p&gt;
+&lt;p&gt;这是一个支持 AI 智能体直接下单的 Python 交易框架，覆盖 12 家券商与平台的股票、期权、期货、外汇、加密资产及预测市场回测与实盘交易。本次更新通过 PR #1452 修复了稀疏及未上线 CCXT 加密资产回测时的速度循环问题。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://github.com/lukaizj/video-prompt-hub"&gt;Video Prompt Hub：收录 6,279 条 AI 视频提示词的开源画廊&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：lukaizj/video-prompt-hub · JavaScript · 2026 年 12 月 29 日 19:17（北京时间）&lt;/p&gt;
+&lt;p&gt;这是一个零依赖的静态画廊与开放数据集，汇集 6,279 条附带真实预览效果的 AI 视频提示词，覆盖 Seedance 2.5、Veo 3.1、Sora 2、Kling 4.0、Muse Video、Hailuo 与 Wan 3.0 等主流模型。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://github.com/DeadInternetStudios/wet-pixels/releases/tag/v0.3.0-alpha.1"&gt;wet-pixels v0.3.0-alpha.1：带动态光影的 AI 像素美术工具包&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：DeadInternetStudios/wet-pixels · 版本 v0.3.0-alpha.1 · 2027 年 1 月 2 日 02:53（北京时间）&lt;/p&gt;
+&lt;p&gt;wet-pixels 是面向游戏引擎的 AI 智能体技能与 Python 工具包，可在 Godot 中实现实时 3D 光照与天气效果。v0.3.0-alpha.1 带来 25 组特效家族、43 种风格以及两支全新短片演示。&lt;/p&gt;
+&lt;!-- cat:tech --&gt;
+&lt;h4&gt;技术与开发&lt;/h4&gt;
+&lt;h3&gt;&lt;a href="https://github.com/anomalyco/opencode/releases/tag/cli-rs-v0.1.0-preview.12"&gt;OpenCode 推出 Rust 编写的新终端客户端 opencode-native 预览版&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：anomalyco/opencode · 版本 cli-rs-v0.1.0-preview.12 · 2027 年 1 月 2 日 03:21（北京时间）&lt;/p&gt;
+&lt;p&gt;opencode-native 是用 Rust 重写的 OpenCode 终端客户端，外观与交互方式与原版 opencode TUI 保持一致，下载包内已包含共用服务端。目前仍处于预览阶段。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://github.com/zhinea/tinydroid"&gt;tinydroid：仅需 50 MB 内存的 Rust 安卓模拟器&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：zhinea/tinydroid · Rust · 2026 年 12 月 28 日 12:20（北京时间）&lt;/p&gt;
+&lt;p&gt;该项目在不使用虚拟机的情况下，以单进程方式运行 Android 11 应用，内存占用仅 50 MB，同时支持 Windows、Linux 以及浏览器端运行。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://github.com/WindySha/WinDroid"&gt;WinDroid：在安卓普通应用内原生运行 Windows 10 Mobile&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：WindySha/WinDroid · C++ · 2026 年 12 月 28 日 16:46（北京时间）&lt;/p&gt;
+&lt;p&gt;WinDroid 无需 Root 权限，也不依赖虚拟机，即可在安卓设备的普通应用内原生运行未修改的 Windows 10 Mobile（ARM64）系统。&lt;/p&gt;
+&lt;!-- cat:tools --&gt;
+&lt;h4&gt;工具与效率&lt;/h4&gt;
+&lt;h3&gt;&lt;a href="https://github.com/anomalyco/bleed"&gt;bleed：面向人与智能体的浏览器多合一设计画布&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：anomalyco/bleed · 2026 年 12 月 29 日 22:47（北京时间）&lt;/p&gt;
+&lt;p&gt;bleed 将排版布局、照片编辑、实时着色器与代码集成到同一块浏览器画布中，兼顾人工操作与智能体协作，且免费使用、无需注册账号。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://github.com/AffPapa/Kaban"&gt;Kaban：支持多窗口独立环境配置的 Mac 浏览器与工作区&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：AffPapa/Kaban · Swift · 2026 年 12 月 30 日 18:28（北京时间）&lt;/p&gt;
+&lt;p&gt;Kaban 是基于 WebKit 构建的 Mac 浏览器与工作区，每个窗口都是相互独立的配置文件，拥有各自的 Cookie、代理与密码，同时内置文档、表格、笔记和邮件功能。&lt;/p&gt;
+</content></entry><entry><title>Hacker News 日报 · 1 月 2 日：Grok 5、Codex 与本地推理</title><url>/p/hn-daily-2027-01-02.html</url><content type="html">&lt;p&gt;新年的第一批社区热议已经出炉，今天的 &lt;a href="https://news.ycombinator.com/front?day=2027-01-02"&gt;Hacker News 历史首页&lt;/a&gt; 聚焦在 Grok 5 发布、大模型隐私与许可边界、Mac 本地推理，以及开发工具与硬件安全等话题。以下精选 13 条值得关注的条目，供你快速浏览。&lt;/p&gt;
+&lt;!-- cat:ai --&gt;
+&lt;h4&gt;AI&lt;/h4&gt;
+&lt;h3&gt;&lt;a href="https://spacexsi.com/news/grok-5"&gt;Grok 5 正式亮相&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;AI · 1197 赞 · 834 评论 · &lt;a href="https://news.ycombinator.com/item?id=51138528"&gt;HN 讨论&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Grok 5 登上今日榜首，收获上千赞与八百余条讨论，成为社区开年最受关注的模型动态之一。相关页面与讨论聚焦于这次新版本的发布进展及其在现有模型格局中的位置。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://news.ycombinator.com/item?id=51139671"&gt;Tell HN：Opus 5.5 正激进地检查许可证&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;AI · 883 赞 · 629 评论 · &lt;a href="https://news.ycombinator.com/item?id=51139671"&gt;HN 讨论&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;有开发者在社区发帖反馈 Opus 5.5 在许可证检查方面表现得格外严格，引发六百余条评论。讨论围绕模型合规策略对日常编码与工作流的影响展开。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://news.ycombinator.com/item?id=51139409"&gt;Ask HN：有哪些好用的 Claude 替代方案？&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;AI · 531 赞 · 345 评论 · &lt;a href="https://news.ycombinator.com/item?id=51139409"&gt;HN 讨论&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;随着围绕使用体验与策略限制的讨论升温，社区再次发起 Claude 替代方案征集帖。参与者分享了各自在编程与日常任务中切换模型的思路与考量。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://microsoft.github.io/TRELLIS.3/"&gt;TRELLIS.3 项目页面上线&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;AI · 473 赞 · 152 评论 · &lt;a href="https://news.ycombinator.com/item?id=51148915"&gt;HN 讨论&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;微软在 GitHub Pages 发布了 TRELLIS.3 项目页，迅速进入首页前列。该条目延续了社区对开源与前沿视觉/生成类研究项目的高度关注。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://wwws.nightwatchcybersecurity.com/2026/12/31/good-enough-local-inference-on-mac/"&gt;“够用就行”的 Mac 本地推理实践&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;AI · 278 赞 · 158 评论 · &lt;a href="https://news.ycombinator.com/item?id=51132881"&gt;HN 讨论&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;这篇文章讨论了在 Mac 上搭建“够用”的本地模型推理方案。相比一味追求极致参数规模，社区更关注本地部署在隐私保护、响应成本与可用性之间的平衡。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://wyun100.github.io/ai-video-mcp-cookbook/posts/mcp-server-zero-auth-usd-pricing-and-video-generation-claude-cursor/"&gt;AI 视频 MCP 服务 v0.3.1：免鉴权美元定价与 SSRF 防护&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;AI · 1 赞 · 0 评论 · &lt;a href="https://news.ycombinator.com/item?id=51143572"&gt;HN 讨论&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;一篇技术笔记介绍了 AI 视频生成 MCP 服务在 v0.3.1 版本中的两项工程设计：免鉴权美元定价机制与 SSRF 安全防护，并演示了面向 Claude 和 Cursor 的视频生成接入方式。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://sekor.eu.org/vibe-ml/"&gt;递归式游戏决策与道德困境：学习玩家思维方式的 AI&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;AI · 1 赞 · 1 评论 · &lt;a href="https://news.ycombinator.com/item?id=51128768"&gt;HN 讨论&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;该分享探索了在游戏设计中引入递归式决策与道德困境机制，让 AI 根据玩家的选择逐步学习其思考方式。这为互动叙事与个性化游戏体验提供了一种轻量实验思路。&lt;/p&gt;
+&lt;!-- cat:tech --&gt;
+&lt;h4&gt;技术与开发&lt;/h4&gt;
+&lt;h3&gt;&lt;a href="https://thelastshelf.org/"&gt;The Last Shelf：去中心化保存安娜的档案&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;技术与开发 · 1016 赞 · 221 评论 · &lt;a href="https://news.ycombinator.com/item?id=51137492"&gt;HN 讨论&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;The Last Shelf 旨在推动安娜的档案实现去中心化存续，今日获得超过千赞支持。条目引发了关于数字资源长期保存架构与抗单点失效方案的热烈交流。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://github.com/openai/codex/issues/71902"&gt;Codex Desktop 被曝关闭分析后仍发送原始 Git diff&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;技术与开发 · 967 赞 · 2 评论 · &lt;a href="https://news.ycombinator.com/item?id=51143884"&gt;HN 讨论&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;GitHub 上的一份 Issue 报告指出，Codex Desktop 在用户关闭分析选项的情况下仍会向分析接口发送原始 Git diff。这一隐私与代码安全隐患迅速获得了近千点赞关注。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://charemza.name/blog/posts/development/tips/subdomains-of-localhost/"&gt;localhost 自带自动子域名特性&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;技术与开发 · 764 赞 · 174 评论 · &lt;a href="https://news.ycombinator.com/item?id=51146184"&gt;HN 讨论&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;一篇实用的开发技巧短文介绍了 localhost 支持自动子域名的特性，省去不少本地多站点调试时的 hosts 文件配置。简洁的知识点收获了七百余赞。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://ooopsie.dev/#program=sum-array"&gt;OoOpsie：直观观看 CPU 如何乱序执行代码&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;技术与开发 · 267 赞 · 3 评论 · &lt;a href="https://news.ycombinator.com/item?id=51150192"&gt;HN 讨论&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;OoOpsie 是一个交互式可视化工具，可以让开发者直接观察 CPU 如何对代码进行乱序执行，并以数组求和等示例呈现底层执行流程，很适合用于学习体系结构。&lt;/p&gt;
+&lt;!-- cat:science --&gt;
+&lt;h4&gt;科学与工程&lt;/h4&gt;
+&lt;h3&gt;&lt;a href="https://aaddrick.com/blog/a-toy-phone-that-knows-how-to-phone-home"&gt;亚马逊在售玩具手机被发现内置隐蔽回传与发短信程序&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;科学与工程 · 317 赞 · 109 评论 · &lt;a href="https://news.ycombinator.com/item?id=51144190"&gt;HN 讨论&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;安全分析博文披露，一款在亚马逊销售的玩具手机内置了隐蔽程序，会主动对外回传信息并发送短信。该案例再次提醒人们注意消费级电子硬件的固件安全与供应链透明度。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.youtube.com/watch?v=QdqXwaX1sqg"&gt;Optimus Gen 3 踢足球视频演示&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;科学与工程 · 264 赞 · 424 评论 · &lt;a href="https://news.ycombinator.com/item?id=51137210"&gt;HN 讨论&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Optimus Gen 3 展示踢足球动作的视频在社区引发四百多条评论。围绕人形机器人在运动控制、演示真实性与工程落地节奏等话题，大家展开了热烈讨论。&lt;/p&gt;
+</content></entry><entry><title>掘金日报 · 1 月 2 日：Skydive、Rspack 与 Rust</title><url>/p/juejin-daily-2027-01-02.html</url><content type="html">&lt;p&gt;今天的掘金社区热度集中在桌面端 Agent 与工程落地两条主线：Skydive 及开源平替 freefall 成为讨论焦点，Redis Harness、工业智能体知识分层、AI 自动化测试与视频及游戏资产生成工具也展示了丰富的实践样本；技术与开发板块则覆盖了 Svelte 5、Rust 1.101.0、Rspack 2.4、Android 后量子加密、TinyASR 离线语音识别和原生 WebGL 2.0 拆解。以下精选 15 条内容。&lt;/p&gt;
 &lt;!-- cat:ai --&gt;
 &lt;h4&gt;AI&lt;/h4&gt;
 &lt;h3&gt;&lt;a href="https://juejin.cn/post/7724197178704986154"&gt;为什么越来越多人用Skydive？&lt;/a&gt;&lt;/h3&gt;
@@ -48,6 +137,52 @@ Rspack 2.4 正式发布，带来性能提升与产物体积优化，同时改善
 &lt;h3&gt;&lt;a href="https://juejin.cn/post/7724934723701194771"&gt;大厂的炫技之作：为了一个 56px 的小图标，Google 居然手写了 100KB+ 原生 WebGL 2.0&lt;/a&gt;&lt;/h3&gt;
 &lt;p&gt;前端 · 阅读 149 · 赞 1 · 评论 2 · 热度 90
 在不依赖 Three.js 和贴图的前提下，拆解了 Gemini 56px 3D 图标背后的原生 WebGL 2.0 实现，包括防卡死拖拽、解析弹簧、OKLab 混色与双 Pass 软阴影。&lt;/p&gt;
+</content></entry><entry><title>YouTube 日报 · 1 月 2 日：AI造清明上河图与Smooth</title><url>/p/youtube-daily-2027-01-02.html</url><content type="html">&lt;p&gt;跨年之际，今天的 YouTube 精选聚焦 AI 应用落地与轻量开源工具：一边有用 AI 将《清明上河图》还原为 1:1 立体世界的创意实验、2026 年 AI 产业年终回顾，以及覆盖量化交易、短视频制作与游戏制作方向的 AI 实践；另一边有体积仅 0.5 MB 的远程工具 TailRemote 和 3 MB 的 Windows 11 外壳 Smooth，搭配苹果触屏版 MacBook Pro 的长测反馈。&lt;/p&gt;
+&lt;!-- cat:ai --&gt;
+&lt;h4&gt;AI&lt;/h4&gt;
+&lt;h3&gt;&lt;a href="https://www.youtube.com/watch?v=8cnx66d8dJ0"&gt;给 AI 丢一张《清明上河图》，把长卷变成 1:1 立体北宋世界&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：林亦LYi ｜ 北京时间 12-31 20:00 ｜ 播放 7.2 万
+作者把整幅 5.28 米长的《清明上河图》交给 AI 处理，将其重构为可以亲身走入的 1:1 立体北宋场景。这类二维名画到三维可漫游空间的转化，直观展示了生成式 AI 在场景重建与互动内容创作上的想象空间。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.youtube.com/watch?v=KY4A6v7QQ58"&gt;2026，AI 超过了人类：硅谷 101 视频年终回顾&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：硅谷101 ｜ 北京时间 01-02 00:00 ｜ 播放 2.4 万
+这期年终混剪回顾了 2026 年科技圈的核心事件，涵盖 Anthropic 与 SpaceX 掀起的万亿美元级别 IPO 浪潮、AI 产业链上的财富增长与债务泡沫争议，以及开源大模型的崛起对硅谷前沿模型领先预期的冲击。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.youtube.com/watch?v=yrZ_UOu1_nM"&gt;用 AI 剪辑的工作室日常视频&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：Joeman ｜ 北京时间 01-01 12:30 ｜ 播放 45.8 万
+创作者在《工作室日常廢片 ep18》中尝试使用 AI 完成整支视频剪辑，并与洋蔥、建文、bryce 共同出镜体验服饰合作款。视频本身即是 AI 剪辑工具介入日常娱乐内容生产的直观案例。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.youtube.com/watch?v=ziDW7HaQEDY"&gt;用 difratio 比较相对变化：AI 量化基础班第 17 讲&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：AI量化邹老师 ｜ 发布于 9 小时前 ｜ 时长 10:47
+本条属于量化交易方向。课程通过代码演示如何从收盘价序列构造相对变化指标 difratio，并核查窗口参数与前几行输出，重点说明价格水平不同的品种为何不能直接比较涨跌点数。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.youtube.com/watch?v=rMtvUM7oqFk"&gt;量化研究与交易系统完整课程：Python、算法交易与 AI&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：Manjunaath Quant Lab ｜ 发布于 8 小时前 ｜ 时长 17:55
+本条属于量化交易方向。这期英文教学视频围绕量化研究与交易系统展开，串联了 Python 编程、算法交易框架以及 AI 方法在研究流程中的应用，适合希望系统入门该领域的观众参考。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.youtube.com/watch?v=bP3eShNAeqw"&gt;标普与纳指 ETF 每日 AI 量化交易复盘：2026 年 12 月 31 日&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：Samuel's Bigcoin AI Quant | S&amp;amp;P 500 Day Trading ｜ 发布于 23 小时前 ｜ 时长 4:58
+本条属于量化交易方向。视频复盘了 2026 年最后一个交易日里 SPY 与 QQQ 的 AI 量化交易表现，记录了 +1.38% 的 FLEX 策略盈利、-2% 止损防守机制，以及原油标的 USO 上涨 4.50% 的盘面背景。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.youtube.com/watch?v=WwOkj4QnVuY"&gt;用 ChatGPT 搭配 CapCut 插件剪辑圣诞短片&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：CryptoCareer ｜ 发布于 1 天前 ｜ 时长 7:52
+本条属于短视频制作方向。作者演示如何借助 ChatGPT 结合 CapCut 插件完成圣诞主题短片的剪辑流程，展示了大语言模型与主流短视频剪辑工具联动以降低成片门槛的实操方式。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.youtube.com/watch?v=0WuNrPclz8A"&gt;2026 跨向 2027 情侣 AI 视频剪辑与 Reels 教程&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：Vi Editor ｜ 发布于 1 天前 ｜ 时长 3:26
+本条属于短视频制作方向。视频提供了一套面向新年主题的 Reels 短视频剪辑教程，结合 AI 视频编辑功能制作从 2026 过渡到 2027 的画面效果，节奏紧凑、便于快速复现。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.youtube.com/watch?v=2U2KdaRwt7c"&gt;盘点 17 款 AI 造出的疯狂游戏与大模型对游戏开发门槛的影响&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：进化中的阿陈 ｜ 发布于 1 天前 ｜ 时长 9:13
+本条属于游戏制作方向。作者集中盘点了 17 款借助 AI 制作的游戏案例，并结合 GPT-6.3 Astra 与 Claude Opus 5.6 的登场，探讨 AI 工具链正在如何改变个人开发者制作高质量游戏的门槛与工作流。&lt;/p&gt;
+&lt;!-- cat:tech --&gt;
+&lt;h4&gt;技术与开发&lt;/h4&gt;
+&lt;h3&gt;&lt;a href="https://www.youtube.com/watch?v=KkILXS70dpg"&gt;0.5 MB 开源远程工具 TailRemote，浏览器直连家中电脑&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：PAPAYA 電腦教室 ｜ 北京时间 01-01 10:06 ｜ 播放 11.4 万
+视频完整演示了如何配合 Tailscale 的加密组网，安装体积仅 0.5 MB 的开源工具 TailRemote，实现通过手机、平板或任意浏览器远端操控家中电脑，并支持双端复制文字与文件、休眠唤醒和工具列自定义。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.youtube.com/watch?v=vutMIzYXHhc"&gt;3 MB 开源系统外壳 Smooth，让老旧电脑上的 Windows 11 更流畅&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：零度解说 ｜ 北京时间 01-01 19:52 ｜ 播放 7.7 万
+本期介绍了仅 3 MB 的开源项目 Smooth，该工具通过重写 Windows 11 系统外壳来减轻老旧设备的运行负担，视频中展示了项目资源与打包方式，适合想为旧电脑减负的玩家了解。&lt;/p&gt;
+&lt;!-- cat:hardware --&gt;
+&lt;h4&gt;数码硬件&lt;/h4&gt;
+&lt;h3&gt;&lt;a href="https://www.youtube.com/watch?v=8uOdawdkKWo"&gt;苹果 MacBook Pro 触屏版长期使用体验评估&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：TESTV ｜ 北京时间 01-01 10:00 ｜ 播放 5.0 万
+在《值不值得买》第 752 期节目中，评测者围绕苹果 2026 年推出的 MacBook Pro 触屏版给出了长时间使用后的反馈，直言在日常笔记本形态下，这块触摸屏的实际用处有限。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.youtube.com/watch?v=-m_M1XYuFpI"&gt;2027 年首款产品开箱与问答 Vlog&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;来源：大耳朵TV ｜ 北京时间 01-01 20:28 ｜ 播放 6.4 万
+这是一期无广告的新年日常 Vlog，前半段记录了 2027 年第一天的生活片段，并在后半段带来年度首款产品开箱及观众问答环节，氛围轻松自然。&lt;/p&gt;
 </content></entry><entry><title>B站日报 · 1 月 1 日：可灵动画、MCP量化回测与AI游戏</title><url>/p/bilibili-daily-2027-01-01.html</url><content type="html">&lt;p&gt;2027 年元旦当天，B站内容呈现鲜明的创作落地趋势：AI 动画长片与新模型短片集中刷屏，AI 量化回测与个人交易系统迭代、AI 辅助游戏开发与行业争议也都有不少一线实录；热门榜单则由动物二创、生活消费盘点、游戏世界观 PV 与硬核科普共同占据。&lt;/p&gt;
 &lt;!-- cat:ai --&gt;
 &lt;h4&gt;AI&lt;/h4&gt;

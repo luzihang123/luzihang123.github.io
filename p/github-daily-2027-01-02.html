@@ -1,0 +1,98 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script>
+      // 首屏绘制前应用已保存的主题（light / dark），避免深浅色闪烁；未保存则跟随系统。
+      (() => {
+        try {
+          const t = localStorage.getItem('theme');
+          if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+        } catch {}
+      })();
+    </script><title>GitHub 日报 · 1 月 2 日：Hermes 大更与像素光影工具 · 克拉克手记</title><meta property="og:site_name" content="克拉克手记"><meta name="description" content="跨年后的第一份开源动态依然分量十足：智能体与推理基础设施迎来一批重要版本更新，AI 在量化交易、视频提示词与像素游戏制作等垂直场景持续落地，跨端模拟与浏览器画布工具也出现了不少让人"><meta property="og:title" content="GitHub 日报 · 1 月 2 日：Hermes 大更与像素光影工具"><meta property="og:url" content="https://clarklu.com/p/github-daily-2027-01-02.html"><meta property="og:type" content="article"><meta property="og:description" content="跨年后的第一份开源动态依然分量十足：智能体与推理基础设施迎来一批重要版本更新，AI 在量化交易、视频提示词与像素游戏制作等垂直场景持续落地，跨端模拟与浏览器画布工具也出现了不少让人"><meta property="og:image" content="https://clarklu.com/share/cover-github-daily.png"><meta property="og:image:secure_url" content="https://clarklu.com/share/cover-github-daily.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta property="og:image:alt" content="GitHub 日报 · 1 月 2 日：Hermes 大更与像素光影工具"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://clarklu.com/share/cover-github-daily.png"><meta property="og:audio" content="https://clarklu.com/uploads/github-daily-2027-01-02.mp3"><link rel="icon" type="image/svg+xml" href="/clark-wind.svg"><link rel="canonical" href="https://clarklu.com/p/github-daily-2027-01-02.html"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"GitHub 日报 · 1 月 2 日：Hermes 大更与像素光影工具","datePublished":"2027-01-02","inLanguage":"zh-CN","author":{"@type":"Person","name":"克拉克","url":"https://clarklu.com/"},"mainEntityOfPage":"https://clarklu.com/p/github-daily-2027-01-02.html"}</script><link rel="alternate" type="application/atom+xml" title="克拉克手记" href="/atom.xml"><link rel="stylesheet" href="/_astro/_..DZjncsdi.css"></head><body><header><div class="wrap top"><a class="brand" href="/"><img src="/clark-wind.svg" width="34" height="34" alt="">克拉克手记</a><nav><a href="/">首页</a><a href="/essays/">博客</a><details class="nav-daily"><summary aria-current="page">日报</summary><div class="nav-daily-menu"><a href="/daily/">X 日报</a><a href="/v2ex-daily/">V2EX 日报</a><a href="/linuxdo/">Linux.do 日报</a><a href="/juejin-daily/">掘金日报</a><a href="/hn-daily/">Hacker News 日报</a><a href="/github-daily/" aria-current="page">GitHub 日报</a><a href="/youtube-daily/">YouTube 日报</a><a href="/bilibili-daily/">B站日报</a><a href="/podcast-daily/">Podcast 日报</a><a class="nav-daily-listen" href="/listen/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14v-2a9 9 0 0 1 18 0v2"></path><path d="M21 16a2 2 0 0 1-2 2h-1v-6h1a2 2 0 0 1 2 2z"></path><path d="M3 16a2 2 0 0 0 2 2h1v-6H5a2 2 0 0 0-2 2z"></path></svg>连续收听</a><a class="nav-daily-feed" href="/feed/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"></rect><path d="m10 9 6 3-6 3z"></path></svg>视频流</a></div></details><a href="/guides/">教程</a><a href="/s/">说说</a><a href="/links/">Links</a><a href="/products/">产品</a><a href="/archives/">归档</a><a href="/about/">关于</a></nav><a class="lang" href="/en/">EN 首页 ↗</a><button type="button" class="theme-toggle" data-theme-toggle data-label-system="跟随系统" data-label-light="浅色" data-label-dark="深色" data-prefix="主题" data-next-prefix="点击切换为" title="主题：跟随系统（点击切换为浅色）" aria-label="主题：跟随系统，点击切换为浅色"><span class="theme-system"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg><span>自动</span></span><span class="theme-light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg><span>浅色</span></span><span class="theme-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg><span>深色</span></span></button><button type="button" class="search-toggle" data-search-open aria-haspopup="dialog" aria-expanded="false" aria-controls="site-search" aria-label="搜索（快捷键 Ctrl+K 或 /）" title="搜索（Ctrl+K 或 /）"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><kbd data-search-kbd aria-hidden="true">Ctrl K</kbd></button></div></header><script>
+      (() => {
+        const btn = document.querySelector('[data-theme-toggle]');
+        if (!btn) return;
+        const order = ['system', 'light', 'dark'];
+        const html = document.documentElement;
+        const current = () =>
+          html.dataset.theme === 'light' || html.dataset.theme === 'dark'
+            ? html.dataset.theme
+            : 'system';
+        const label = (k) => btn.dataset['label' + k[0].toUpperCase() + k.slice(1)];
+        const sync = () => {
+          const cur = current();
+          const next = order[(order.indexOf(cur) + 1) % order.length];
+          const text =
+            btn.dataset.prefix + '：' + label(cur) + '，' + btn.dataset.nextPrefix + label(next);
+          btn.setAttribute(
+            'aria-label',
+            text
+              .replace('：', html.lang === 'en' ? ': ' : '：')
+              .replace('，', html.lang === 'en' ? ', ' : '，'),
+          );
+          btn.title =
+            text
+              .replace('：', html.lang === 'en' ? ': ' : '：')
+              .replace('，', html.lang === 'en' ? ' (' : '（') + (html.lang === 'en' ? ')' : '）');
+          btn.dataset.mode = cur;
+        };
+        const apply = (mode) => {
+          if (mode === 'light' || mode === 'dark') html.dataset.theme = mode;
+          else delete html.dataset.theme;
+          try {
+            if (mode === 'system') localStorage.removeItem('theme');
+            else localStorage.setItem('theme', mode);
+          } catch {}
+          sync();
+        };
+        btn.addEventListener('click', () =>
+          apply(order[(order.indexOf(current()) + 1) % order.length]),
+        );
+        addEventListener('storage', (e) => {
+          if (e.key !== 'theme' && e.key !== null) return;
+          const t = e.key === null ? null : e.newValue;
+          if (t === 'light' || t === 'dark') html.dataset.theme = t;
+          else delete html.dataset.theme;
+          sync();
+        });
+        sync();
+      })();
+    </script><main class="wrap"><article data-share-article data-share-title="GitHub 日报 · 1 月 2 日：Hermes 大更与像素光影工具" data-share-meta="GitHub 日报 · 2027-01-02" data-share-type="github-daily" data-share-site="克拉克手记" data-share-canonical="https://clarklu.com/p/github-daily-2027-01-02.html"><div class="meta">GitHub 日报 / 2027-01-02  · 仅中文</div><p class="byline">克拉克手记 · 克拉克</p><h1>GitHub 日报 · 1 月 2 日：Hermes 大更与像素光影工具</h1><audio controls preload="none" src="/uploads/github-daily-2027-01-02.mp3"></audio><div class="listen"><a href="/uploads/github-daily-2027-01-02.mp3" download>下载本期音频</a><button id="speak" hidden>朗读本期</button></div><div><p>跨年后的第一份开源动态依然分量十足：智能体与推理基础设施迎来一批重要版本更新，AI 在量化交易、视频提示词与像素游戏制作等垂直场景持续落地，跨端模拟与浏览器画布工具也出现了不少让人眼前一亮的新项目。</p>
+</div><div class="filters"><button data-filter="all" aria-pressed="true">全部</button><button data-filter="ai" aria-pressed="false">AI</button><button data-filter="tech" aria-pressed="false">技术与开发</button><button data-filter="tools" aria-pressed="false">工具与效率</button></div><section id="ai" data-part data-kind="cat" data-key="ai"><h4>AI</h4>
+<h3><a href="https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.3">Hermes Agent v1.1.3 稳定版发布，合入 1,691 个 PR</a></h3>
+<p>来源：NousResearch/hermes-agent · 版本 v1.1.3 · 2027 年 1 月 2 日 03:26（北京时间）</p>
+<p>这次补丁版将自 v1.1.2 以来合并的 1,691 个 PR 汇总为面向全渠道的稳定发行版，同步覆盖 macOS（.dmg 与 .zip）和 Windows 安装包等桌面客户端。</p>
+<h3><a href="https://github.com/ggml-org/llama.cpp/releases/tag/b13894">llama.cpp b13894 优化 CUDA 端 MXFP4 算子内存对齐</a></h3>
+<p>来源：ggml-org/llama.cpp · 版本 b13894 · 2027 年 1 月 2 日 05:24（北京时间）</p>
+<p>该版本在 MMVQ 和 MMQ 中为 CUDA 的 MXFP4 计算启用了对齐的 32 位内存加载（PR #36172），同时按评审意见将 AMD MXFP4 MMVQ 配置保持在 vdr=2，兼顾不同硬件路径的稳定性。</p>
+<h3><a href="https://github.com/modelcontextprotocol/servers/releases/tag/v2.11.0">MCP 官方 Servers 发布 v2.11.0，文件系统包升至 3.0.0</a></h3>
+<p>来源：modelcontextprotocol/servers · 版本 v2.11.0 · 2027 年 1 月 2 日 05:21（北京时间）</p>
+<p>Model Context Protocol 官方参考服务集合发布新版本，发布清单显示 npm 上的 @modelcontextprotocol/server-filesystem 已列出 3.0.0，而 server-everything 保持在 2.5.1。</p>
+<h3><a href="https://github.com/PrefectHQ/fastmcp/releases/tag/%40prefecthq/fastmcp-ts%401.22.0">FastMCP TypeScript v1.22.0 调整 OpenAPI 文本资源读取方式</a></h3>
+<p>来源：PrefectHQ/fastmcp · 版本 @prefecthq/<a href="mailto:fastmcp-ts@1.22.0">fastmcp-ts@1.22.0</a> · 2027 年 1 月 1 日 10:56（北京时间）</p>
+<p>此次更新推进 OpenAPI 迁移，YAML、以 +xml 结尾的 XML、JavaScript 以及 NDJSON 资源体改为直接读取 .text 而不再对 .blob 做 base64 解码；SVG 与无法解码的内容仍保留 .blob 处理。</p>
+<h3><a href="https://github.com/Lumiwealth/lumibot/releases/tag/v4.6.155">Lumibot v4.6.155 修复加密回测循环性能问题</a></h3>
+<p>来源：Lumiwealth/lumibot · 版本 v4.6.155 · 2027 年 1 月 2 日 05:22（北京时间）</p>
+<p>这是一个支持 AI 智能体直接下单的 Python 交易框架，覆盖 12 家券商与平台的股票、期权、期货、外汇、加密资产及预测市场回测与实盘交易。本次更新通过 PR #1452 修复了稀疏及未上线 CCXT 加密资产回测时的速度循环问题。</p>
+<h3><a href="https://github.com/lukaizj/video-prompt-hub">Video Prompt Hub：收录 6,279 条 AI 视频提示词的开源画廊</a></h3>
+<p>来源：lukaizj/video-prompt-hub · JavaScript · 2026 年 12 月 29 日 19:17（北京时间）</p>
+<p>这是一个零依赖的静态画廊与开放数据集，汇集 6,279 条附带真实预览效果的 AI 视频提示词，覆盖 Seedance 2.5、Veo 3.1、Sora 2、Kling 4.0、Muse Video、Hailuo 与 Wan 3.0 等主流模型。</p>
+<h3><a href="https://github.com/DeadInternetStudios/wet-pixels/releases/tag/v0.3.0-alpha.1">wet-pixels v0.3.0-alpha.1：带动态光影的 AI 像素美术工具包</a></h3>
+<p>来源：DeadInternetStudios/wet-pixels · 版本 v0.3.0-alpha.1 · 2027 年 1 月 2 日 02:53（北京时间）</p>
+<p>wet-pixels 是面向游戏引擎的 AI 智能体技能与 Python 工具包，可在 Godot 中实现实时 3D 光照与天气效果。v0.3.0-alpha.1 带来 25 组特效家族、43 种风格以及两支全新短片演示。</p>
+</section><section id="tech" data-part data-kind="cat" data-key="tech"><h4>技术与开发</h4>
+<h3><a href="https://github.com/anomalyco/opencode/releases/tag/cli-rs-v0.1.0-preview.12">OpenCode 推出 Rust 编写的新终端客户端 opencode-native 预览版</a></h3>
+<p>来源：anomalyco/opencode · 版本 cli-rs-v0.1.0-preview.12 · 2027 年 1 月 2 日 03:21（北京时间）</p>
+<p>opencode-native 是用 Rust 重写的 OpenCode 终端客户端，外观与交互方式与原版 opencode TUI 保持一致，下载包内已包含共用服务端。目前仍处于预览阶段。</p>
+<h3><a href="https://github.com/zhinea/tinydroid">tinydroid：仅需 50 MB 内存的 Rust 安卓模拟器</a></h3>
+<p>来源：zhinea/tinydroid · Rust · 2026 年 12 月 28 日 12:20（北京时间）</p>
+<p>该项目在不使用虚拟机的情况下，以单进程方式运行 Android 11 应用，内存占用仅 50 MB，同时支持 Windows、Linux 以及浏览器端运行。</p>
+<h3><a href="https://github.com/WindySha/WinDroid">WinDroid：在安卓普通应用内原生运行 Windows 10 Mobile</a></h3>
+<p>来源：WindySha/WinDroid · C++ · 2026 年 12 月 28 日 16:46（北京时间）</p>
+<p>WinDroid 无需 Root 权限，也不依赖虚拟机，即可在安卓设备的普通应用内原生运行未修改的 Windows 10 Mobile（ARM64）系统。</p>
+</section><section id="tools" data-part data-kind="cat" data-key="tools"><h4>工具与效率</h4>
+<h3><a href="https://github.com/anomalyco/bleed">bleed：面向人与智能体的浏览器多合一设计画布</a></h3>
+<p>来源：anomalyco/bleed · 2026 年 12 月 29 日 22:47（北京时间）</p>
+<p>bleed 将排版布局、照片编辑、实时着色器与代码集成到同一块浏览器画布中，兼顾人工操作与智能体协作，且免费使用、无需注册账号。</p>
+<h3><a href="https://github.com/AffPapa/Kaban">Kaban：支持多窗口独立环境配置的 Mac 浏览器与工作区</a></h3>
+<p>来源：AffPapa/Kaban · Swift · 2026 年 12 月 30 日 18:28（北京时间）</p>
+<p>Kaban 是基于 WebKit 构建的 Mac 浏览器与工作区，每个窗口都是相互独立的配置文件，拥有各自的 Cookie、代理与密码，同时内置文档、表格、笔记和邮件功能。</p>
+</section><div class="tags"><a href="/tags/GitHub-日报/">#GitHub 日报</a></div></article><section class="wx-share-entry wrap" data-wx-share-entry data-card-title="GitHub 日报 · 1 月 2 日：Hermes 大更与像素光影工具" data-card-desc="跨年后的第一份开源动态依然分量十足：智能体与推理基础设施迎来一批重要版本更新，AI 在量化交易、视频提示词与像素游戏制作等垂直场景持续落地，跨端模拟与浏览器画布工具也出现了不少让人" data-card-kicker="GitHub 日报 · 2027-01-02" data-card-url="https://clarklu.com/p/github-daily-2027-01-02.html" data-card-file="p-github-daily-2027-01-02"><img class="wx-share-cover" src="/share/cover-github-daily.png" width="56" height="56" alt="GitHub 日报 · 1 月 2 日：Hermes 大更与像素光影工具 分享缩略图" loading="eager"><div class="wx-share-text"><strong>分享本页</strong><span>生成图片卡片，长按保存或转发到微信</span></div><button type="button" class="wx-share-btn" data-wx-share-open>微信分享</button></section></main><footer class="wrap"><span>克拉克手记 · 克拉克</span><a href="/archives/">搜索与归档</a><a href="/atom.xml">RSS ↗</a></footer><script type="module" src="/_astro/_...route_.astro_astro_type_script_index_0_lang.08AXky_O.js"></script><dialog class="site-search" id="site-search" data-site-search aria-label="全站搜索"><div class="site-search-panel"><div class="site-search-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><input type="text" data-search-input placeholder="搜索标题或正文，多个关键词用空格分隔…" aria-label="搜索关键词" role="combobox" aria-expanded="true" aria-controls="site-search-results" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"><button type="button" class="site-search-close" data-search-close aria-label="关闭搜索"><kbd aria-hidden="true">Esc</kbd></button></div><div class="site-search-status-row"><div class="site-search-status" data-search-status aria-live="polite"></div><button type="button" class="site-search-share" data-search-share hidden>复制搜索链接</button></div><ul class="site-search-results" id="site-search-results" data-search-results role="listbox" aria-label="搜索结果"></ul><div class="site-search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span><a href="/archives/">搜索与归档 →</a></div></div></dialog><script defer src="/site-search.js"></script></body></html>
