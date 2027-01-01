@@ -1,0 +1,481 @@
+{
+  "slug": "x-daily-2027-01-02",
+  "duration": 429.72,
+  "generatedDuration": 429.72,
+  "cues": [
+    {
+      "start": 0.1,
+      "end": 4.15,
+      "text": "大家好，这里是 2027 年 1 月 2 日 的 X 日报。"
+    },
+    {
+      "start": 4.1,
+      "end": 14.362,
+      "text": "开年第一天科技圈非常热闹，今天我们一起来看看 Grok 5 发布、Anthropic 隐私风波以及一大波能直接领取的新年 AI 福利。"
+    },
+    {
+      "start": 14.362,
+      "end": 16.4,
+      "text": "首先进入今日焦点。"
+    },
+    {
+      "start": 16.4,
+      "end": 20.875,
+      "text": "Grok 5 Beta 发布，综合指数与定价杀回第一梯队。"
+    },
+    {
+      "start": 20.875,
+      "end": 40.837,
+      "text": "SpaceXSI 推出主打写代码、工程与办公的 Grok 5 Beta，在 Artificial Analysis 综合智能指数上从上一代的 34 分飙升到 60 分，紧跟在 Claude Opus 5.6、Claude Fable 5.2 和 GPT-6.3 Astra 之后，超过了 Gemini 4 Neon。"
+    },
+    {
+      "start": 40.837,
+      "end": 50.05,
+      "text": "月付 200 美元的 Ultra 用户现在就能用，测试期 API 输入 2 美元、输出 6 美元每百万 Token，还打五折。"
+    },
+    {
+      "start": 50.05,
+      "end": 53.075,
+      "text": "Grok 5 仅于 12 月 12 日启动训练。"
+    },
+    {
+      "start": 53.075,
+      "end": 63.262,
+      "text": "埃隆·马斯克透露它从 12 月 12 日才开始训练，如此短的时间追回第一梯队让不少开发者感叹算力和工程效率的威力。"
+    },
+    {
+      "start": 63.262,
+      "end": 68.275,
+      "text": "Anthropic 工程负责人就隐私与反欺诈风波公开致歉。"
+    },
+    {
+      "start": 68.275,
+      "end": 81.512,
+      "text": "Anthropic 工程负责人 Rahul Patil 亲自发文，承认团队在用户隐私和反欺诈系统排查中发现了失误，并向用户道歉，表示要让 Claude 成为最值得信赖的 AI。"
+    },
+    {
+      "start": 81.512,
+      "end": 87.787,
+      "text": "Fizzy 计费密钥误提交公开仓库，75868 名客户数据被导出。"
+    },
+    {
+      "start": 87.787,
+      "end": 102.362,
+      "text": "这起安全事故相当警醒：一枚生产环境计费密钥在开发时被误提交并公开，攻击者在 12 月 30 日借此导出了 75868 名客户的计费信息，官方已经放出复盘文章。"
+    },
+    {
+      "start": 102.362,
+      "end": 106.937,
+      "text": "六大开源投研量化库可直接接入 AI 编程工具。"
+    },
+    {
+      "start": 106.937,
+      "end": 124.9,
+      "text": "包括高盛 gs-quant、Anthropic financial-services、OpenBB、微软 Qlib、AKShare 和 EdgarTools，全程免注册免付费 Key，装进 Claude Code 或 Codex 就能跑财报估值和因子回测，用 Anthropic 库时记得避开付费依赖。"
+    },
+    {
+      "start": 124.9,
+      "end": 130.1,
+      "text": "MAGI-2-ComfyUI-Turbo 发布，8GB 显存可本地运行。"
+    },
+    {
+      "start": 130.1,
+      "end": 150.1,
+      "text": "开发者用 2bit 量化和 MoE 专家剪枝移除了四分之一的专家网络，无需重新训练就把 964GB 的视频生成模型压到了 87GB，普通 8GB 显存显卡配合 32GB 内存和高速硬盘，5 到 9 分钟就能出一条 5 秒的音画同步视频。"
+    },
+    {
+      "start": 150.1,
+      "end": 154.912,
+      "text": "OpenAI 发布 3D 游戏空间音效 AI 闭环教程。"
+    },
+    {
+      "start": 154.912,
+      "end": 170.337,
+      "text": "教程展示了怎么用 GPT 和 Codex 自动拆解音轨、试听返工、绑定物理转速，再用 Web Audio API 和 HRTF 做实时空间音频，做游戏和交互网页的朋友很值得研究。"
+    },
+    {
+      "start": 170.337,
+      "end": 172.887,
+      "text": "接下来是三条实用技巧。"
+    },
+    {
+      "start": 172.887,
+      "end": 176.962,
+      "text": "AGENTS.md 全局规则瘦身审计提示词。"
+    },
+    {
+      "start": 176.962,
+      "end": 189.425,
+      "text": "这份审计提示词建议把跨项目共性和仓库个性严格拆分，根目录文件压到 50 到 100 行做路由，确定性检查交给 Linter 或 Hooks，效果更稳。"
+    },
+    {
+      "start": 189.425,
+      "end": 193.8,
+      "text": "定期清理本地 Agent 技能目录以节省上下文。"
+    },
+    {
+      "start": 193.8,
+      "end": 202.6,
+      "text": "建议大家隔段时间就检查一下本地的 skills 目录，把没用的技能删掉，别让它们白白吃掉宝贵的上下文空间。"
+    },
+    {
+      "start": 202.6,
+      "end": 207.7,
+      "text": "Hermes 本地运行英伟达 74B 模型 Nemotron 3.5 Bolt。"
+    },
+    {
+      "start": 207.7,
+      "end": 220.1,
+      "text": "压缩后的单文件只有 22GB，在 RTX 3090 上实测每秒近 90 个 token，每小时电费大约只要 8 美分，很适合拿来跑夜间自动化任务。"
+    },
+    {
+      "start": 220.1,
+      "end": 224.075,
+      "text": "下面进入今天的重头戏，福利清单非常丰富。"
+    },
+    {
+      "start": 224.075,
+      "end": 239.325,
+      "text": "MLH 合作活动开放报名，往期曾发 X Premium 与 Cursor Pro；Grok Build 赠送第三方旗舰模型额度，有效期一个月；X Premium 开放 14 天免费试用并附 Grok 5 内测入口。"
+    },
+    {
+      "start": 239.325,
+      "end": 267.562,
+      "text": "MLH 的 1 月活动将于北京时间 1 月 8 日晚 11 点开始，建议现在提前注册并完成手机验证；手里已有 X Premium 的朋友可以登录 Grok Build 桌面端看看有没有收到第三方模型赠送额度，能用上 Opus 5.6、GPT-6.3 和 Gemini Neon，实测有效期到 2 月 1 日；没订阅过的也可以切换美国 IP 试试 14 天免费试用，记得提前取消自动续费。"
+    },
+    {
+      "start": 267.562,
+      "end": 276.8,
+      "text": "Adaption Labs 新年注册最高送 1250 美元 API 额度；腾讯 WorkBuddy 三款模型开启客户端限时免费。"
+    },
+    {
+      "start": 276.8,
+      "end": 297.5,
+      "text": "Adaption Labs 免绑卡永不过期，支持 DeepSeek V4.1 Flash、Qwen 4 等 9 款模型；腾讯 WorkBuddy 客户端里 DeepSeek-V4.1-Flash 和 GLM-5.3-Flash 限免到 1 月 14 日，混元 Hy4.1 flash 限免到 1 月 31 日，不过只限客户端内使用。"
+    },
+    {
+      "start": 297.652,
+      "end": 312.602,
+      "text": "各大厂新年免费 Token 与游戏限免清单汇总；多平台羊毛汇总：Perplexity 25 美元额度与 Fish Audio S3 限免；Google 官方开源 Gemini API CLI，可配免费 API Key 调用。"
+    },
+    {
+      "start": 312.552,
+      "end": 332.439,
+      "text": "这里面涵盖阿里云百炼、智谱 AI、硅基流动和百度千帆的新年免费额度，Epic 的收获日 3 和 GOG 的 Anna's Quest 也正在限免；另外 Perplexity 完成 GitHub 验证可以领 2500 积分，Gemini 官方 CLI 也很适合接入各种编程工具使用。"
+    },
+    {
+      "start": 332.439,
+      "end": 342.377,
+      "text": "免费调用哈佛天文望远镜 MicroObservatory 预约星空照片；LangChain 生态 AI Agent 系统设计课程免费开放报名。"
+    },
+    {
+      "start": 342.377,
+      "end": 355.852,
+      "text": "MicroObservatory 免注册免绑卡，选好仙女座星系等目标和曝光参数就能等收邮件照片；想系统补课的朋友也可以免费报名 LangChain 生态的 Agent 系统设计课程。"
+    },
+    {
+      "start": 355.852,
+      "end": 359.102,
+      "text": "最后速览几条认知、副业和趋势。"
+    },
+    {
+      "start": 359.102,
+      "end": 366.527,
+      "text": "2027 年具身智能行业价值流向观察；AI 没有消灭编程难题，而是改变了时间分配。"
+    },
+    {
+      "start": 366.527,
+      "end": 382.052,
+      "text": "行业观点认为机器人基础模型开源后，硬件制造和集群运营会更有价值；而在开发圈，大家也意识到 10 秒生成 5000 行代码后，核心竞争力变成了审查、测试和排查幻觉。"
+    },
+    {
+      "start": 382.052,
+      "end": 386.639,
+      "text": "2027 年 18 个 AI 副业方向拆解与现实冷水。"
+    },
+    {
+      "start": 386.639,
+      "end": 401.377,
+      "text": "文章把常见玩法拆成数字虚拟品、轻产品、内容带货和定制跨境四类，但也提醒别被幸存者偏差冲昏头，某平台 AI 卖家月均 GMV 其实只有 897 元。"
+    },
+    {
+      "start": 401.377,
+      "end": 415.139,
+      "text": "X 平台 2026 年日均活跃秒数达 5630 亿，同比增长 55%；安全提醒：iOS 27.0 至 27.2.1 漏洞遭利用，建议立即更新。"
+    },
+    {
+      "start": 415.139,
+      "end": 424.764,
+      "text": "如果手里正在用 iOS 或 iPadOS 27.0 到 27.2.1 的设备，建议立刻升级系统，防范网页注入攻击。"
+    },
+    {
+      "start": 424.764,
+      "end": 429.652,
+      "text": "以上就是今天 X 日报的全部内容，感谢收听，我们明天见。"
+    }
+  ],
+  "topics": [
+    {
+      "fromCue": 3,
+      "toCue": 5,
+      "start": 16.4,
+      "end": 50.05,
+      "items": [
+        {
+          "id": "60ba2dfbb90518008ba4",
+          "title": "Grok 5 Beta 发布，综合指数与定价杀回第一梯队",
+          "url": "https://x.com/dotey/status/2138774959824748988"
+        }
+      ]
+    },
+    {
+      "fromCue": 6,
+      "toCue": 7,
+      "start": 50.05,
+      "end": 63.262,
+      "items": [
+        {
+          "id": "0304dd52a88b0fd92010",
+          "title": "Grok 5 仅于 12 月 12 日启动训练",
+          "url": "https://x.com/elonmusk/status/2138774005779755413"
+        }
+      ]
+    },
+    {
+      "fromCue": 8,
+      "toCue": 9,
+      "start": 63.262,
+      "end": 81.512,
+      "items": [
+        {
+          "id": "08078ac4e9bc24409a65",
+          "title": "Anthropic 工程负责人就隐私与反欺诈风波公开致歉",
+          "url": "https://x.com/AnthropicAI/status/2138823724597948788"
+        }
+      ]
+    },
+    {
+      "fromCue": 10,
+      "toCue": 11,
+      "start": 81.512,
+      "end": 102.362,
+      "items": [
+        {
+          "id": "ce50749354fe77256cc9",
+          "title": "Fizzy 计费密钥误提交公开仓库，75868 名客户数据被导出",
+          "url": "https://x.com/dhh/status/2139015616312861131"
+        }
+      ]
+    },
+    {
+      "fromCue": 12,
+      "toCue": 13,
+      "start": 102.362,
+      "end": 124.9,
+      "items": [
+        {
+          "id": "6b3bdbfa4c8b2281184b",
+          "title": "六大开源投研量化库可直接接入 AI 编程工具",
+          "url": "https://x.com/jackluos3lpo/status/2138455415591690255"
+        }
+      ]
+    },
+    {
+      "fromCue": 14,
+      "toCue": 15,
+      "start": 124.9,
+      "end": 150.1,
+      "items": [
+        {
+          "id": "fd4bb0b10f197a1c514c",
+          "title": "MAGI-2-ComfyUI-Turbo 发布，8GB 显存可本地运行",
+          "url": "https://x.com/AISuperDomain/status/2138925514157125701"
+        }
+      ]
+    },
+    {
+      "fromCue": 16,
+      "toCue": 17,
+      "start": 150.1,
+      "end": 170.337,
+      "items": [
+        {
+          "id": "1535f7456642a60c374b",
+          "title": "OpenAI 发布 3D 游戏空间音效 AI 闭环教程",
+          "url": "https://x.com/yyyole/status/2138124127630508428"
+        }
+      ]
+    },
+    {
+      "fromCue": 19,
+      "toCue": 20,
+      "start": 172.887,
+      "end": 189.425,
+      "items": [
+        {
+          "id": "aa0ab9b4fa36e855fbc0",
+          "title": "AGENTS.md 全局规则瘦身审计提示词",
+          "url": "https://x.com/realchendahuang/status/2138948419603632225"
+        }
+      ]
+    },
+    {
+      "fromCue": 21,
+      "toCue": 22,
+      "start": 189.425,
+      "end": 202.6,
+      "items": [
+        {
+          "id": "6e9b9534dce66691af8d",
+          "title": "定期清理本地 Agent 技能目录以节省上下文",
+          "url": "https://x.com/dotey/status/2138787146429288904"
+        }
+      ]
+    },
+    {
+      "fromCue": 23,
+      "toCue": 24,
+      "start": 202.6,
+      "end": 220.1,
+      "items": [
+        {
+          "id": "fe78ed7ac603bf9e1b78",
+          "title": "Hermes 本地运行英伟达 74B 模型 Nemotron 3.5 Bolt",
+          "url": "https://x.com/BkashJosi/status/2138787854121886052"
+        }
+      ]
+    },
+    {
+      "fromCue": 26,
+      "toCue": 27,
+      "start": 224.075,
+      "end": 267.562,
+      "items": [
+        {
+          "id": "0c1797cebf0c4f3df316",
+          "title": "MLH 合作活动开放报名，往期曾发 X Premium 与 Cursor Pro",
+          "url": "https://x.com/jackluos3lpo/status/2139012559256863164"
+        },
+        {
+          "id": "86d8361e3d4dd57ea0f6",
+          "title": "Grok Build 赠送第三方旗舰模型额度，有效期一个月",
+          "url": "https://x.com/jackluos3lpo/status/2138975345990848955"
+        },
+        {
+          "id": "b83dbff3b0496e8efb4b",
+          "title": "X Premium 开放 14 天免费试用并附 Grok 5 内测入口",
+          "url": "https://x.com/jackluos3lpo/status/2138947793087545691"
+        }
+      ]
+    },
+    {
+      "fromCue": 28,
+      "toCue": 29,
+      "start": 267.562,
+      "end": 297.5,
+      "items": [
+        {
+          "id": "11dda0947c0849709adb",
+          "title": "Adaption Labs 新年注册最高送 1250 美元 API 额度",
+          "url": "https://x.com/jackluos3lpo/status/2138175653623046154"
+        },
+        {
+          "id": "8c4256060897dbb8249b",
+          "title": "腾讯 WorkBuddy 三款模型开启客户端限时免费",
+          "url": "https://x.com/Luna_Diii/status/2138867868775117018"
+        }
+      ]
+    },
+    {
+      "fromCue": 30,
+      "toCue": 31,
+      "start": 297.652,
+      "end": 332.439,
+      "items": [
+        {
+          "id": "54a28c760a2441e951ab",
+          "title": "各大厂新年免费 Token 与游戏限免清单汇总",
+          "url": "https://x.com/leolindaily/status/2138889299882017087"
+        },
+        {
+          "id": "55443d7dee2ea96e85b1",
+          "title": "多平台羊毛汇总：Perplexity 25 美元额度与 Fish Audio S3 限免",
+          "url": "https://x.com/fanfankp/status/2138909554104480054"
+        },
+        {
+          "id": "208b5381138d28e293ae",
+          "title": "Google 官方开源 Gemini API CLI，可配免费 API Key 调用",
+          "url": "https://x.com/jackluos3lpo/status/2138883500015333635"
+        }
+      ]
+    },
+    {
+      "fromCue": 32,
+      "toCue": 33,
+      "start": 332.439,
+      "end": 355.852,
+      "items": [
+        {
+          "id": "29d73bab66c4b71440cf",
+          "title": "免费调用哈佛天文望远镜 MicroObservatory 预约星空照片",
+          "url": "https://x.com/jackluos3lpo/status/2138651766069584038"
+        },
+        {
+          "id": "007aae01cba930ee6791",
+          "title": "LangChain 生态 AI Agent 系统设计课程免费开放报名",
+          "url": "https://x.com/clcoding/status/2138900531749814756"
+        }
+      ]
+    },
+    {
+      "fromCue": 35,
+      "toCue": 36,
+      "start": 359.102,
+      "end": 382.052,
+      "items": [
+        {
+          "id": "28a0aafcf9649e5045a0",
+          "title": "2027 年具身智能行业价值流向观察",
+          "url": "https://x.com/zengying1107/status/2138832036542738720"
+        },
+        {
+          "id": "5431ad6e4fa85d183dae",
+          "title": "AI 没有消灭编程难题，而是改变了时间分配",
+          "url": "https://x.com/clcoding/status/2139006233654730877"
+        }
+      ]
+    },
+    {
+      "fromCue": 37,
+      "toCue": 38,
+      "start": 382.052,
+      "end": 401.377,
+      "items": [
+        {
+          "id": "350ea89edb513ec3ab1c",
+          "title": "2027 年 18 个 AI 副业方向拆解与现实冷水",
+          "url": "https://x.com/AYi_AInotes/status/2138950341156835746"
+        }
+      ]
+    },
+    {
+      "fromCue": 39,
+      "toCue": 40,
+      "start": 401.377,
+      "end": 424.764,
+      "items": [
+        {
+          "id": "ef52524a45742cf4ec6c",
+          "title": "X 平台 2026 年日均活跃秒数达 5630 亿，同比增长 55%",
+          "url": "https://x.com/elonmusk/status/2139087627894603983"
+        },
+        {
+          "id": "b63c5edf7e4803003d1e",
+          "title": "安全提醒：iOS 27.0 至 27.2.1 漏洞遭利用，建议立即更新",
+          "url": "https://x.com/binance/status/2139052381476208850"
+        }
+      ]
+    }
+  ],
+  "topicSchemaVersion": 1
+}

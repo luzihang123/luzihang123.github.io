@@ -1,0 +1,115 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script>
+      // 首屏绘制前应用已保存的主题（light / dark），避免深浅色闪烁；未保存则跟随系统。
+      (() => {
+        try {
+          const t = localStorage.getItem('theme');
+          if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+        } catch {}
+      })();
+    </script><title>X 日报 · 1 月 2 日：Grok 5 发布、隐私致歉与限免 · 克拉克手记</title><meta property="og:site_name" content="克拉克手记"><meta name="description" content="2027 年开年第一份 X 日报信息密度拉满：SpaceXSI 正式推出 Grok 5 Beta 并杀回第一梯队，Anthropic 工程负责人就隐私与反欺诈风波公开致歉，Fizz"><meta property="og:title" content="X 日报 · 1 月 2 日：Grok 5 发布、隐私致歉与限免"><meta property="og:url" content="https://clarklu.com/p/x-daily-2027-01-02.html"><meta property="og:type" content="article"><meta property="og:description" content="2027 年开年第一份 X 日报信息密度拉满：SpaceXSI 正式推出 Grok 5 Beta 并杀回第一梯队，Anthropic 工程负责人就隐私与反欺诈风波公开致歉，Fizz"><meta property="og:image" content="https://clarklu.com/share/cover-x-daily.png"><meta property="og:image:secure_url" content="https://clarklu.com/share/cover-x-daily.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta property="og:image:alt" content="X 日报 · 1 月 2 日：Grok 5 发布、隐私致歉与限免"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://clarklu.com/share/cover-x-daily.png"><meta property="og:audio" content="https://clarklu.com/uploads/x-daily-2027-01-02.mp3"><link rel="icon" type="image/svg+xml" href="/clark-wind.svg"><link rel="canonical" href="https://clarklu.com/p/x-daily-2027-01-02.html"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"X 日报 · 1 月 2 日：Grok 5 发布、隐私致歉与限免","datePublished":"2027-01-02","inLanguage":"zh-CN","author":{"@type":"Person","name":"克拉克","url":"https://clarklu.com/"},"mainEntityOfPage":"https://clarklu.com/p/x-daily-2027-01-02.html"}</script><link rel="alternate" type="application/atom+xml" title="克拉克手记" href="/atom.xml"><link rel="stylesheet" href="/_astro/_..DZjncsdi.css"></head><body><header><div class="wrap top"><a class="brand" href="/"><img src="/clark-wind.svg" width="34" height="34" alt="">克拉克手记</a><nav><a href="/">首页</a><a href="/essays/">博客</a><details class="nav-daily"><summary aria-current="page">日报</summary><div class="nav-daily-menu"><a href="/daily/" aria-current="page">X 日报</a><a href="/v2ex-daily/">V2EX 日报</a><a href="/linuxdo/">Linux.do 日报</a><a href="/juejin-daily/">掘金日报</a><a href="/hn-daily/">Hacker News 日报</a><a href="/github-daily/">GitHub 日报</a><a href="/youtube-daily/">YouTube 日报</a><a href="/bilibili-daily/">B站日报</a><a href="/podcast-daily/">Podcast 日报</a><a class="nav-daily-listen" href="/listen/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14v-2a9 9 0 0 1 18 0v2"></path><path d="M21 16a2 2 0 0 1-2 2h-1v-6h1a2 2 0 0 1 2 2z"></path><path d="M3 16a2 2 0 0 0 2 2h1v-6H5a2 2 0 0 0-2 2z"></path></svg>连续收听</a><a class="nav-daily-feed" href="/feed/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"></rect><path d="m10 9 6 3-6 3z"></path></svg>视频流</a></div></details><a href="/guides/">教程</a><a href="/s/">说说</a><a href="/links/">Links</a><a href="/products/">产品</a><a href="/archives/">归档</a><a href="/about/">关于</a></nav><a class="lang" href="/en/">EN 首页 ↗</a><button type="button" class="theme-toggle" data-theme-toggle data-label-system="跟随系统" data-label-light="浅色" data-label-dark="深色" data-prefix="主题" data-next-prefix="点击切换为" title="主题：跟随系统（点击切换为浅色）" aria-label="主题：跟随系统，点击切换为浅色"><span class="theme-system"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg><span>自动</span></span><span class="theme-light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg><span>浅色</span></span><span class="theme-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg><span>深色</span></span></button><button type="button" class="search-toggle" data-search-open aria-haspopup="dialog" aria-expanded="false" aria-controls="site-search" aria-label="搜索（快捷键 Ctrl+K 或 /）" title="搜索（Ctrl+K 或 /）"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><kbd data-search-kbd aria-hidden="true">Ctrl K</kbd></button></div></header><script>
+      (() => {
+        const btn = document.querySelector('[data-theme-toggle]');
+        if (!btn) return;
+        const order = ['system', 'light', 'dark'];
+        const html = document.documentElement;
+        const current = () =>
+          html.dataset.theme === 'light' || html.dataset.theme === 'dark'
+            ? html.dataset.theme
+            : 'system';
+        const label = (k) => btn.dataset['label' + k[0].toUpperCase() + k.slice(1)];
+        const sync = () => {
+          const cur = current();
+          const next = order[(order.indexOf(cur) + 1) % order.length];
+          const text =
+            btn.dataset.prefix + '：' + label(cur) + '，' + btn.dataset.nextPrefix + label(next);
+          btn.setAttribute(
+            'aria-label',
+            text
+              .replace('：', html.lang === 'en' ? ': ' : '：')
+              .replace('，', html.lang === 'en' ? ', ' : '，'),
+          );
+          btn.title =
+            text
+              .replace('：', html.lang === 'en' ? ': ' : '：')
+              .replace('，', html.lang === 'en' ? ' (' : '（') + (html.lang === 'en' ? ')' : '）');
+          btn.dataset.mode = cur;
+        };
+        const apply = (mode) => {
+          if (mode === 'light' || mode === 'dark') html.dataset.theme = mode;
+          else delete html.dataset.theme;
+          try {
+            if (mode === 'system') localStorage.removeItem('theme');
+            else localStorage.setItem('theme', mode);
+          } catch {}
+          sync();
+        };
+        btn.addEventListener('click', () =>
+          apply(order[(order.indexOf(current()) + 1) % order.length]),
+        );
+        addEventListener('storage', (e) => {
+          if (e.key !== 'theme' && e.key !== null) return;
+          const t = e.key === null ? null : e.newValue;
+          if (t === 'light' || t === 'dark') html.dataset.theme = t;
+          else delete html.dataset.theme;
+          sync();
+        });
+        sync();
+      })();
+    </script><main class="wrap"><article data-share-article data-share-title="X 日报 · 1 月 2 日：Grok 5 发布、隐私致歉与限免" data-share-meta="X 日报 · 2027-01-02" data-share-type="x-daily" data-share-site="克拉克手记" data-share-canonical="https://clarklu.com/p/x-daily-2027-01-02.html"><div class="meta">X 日报 / 2027-01-02  · 仅中文</div><p class="byline">克拉克手记 · 克拉克</p><h1>X 日报 · 1 月 2 日：Grok 5 发布、隐私致歉与限免</h1><audio controls preload="none" src="/uploads/x-daily-2027-01-02.mp3"></audio><div class="listen"><a href="/uploads/x-daily-2027-01-02.mp3" download>下载本期音频</a><button id="speak" hidden>朗读本期</button></div><div><p>2027 年开年第一份 X 日报信息密度拉满：SpaceXSI 正式推出 Grok 5 Beta 并杀回第一梯队，Anthropic 工程负责人就隐私与反欺诈风波公开致歉，Fizzy 因密钥误提交公开仓库导致客户计费信息泄露；与此同时，开源量化投研库、8GB 显存本地视频生成以及 3D 游戏空间音效教程悉数亮相，各大平台的新年免费额度与限免活动也迎来集中发放。</p>
+</div><div class="filters"><button data-filter="all" aria-pressed="true">全部</button><button data-filter="focus" aria-pressed="false">今日焦点</button><button data-filter="tricks" aria-pressed="false">奇技淫巧</button><button data-filter="perks" aria-pressed="false">福利</button><button data-filter="ideas" aria-pressed="false">认知</button><button data-filter="biz" aria-pressed="false">创业/副业思路</button><button data-filter="trends" aria-pressed="false">热门趋势</button></div><section id="focus" data-part data-kind="cat" data-key="focus"><h4>今日焦点</h4>
+<h3><a href="https://x.com/dotey/status/2138774959824748988">Grok 5 Beta 发布，综合指数与定价杀回第一梯队</a> 01/01 07:11</h3>
+<p>SpaceXSI 推出主打写代码、工程与办公的 Grok 5 Beta，在 Artificial Analysis 综合智能指数上从上一代 34 分跃升至 60 分，紧追 Claude Opus 5.6（65）、Claude Fable 5.2（62）和 GPT-6.3 Astra（61），高于 Gemini 4 Neon（59）。月付 200 美元的 Ultra 用户可直接体验，其他用户可申请邮件邀请，API 测试期每百万 Token 输入 2 美元、输出 6 美元并打五折。（点赞 67）</p>
+<h3><a href="https://x.com/elonmusk/status/2138774005779755413">Grok 5 仅于 12 月 12 日启动训练</a> 01/01 07:07</h3>
+<p>埃隆·马斯克发帖透露 Grok 5 在 12 月 12 日才启动训练，短时间内实现性能跃升引发社区热议。（点赞 56163）</p>
+<h3><a href="https://x.com/AnthropicAI/status/2138823724597948788">Anthropic 工程负责人就隐私与反欺诈风波公开致歉</a> 01/01 10:24</h3>
+<p>Anthropic 工程负责人 Rahul Patil 发文称，团队近日深入排查了用户隐私与反欺诈系统相关问题并发现若干失误，对此向用户亲自致歉，强调将致力于让 Claude 成为最值得信赖的 AI。（点赞 12270）</p>
+<h3><a href="https://x.com/dhh/status/2139015616312861131">Fizzy 计费密钥误提交公开仓库，75868 名客户数据被导出</a> 01/01 23:07</h3>
+<p>开发期间一枚生产环境计费密钥被误提交至 Fizzy 并随仓库公开，攻击者于 12 月 30 日利用该密钥导出了 75868 名客户的计费详情，官方已发布事后复盘说明。（点赞 3265）</p>
+<h3><a href="https://x.com/jackluos3lpo/status/2138455415591690255">六大开源投研量化库可直接接入 AI 编程工具</a> 12/31 10:01</h3>
+<p>整理了高盛 gs-quant、Anthropic financial-services、OpenBB、微软 Qlib、AKShare 和 EdgarTools 六个开源金融与量化项目，免注册免付费 API Key 即可结合 Claude Code 或 Codex 搭建财报估值与因子回测工作流，其中 Anthropic 库建议仅按需加载零付费核心技能以避开 FactSet 依赖。（点赞 407）</p>
+<h3><a href="https://x.com/AISuperDomain/status/2138925514157125701">MAGI-2-ComfyUI-Turbo 发布，8GB 显存可本地运行</a> 01/01 17:09</h3>
+<p>开发者通过 QTIP 2bit 量化和 MoE 专家剪枝移除了 25% 专家网络，无需重新训练便将原本 964GB 的 MAGI-2 视频生成模型压缩至 87GB，体积缩减 91%。最低需 8GB 显存、32GB 内存与 115GB SSD 空间，实测生成 5 秒 640×352 音画同步视频约需 5 至 9 分钟。（点赞 20）</p>
+<h3><a href="https://x.com/yyyole/status/2138124127630508428">OpenAI 发布 3D 游戏空间音效 AI 闭环教程</a> 12/30 12:04</h3>
+<p>教程展示了如何用 GPT 与 Codex 为 3D 虚拟世界自动拆解独立音轨、编写提示词、自主试听返工并将声音绑定物理转速状态，再借助 Web Audio API、WebAssembly 与 HRTF 双耳渲染实现沉浸式空间音频，附带三个浏览器可体验案例。（点赞 19）</p>
+</section><section id="tricks" data-part data-kind="cat" data-key="tricks"><h4>奇技淫巧</h4>
+<h3><a href="https://x.com/realchendahuang/status/2138948419603632225">AGENTS.md 全局规则瘦身审计提示词</a> 01/01 18:40</h3>
+<p>结合 Google、Anthropic 与 OpenAI 的最佳实践整理了一段只读审计提示词，核心思路是拆分跨项目共性与仓库个性、将仓根文档压到 50 至 100 行内充当路由地图，并把确定性检查下沉到 Linter 或 Hooks。（点赞 144）</p>
+<h3><a href="https://x.com/dotey/status/2138787146429288904">定期清理本地 Agent 技能目录以节省上下文</a> 01/01 07:59</h3>
+<p>提醒开发者定期排查本地的 <del>/.agents/skills、</del>/.claude/skills 和 ~/.codex/skills 目录，及时删除不再使用的技能文件，避免持续占用上下文窗口空间。（点赞 495）</p>
+<h3><a href="https://x.com/BkashJosi/status/2138787854121886052">Hermes 本地运行英伟达 74B 模型 Nemotron 3.5 Bolt</a> 01/01 08:02</h3>
+<p>该模型压缩至单个 22GB 文件（原 150GB），在 RTX 3090 上实测纯文本输出达 89.8 tokens/s，终端任务得分 50.98；通过 hermes update 与 hermes model 切换本地模型即可使用，按显卡耗电估算每小时成本仅约 8 美分。（点赞 23）</p>
+</section><section id="perks" data-part data-kind="cat" data-key="perks"><h4>福利</h4>
+<h3><a href="https://x.com/jackluos3lpo/status/2139012559256863164">MLH 合作活动开放报名，往期曾发 X Premium 与 Cursor Pro</a> 01/01 22:55</h3>
+<p>MLH 与 SpaceXSI 合作的 Global Hack Week 1 月活动将于北京时间 1 月 8 日 23 点至 1 月 15 日 2 点开启，往期曾发放 X Premium、Cursor Pro、Grok Bot 等一个月权益。现已开放报名，建议提前注册 MLH 并完成手机验证，活动期间签到留意赞助商发码邮件并核对 0 美元结账；此前领取过的用户记得检查自动续费。（点赞 218）</p>
+<h3><a href="https://x.com/jackluos3lpo/status/2138975345990848955">Grok Build 赠送第三方旗舰模型额度，有效期一个月</a> 01/01 20:27</h3>
+<p>Grok Build 桌面端正在向部分 X Premium 用户赠送第三方模型通用额度，可调用 Claude Opus 5.6 High、GPT-6.3 Astra High、Gemini Neon High 与 Claude Fable 5.2 High，实测有效期至 2027 年 2 月 1 日。下载登录桌面客户端后留意弹窗并在用量页确认 Third-Party Model Credits，使用时关闭 Auto 手动切换模型。（点赞 97）</p>
+<h3><a href="https://x.com/jackluos3lpo/status/2138947793087545691">X Premium 开放 14 天免费试用并附 Grok 5 内测入口</a> 01/01 18:37</h3>
+<p>原价 30 美元/月的 X Premium 出现 14 天免费试用资格，未订阅过的用户可切换美国 IP 选择月付查看是否符合条件，记得提前一天关闭自动续费；帖内同时附有 Grok 5 Beta 申请入口。（点赞 20）</p>
+<h3><a href="https://x.com/jackluos3lpo/status/2138175653623046154">Adaption Labs 新年注册最高送 1250 美元 API 额度</a> 12/30 15:29</h3>
+<p>免绑卡、永不过期，普通注册送 1000 Credits，通过邀请链接额外送 250 Credits，支持 DeepSeek V4.1 Flash、GLM 5.3 Flash、GLM 5.2、Qwen 4、Gemma 4 等 9 款模型。需使用邮箱注册并在 Settings 中查看额度与创建 API Key。（点赞 149）</p>
+<h3><a href="https://x.com/Luna_Diii/status/2138867868775117018">腾讯 WorkBuddy 三款模型开启客户端限时免费</a> 01/01 13:20</h3>
+<p>DeepSeek-V4.1-Flash 与 GLM-5.3-Flash 限免至 2027 年 1 月 14 日，Hy4.1 flash 限免至 1 月 31 日，个人版与企业旗舰版全量开放。更新并登录 WorkBuddy 客户端后，在模型列表中选择标有「限时免费」的模型即可使用；需注意免费额度仅限客户端内消耗，不提供外部 API。（点赞 7）</p>
+<h3><a href="https://x.com/leolindaily/status/2138889299882017087">各大厂新年免费 Token 与游戏限免清单汇总</a> 01/01 14:45</h3>
+<p>整理了阿里云百炼（新用户超 7000 万 Token）、智谱 AI（注册送 2000 万永久 Token）、硅基流动（2000 万 Token）、百度千帆（主流模型各 100 万 Token）、Google AI Studio 免费 API 以及多款每日签到积分入口；游戏侧同步列出 Epic《收获日 3》（1 月 7 日截止）与 GOG《Anna's Quest》（1 月 2 日截止）。（点赞 14）</p>
+<h3><a href="https://x.com/fanfankp/status/2138909554104480054">多平台羊毛汇总：Perplexity 25 美元额度与 Fish Audio S3 限免</a> 01/01 16:05</h3>
+<p>包含 Perplexity Computer 完成 GitHub 验证（需注册满 90 天且活跃）领取 2500 积分（约 25 美元）、Google Play 取消环节弹出 Gemini 3 个月免费提示、Fish Audio S3 仍在限免、tz 域名码 HELLO2027 兑 2027 积分、FreeDns 兑换码 STAR-6777-457F 兑 10 STAR，以及 BotCF 1 月 1 日至 3 日新用户 10 元站内红包。（点赞 9）</p>
+<h3><a href="https://x.com/jackluos3lpo/status/2138883500015333635">Google 官方开源 Gemini API CLI，可配免费 API Key 调用</a> 01/01 14:22</h3>
+<p>该工具支持在 Muse、Claude Code、Codex、Cursor 等环境里直接调用 Gemini 生成图片/视频/配音、解析 YouTube 视频和长 PDF、跑深度调研，帖内附开源仓库地址与免费 API Key 申请入口，建议配置时优先使用免费额度。（点赞 125）</p>
+<h3><a href="https://x.com/jackluos3lpo/status/2138651766069584038">免费调用哈佛天文望远镜 MicroObservatory 预约星空照片</a> 12/31 23:01</h3>
+<p>由 NASA 资助、哈佛与史密松天体物理中心打造的 MicroObservatory 无需注册或绑卡，打开网页选择月球、土星、猎户座大星云或仙女座星系等目标，设置视野、曝光与滤镜并填写邮箱，即可等待次日左右接收观测照片下载链接。（点赞 1855）</p>
+<h3><a href="https://x.com/clcoding/status/2138900531749814756">LangChain 生态 AI Agent 系统设计课程免费开放报名</a> 01/01 15:30</h3>
+<p>该课程聚焦 Agent Harnesses、Skills、Middleware 与整体系统架构，属于 LangChain 与 LangGraph AI Engineer 专项系列，自 12 月 29 日起开放免费报名。（点赞 54）</p>
+</section><section id="ideas" data-part data-kind="cat" data-key="ideas"><h4>认知</h4>
+<h3><a href="https://x.com/zengying1107/status/2138832036542738720">2027 年具身智能行业价值流向观察</a> 01/01 10:57</h3>
+<p>引述 Andrew Kang 对机器人经济的预测，认为人类级物理智能可能在 2027 年底至 2028 年中到来；随着基础模型成熟与开源拉低智能获取成本，硬件、规模化制造、供应链及机器人集群运营将成为新的价值高地。（点赞 42）</p>
+<h3><a href="https://x.com/clcoding/status/2139006233654730877">AI 没有消灭编程难题，而是改变了时间分配</a> 01/01 22:30</h3>
+<p>过去写代码耗时 3 小时、调试 1 小时，如今 10 秒就能生成 5000 行代码却可能花 3 天排查 AI 幻觉；2027 年开发者的核心竞争力正从单纯写代码转向理解、审查、测试和修复生成代码。（点赞 29）</p>
+</section><section id="biz" data-part data-kind="cat" data-key="biz"><h4>创业/副业思路</h4>
+<h3><a href="https://x.com/AYi_AInotes/status/2138950341156835746">2027 年 18 个 AI 副业方向拆解与现实冷水</a> 01/01 18:47</h3>
+<p>将 18 个国内 AI 副业归纳为数字虚拟品、AI 轻产品、内容带货、定制与跨境四大赛道，并给出反愿景、问题栈与等级定位法。同时提醒警惕幸存者偏差：某平台 AI 卖家月均 GMV 仅 897 元，且须注意平台规则限制与版权边界。（点赞 93）</p>
+</section><section id="trends" data-part data-kind="cat" data-key="trends"><h4>热门趋势</h4>
+<h3><a href="https://x.com/elonmusk/status/2139087627894603983">X 平台 2026 年日均活跃秒数达 5630 亿，同比增长 55%</a> 01/02 03:53</h3>
+<p>埃隆·马斯克公布年度数据称，X 在 2026 年以创纪录的 5630 亿日均用户活跃秒数收官，较 2025 年增长 55%。（点赞 22628）</p>
+<h3><a href="https://x.com/binance/status/2139052381476208850">安全提醒：iOS 27.0 至 27.2.1 漏洞遭利用，建议立即更新</a> 01/02 01:33</h3>
+<p>安全研究人员披露攻击者正利用名为 d0wnp0ur 的工具针对 iOS 和 iPadOS 27.0 至 27.2.1 发起操作系统级攻击，用户在 Safari 等浏览器访问被注入恶意代码的网页即可能受影响，建议 iPhone 与 iPad 用户立即更新系统。（点赞 1122）</p>
+</section><div class="tags"><a href="/tags/X-日报/">#X 日报</a></div></article><section class="wx-share-entry wrap" data-wx-share-entry data-card-title="X 日报 · 1 月 2 日：Grok 5 发布、隐私致歉与限免" data-card-desc="2027 年开年第一份 X 日报信息密度拉满：SpaceXSI 正式推出 Grok 5 Beta 并杀回第一梯队，Anthropic 工程负责人就隐私与反欺诈风波公开致歉，Fizz" data-card-kicker="X 日报 · 2027-01-02" data-card-url="https://clarklu.com/p/x-daily-2027-01-02.html" data-card-file="p-x-daily-2027-01-02"><img class="wx-share-cover" src="/share/cover-x-daily.png" width="56" height="56" alt="X 日报 · 1 月 2 日：Grok 5 发布、隐私致歉与限免 分享缩略图" loading="eager"><div class="wx-share-text"><strong>分享本页</strong><span>生成图片卡片，长按保存或转发到微信</span></div><button type="button" class="wx-share-btn" data-wx-share-open>微信分享</button></section></main><footer class="wrap"><span>克拉克手记 · 克拉克</span><a href="/archives/">搜索与归档</a><a href="/atom.xml">RSS ↗</a></footer><script type="module" src="/_astro/_...route_.astro_astro_type_script_index_0_lang.08AXky_O.js"></script><dialog class="site-search" id="site-search" data-site-search aria-label="全站搜索"><div class="site-search-panel"><div class="site-search-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><input type="text" data-search-input placeholder="搜索标题或正文，多个关键词用空格分隔…" aria-label="搜索关键词" role="combobox" aria-expanded="true" aria-controls="site-search-results" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"><button type="button" class="site-search-close" data-search-close aria-label="关闭搜索"><kbd aria-hidden="true">Esc</kbd></button></div><div class="site-search-status-row"><div class="site-search-status" data-search-status aria-live="polite"></div><button type="button" class="site-search-share" data-search-share hidden>复制搜索链接</button></div><ul class="site-search-results" id="site-search-results" data-search-results role="listbox" aria-label="搜索结果"></ul><div class="site-search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span><a href="/archives/">搜索与归档 →</a></div></div></dialog><script defer src="/site-search.js"></script></body></html>
