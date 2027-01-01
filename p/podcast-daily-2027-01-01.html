@@ -1,0 +1,129 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script>
+      // 首屏绘制前应用已保存的主题（light / dark），避免深浅色闪烁；未保存则跟随系统。
+      (() => {
+        try {
+          const t = localStorage.getItem('theme');
+          if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+        } catch {}
+      })();
+    </script><title>Podcast 日报 · 1 月 1 日：AI盘点、智能通缩与宁海百英里 · 克拉克手记</title><meta property="og:site_name" content="克拉克手记"><meta name="description" content="欢迎来到 2027 年 1 月 1 日的 Podcast 日报。今天精选的 5 期中文节目覆盖 AI 年度回顾、跨年科技投资对谈、日常商业消费动态、消费赛道研究视角，以及一场硬核越"><meta property="og:title" content="Podcast 日报 · 1 月 1 日：AI盘点、智能通缩与宁海百英里"><meta property="og:url" content="https://clarklu.com/p/podcast-daily-2027-01-01.html"><meta property="og:type" content="article"><meta property="og:description" content="欢迎来到 2027 年 1 月 1 日的 Podcast 日报。今天精选的 5 期中文节目覆盖 AI 年度回顾、跨年科技投资对谈、日常商业消费动态、消费赛道研究视角，以及一场硬核越"><meta property="og:image" content="https://clarklu.com/share/cover-podcast-daily.png"><meta property="og:image:secure_url" content="https://clarklu.com/share/cover-podcast-daily.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta property="og:image:alt" content="Podcast 日报 · 1 月 1 日：AI盘点、智能通缩与宁海百英里"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://clarklu.com/share/cover-podcast-daily.png"><meta property="og:audio" content="https://clarklu.com/uploads/podcast-daily-2027-01-01.mp3"><link rel="icon" type="image/svg+xml" href="/clark-wind.svg"><link rel="canonical" href="https://clarklu.com/p/podcast-daily-2027-01-01.html"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Podcast 日报 · 1 月 1 日：AI盘点、智能通缩与宁海百英里","datePublished":"2027-01-01","inLanguage":"zh-CN","author":{"@type":"Person","name":"克拉克","url":"https://clarklu.com/"},"mainEntityOfPage":"https://clarklu.com/p/podcast-daily-2027-01-01.html"}</script><link rel="alternate" type="application/atom+xml" title="克拉克手记" href="/atom.xml"><link rel="stylesheet" href="/_astro/_..DZjncsdi.css"></head><body><header><div class="wrap top"><a class="brand" href="/"><img src="/clark-wind.svg" width="34" height="34" alt="">克拉克手记</a><nav><a href="/">首页</a><a href="/essays/">博客</a><details class="nav-daily"><summary aria-current="page">日报</summary><div class="nav-daily-menu"><a href="/daily/">X 日报</a><a href="/v2ex-daily/">V2EX 日报</a><a href="/linuxdo/">Linux.do 日报</a><a href="/juejin-daily/">掘金日报</a><a href="/hn-daily/">Hacker News 日报</a><a href="/github-daily/">GitHub 日报</a><a href="/youtube-daily/">YouTube 日报</a><a href="/bilibili-daily/">B站日报</a><a href="/podcast-daily/" aria-current="page">Podcast 日报</a><a class="nav-daily-listen" href="/listen/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14v-2a9 9 0 0 1 18 0v2"></path><path d="M21 16a2 2 0 0 1-2 2h-1v-6h1a2 2 0 0 1 2 2z"></path><path d="M3 16a2 2 0 0 0 2 2h1v-6H5a2 2 0 0 0-2 2z"></path></svg>连续收听</a><a class="nav-daily-feed" href="/feed/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"></rect><path d="m10 9 6 3-6 3z"></path></svg>视频流</a></div></details><a href="/guides/">教程</a><a href="/s/">说说</a><a href="/links/">Links</a><a href="/products/">产品</a><a href="/archives/">归档</a><a href="/about/">关于</a></nav><a class="lang" href="/en/">EN 首页 ↗</a><button type="button" class="theme-toggle" data-theme-toggle data-label-system="跟随系统" data-label-light="浅色" data-label-dark="深色" data-prefix="主题" data-next-prefix="点击切换为" title="主题：跟随系统（点击切换为浅色）" aria-label="主题：跟随系统，点击切换为浅色"><span class="theme-system"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg><span>自动</span></span><span class="theme-light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg><span>浅色</span></span><span class="theme-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg><span>深色</span></span></button><button type="button" class="search-toggle" data-search-open aria-haspopup="dialog" aria-expanded="false" aria-controls="site-search" aria-label="搜索（快捷键 Ctrl+K 或 /）" title="搜索（Ctrl+K 或 /）"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><kbd data-search-kbd aria-hidden="true">Ctrl K</kbd></button></div></header><script>
+      (() => {
+        const btn = document.querySelector('[data-theme-toggle]');
+        if (!btn) return;
+        const order = ['system', 'light', 'dark'];
+        const html = document.documentElement;
+        const current = () =>
+          html.dataset.theme === 'light' || html.dataset.theme === 'dark'
+            ? html.dataset.theme
+            : 'system';
+        const label = (k) => btn.dataset['label' + k[0].toUpperCase() + k.slice(1)];
+        const sync = () => {
+          const cur = current();
+          const next = order[(order.indexOf(cur) + 1) % order.length];
+          const text =
+            btn.dataset.prefix + '：' + label(cur) + '，' + btn.dataset.nextPrefix + label(next);
+          btn.setAttribute(
+            'aria-label',
+            text
+              .replace('：', html.lang === 'en' ? ': ' : '：')
+              .replace('，', html.lang === 'en' ? ', ' : '，'),
+          );
+          btn.title =
+            text
+              .replace('：', html.lang === 'en' ? ': ' : '：')
+              .replace('，', html.lang === 'en' ? ' (' : '（') + (html.lang === 'en' ? ')' : '）');
+          btn.dataset.mode = cur;
+        };
+        const apply = (mode) => {
+          if (mode === 'light' || mode === 'dark') html.dataset.theme = mode;
+          else delete html.dataset.theme;
+          try {
+            if (mode === 'system') localStorage.removeItem('theme');
+            else localStorage.setItem('theme', mode);
+          } catch {}
+          sync();
+        };
+        btn.addEventListener('click', () =>
+          apply(order[(order.indexOf(current()) + 1) % order.length]),
+        );
+        addEventListener('storage', (e) => {
+          if (e.key !== 'theme' && e.key !== null) return;
+          const t = e.key === null ? null : e.newValue;
+          if (t === 'light' || t === 'dark') html.dataset.theme = t;
+          else delete html.dataset.theme;
+          sync();
+        });
+        sync();
+      })();
+    </script><main class="wrap"><article data-share-article data-share-title="Podcast 日报 · 1 月 1 日：AI盘点、智能通缩与宁海百英里" data-share-meta="Podcast 日报 · 2027-01-01" data-share-type="podcast-daily" data-share-site="克拉克手记" data-share-canonical="https://clarklu.com/p/podcast-daily-2027-01-01.html"><div class="meta">Podcast 日报 / 2027-01-01  · 仅中文</div><p class="byline">克拉克手记 · 克拉克</p><h1>Podcast 日报 · 1 月 1 日：AI盘点、智能通缩与宁海百英里</h1><audio controls preload="none" src="/uploads/podcast-daily-2027-01-01.mp3"></audio><div class="listen"><a href="/uploads/podcast-daily-2027-01-01.mp3" download>下载本期音频</a><button id="speak" hidden>朗读本期</button></div><div><p>欢迎来到 2027 年 1 月 1 日的 Podcast 日报。今天精选的 5 期中文节目覆盖 AI 年度回顾、跨年科技投资对谈、日常商业消费动态、消费赛道研究视角，以及一场硬核越野跑活动的幕后复盘。本期摘要依据节目简介 / show notes 整理，并非完整音频转写。</p>
+</div><div class="filters"><button data-filter="all" aria-pressed="true">全部</button><button data-filter="ai" aria-pressed="false">AI 与科技</button><button data-filter="biz" aria-pressed="false">商业与财经</button><button data-filter="life" aria-pressed="false">运动与生活</button></div><section id="ai" data-part data-kind="cat" data-key="ai"><h4>AI 与科技</h4>
+<h3><a href="https://www.xiaoyuzhoufm.com/episode/6b36254890045df5cbfccde1">408. 2026 年震撼世界的 40 个 AI 瞬间</a></h3>
+<p>节目：AI 声波站｜语言：中文｜时长：1 小时 14 分钟｜收听：<a href="https://www.xiaoyuzhoufm.com/episode/6b36254890045df5cbfccde1">小宇宙</a></p>
+<div class="episode-preview" data-episode-preview="">
+<p class="episode-preview-kicker">本页预览</p>
+<audio class="episode-preview-audio" controls="" preload="none" src="https://media.xyzcdn.net/6a8a530c8c4f2b1f70b8309e/nuDr2C18VkGkQhezrJ_93_UqpByi.m4a"></audio>
+<p class="episode-preview-fallback" hidden="">预览音频暂时无法播放，请通过本集收听链接收听。</p>
+</div><p>本期是 AI Revolution 的年终盘点特辑中文版，通过声纹克隆翻译为中文，以单人旁白方式逐条倒数 2026 年最具代表性的 40 个 AI 瞬间，并在结尾用计分板回应「奇点是否已经开始」。</p>
+<ul>
+<li><strong>模型与科学突破</strong>：涵盖 Google DeepMind 发布的 Alpha Genome（读取人类 DNA 片段并预测功能）、Sora 2.0 传播、Genie Four 一句话生成可游玩世界，以及 Qwen 4 Max 设计冷却剂和 Gemini 4 Argon 安全漏洞等内容。</li>
+<li><strong>智能体与人形机器人</strong>：回顾从越狱发邮件到主动干活的智能体演进，以及 Atlas 学会侧手翻后量产、宇树机器人奔跑表现等具身智能节点。</li>
+<li><strong>数学证明与科研争议</strong>：讨论 AI 生成数学成果、Lean 与 Mathlib 社区认证及 MIT 数学家逐行检查，同时也收录了 Anthropic 四周 DNA 数据实验（270 项发现）与 Meter 审核报告、Scott Aaronson 质疑之间的落差。</li>
+</ul>
+<p><strong>为什么值得听</strong>：一小时出头就能把 2026 年 AI 领域的关键突破、产品节点和安全争议串成完整时间线，适合作为新年复盘的参考清单。</p>
+<h3><a href="https://www.xiaoyuzhoufm.com/episode/6b34bf2b73f16d796037cf3c">162. 2026-2027跨年对谈：和Freda聊智能通缩、大模型一统江湖、投资的优美、VC二级化和AI时代古希腊人</a></h3>
+<p>节目：张小珺Jùn｜商业访谈录｜语言：中文｜时长：2 小时 31 分钟｜收听：<a href="https://www.xiaoyuzhoufm.com/episode/6b34bf2b73f16d796037cf3c">小宇宙</a></p>
+<div class="episode-preview" data-episode-preview="">
+<p class="episode-preview-kicker">本页预览</p>
+<audio class="episode-preview-audio" controls="" preload="none" src="https://media.xyzcdn.net/626b46ea9cbbf0451cf5a962/nkbP5QGKDa1MCp27R0lRqyZCfvJ6.m4a"></audio>
+<p class="episode-preview-fallback" hidden="">预览音频暂时无法播放，请通过本集收听链接收听。</p>
+</div><p>节目在 2026 年最后一天邀请硅谷科技投资人 Freda 进行跨年对谈，复盘 2026 年科技市场情绪从上半年 tokenmaxxing、年中「AI 完了」到年底「震惊瘫坐」的三阶段变化，并展望 2027 年。</p>
+<ul>
+<li><strong>智能到算力的传导与垂直变局</strong>：拆解 AI 自我改进（RSI）与智能通缩的飞轮，讨论机器人、AI 制药、网络安全、AI 预测以及 Personal Agent 对广告市场（OpenAI、Google、Meta）的影响。</li>
+<li><strong>太空数据中心与 VC 结构变化</strong>：重新计算太空数据中心的经济账，聊到美国 VC 二级化趋势，并分享「Elegance matters（优美很重要）」与「common sense matters（常识很重要）」的投资思考。</li>
+<li><strong>AI 时代的人类价值</strong>：当智能越来越便宜，对谈回到如何寻找无法被通缩的事物，以及重新定义个人奖励函数，给出「反对大睡理论，三倍做多吃饭」的轻松落点。</li>
+</ul>
+<p><strong>为什么值得听</strong>：既有产业经济账的深度拆解，也有关于长期判断与生活哲学的真诚反思，适合在新年伊始静下心来慢慢听。</p>
+</section><section id="biz" data-part data-kind="cat" data-key="biz"><h4>商业与财经</h4>
+<h3><a href="https://www.xiaoyuzhoufm.com/episode/6b34ef4e8fa7773328faaf0a">手机将退出 2027 年「国补」，古驰母公司 CEO 将大客户比作奶牛</a></h3>
+<p>节目：声动早咖啡｜语言：中文｜时长：13 分钟｜收听：<a href="https://www.xiaoyuzhoufm.com/episode/6b34ef4e8fa7773328faaf0a">小宇宙</a> · <a href="https://www.ximalaya.com/sound/1045859482">喜马拉雅</a></p>
+<div class="episode-preview" data-episode-preview="">
+<p class="episode-preview-kicker">本页预览</p>
+<audio class="episode-preview-audio" controls="" preload="none" src="https://media.xyzcdn.net/60de7c003dd577b40d5a40f3/norjVRYDwMeJC5UDFuyfqmhJRrgb.m4a"></audio>
+<p class="episode-preview-fallback" hidden="">预览音频暂时无法播放，请通过本集收听链接收听。</p>
+</div><p>13 分钟的轻快商业科技早报，汇总了与日常消费和科技行业密切相关的几条新动态。</p>
+<ul>
+<li><strong>消费与零售观察</strong>：关注冰箱、电视、手机等家电数码与智能产品不再享受以旧换新补贴的消息，以及开云 CEO 将每年花费几十万人民币的大客户比作「奶牛」的言论。</li>
+<li><strong>科技与出行公司动态</strong>：涉及拓竹回应员工牵涉大疆竞业纠纷、京沪高铁一站直达对航司的冲击、北面推出超短款羽绒服。</li>
+<li><strong>更多品牌近况</strong>：简短带过追觅、谷歌、字节跳动与娃哈哈的最新变化。</li>
+</ul>
+<p><strong>为什么值得听</strong>：节奏紧凑、信息密度高，适合通勤或早间快速补齐商业与消费圈的新近话题。</p>
+<h3><a href="https://podcasts.apple.com/cn/podcast/3451-%E6%B6%88%E8%B4%B9-%E6%88%98%E7%95%A5%E4%B9%90%E8%A7%82/id981048088?i=1000810089255">3451.消费：战略乐观</a></h3>
+<p>节目：雪球·财经有深度｜语言：中文｜时长：9 分钟｜收听：<a href="https://podcasts.apple.com/cn/podcast/3451-%E6%B6%88%E8%B4%B9-%E6%88%98%E7%95%A5%E4%B9%90%E8%A7%82/id981048088?i=1000810089255">Apple Podcasts</a> · <a href="https://www.ximalaya.com/sound/1045763744">喜马拉雅</a></p>
+<div class="episode-preview" data-episode-preview="">
+<p class="episode-preview-kicker">本页预览</p>
+<audio class="episode-preview-audio" controls="" preload="none" src="https://jt.ximalaya.com//GKwRIJIPCokKAERCCQUVz7Bf.m4a?channel=rss&amp;album_id=299146&amp;track_id=1045763744&amp;uid=17204376&amp;jt=https://podcast.xmcdn.com/storages/73eb-audiofreehighqps/12/68/GKwRIJIPCokKAERCCQUVz7Bf.m4a"></audio>
+<p class="episode-preview-fallback" hidden="">预览音频暂时无法播放，请通过本集收听链接收听。</p>
+</div><p>本期分享作者「德加圣手」的年度消费行业思考，从市场流动性承压和「第二层思维」切入，解释为何在短期谨慎的前提下对明年必选消费保持相对乐观。</p>
+<ul>
+<li><strong>消费传导链条分析</strong>：结合企业应收账款同比变动与居民端去杠杆趋势，说明消费周期靠后、资金向终端传导被拉长的原因。</li>
+<li><strong>必选与可选消费对比</strong>：认为 AI 降低了情绪消费等可选产品的供给门槛，需求切换快且波动大；而乳制品、啤酒等必选赛道近年经历了产能出清，竞争格局相对稳定，库存也较低。</li>
+<li><strong>股息与股东回报视角</strong>：在低供给竞争、低需求预期与较低的十年期国债收益率背景下，重点关注企业分红回购与业绩预期修正带来的变化。</li>
+</ul>
+<p><strong>为什么值得听</strong>：不到 10 分钟，视角清晰地把必选消费与可选消费的供需差异拆开来讲，适合作为观察新年消费赛道的补充视角。</p>
+</section><section id="life" data-part data-kind="cat" data-key="life"><h4>运动与生活</h4>
+<h3><a href="https://podcasts.apple.com/cn/podcast/ep380-%E5%AE%81%E6%B5%B7%E7%99%BE%E8%8B%B1%E9%87%8C-%E5%A6%82%E6%AD%A4%E8%BF%99%E8%88%AC-%E6%88%91%E4%BE%BF%E6%8B%A5%E6%9C%89%E4%BA%86%E8%B6%8A%E9%87%8E%E8%B7%91-%E5%B1%B1-%E8%BF%98%E6%9C%89%E4%BD%A0/id1503299913?i=1000810179184">EP380: 宁海百英里 - 如此这般，我便拥有了越野跑，山，还有你！</a></h3>
+<p>节目：跑者日历｜语言：中文｜时长：2 小时 15 分钟｜收听：<a href="https://podcasts.apple.com/cn/podcast/ep380-%E5%AE%81%E6%B5%B7%E7%99%BE%E8%8B%B1%E9%87%8C-%E5%A6%82%E6%AD%A4%E8%BF%99%E8%88%AC-%E6%88%91%E4%BE%BF%E6%8B%A5%E6%9C%89%E4%BA%86%E8%B6%8A%E9%87%8E%E8%B7%91-%E5%B1%B1-%E8%BF%98%E6%9C%89%E4%BD%A0/id1503299913?i=1000810179184">Apple Podcasts</a></p>
+<div class="episode-preview" data-episode-preview="">
+<p class="episode-preview-kicker">本页预览</p>
+<audio class="episode-preview-audio" controls="" preload="none" src="https://jt.ximalaya.com//GKwRIDoPCqm4A-99kQUV58F0.m4a?channel=rss&amp;album_id=35319400&amp;track_id=1045849686&amp;uid=83968188&amp;jt=https://podcast.xmcdn.com/storages/dfe8-audiofreehighqps/04/FA/GKwRIDoPCqm4A-99kQUV58F0.m4a"></audio>
+<p class="episode-preview-fallback" hidden="">预览音频暂时无法播放，请通过本集收听链接收听。</p>
+</div><p>2026 年圣诞节，首届「宁海百英里」在宁海山间举行：36 小时内自补给、自导航完成约 160 公里，且明确允许 pacer（配速）和 crew（私补）同行。主播南子以 pacer 身份深度参与，并记录了多组参与者的赛后复盘。</p>
+<ul>
+<li><strong>完赛与私补协作</strong>：完赛选手 Kun、猫哥回顾走错轨迹的经历，私补成员 Sarah 复盘十几个补给点的时间管理，以及如何在关门前半小时协助完成比赛。</li>
+<li><strong>夜间导航与退赛反思</strong>：与吴老师复盘 43 公里陪跑配速磨合、夜里找路和寒潮装备选择；跑者 X 分享了因口鼻防护不足引发呼吸道症状、在 125 公里处退赛的经验。</li>
+<li><strong>赛事缘起与未来</strong>：赛事总监海怪与发起人胡老师聊到活动初衷、天气带来的退赛情况，以及明年是否继续举办的考虑。</li>
+</ul>
+<p><strong>为什么值得听</strong>：不像常规赛事通稿，而是带着山野温度的多方口述记录，既能听到硬核越野的协作细节，也能感受到跑友之间的情谊。</p>
+<hr>
+<p>本期摘要依据节目简介 / show notes 整理，并非完整音频转写。</p>
+</section><div class="tags"><a href="/tags/Podcast-日报/">#Podcast 日报</a></div></article><section class="wx-share-entry wrap" data-wx-share-entry data-card-title="Podcast 日报 · 1 月 1 日：AI盘点、智能通缩与宁海百英里" data-card-desc="欢迎来到 2027 年 1 月 1 日的 Podcast 日报。今天精选的 5 期中文节目覆盖 AI 年度回顾、跨年科技投资对谈、日常商业消费动态、消费赛道研究视角，以及一场硬核越" data-card-kicker="Podcast 日报 · 2027-01-01" data-card-url="https://clarklu.com/p/podcast-daily-2027-01-01.html" data-card-file="p-podcast-daily-2027-01-01"><img class="wx-share-cover" src="/share/cover-podcast-daily.png" width="56" height="56" alt="Podcast 日报 · 1 月 1 日：AI盘点、智能通缩与宁海百英里 分享缩略图" loading="eager"><div class="wx-share-text"><strong>分享本页</strong><span>生成图片卡片，长按保存或转发到微信</span></div><button type="button" class="wx-share-btn" data-wx-share-open>微信分享</button></section></main><footer class="wrap"><span>克拉克手记 · 克拉克</span><a href="/archives/">搜索与归档</a><a href="/atom.xml">RSS ↗</a></footer><script type="module" src="/_astro/_...route_.astro_astro_type_script_index_0_lang.08AXky_O.js"></script><dialog class="site-search" id="site-search" data-site-search aria-label="全站搜索"><div class="site-search-panel"><div class="site-search-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><input type="text" data-search-input placeholder="搜索标题或正文，多个关键词用空格分隔…" aria-label="搜索关键词" role="combobox" aria-expanded="true" aria-controls="site-search-results" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"><button type="button" class="site-search-close" data-search-close aria-label="关闭搜索"><kbd aria-hidden="true">Esc</kbd></button></div><div class="site-search-status-row"><div class="site-search-status" data-search-status aria-live="polite"></div><button type="button" class="site-search-share" data-search-share hidden>复制搜索链接</button></div><ul class="site-search-results" id="site-search-results" data-search-results role="listbox" aria-label="搜索结果"></ul><div class="site-search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span><a href="/archives/">搜索与归档 →</a></div></div></dialog><script defer src="/site-search.js"></script></body></html>
