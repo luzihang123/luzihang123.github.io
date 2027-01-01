@@ -250,6 +250,55 @@ Rspack 2.4 正式发布，带来性能提升与产物体积优化，同时改善
 &lt;p&gt;&lt;strong&gt;为什么值得听&lt;/strong&gt;：既有清晰的生物学视角，也落到了外卖、主食、作息等很具体的生活场景里，听起来轻松又有实用参考价值。&lt;/p&gt;
 &lt;hr&gt;
 &lt;p&gt;&lt;em&gt;本期摘要依据各节目简介 / show notes 整理，并非完整音频转写。&lt;/em&gt;&lt;/p&gt;
+</content></entry><entry><title>V2EX 日报 · 1 月 2 日：Grok 5 测试、钛盘拆分与票根</title><id>https://clarklu.com/p/v2ex-daily-2027-01-02.html</id><link href="https://clarklu.com/p/v2ex-daily-2027-01-02.html"/><published>2027-01-02T00:00:00Z</published><updated>2027-01-02T00:00:00Z</updated><content type="html">&lt;a href="https://clarklu.com/uploads/v2ex-daily-2027-01-02.mp3"&gt;本期音频&lt;/a&gt;&lt;p&gt;新年第二天，V2EX 社区的讨论热度围绕大模型新进展、AI 开发工具链与实用开源小工具展开。Grok 5 开启测试引发关注，钛盘将同步盘拆出并用 Rust 重写为独立产品 t.File，而独立游戏与 AI 网页游戏收录站「票根 Stub」也成为今日颇具看点的话题。以下精选 14 条内容，按热门、AI 与奇技淫巧三个板块整理。&lt;/p&gt;
+&lt;!-- cat:hot --&gt;
+&lt;h4&gt;热门&lt;/h4&gt;
+&lt;h3&gt;&lt;a href="https://www.v2ex.com/t/1269231"&gt;钛盘拆出同步盘并用 Rust 重写为独立产品 t.File&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;V2EX 分享创造 · 32 条回复 · 2027-01-02（北京时间）
+团队复盘此前在钛盘（tmp.link）内集成同步盘体验不够稳定的问题后，决定将其彻底解除绑定并独立为 t.File，底层同步核心用 Rust 从头重写，客户端界面也推倒重做。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.v2ex.com/t/1269250"&gt;下单近 200 次肯德基外送年底被拉黑引发热议&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;V2EX 生活 · 64 条回复 · 2027-01-02（北京时间）
+一位长期定时下单炸全鸡套餐的消费者分享了多次漏送可乐及 0.9 元料包后沟通补发、最终在年底被拉黑的经历，引发社区对平台客服机制与消费权益的集中讨论。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.v2ex.com/t/1269336"&gt;MacBook Pro 进水后上门维修花费 1850 元引发讨论&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;V2EX MacBook Pro · 16 条回复 · 2027-01-02（北京时间）
+一台 2019 款 16 英寸 MacBook Pro 侧边插孔少量进水无法开机，官方店预估换主板或超七千元且可能丢失数据；转而选择师傅上门维修花费 1850 元后，引发关于维修渠道靠谱程度的交流。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.v2ex.com/t/1269199"&gt;看完 2 小时罗胖演讲引发对「持续学习」的职场反思&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;V2EX 职场话题 · 44 条回复 · 2027-01-02（北京时间）
+针对跨年演讲继续强调学习的话题，有职场人直言其商业属性并提出反向吐槽，评论区围绕终身学习、行业变化与个人精力分配展开热烈探讨。&lt;/p&gt;
+&lt;!-- cat:ai --&gt;
+&lt;h4&gt;AI&lt;/h4&gt;
+&lt;h3&gt;&lt;a href="https://www.v2ex.com/t/1269213"&gt;Grok 5 开启测试，官方评分对比 Opus 5.6 与 GPT-6.3 Astra&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;V2EX grok · 29 条回复 · 2027-01-02（北京时间）
+社区转发 Grok 5 开启测试的消息及官方评分图，发帖者指出从官方数据来看其表现基本全面超越 Opus 5.6 和 GPT-6.3 Astra，引发对新一代模型格局的讨论。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.v2ex.com/t/1269205"&gt;开源 AI 网页游戏收录站「票根 Stub」突破 700 款&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;V2EX · 0 条回复 · 2027-01-02（北京时间）
+为解决社媒上「一句话生成 3D 游戏」难以试玩和核查成本的问题，开发者推出开源收录站「票根 Stub」，目前已收录超 700 款通过在线验证的网页游戏与 3D 演示，覆盖 19 个 AI 模型，其中 Claude Opus 5.6 占比 230 款，并上线 56 组盲测擂台与一键随机连玩。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.v2ex.com/t/1269335"&gt;独立游戏开发者面临 AI 快速逆向与新品扎堆的困境&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;V2EX 游戏开发 · 8 条回复 · 2027-01-02（北京时间）
+一位新项目已开发两个多月的独立开发者，在面对下次 Steam 新品节取消消息、宣发焦虑、AI 快速逆向抢先发布以及游戏数量倍增等问题时，向社区寻求破局思路。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.v2ex.com/t/1269354"&gt;DSH Studio 复盘 13,200 余次多轮编程真实账单&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;V2EX 分享创造 · 0 条回复 · 2027-01-02（北京时间）
+基于 DeepSeek Harness 的桌面工作台 DSH Studio 分享了 13,200 多次真实多轮编程调用日志（累计输入超 35 亿 Token），拆解多轮写代码场景下实际 Token 成本低于直觉的原因，并汇报 0.55MB C++17 在线安装器的迭代进展。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.v2ex.com/t/1269341"&gt;Mearl 3.16 复用 Chrome 登录态为 AI Agent 调接口&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;V2EX 分享创造 · 0 条回复 · 2027-01-02（北京时间）
+开源运行时 Mearl 发布 v3.16.0，支持让 AI Agent 直接复用日常 Chrome 或 Edge 浏览器的真实登录态而非启动空白无头浏览器，同时兼容 OpenCLI / bb-browser 生态，新增免开标签页 CSRF 注入与后台 Cookie 保活。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.v2ex.com/t/1269337"&gt;国产 Personal Agent 现状盘点与海外产品对比&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;V2EX 分享发现 · 2 条回复 · 2027-01-02（北京时间）
+社区梳理了阿里千问 Go、字节小豆、腾讯小元等国产 Personal Agent 动向，并与 Manus Cue、Meta Muse、Claude Duet、ChatGPT Dots、Gemini Agent、Grok Bot 等海外产品展开横向讨论。&lt;/p&gt;
+&lt;!-- cat:tricks --&gt;
+&lt;h4&gt;奇技淫巧&lt;/h4&gt;
+&lt;h3&gt;&lt;a href="https://www.v2ex.com/t/1269351"&gt;用 Go 编写五端直传工具 AirSend，无损传输安卓动态照片至 iPhone&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;V2EX 分享创造 · 0 条回复 · 2027-01-02（北京时间）
+开发者使用 Go 与 NSGo 跨五端原生界面开源了 MIT 协议工具 AirSend（快传），无账号、无云端且零统计埋点，iOS 版已在 App Store 免费上架，重点解决了安卓动态照片无损转为 iPhone 原生实况、锁屏失联和本机 Tailscale 零配置发现等底层问题。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.v2ex.com/t/1269352"&gt;「天气星球」动态桌面：用真实气象数据把此刻地球搬上桌面&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;V2EX 分享创造 · 4 条回复 · 2027-01-02（北京时间）
+这款支持安卓与 Mac 的桌面壁纸项目接入真实气象数据，实时渲染气温、风、雨雪、台风以及晨昏线变化，让用户直观在桌面上看到此刻的地球气象。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.v2ex.com/t/1269347"&gt;极客风一键安装蜜罐服务 honeypot-kit 开源&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;V2EX 信息安全 · 1 条回复 · 2027-01-02（北京时间）
+针对网站频繁遭遇攻击的痛点，开发者将自建蜜罐整理为可一键安装的开源项目 honeypot-kit，内置假 sshd、假后台、自动封禁与黑底绿字控制台，文档同时提供 agent 安装指令。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.v2ex.com/t/1269349"&gt;用 Blood 语言开发跨平台压缩软件 bloodZip&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;V2EX 分享创造 · 0 条回复 · 2027-01-02（北京时间）
+开发者用 Blood 语言实现了一款名为 bloodZip 的压缩软件，支持 Windows、macOS 与 Linux，在贴出的与 7zip 对比数据中，bloodZip 0.2.0 默认多线程压缩中位数达到 0.39 秒。&lt;/p&gt;
 </content></entry><entry><title>YouTube 日报 · 1 月 2 日：AI造清明上河图与Smooth</title><id>https://clarklu.com/p/youtube-daily-2027-01-02.html</id><link href="https://clarklu.com/p/youtube-daily-2027-01-02.html"/><published>2027-01-02T00:00:00Z</published><updated>2027-01-02T00:00:00Z</updated><content type="html">&lt;a href="https://clarklu.com/uploads/youtube-daily-2027-01-02.mp3"&gt;本期音频&lt;/a&gt;&lt;p&gt;跨年之际，今天的 YouTube 精选聚焦 AI 应用落地与轻量开源工具：一边有用 AI 将《清明上河图》还原为 1:1 立体世界的创意实验、2026 年 AI 产业年终回顾，以及覆盖量化交易、短视频制作与游戏制作方向的 AI 实践；另一边有体积仅 0.5 MB 的远程工具 TailRemote 和 3 MB 的 Windows 11 外壳 Smooth，搭配苹果触屏版 MacBook Pro 的长测反馈。&lt;/p&gt;
 &lt;!-- cat:ai --&gt;
 &lt;h4&gt;AI&lt;/h4&gt;

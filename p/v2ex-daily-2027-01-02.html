@@ -1,0 +1,104 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script>
+      // 首屏绘制前应用已保存的主题（light / dark），避免深浅色闪烁；未保存则跟随系统。
+      (() => {
+        try {
+          const t = localStorage.getItem('theme');
+          if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+        } catch {}
+      })();
+    </script><title>V2EX 日报 · 1 月 2 日：Grok 5 测试、钛盘拆分与票根 · 克拉克手记</title><meta property="og:site_name" content="克拉克手记"><meta name="description" content="新年第二天，V2EX 社区的讨论热度围绕大模型新进展、AI 开发工具链与实用开源小工具展开。Grok 5 开启测试引发关注，钛盘将同步盘拆出并用 Rust 重写为独立产品 t.Fi"><meta property="og:title" content="V2EX 日报 · 1 月 2 日：Grok 5 测试、钛盘拆分与票根"><meta property="og:url" content="https://clarklu.com/p/v2ex-daily-2027-01-02.html"><meta property="og:type" content="article"><meta property="og:description" content="新年第二天，V2EX 社区的讨论热度围绕大模型新进展、AI 开发工具链与实用开源小工具展开。Grok 5 开启测试引发关注，钛盘将同步盘拆出并用 Rust 重写为独立产品 t.Fi"><meta property="og:image" content="https://clarklu.com/share/cover-v2ex-daily.png"><meta property="og:image:secure_url" content="https://clarklu.com/share/cover-v2ex-daily.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta property="og:image:alt" content="V2EX 日报 · 1 月 2 日：Grok 5 测试、钛盘拆分与票根"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://clarklu.com/share/cover-v2ex-daily.png"><meta property="og:audio" content="https://clarklu.com/uploads/v2ex-daily-2027-01-02.mp3"><link rel="icon" type="image/svg+xml" href="/clark-wind.svg"><link rel="canonical" href="https://clarklu.com/p/v2ex-daily-2027-01-02.html"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"V2EX 日报 · 1 月 2 日：Grok 5 测试、钛盘拆分与票根","datePublished":"2027-01-02","inLanguage":"zh-CN","author":{"@type":"Person","name":"克拉克","url":"https://clarklu.com/"},"mainEntityOfPage":"https://clarklu.com/p/v2ex-daily-2027-01-02.html"}</script><link rel="alternate" type="application/atom+xml" title="克拉克手记" href="/atom.xml"><link rel="stylesheet" href="/_astro/_..DZjncsdi.css"></head><body><header><div class="wrap top"><a class="brand" href="/"><img src="/clark-wind.svg" width="34" height="34" alt="">克拉克手记</a><nav><a href="/">首页</a><a href="/essays/">博客</a><details class="nav-daily"><summary aria-current="page">日报</summary><div class="nav-daily-menu"><a href="/daily/">X 日报</a><a href="/v2ex-daily/" aria-current="page">V2EX 日报</a><a href="/linuxdo/">Linux.do 日报</a><a href="/juejin-daily/">掘金日报</a><a href="/hn-daily/">Hacker News 日报</a><a href="/github-daily/">GitHub 日报</a><a href="/youtube-daily/">YouTube 日报</a><a href="/bilibili-daily/">B站日报</a><a href="/podcast-daily/">Podcast 日报</a><a class="nav-daily-listen" href="/listen/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14v-2a9 9 0 0 1 18 0v2"></path><path d="M21 16a2 2 0 0 1-2 2h-1v-6h1a2 2 0 0 1 2 2z"></path><path d="M3 16a2 2 0 0 0 2 2h1v-6H5a2 2 0 0 0-2 2z"></path></svg>连续收听</a><a class="nav-daily-feed" href="/feed/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"></rect><path d="m10 9 6 3-6 3z"></path></svg>视频流</a></div></details><a href="/guides/">教程</a><a href="/s/">说说</a><a href="/links/">Links</a><a href="/products/">产品</a><a href="/archives/">归档</a><a href="/about/">关于</a></nav><a class="lang" href="/en/">EN 首页 ↗</a><button type="button" class="theme-toggle" data-theme-toggle data-label-system="跟随系统" data-label-light="浅色" data-label-dark="深色" data-prefix="主题" data-next-prefix="点击切换为" title="主题：跟随系统（点击切换为浅色）" aria-label="主题：跟随系统，点击切换为浅色"><span class="theme-system"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg><span>自动</span></span><span class="theme-light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg><span>浅色</span></span><span class="theme-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg><span>深色</span></span></button><button type="button" class="search-toggle" data-search-open aria-haspopup="dialog" aria-expanded="false" aria-controls="site-search" aria-label="搜索（快捷键 Ctrl+K 或 /）" title="搜索（Ctrl+K 或 /）"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><kbd data-search-kbd aria-hidden="true">Ctrl K</kbd></button></div></header><script>
+      (() => {
+        const btn = document.querySelector('[data-theme-toggle]');
+        if (!btn) return;
+        const order = ['system', 'light', 'dark'];
+        const html = document.documentElement;
+        const current = () =>
+          html.dataset.theme === 'light' || html.dataset.theme === 'dark'
+            ? html.dataset.theme
+            : 'system';
+        const label = (k) => btn.dataset['label' + k[0].toUpperCase() + k.slice(1)];
+        const sync = () => {
+          const cur = current();
+          const next = order[(order.indexOf(cur) + 1) % order.length];
+          const text =
+            btn.dataset.prefix + '：' + label(cur) + '，' + btn.dataset.nextPrefix + label(next);
+          btn.setAttribute(
+            'aria-label',
+            text
+              .replace('：', html.lang === 'en' ? ': ' : '：')
+              .replace('，', html.lang === 'en' ? ', ' : '，'),
+          );
+          btn.title =
+            text
+              .replace('：', html.lang === 'en' ? ': ' : '：')
+              .replace('，', html.lang === 'en' ? ' (' : '（') + (html.lang === 'en' ? ')' : '）');
+          btn.dataset.mode = cur;
+        };
+        const apply = (mode) => {
+          if (mode === 'light' || mode === 'dark') html.dataset.theme = mode;
+          else delete html.dataset.theme;
+          try {
+            if (mode === 'system') localStorage.removeItem('theme');
+            else localStorage.setItem('theme', mode);
+          } catch {}
+          sync();
+        };
+        btn.addEventListener('click', () =>
+          apply(order[(order.indexOf(current()) + 1) % order.length]),
+        );
+        addEventListener('storage', (e) => {
+          if (e.key !== 'theme' && e.key !== null) return;
+          const t = e.key === null ? null : e.newValue;
+          if (t === 'light' || t === 'dark') html.dataset.theme = t;
+          else delete html.dataset.theme;
+          sync();
+        });
+        sync();
+      })();
+    </script><main class="wrap"><article data-share-article data-share-title="V2EX 日报 · 1 月 2 日：Grok 5 测试、钛盘拆分与票根" data-share-meta="V2EX 日报 · 2027-01-02" data-share-type="v2ex-daily" data-share-site="克拉克手记" data-share-canonical="https://clarklu.com/p/v2ex-daily-2027-01-02.html"><div class="meta">V2EX 日报 / 2027-01-02  · 仅中文</div><p class="byline">克拉克手记 · 克拉克</p><h1>V2EX 日报 · 1 月 2 日：Grok 5 测试、钛盘拆分与票根</h1><audio controls preload="none" src="/uploads/v2ex-daily-2027-01-02.mp3"></audio><div class="listen"><a href="/uploads/v2ex-daily-2027-01-02.mp3" download>下载本期音频</a><button id="speak" hidden>朗读本期</button></div><div><p>新年第二天，V2EX 社区的讨论热度围绕大模型新进展、AI 开发工具链与实用开源小工具展开。Grok 5 开启测试引发关注，钛盘将同步盘拆出并用 Rust 重写为独立产品 t.File，而独立游戏与 AI 网页游戏收录站「票根 Stub」也成为今日颇具看点的话题。以下精选 14 条内容，按热门、AI 与奇技淫巧三个板块整理。</p>
+</div><div class="filters"><button data-filter="all" aria-pressed="true">全部</button><button data-filter="hot" aria-pressed="false">热门</button><button data-filter="ai" aria-pressed="false">AI</button><button data-filter="tricks" aria-pressed="false">奇技淫巧</button></div><section id="hot" data-part data-kind="cat" data-key="hot"><h4>热门</h4>
+<h3><a href="https://www.v2ex.com/t/1269231">钛盘拆出同步盘并用 Rust 重写为独立产品 t.File</a></h3>
+<p>V2EX 分享创造 · 32 条回复 · 2027-01-02（北京时间）
+团队复盘此前在钛盘（tmp.link）内集成同步盘体验不够稳定的问题后，决定将其彻底解除绑定并独立为 t.File，底层同步核心用 Rust 从头重写，客户端界面也推倒重做。</p>
+<h3><a href="https://www.v2ex.com/t/1269250">下单近 200 次肯德基外送年底被拉黑引发热议</a></h3>
+<p>V2EX 生活 · 64 条回复 · 2027-01-02（北京时间）
+一位长期定时下单炸全鸡套餐的消费者分享了多次漏送可乐及 0.9 元料包后沟通补发、最终在年底被拉黑的经历，引发社区对平台客服机制与消费权益的集中讨论。</p>
+<h3><a href="https://www.v2ex.com/t/1269336">MacBook Pro 进水后上门维修花费 1850 元引发讨论</a></h3>
+<p>V2EX MacBook Pro · 16 条回复 · 2027-01-02（北京时间）
+一台 2019 款 16 英寸 MacBook Pro 侧边插孔少量进水无法开机，官方店预估换主板或超七千元且可能丢失数据；转而选择师傅上门维修花费 1850 元后，引发关于维修渠道靠谱程度的交流。</p>
+<h3><a href="https://www.v2ex.com/t/1269199">看完 2 小时罗胖演讲引发对「持续学习」的职场反思</a></h3>
+<p>V2EX 职场话题 · 44 条回复 · 2027-01-02（北京时间）
+针对跨年演讲继续强调学习的话题，有职场人直言其商业属性并提出反向吐槽，评论区围绕终身学习、行业变化与个人精力分配展开热烈探讨。</p>
+</section><section id="ai" data-part data-kind="cat" data-key="ai"><h4>AI</h4>
+<h3><a href="https://www.v2ex.com/t/1269213">Grok 5 开启测试，官方评分对比 Opus 5.6 与 GPT-6.3 Astra</a></h3>
+<p>V2EX grok · 29 条回复 · 2027-01-02（北京时间）
+社区转发 Grok 5 开启测试的消息及官方评分图，发帖者指出从官方数据来看其表现基本全面超越 Opus 5.6 和 GPT-6.3 Astra，引发对新一代模型格局的讨论。</p>
+<h3><a href="https://www.v2ex.com/t/1269205">开源 AI 网页游戏收录站「票根 Stub」突破 700 款</a></h3>
+<p>V2EX · 0 条回复 · 2027-01-02（北京时间）
+为解决社媒上「一句话生成 3D 游戏」难以试玩和核查成本的问题，开发者推出开源收录站「票根 Stub」，目前已收录超 700 款通过在线验证的网页游戏与 3D 演示，覆盖 19 个 AI 模型，其中 Claude Opus 5.6 占比 230 款，并上线 56 组盲测擂台与一键随机连玩。</p>
+<h3><a href="https://www.v2ex.com/t/1269335">独立游戏开发者面临 AI 快速逆向与新品扎堆的困境</a></h3>
+<p>V2EX 游戏开发 · 8 条回复 · 2027-01-02（北京时间）
+一位新项目已开发两个多月的独立开发者，在面对下次 Steam 新品节取消消息、宣发焦虑、AI 快速逆向抢先发布以及游戏数量倍增等问题时，向社区寻求破局思路。</p>
+<h3><a href="https://www.v2ex.com/t/1269354">DSH Studio 复盘 13,200 余次多轮编程真实账单</a></h3>
+<p>V2EX 分享创造 · 0 条回复 · 2027-01-02（北京时间）
+基于 DeepSeek Harness 的桌面工作台 DSH Studio 分享了 13,200 多次真实多轮编程调用日志（累计输入超 35 亿 Token），拆解多轮写代码场景下实际 Token 成本低于直觉的原因，并汇报 0.55MB C++17 在线安装器的迭代进展。</p>
+<h3><a href="https://www.v2ex.com/t/1269341">Mearl 3.16 复用 Chrome 登录态为 AI Agent 调接口</a></h3>
+<p>V2EX 分享创造 · 0 条回复 · 2027-01-02（北京时间）
+开源运行时 Mearl 发布 v3.16.0，支持让 AI Agent 直接复用日常 Chrome 或 Edge 浏览器的真实登录态而非启动空白无头浏览器，同时兼容 OpenCLI / bb-browser 生态，新增免开标签页 CSRF 注入与后台 Cookie 保活。</p>
+<h3><a href="https://www.v2ex.com/t/1269337">国产 Personal Agent 现状盘点与海外产品对比</a></h3>
+<p>V2EX 分享发现 · 2 条回复 · 2027-01-02（北京时间）
+社区梳理了阿里千问 Go、字节小豆、腾讯小元等国产 Personal Agent 动向，并与 Manus Cue、Meta Muse、Claude Duet、ChatGPT Dots、Gemini Agent、Grok Bot 等海外产品展开横向讨论。</p>
+</section><section id="tricks" data-part data-kind="cat" data-key="tricks"><h4>奇技淫巧</h4>
+<h3><a href="https://www.v2ex.com/t/1269351">用 Go 编写五端直传工具 AirSend，无损传输安卓动态照片至 iPhone</a></h3>
+<p>V2EX 分享创造 · 0 条回复 · 2027-01-02（北京时间）
+开发者使用 Go 与 NSGo 跨五端原生界面开源了 MIT 协议工具 AirSend（快传），无账号、无云端且零统计埋点，iOS 版已在 App Store 免费上架，重点解决了安卓动态照片无损转为 iPhone 原生实况、锁屏失联和本机 Tailscale 零配置发现等底层问题。</p>
+<h3><a href="https://www.v2ex.com/t/1269352">「天气星球」动态桌面：用真实气象数据把此刻地球搬上桌面</a></h3>
+<p>V2EX 分享创造 · 4 条回复 · 2027-01-02（北京时间）
+这款支持安卓与 Mac 的桌面壁纸项目接入真实气象数据，实时渲染气温、风、雨雪、台风以及晨昏线变化，让用户直观在桌面上看到此刻的地球气象。</p>
+<h3><a href="https://www.v2ex.com/t/1269347">极客风一键安装蜜罐服务 honeypot-kit 开源</a></h3>
+<p>V2EX 信息安全 · 1 条回复 · 2027-01-02（北京时间）
+针对网站频繁遭遇攻击的痛点，开发者将自建蜜罐整理为可一键安装的开源项目 honeypot-kit，内置假 sshd、假后台、自动封禁与黑底绿字控制台，文档同时提供 agent 安装指令。</p>
+<h3><a href="https://www.v2ex.com/t/1269349">用 Blood 语言开发跨平台压缩软件 bloodZip</a></h3>
+<p>V2EX 分享创造 · 0 条回复 · 2027-01-02（北京时间）
+开发者用 Blood 语言实现了一款名为 bloodZip 的压缩软件，支持 Windows、macOS 与 Linux，在贴出的与 7zip 对比数据中，bloodZip 0.2.0 默认多线程压缩中位数达到 0.39 秒。</p>
+</section><div class="tags"><a href="/tags/V2EX-日报/">#V2EX 日报</a></div></article><section class="wx-share-entry wrap" data-wx-share-entry data-card-title="V2EX 日报 · 1 月 2 日：Grok 5 测试、钛盘拆分与票根" data-card-desc="新年第二天，V2EX 社区的讨论热度围绕大模型新进展、AI 开发工具链与实用开源小工具展开。Grok 5 开启测试引发关注，钛盘将同步盘拆出并用 Rust 重写为独立产品 t.Fi" data-card-kicker="V2EX 日报 · 2027-01-02" data-card-url="https://clarklu.com/p/v2ex-daily-2027-01-02.html" data-card-file="p-v2ex-daily-2027-01-02"><img class="wx-share-cover" src="/share/cover-v2ex-daily.png" width="56" height="56" alt="V2EX 日报 · 1 月 2 日：Grok 5 测试、钛盘拆分与票根 分享缩略图" loading="eager"><div class="wx-share-text"><strong>分享本页</strong><span>生成图片卡片，长按保存或转发到微信</span></div><button type="button" class="wx-share-btn" data-wx-share-open>微信分享</button></section></main><footer class="wrap"><span>克拉克手记 · 克拉克</span><a href="/archives/">搜索与归档</a><a href="/atom.xml">RSS ↗</a></footer><script type="module" src="/_astro/_...route_.astro_astro_type_script_index_0_lang.08AXky_O.js"></script><dialog class="site-search" id="site-search" data-site-search aria-label="全站搜索"><div class="site-search-panel"><div class="site-search-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><input type="text" data-search-input placeholder="搜索标题或正文，多个关键词用空格分隔…" aria-label="搜索关键词" role="combobox" aria-expanded="true" aria-controls="site-search-results" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"><button type="button" class="site-search-close" data-search-close aria-label="关闭搜索"><kbd aria-hidden="true">Esc</kbd></button></div><div class="site-search-status-row"><div class="site-search-status" data-search-status aria-live="polite"></div><button type="button" class="site-search-share" data-search-share hidden>复制搜索链接</button></div><ul class="site-search-results" id="site-search-results" data-search-results role="listbox" aria-label="搜索结果"></ul><div class="site-search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span><a href="/archives/">搜索与归档 →</a></div></div></dialog><script defer src="/site-search.js"></script></body></html>
