@@ -137,6 +137,49 @@ Rspack 2.4 正式发布，带来性能提升与产物体积优化，同时改善
 &lt;h3&gt;&lt;a href="https://juejin.cn/post/7724934723701194771"&gt;大厂的炫技之作：为了一个 56px 的小图标，Google 居然手写了 100KB+ 原生 WebGL 2.0&lt;/a&gt;&lt;/h3&gt;
 &lt;p&gt;前端 · 阅读 149 · 赞 1 · 评论 2 · 热度 90
 在不依赖 Three.js 和贴图的前提下，拆解了 Gemini 56px 3D 图标背后的原生 WebGL 2.0 实现，包括防卡死拖拽、解析弹簧、OKLab 混色与双 Pass 软阴影。&lt;/p&gt;
+</content></entry><entry><title>Linux.do 日报 · 1 月 2 日：Grok 5、Codex 漏洞与安全</title><url>/p/linuxdo-daily-2027-01-02.html</url><content type="html">&lt;p&gt;新的一年开始，Linux.do 社区今天的讨论依然聚焦在 AI 模型进展、开发安全与工程实践上：从 Grok 5 的最新基准成绩、OpenAI Codex 与旧版 Gemini CLI 的安全隐患，到 T3 OS 对 Agent 开发环境的启发以及多款开源工具分享，以下是今天精选的 12 条内容。&lt;/p&gt;
+&lt;!-- cat:hot --&gt;
+&lt;h4&gt;今日热门&lt;/h4&gt;
+&lt;h3&gt;&lt;a href="https://linux.do/t/topic/3464073"&gt;马斯克称 Grok 5 几乎每天都在进化，智能指数达 60 分&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;前沿快讯 · 39 个帖子 · 35 位参与者 · 01-01 12:39（北京时间）
+马斯克在 X 平台表示 Grok 5 开发已进入高速路，几乎每天都在改进，并称拥有通往第一的清晰路径。在 Artificial Analysis 智能指数中，Grok 5 获得 60 分，较 Grok 4.7 的 34 分提升 25 分，与谷歌 Gemini 4 Neon 相应配置持平，提升主要集中在智能体知识工作、编程和科学领域。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://linux.do/t/topic/3463336"&gt;OpenAI 承认 Codex 存在漏洞，关闭数据分析仍会上传代码&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;搞七捻三 · 21 个帖子 · 18 位参与者 · 01-01 08:56（北京时间）
+社区热议 OpenAI 承认 Codex 存在漏洞一事：即便用户关闭了数据分析功能，代码仍会被上传。相关漏洞据称自去年 6 月持续至今已有半年，引发开发者对代码隐私与同类工具安全边界的讨论。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://linux.do/t/topic/3450066"&gt;开发热议：用 6.3astra 全程开发与传统排查方式的碰撞&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;搞七捻三 · 445 个帖子 · 286 位参与者 · 12-29 17:00（北京时间）
+一则面向甲方的算法交付经历引发大量讨论：使用 6.3astra 全程开发并通过第三方工业软件仿真核验的算法，在甲方动力学模型上出现执行偏差，随后演变为围绕接口排查与新旧开发方式差异的激烈交锋。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://linux.do/t/topic/3466542"&gt;社区反思「token 阳痿」：远离过度消耗 AI 后的重新感受&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;搞七捻三 · 38 个帖子 · 22 位参与者 · 01-02 00:45（北京时间）
+有成员在回顾此前讨论后分享了自己一周的戒断体验：不再为了消耗免费额度和获取 token 快感而频繁点进公益站，也开始反思过去用大量 token 产出低价值内容的习惯，引发不少共鸣。&lt;/p&gt;
+&lt;!-- cat:ai --&gt;
+&lt;h4&gt;AI&lt;/h4&gt;
+&lt;h3&gt;&lt;a href="https://linux.do/t/topic/3464574"&gt;SkyDive 复刻折腾笔记：模型能力占核心，提及 MiniCPM-o-5_5&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;开发调优 · 28 个帖子 · 21 位参与者 · 01-01 15:24（北京时间）
+有开发者分享自己在分析并尝试复刻 SkyDive 时的体会，认为客户端只是外壳，真正决定效果与开发投入占比的核心在于模型本身（开发占比约 9 比 1）。同时提到前两天开放权重的首个全双工模型——面壁智能的 MiniCPM-o-5_5 与其设想高度接近。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://linux.do/t/topic/3465435"&gt;从 T3 OS 看系统环境对 Agent 开发的阻力&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;开发调优 · 25 个帖子 · 15 位参与者 · 01-01 19:25（北京时间）
+围绕开发者 Theo 推出的基于 Ubuntu 的 Agent 友好环境 T3 OS，帖子对比了日常使用 Windows 时 Agent 频繁遭遇转义、换行、引号和编码报错的痛点，指出面向人类设计的操作系统正在拖累 Agent 的执行效率。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://linux.do/t/topic/3466318"&gt;Gemini Pro 与 GPT Plus / Codex 实际体验与耐用度对比&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;搞七捻三 · 69 个帖子 · 53 位参与者 · 01-01 23:22（北京时间）
+同时拥有 GPT Plus 和 Gemini Pro 的社区成员发起讨论，表示实际使用中感觉 Gemini 不如 Codex 顺手，并向大家询问是否是使用姿势的问题，以及在同等档位下哪一款更耐用。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://linux.do/t/topic/3466152"&gt;超高速 200tps 接口站点再次开放注册，支持多款模型&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;福利羊毛 · 144 个帖子 · 110 位参与者 · 01-01 22:48（北京时间）
+社区内一个接入 LINUX DO Connect 登录的个人项目再次开放注册，宣称速度可达 200tps，支持大肥鱼1214、glm5.4 与 kimi3.1。需要注意的是，其推广声明中标注并非完全无收费部分，仍属于测试阶段。&lt;/p&gt;
+&lt;!-- cat:tech --&gt;
+&lt;h4&gt;技术讨论&lt;/h4&gt;
+&lt;h3&gt;&lt;a href="https://linux.do/t/topic/3465196"&gt;安全提醒：旧版 Gemini CLI 凭据权限过大遭盗刷&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;开发调优 · 23 个帖子 · 17 位参与者 · 01-01 18:14（北京时间）
+有开发者反映，服务器上数月未清理的 Gemini CLI 凭据被黑客窃取，在不到一小时内就被用来开通 Vertex key 并盗刷 100 美元额度。其指出旧凭据几乎拥有 cloud cli 全部权限且无法修改，提醒大家及时前往授权管理中删除闲置授权。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://linux.do/t/topic/3466049"&gt;Relayouter 开源：用 MyGo 原生 UI 重构类 Magpie AI 网关前端&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;开发调优 · 35 个帖子 · 20 位参与者 · 01-01 22:18（北京时间）
+由于觉得 Magpie 原有前端偏慢，有开发者基于 Magpie 后端进行二次开发并完整开源了 Relayouter，采用 MyGo 原生 UI 打造更简洁的界面，以提升额度查看等操作的响应速度。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://linux.do/t/topic/3465873"&gt;ISP IP 与伪家宽筛查思考：分数仅作粗筛，重点看公开信誉&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;开发调优 · 23 个帖子 · 11 位参与者 · 01-01 21:33（北京时间）
+基于在 AI 协助下批量更换并实测 500 多次伪家宽 IP 的经历，帖子认为各类 IP 检测工具给出的分数意义有限，只能作为粗筛参考，真正需要关注的是 IP 本身的属性与公开信誉。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://linux.do/t/topic/3463612"&gt;趣味开源终端：键盘乱敲也能输出专业命令行效果&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;资源荟萃 · 12 个帖子 · 12 位参与者 · 01-01 10:39（北京时间）
+一款完全由 AI 辅助编写的完整开源小工具在社区亮相：只要在键盘上随意敲击，终端就能实时滚出看起来颇为专业的命令输出，主打一个轻松有趣的模拟体验。&lt;/p&gt;
 </content></entry><entry><title>Podcast 日报 · 1 月 2 日：词元之外年终、临沂榴莲千层与肠道菌群</title><url>/p/podcast-daily-2027-01-02.html</url><content type="html">&lt;p&gt;今天的 Podcast 日报共精选 5 期中文节目，涵盖 AI 创作与独立开发年终复盘、供应链与城市空间观察、年度投资市场回顾，以及健康寿命与肠道菌群科普。本期摘要依据节目简介 / show notes 整理，并非完整音频转写。&lt;/p&gt;
 &lt;!-- cat:ai --&gt;
 &lt;h4&gt;AI 与科技&lt;/h4&gt;

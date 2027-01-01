@@ -1,0 +1,98 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script>
+      // 首屏绘制前应用已保存的主题（light / dark），避免深浅色闪烁；未保存则跟随系统。
+      (() => {
+        try {
+          const t = localStorage.getItem('theme');
+          if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+        } catch {}
+      })();
+    </script><title>Linux.do 日报 · 1 月 2 日：Grok 5、Codex 漏洞与安全 · 克拉克手记</title><meta property="og:site_name" content="克拉克手记"><meta name="description" content="新的一年开始，Linux.do 社区今天的讨论依然聚焦在 AI 模型进展、开发安全与工程实践上：从 Grok 5 的最新基准成绩、OpenAI Codex 与旧版 Gemini C"><meta property="og:title" content="Linux.do 日报 · 1 月 2 日：Grok 5、Codex 漏洞与安全"><meta property="og:url" content="https://clarklu.com/p/linuxdo-daily-2027-01-02.html"><meta property="og:type" content="article"><meta property="og:description" content="新的一年开始，Linux.do 社区今天的讨论依然聚焦在 AI 模型进展、开发安全与工程实践上：从 Grok 5 的最新基准成绩、OpenAI Codex 与旧版 Gemini C"><meta property="og:image" content="https://clarklu.com/share/cover-linuxdo-daily.png"><meta property="og:image:secure_url" content="https://clarklu.com/share/cover-linuxdo-daily.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta property="og:image:alt" content="Linux.do 日报 · 1 月 2 日：Grok 5、Codex 漏洞与安全"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://clarklu.com/share/cover-linuxdo-daily.png"><meta property="og:audio" content="https://clarklu.com/uploads/linuxdo-daily-2027-01-02.mp3"><link rel="icon" type="image/svg+xml" href="/clark-wind.svg"><link rel="canonical" href="https://clarklu.com/p/linuxdo-daily-2027-01-02.html"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Linux.do 日报 · 1 月 2 日：Grok 5、Codex 漏洞与安全","datePublished":"2027-01-02","inLanguage":"zh-CN","author":{"@type":"Person","name":"克拉克","url":"https://clarklu.com/"},"mainEntityOfPage":"https://clarklu.com/p/linuxdo-daily-2027-01-02.html"}</script><link rel="alternate" type="application/atom+xml" title="克拉克手记" href="/atom.xml"><link rel="stylesheet" href="/_astro/_..DZjncsdi.css"></head><body><header><div class="wrap top"><a class="brand" href="/"><img src="/clark-wind.svg" width="34" height="34" alt="">克拉克手记</a><nav><a href="/">首页</a><a href="/essays/">博客</a><details class="nav-daily"><summary aria-current="page">日报</summary><div class="nav-daily-menu"><a href="/daily/">X 日报</a><a href="/v2ex-daily/">V2EX 日报</a><a href="/linuxdo/" aria-current="page">Linux.do 日报</a><a href="/juejin-daily/">掘金日报</a><a href="/hn-daily/">Hacker News 日报</a><a href="/github-daily/">GitHub 日报</a><a href="/youtube-daily/">YouTube 日报</a><a href="/bilibili-daily/">B站日报</a><a href="/podcast-daily/">Podcast 日报</a><a class="nav-daily-listen" href="/listen/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14v-2a9 9 0 0 1 18 0v2"></path><path d="M21 16a2 2 0 0 1-2 2h-1v-6h1a2 2 0 0 1 2 2z"></path><path d="M3 16a2 2 0 0 0 2 2h1v-6H5a2 2 0 0 0-2 2z"></path></svg>连续收听</a><a class="nav-daily-feed" href="/feed/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"></rect><path d="m10 9 6 3-6 3z"></path></svg>视频流</a></div></details><a href="/guides/">教程</a><a href="/s/">说说</a><a href="/links/">Links</a><a href="/products/">产品</a><a href="/archives/">归档</a><a href="/about/">关于</a></nav><a class="lang" href="/en/">EN 首页 ↗</a><button type="button" class="theme-toggle" data-theme-toggle data-label-system="跟随系统" data-label-light="浅色" data-label-dark="深色" data-prefix="主题" data-next-prefix="点击切换为" title="主题：跟随系统（点击切换为浅色）" aria-label="主题：跟随系统，点击切换为浅色"><span class="theme-system"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg><span>自动</span></span><span class="theme-light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg><span>浅色</span></span><span class="theme-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg><span>深色</span></span></button><button type="button" class="search-toggle" data-search-open aria-haspopup="dialog" aria-expanded="false" aria-controls="site-search" aria-label="搜索（快捷键 Ctrl+K 或 /）" title="搜索（Ctrl+K 或 /）"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><kbd data-search-kbd aria-hidden="true">Ctrl K</kbd></button></div></header><script>
+      (() => {
+        const btn = document.querySelector('[data-theme-toggle]');
+        if (!btn) return;
+        const order = ['system', 'light', 'dark'];
+        const html = document.documentElement;
+        const current = () =>
+          html.dataset.theme === 'light' || html.dataset.theme === 'dark'
+            ? html.dataset.theme
+            : 'system';
+        const label = (k) => btn.dataset['label' + k[0].toUpperCase() + k.slice(1)];
+        const sync = () => {
+          const cur = current();
+          const next = order[(order.indexOf(cur) + 1) % order.length];
+          const text =
+            btn.dataset.prefix + '：' + label(cur) + '，' + btn.dataset.nextPrefix + label(next);
+          btn.setAttribute(
+            'aria-label',
+            text
+              .replace('：', html.lang === 'en' ? ': ' : '：')
+              .replace('，', html.lang === 'en' ? ', ' : '，'),
+          );
+          btn.title =
+            text
+              .replace('：', html.lang === 'en' ? ': ' : '：')
+              .replace('，', html.lang === 'en' ? ' (' : '（') + (html.lang === 'en' ? ')' : '）');
+          btn.dataset.mode = cur;
+        };
+        const apply = (mode) => {
+          if (mode === 'light' || mode === 'dark') html.dataset.theme = mode;
+          else delete html.dataset.theme;
+          try {
+            if (mode === 'system') localStorage.removeItem('theme');
+            else localStorage.setItem('theme', mode);
+          } catch {}
+          sync();
+        };
+        btn.addEventListener('click', () =>
+          apply(order[(order.indexOf(current()) + 1) % order.length]),
+        );
+        addEventListener('storage', (e) => {
+          if (e.key !== 'theme' && e.key !== null) return;
+          const t = e.key === null ? null : e.newValue;
+          if (t === 'light' || t === 'dark') html.dataset.theme = t;
+          else delete html.dataset.theme;
+          sync();
+        });
+        sync();
+      })();
+    </script><main class="wrap"><article data-share-article data-share-title="Linux.do 日报 · 1 月 2 日：Grok 5、Codex 漏洞与安全" data-share-meta="Linux.do 日报 · 2027-01-02" data-share-type="linuxdo-daily" data-share-site="克拉克手记" data-share-canonical="https://clarklu.com/p/linuxdo-daily-2027-01-02.html"><div class="meta">Linux.do 日报 / 2027-01-02  · 仅中文</div><p class="byline">克拉克手记 · 克拉克</p><h1>Linux.do 日报 · 1 月 2 日：Grok 5、Codex 漏洞与安全</h1><audio controls preload="none" src="/uploads/linuxdo-daily-2027-01-02.mp3"></audio><div class="listen"><a href="/uploads/linuxdo-daily-2027-01-02.mp3" download>下载本期音频</a><button id="speak" hidden>朗读本期</button></div><div><p>新的一年开始，Linux.do 社区今天的讨论依然聚焦在 AI 模型进展、开发安全与工程实践上：从 Grok 5 的最新基准成绩、OpenAI Codex 与旧版 Gemini CLI 的安全隐患，到 T3 OS 对 Agent 开发环境的启发以及多款开源工具分享，以下是今天精选的 12 条内容。</p>
+</div><div class="filters"><button data-filter="all" aria-pressed="true">全部</button><button data-filter="hot" aria-pressed="false">今日热门</button><button data-filter="ai" aria-pressed="false">AI</button><button data-filter="tech" aria-pressed="false">技术讨论</button></div><section id="hot" data-part data-kind="cat" data-key="hot"><h4>今日热门</h4>
+<h3><a href="https://linux.do/t/topic/3464073">马斯克称 Grok 5 几乎每天都在进化，智能指数达 60 分</a></h3>
+<p>前沿快讯 · 39 个帖子 · 35 位参与者 · 01-01 12:39（北京时间）
+马斯克在 X 平台表示 Grok 5 开发已进入高速路，几乎每天都在改进，并称拥有通往第一的清晰路径。在 Artificial Analysis 智能指数中，Grok 5 获得 60 分，较 Grok 4.7 的 34 分提升 25 分，与谷歌 Gemini 4 Neon 相应配置持平，提升主要集中在智能体知识工作、编程和科学领域。</p>
+<h3><a href="https://linux.do/t/topic/3463336">OpenAI 承认 Codex 存在漏洞，关闭数据分析仍会上传代码</a></h3>
+<p>搞七捻三 · 21 个帖子 · 18 位参与者 · 01-01 08:56（北京时间）
+社区热议 OpenAI 承认 Codex 存在漏洞一事：即便用户关闭了数据分析功能，代码仍会被上传。相关漏洞据称自去年 6 月持续至今已有半年，引发开发者对代码隐私与同类工具安全边界的讨论。</p>
+<h3><a href="https://linux.do/t/topic/3450066">开发热议：用 6.3astra 全程开发与传统排查方式的碰撞</a></h3>
+<p>搞七捻三 · 445 个帖子 · 286 位参与者 · 12-29 17:00（北京时间）
+一则面向甲方的算法交付经历引发大量讨论：使用 6.3astra 全程开发并通过第三方工业软件仿真核验的算法，在甲方动力学模型上出现执行偏差，随后演变为围绕接口排查与新旧开发方式差异的激烈交锋。</p>
+<h3><a href="https://linux.do/t/topic/3466542">社区反思「token 阳痿」：远离过度消耗 AI 后的重新感受</a></h3>
+<p>搞七捻三 · 38 个帖子 · 22 位参与者 · 01-02 00:45（北京时间）
+有成员在回顾此前讨论后分享了自己一周的戒断体验：不再为了消耗免费额度和获取 token 快感而频繁点进公益站，也开始反思过去用大量 token 产出低价值内容的习惯，引发不少共鸣。</p>
+</section><section id="ai" data-part data-kind="cat" data-key="ai"><h4>AI</h4>
+<h3><a href="https://linux.do/t/topic/3464574">SkyDive 复刻折腾笔记：模型能力占核心，提及 MiniCPM-o-5_5</a></h3>
+<p>开发调优 · 28 个帖子 · 21 位参与者 · 01-01 15:24（北京时间）
+有开发者分享自己在分析并尝试复刻 SkyDive 时的体会，认为客户端只是外壳，真正决定效果与开发投入占比的核心在于模型本身（开发占比约 9 比 1）。同时提到前两天开放权重的首个全双工模型——面壁智能的 MiniCPM-o-5_5 与其设想高度接近。</p>
+<h3><a href="https://linux.do/t/topic/3465435">从 T3 OS 看系统环境对 Agent 开发的阻力</a></h3>
+<p>开发调优 · 25 个帖子 · 15 位参与者 · 01-01 19:25（北京时间）
+围绕开发者 Theo 推出的基于 Ubuntu 的 Agent 友好环境 T3 OS，帖子对比了日常使用 Windows 时 Agent 频繁遭遇转义、换行、引号和编码报错的痛点，指出面向人类设计的操作系统正在拖累 Agent 的执行效率。</p>
+<h3><a href="https://linux.do/t/topic/3466318">Gemini Pro 与 GPT Plus / Codex 实际体验与耐用度对比</a></h3>
+<p>搞七捻三 · 69 个帖子 · 53 位参与者 · 01-01 23:22（北京时间）
+同时拥有 GPT Plus 和 Gemini Pro 的社区成员发起讨论，表示实际使用中感觉 Gemini 不如 Codex 顺手，并向大家询问是否是使用姿势的问题，以及在同等档位下哪一款更耐用。</p>
+<h3><a href="https://linux.do/t/topic/3466152">超高速 200tps 接口站点再次开放注册，支持多款模型</a></h3>
+<p>福利羊毛 · 144 个帖子 · 110 位参与者 · 01-01 22:48（北京时间）
+社区内一个接入 LINUX DO Connect 登录的个人项目再次开放注册，宣称速度可达 200tps，支持大肥鱼1214、glm5.4 与 kimi3.1。需要注意的是，其推广声明中标注并非完全无收费部分，仍属于测试阶段。</p>
+</section><section id="tech" data-part data-kind="cat" data-key="tech"><h4>技术讨论</h4>
+<h3><a href="https://linux.do/t/topic/3465196">安全提醒：旧版 Gemini CLI 凭据权限过大遭盗刷</a></h3>
+<p>开发调优 · 23 个帖子 · 17 位参与者 · 01-01 18:14（北京时间）
+有开发者反映，服务器上数月未清理的 Gemini CLI 凭据被黑客窃取，在不到一小时内就被用来开通 Vertex key 并盗刷 100 美元额度。其指出旧凭据几乎拥有 cloud cli 全部权限且无法修改，提醒大家及时前往授权管理中删除闲置授权。</p>
+<h3><a href="https://linux.do/t/topic/3466049">Relayouter 开源：用 MyGo 原生 UI 重构类 Magpie AI 网关前端</a></h3>
+<p>开发调优 · 35 个帖子 · 20 位参与者 · 01-01 22:18（北京时间）
+由于觉得 Magpie 原有前端偏慢，有开发者基于 Magpie 后端进行二次开发并完整开源了 Relayouter，采用 MyGo 原生 UI 打造更简洁的界面，以提升额度查看等操作的响应速度。</p>
+<h3><a href="https://linux.do/t/topic/3465873">ISP IP 与伪家宽筛查思考：分数仅作粗筛，重点看公开信誉</a></h3>
+<p>开发调优 · 23 个帖子 · 11 位参与者 · 01-01 21:33（北京时间）
+基于在 AI 协助下批量更换并实测 500 多次伪家宽 IP 的经历，帖子认为各类 IP 检测工具给出的分数意义有限，只能作为粗筛参考，真正需要关注的是 IP 本身的属性与公开信誉。</p>
+<h3><a href="https://linux.do/t/topic/3463612">趣味开源终端：键盘乱敲也能输出专业命令行效果</a></h3>
+<p>资源荟萃 · 12 个帖子 · 12 位参与者 · 01-01 10:39（北京时间）
+一款完全由 AI 辅助编写的完整开源小工具在社区亮相：只要在键盘上随意敲击，终端就能实时滚出看起来颇为专业的命令输出，主打一个轻松有趣的模拟体验。</p>
+</section><div class="tags"><a href="/tags/Linux.do-日报/">#Linux.do 日报</a></div></article><section class="wx-share-entry wrap" data-wx-share-entry data-card-title="Linux.do 日报 · 1 月 2 日：Grok 5、Codex 漏洞与安全" data-card-desc="新的一年开始，Linux.do 社区今天的讨论依然聚焦在 AI 模型进展、开发安全与工程实践上：从 Grok 5 的最新基准成绩、OpenAI Codex 与旧版 Gemini C" data-card-kicker="Linux.do 日报 · 2027-01-02" data-card-url="https://clarklu.com/p/linuxdo-daily-2027-01-02.html" data-card-file="p-linuxdo-daily-2027-01-02"><img class="wx-share-cover" src="/share/cover-linuxdo-daily.png" width="56" height="56" alt="Linux.do 日报 · 1 月 2 日：Grok 5、Codex 漏洞与安全 分享缩略图" loading="eager"><div class="wx-share-text"><strong>分享本页</strong><span>生成图片卡片，长按保存或转发到微信</span></div><button type="button" class="wx-share-btn" data-wx-share-open>微信分享</button></section></main><footer class="wrap"><span>克拉克手记 · 克拉克</span><a href="/archives/">搜索与归档</a><a href="/atom.xml">RSS ↗</a></footer><script type="module" src="/_astro/_...route_.astro_astro_type_script_index_0_lang.08AXky_O.js"></script><dialog class="site-search" id="site-search" data-site-search aria-label="全站搜索"><div class="site-search-panel"><div class="site-search-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><input type="text" data-search-input placeholder="搜索标题或正文，多个关键词用空格分隔…" aria-label="搜索关键词" role="combobox" aria-expanded="true" aria-controls="site-search-results" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"><button type="button" class="site-search-close" data-search-close aria-label="关闭搜索"><kbd aria-hidden="true">Esc</kbd></button></div><div class="site-search-status-row"><div class="site-search-status" data-search-status aria-live="polite"></div><button type="button" class="site-search-share" data-search-share hidden>复制搜索链接</button></div><ul class="site-search-results" id="site-search-results" data-search-results role="listbox" aria-label="搜索结果"></ul><div class="site-search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span><a href="/archives/">搜索与归档 →</a></div></div></dialog><script defer src="/site-search.js"></script></body></html>
