@@ -1,4 +1,42 @@
-<feed xmlns="http://www.w3.org/2005/Atom"><title>克拉克手记</title><id>https://clarklu.com/</id><author><name>克拉克</name></author><link href="https://clarklu.com/atom.xml" rel="self"/><updated>2027-01-02T00:00:00Z</updated><entry><title>GitHub 日报 · 1 月 2 日：Hermes 大更与像素光影工具</title><id>https://clarklu.com/p/github-daily-2027-01-02.html</id><link href="https://clarklu.com/p/github-daily-2027-01-02.html"/><published>2027-01-02T00:00:00Z</published><updated>2027-01-02T00:00:00Z</updated><content type="html">&lt;a href="https://clarklu.com/uploads/github-daily-2027-01-02.mp3"&gt;本期音频&lt;/a&gt;&lt;p&gt;跨年后的第一份开源动态依然分量十足：智能体与推理基础设施迎来一批重要版本更新，AI 在量化交易、视频提示词与像素游戏制作等垂直场景持续落地，跨端模拟与浏览器画布工具也出现了不少让人眼前一亮的新项目。&lt;/p&gt;
+<feed xmlns="http://www.w3.org/2005/Atom"><title>克拉克手记</title><id>https://clarklu.com/</id><author><name>克拉克</name></author><link href="https://clarklu.com/atom.xml" rel="self"/><updated>2027-01-02T00:00:00Z</updated><entry><title>B站日报 · 1 月 2 日：蚂蚁音乐开源、可灵4.5与AI量化</title><id>https://clarklu.com/p/bilibili-daily-2027-01-02.html</id><link href="https://clarklu.com/p/bilibili-daily-2027-01-02.html"/><published>2027-01-02T00:00:00Z</published><updated>2027-01-02T00:00:00Z</updated><content type="html">&lt;a href="https://clarklu.com/uploads/bilibili-daily-2027-01-02.mp3"&gt;本期音频&lt;/a&gt;&lt;p&gt;今天是 2027 年 1 月 2 日，B站科技与创作区迎来多条值得关注的动态：蚂蚁集团旗下 inclusionAI 团队开源 AI 音乐模型 GroovaMusic，端侧硬件与 Slang 着色器训练教程同步上线；AI 量化实测、可灵 4.5 短片生成以及 AI 独立游戏试玩也各有新进展；热门榜则被 2026 跨年晚会与高播放设计解析占据。&lt;/p&gt;
+&lt;!-- cat:ai --&gt;
+&lt;h4&gt;AI&lt;/h4&gt;
+&lt;h3&gt;&lt;a href="https://www.bilibili.com/video/BV1Cs2qzCEJ3"&gt;蚂蚁集团开源 AI 音乐模型 GroovaMusic&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;余子越Talk · 时长 09:15 · 北京时间 1 月 2 日（发布约 5 小时前）
+蚂蚁集团旗下 inclusionAI 团队开源了 AI 音乐项目 GroovaMusic。视频围绕该开源模型的发布展开解读，呈现了当前 AI 音乐生成赛道的最新竞争动态。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.bilibili.com/video/BV17fSszCErK"&gt;用 Gemini Neon 与 ESP32 打造掌上 AI 神器&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;程序员分享人生 · 时长 04:54 · 北京时间 1 月 2 日（发布约 4 小时前）
+视频介绍了 Google DeepMind 开发者演示如何使用 Gemini Neon 配合 ESP32 开发板制作掌上语音实时交互设备，展示了轻量硬件接入前沿多模态模型的低门槛玩法。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.bilibili.com/video/BV1ja2vzwERg"&gt;用 Slang 编写 AI 训练着色器&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;ubilier · 时长 59:36 · 北京时间 1 月 1 日（发布约 8 小时前）
+这期近一小时的搬运教程（P1 英语原声、P2 中文配音）聚焦用 Slang 语言编写 AI 训练所需的着色器代码，适合关注 GPU 底层计算与模型训练实现的学习者。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.bilibili.com/video/BV11e2azAE5M"&gt;Claude AI 交易机器人 1 万美元模拟盘 32 天实测&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;星小脉 · 时长 31:37 · 北京时间 1 月 1 日（发布约 10 小时前）
+作者记录了用 Claude AI 驱动交易机器人运行 1 万美元模拟盘 32 天的实测过程，并涉及 400 余个策略的筛选思路，为 AI 辅助量化提供了较长的追踪样本。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.bilibili.com/video/BV1AvmKz8EsM"&gt;【量化论文速读】炒股别被大模型坑了&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;峨眉峰还独照 · 时长 08:48 · 北京时间 1 月 2 日（发布约 2 小时前）
+与实测类内容形成互补，这期论文速读从学术研究视角提醒观众理性看待大模型在炒股与量化决策中的局限性，避免盲目依赖模型输出。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.bilibili.com/video/BV1cZ2kz4ErQ"&gt;我有一个超能力，可以身体互换90秒&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;呆毛王喵喵 · 时长 02:40 · 播放 70.5 万
+据作者简介介绍，该短片完全由可灵 4.5 生成，并搭配 lib TV 平台完成一站式制作。成片在热门榜收获高播放量，也直观体现了新一代视频模型在短片叙事上的落地速度。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.bilibili.com/video/BV1GQ2DzeERK"&gt;【家主秘闻】去年许的愿，今年实现了吗——坎特蕾拉&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;Glorious_青蓝紫 · 时长 05:37 · 播放 87.7 万
+这部参与「可灵AI动画百万挑战赛」的元旦特别篇以 5 分多钟的篇幅呈现同人手书动画，播放量达 87.7 万，反映出 AI 工具与原创动画创作的结合正越来越成熟。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.bilibili.com/video/BV1WR2hzfEHK"&gt;我的AI游戏《放置寻仙路》试玩版上线了！&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;我是程序员小灰 · 时长 01:45 · 北京时间 1 月 1 日（发布约 16 小时前）
+程序员小灰分享了自己近期借助 AI 开发的《放置寻仙路》试玩版上线消息，展示了个人开发者利用 AI 工具加速游戏原型制作的实践案例。&lt;/p&gt;
+&lt;!-- cat:hot --&gt;
+&lt;h4&gt;热门&lt;/h4&gt;
+&lt;h3&gt;&lt;a href="https://www.bilibili.com/video/BV1JpUozeEW2"&gt;第二篇章：月升 精彩全程回顾【2026最美的夜 bilibili跨年晚会】&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;哔哩哔哩晚会 · 时长 1:27:39 · 播放 179.4 万
+2026 最美的夜 bilibili 跨年晚会第二篇章完整回放，上线后播放量突破 179.4 万，成为元旦假期站内热度最高的舞台内容之一。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.bilibili.com/video/BV1Mx2azBEcV"&gt;替法老疼的人，是怎么做出来的？设计思路分享&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;微光丨Glimmer · 时长 03:31 · 播放 167.1 万
+这期人文历史向作品拆解了热门创意「替法老疼的人」背后的制作与设计思路，用不到 4 分钟的篇幅拿下 167.1 万播放。&lt;/p&gt;
+&lt;h3&gt;&lt;a href="https://www.bilibili.com/video/BV11v2CzwELh"&gt;梦龙乐队首登B站跨晚，一首《Believer》点燃跨年夜&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;ImagineDragons梦龙 · 时长 04:53 · 播放 104.5 万
+梦龙乐队首次登上 B站跨年晚会，以 4K 60 帧画面呈现经典曲目《Believer》现场演绎，单品播放量已达 104.5 万。&lt;/p&gt;
+</content></entry><entry><title>GitHub 日报 · 1 月 2 日：Hermes 大更与像素光影工具</title><id>https://clarklu.com/p/github-daily-2027-01-02.html</id><link href="https://clarklu.com/p/github-daily-2027-01-02.html"/><published>2027-01-02T00:00:00Z</published><updated>2027-01-02T00:00:00Z</updated><content type="html">&lt;a href="https://clarklu.com/uploads/github-daily-2027-01-02.mp3"&gt;本期音频&lt;/a&gt;&lt;p&gt;跨年后的第一份开源动态依然分量十足：智能体与推理基础设施迎来一批重要版本更新，AI 在量化交易、视频提示词与像素游戏制作等垂直场景持续落地，跨端模拟与浏览器画布工具也出现了不少让人眼前一亮的新项目。&lt;/p&gt;
 &lt;!-- cat:ai --&gt;
 &lt;h4&gt;AI&lt;/h4&gt;
 &lt;h3&gt;&lt;a href="https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.3"&gt;Hermes Agent v1.1.3 稳定版发布，合入 1,691 个 PR&lt;/a&gt;&lt;/h3&gt;

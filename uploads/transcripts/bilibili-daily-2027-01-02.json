@@ -1,0 +1,298 @@
+{
+  "slug": "bilibili-daily-2027-01-02",
+  "duration": 220.176,
+  "generatedDuration": 220.176,
+  "cues": [
+    {
+      "start": 0.1,
+      "end": 4.337,
+      "text": "大家好，这里是 2027 年 1 月 2 日 的 B站日报。"
+    },
+    {
+      "start": 4.287,
+      "end": 16.4,
+      "text": "今天我们精选了 11 条内容，涵盖开源 AI 音乐模型、端侧硬件与底层训练、AI 量化与短片游戏创作，以及元旦热门晚会与创意解析。"
+    },
+    {
+      "start": 16.4,
+      "end": 18.925,
+      "text": "下面先来看 AI 板块。"
+    },
+    {
+      "start": 18.925,
+      "end": 22.85,
+      "text": "蚂蚁集团开源 AI 音乐模型 GroovaMusic。"
+    },
+    {
+      "start": 22.85,
+      "end": 36.087,
+      "text": "来自余子越Talk 的解读视频时长 9 分 15 秒，关注到蚂蚁集团旗下 inclusionAI 团队最新开源了 AI 音乐项目 GroovaMusic，带来了 AI 音乐赛道的最新进展。"
+    },
+    {
+      "start": 36.087,
+      "end": 40.8,
+      "text": "用 Gemini Neon 与 ESP32 打造掌上 AI 神器。"
+    },
+    {
+      "start": 40.8,
+      "end": 56.537,
+      "text": "程序员分享人生在约 5 分钟的视频里，介绍了 Google DeepMind 开发者演示如何用 Gemini Neon 配合 ESP32 开发板制作掌上语音实时交互设备，展示了轻量硬件结合多模态模型的新玩法。"
+    },
+    {
+      "start": 56.537,
+      "end": 59.7,
+      "text": "用 Slang 编写 AI 训练着色器。"
+    },
+    {
+      "start": 59.7,
+      "end": 74.837,
+      "text": "ubilier 分享的这期教程时长将近一小时，包含英语原声和中文配音两个版本，重点讲解如何使用 Slang 编写 AI 训练所需的着色器代码，适合对底层计算感兴趣的开发者学习。"
+    },
+    {
+      "start": 74.837,
+      "end": 79.337,
+      "text": "Claude AI 交易机器人 1 万美元模拟盘 32 天实测。"
+    },
+    {
+      "start": 79.337,
+      "end": 94.712,
+      "text": "星小脉记录了用 Claude AI 驱动交易机器人运行 1 万美元模拟盘 32 天的实测过程，并涉及 400 余个策略的筛选，时长 31 分 37 秒，提供了一个持续时间较长的 AI 量化观察样本。"
+    },
+    {
+      "start": 94.712,
+      "end": 98.562,
+      "text": "【量化论文速读】炒股别被大模型坑了。"
+    },
+    {
+      "start": 98.562,
+      "end": 111.075,
+      "text": "峨眉峰还独照在 8 分多钟的论文速读中，从研究视角提醒大家理性看待大模型在炒股场景里的局限性，和前面提到的实测内容正好形成互补。"
+    },
+    {
+      "start": 111.075,
+      "end": 114.362,
+      "text": "我有一个超能力，可以身体互换90秒。"
+    },
+    {
+      "start": 114.362,
+      "end": 119.2,
+      "text": "呆毛王喵喵带来的这条短片播放量已经达到 70.5 万。"
+    },
+    {
+      "start": 119.2,
+      "end": 130.55,
+      "text": "据简介介绍，全片由可灵 4.5 生成，并搭配 lib TV 平台完成一站式制作，展现了新一代视频模型在短片叙事中的落地效果。"
+    },
+    {
+      "start": 130.55,
+      "end": 135.05,
+      "text": "【家主秘闻】去年许的愿，今年实现了吗——坎特蕾拉。"
+    },
+    {
+      "start": 135.05,
+      "end": 150.2,
+      "text": "这是 Glorious_青蓝紫 参与可灵AI动画百万挑战赛的元旦特别篇，时长 5 分 37 秒，播放量达 87.7 万，体现出 AI 视频工具与同人动画创作结合的高热度。"
+    },
+    {
+      "start": 150.2,
+      "end": 154.037,
+      "text": "我的AI游戏《放置寻仙路》试玩版上线了！"
+    },
+    {
+      "start": 154.037,
+      "end": 167.462,
+      "text": "我是程序员小灰在 1 分 45 秒的短视频里，分享了自己近期借助 AI 开发的独立游戏试玩版上线消息，为个人开发者用 AI 推进游戏原型提供了一次实践参考。"
+    },
+    {
+      "start": 167.462,
+      "end": 173.6,
+      "text": "接下来进入今天的热门板块，元旦期间跨年晚会与创意解析表现亮眼。"
+    },
+    {
+      "start": 173.6,
+      "end": 179.887,
+      "text": "第二篇章：月升 精彩全程回顾【2026最美的夜 bilibili跨年晚会】。"
+    },
+    {
+      "start": 179.887,
+      "end": 189.012,
+      "text": "哔哩哔哩晚会官方放出的这场完整回放时长 1 小时 27 分 39 秒，目前播放量已经超过 179.4 万。"
+    },
+    {
+      "start": 189.012,
+      "end": 191.85,
+      "text": "替法老疼的人，是怎么做出来的？"
+    },
+    {
+      "start": 191.85,
+      "end": 193.65,
+      "text": "设计思路分享。"
+    },
+    {
+      "start": 193.65,
+      "end": 202.337,
+      "text": "微光丨Glimmer 用 3 分 31 秒拆解了这个热门创意的设计和制作思路，播放量达到 167.1 万。"
+    },
+    {
+      "start": 202.337,
+      "end": 206.95,
+      "text": "梦龙乐队首登B站跨晚，一首《Believer》点燃跨年夜。"
+    },
+    {
+      "start": 206.95,
+      "end": 215.737,
+      "text": "ImagineDragons梦龙 发布的 4K 60 帧舞台单品时长 4 分 53 秒，播放量已突破 104.5 万。"
+    },
+    {
+      "start": 215.737,
+      "end": 220.112,
+      "text": "以上就是今天的 B站日报，感谢收听，我们明天见。"
+    }
+  ],
+  "topics": [
+    {
+      "fromCue": 3,
+      "toCue": 4,
+      "start": 18.925,
+      "end": 36.087,
+      "items": [
+        {
+          "id": "391bb3b37735bf014411",
+          "title": "蚂蚁集团开源 AI 音乐模型 GroovaMusic",
+          "url": "https://www.bilibili.com/video/BV1Cs2qzCEJ3"
+        }
+      ]
+    },
+    {
+      "fromCue": 5,
+      "toCue": 6,
+      "start": 36.087,
+      "end": 56.537,
+      "items": [
+        {
+          "id": "7484d35a6b2f32bfb691",
+          "title": "用 Gemini Neon 与 ESP32 打造掌上 AI 神器",
+          "url": "https://www.bilibili.com/video/BV17fSszCErK"
+        }
+      ]
+    },
+    {
+      "fromCue": 7,
+      "toCue": 8,
+      "start": 56.537,
+      "end": 74.837,
+      "items": [
+        {
+          "id": "67ee54ef4d41f8a366c2",
+          "title": "用 Slang 编写 AI 训练着色器",
+          "url": "https://www.bilibili.com/video/BV1ja2vzwERg"
+        }
+      ]
+    },
+    {
+      "fromCue": 9,
+      "toCue": 10,
+      "start": 74.837,
+      "end": 94.712,
+      "items": [
+        {
+          "id": "e45370d9552badc9e5c8",
+          "title": "Claude AI 交易机器人 1 万美元模拟盘 32 天实测",
+          "url": "https://www.bilibili.com/video/BV11e2azAE5M"
+        }
+      ]
+    },
+    {
+      "fromCue": 11,
+      "toCue": 12,
+      "start": 94.712,
+      "end": 111.075,
+      "items": [
+        {
+          "id": "1ce5394af3a777f65a1d",
+          "title": "【量化论文速读】炒股别被大模型坑了",
+          "url": "https://www.bilibili.com/video/BV1AvmKz8EsM"
+        }
+      ]
+    },
+    {
+      "fromCue": 13,
+      "toCue": 15,
+      "start": 111.075,
+      "end": 130.55,
+      "items": [
+        {
+          "id": "ce145839a40163117add",
+          "title": "我有一个超能力，可以身体互换90秒",
+          "url": "https://www.bilibili.com/video/BV1cZ2kz4ErQ"
+        }
+      ]
+    },
+    {
+      "fromCue": 16,
+      "toCue": 17,
+      "start": 130.55,
+      "end": 150.2,
+      "items": [
+        {
+          "id": "9c5fbc8d315c025c34c2",
+          "title": "【家主秘闻】去年许的愿，今年实现了吗——坎特蕾拉",
+          "url": "https://www.bilibili.com/video/BV1GQ2DzeERK"
+        }
+      ]
+    },
+    {
+      "fromCue": 18,
+      "toCue": 19,
+      "start": 150.2,
+      "end": 167.462,
+      "items": [
+        {
+          "id": "3d994b413d830a23cec0",
+          "title": "我的AI游戏《放置寻仙路》试玩版上线了！",
+          "url": "https://www.bilibili.com/video/BV1WR2hzfEHK"
+        }
+      ]
+    },
+    {
+      "fromCue": 21,
+      "toCue": 22,
+      "start": 173.6,
+      "end": 189.012,
+      "items": [
+        {
+          "id": "7208cbe99aeb808d0ff2",
+          "title": "第二篇章：月升 精彩全程回顾【2026最美的夜 bilibili跨年晚会】",
+          "url": "https://www.bilibili.com/video/BV1JpUozeEW2"
+        }
+      ]
+    },
+    {
+      "fromCue": 23,
+      "toCue": 25,
+      "start": 189.012,
+      "end": 202.337,
+      "items": [
+        {
+          "id": "c2defe51e2299afc8e8f",
+          "title": "替法老疼的人，是怎么做出来的？设计思路分享",
+          "url": "https://www.bilibili.com/video/BV1Mx2azBEcV"
+        }
+      ]
+    },
+    {
+      "fromCue": 26,
+      "toCue": 27,
+      "start": 202.337,
+      "end": 215.737,
+      "items": [
+        {
+          "id": "4bb25d8f379af589c613",
+          "title": "梦龙乐队首登B站跨晚，一首《Believer》点燃跨年夜",
+          "url": "https://www.bilibili.com/video/BV11v2CzwELh"
+        }
+      ]
+    }
+  ],
+  "topicSchemaVersion": 1
+}
