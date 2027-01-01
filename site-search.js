@@ -564,3 +564,10 @@
   }
   if (document.querySelector('article[data-share-article][data-share-type$="-daily"]')) load('/digest-read-later.js?v=2');
 })();
+
+// Podcast daily pages share a queue across the existing summary and episode audio.
+if (document.querySelector('article[data-share-type="podcast-daily"]')) {
+  const script = document.createElement('script');
+  script.src = '/podcast-queue.js?v=1';
+  document.head.append(script);
+}
