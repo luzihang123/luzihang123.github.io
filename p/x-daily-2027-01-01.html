@@ -1,0 +1,115 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script>
+      // 首屏绘制前应用已保存的主题（light / dark），避免深浅色闪烁；未保存则跟随系统。
+      (() => {
+        try {
+          const t = localStorage.getItem('theme');
+          if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+        } catch {}
+      })();
+    </script><title>X 日报 · 1 月 1 日：Grok 5、Optimus 3 亮相 · 克拉克手记</title><meta property="og:site_name" content="克拉克手记"><meta name="description" content="新年第一天，科技圈迎来多款重磅发布与实测动态：Grok 5 测试版上线并在工程基准测试中表现领先，特斯拉展示 Optimus Gen 3 全自主人形机器人运行演示，AI 量化交易、"><meta property="og:title" content="X 日报 · 1 月 1 日：Grok 5、Optimus 3 亮相"><meta property="og:url" content="https://clarklu.com/p/x-daily-2027-01-01.html"><meta property="og:type" content="article"><meta property="og:description" content="新年第一天，科技圈迎来多款重磅发布与实测动态：Grok 5 测试版上线并在工程基准测试中表现领先，特斯拉展示 Optimus Gen 3 全自主人形机器人运行演示，AI 量化交易、"><meta property="og:image" content="https://clarklu.com/share/cover-x-daily.png"><meta property="og:image:secure_url" content="https://clarklu.com/share/cover-x-daily.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600"><meta property="og:image:alt" content="X 日报 · 1 月 1 日：Grok 5、Optimus 3 亮相"><meta name="twitter:card" content="summary"><meta name="twitter:image" content="https://clarklu.com/share/cover-x-daily.png"><meta property="og:audio" content="https://clarklu.com/uploads/x-daily-2027-01-01.mp3"><link rel="icon" type="image/svg+xml" href="/clark-wind.svg"><link rel="canonical" href="https://clarklu.com/p/x-daily-2027-01-01.html"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"X 日报 · 1 月 1 日：Grok 5、Optimus 3 亮相","datePublished":"2027-01-01","inLanguage":"zh-CN","author":{"@type":"Person","name":"克拉克","url":"https://clarklu.com/"},"mainEntityOfPage":"https://clarklu.com/p/x-daily-2027-01-01.html"}</script><link rel="alternate" type="application/atom+xml" title="克拉克手记" href="/atom.xml"><link rel="stylesheet" href="/_astro/_..DZjncsdi.css"></head><body><header><div class="wrap top"><a class="brand" href="/"><img src="/clark-wind.svg" width="34" height="34" alt="">克拉克手记</a><nav><a href="/">首页</a><a href="/essays/">博客</a><details class="nav-daily"><summary aria-current="page">日报</summary><div class="nav-daily-menu"><a href="/daily/" aria-current="page">X 日报</a><a href="/v2ex-daily/">V2EX 日报</a><a href="/linuxdo/">Linux.do 日报</a><a href="/juejin-daily/">掘金日报</a><a href="/hn-daily/">Hacker News 日报</a><a href="/github-daily/">GitHub 日报</a><a href="/youtube-daily/">YouTube 日报</a><a href="/bilibili-daily/">B站日报</a><a href="/podcast-daily/">Podcast 日报</a><a class="nav-daily-listen" href="/listen/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14v-2a9 9 0 0 1 18 0v2"></path><path d="M21 16a2 2 0 0 1-2 2h-1v-6h1a2 2 0 0 1 2 2z"></path><path d="M3 16a2 2 0 0 0 2 2h1v-6H5a2 2 0 0 0-2 2z"></path></svg>连续收听</a><a class="nav-daily-feed" href="/feed/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"></rect><path d="m10 9 6 3-6 3z"></path></svg>视频流</a></div></details><a href="/guides/">教程</a><a href="/s/">说说</a><a href="/links/">Links</a><a href="/products/">产品</a><a href="/archives/">归档</a><a href="/about/">关于</a></nav><a class="lang" href="/en/">EN 首页 ↗</a><button type="button" class="theme-toggle" data-theme-toggle data-label-system="跟随系统" data-label-light="浅色" data-label-dark="深色" data-prefix="主题" data-next-prefix="点击切换为" title="主题：跟随系统（点击切换为浅色）" aria-label="主题：跟随系统，点击切换为浅色"><span class="theme-system"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg><span>自动</span></span><span class="theme-light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg><span>浅色</span></span><span class="theme-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg><span>深色</span></span></button><button type="button" class="search-toggle" data-search-open aria-haspopup="dialog" aria-expanded="false" aria-controls="site-search" aria-label="搜索（快捷键 Ctrl+K 或 /）" title="搜索（Ctrl+K 或 /）"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><kbd data-search-kbd aria-hidden="true">Ctrl K</kbd></button></div></header><script>
+      (() => {
+        const btn = document.querySelector('[data-theme-toggle]');
+        if (!btn) return;
+        const order = ['system', 'light', 'dark'];
+        const html = document.documentElement;
+        const current = () =>
+          html.dataset.theme === 'light' || html.dataset.theme === 'dark'
+            ? html.dataset.theme
+            : 'system';
+        const label = (k) => btn.dataset['label' + k[0].toUpperCase() + k.slice(1)];
+        const sync = () => {
+          const cur = current();
+          const next = order[(order.indexOf(cur) + 1) % order.length];
+          const text =
+            btn.dataset.prefix + '：' + label(cur) + '，' + btn.dataset.nextPrefix + label(next);
+          btn.setAttribute(
+            'aria-label',
+            text
+              .replace('：', html.lang === 'en' ? ': ' : '：')
+              .replace('，', html.lang === 'en' ? ', ' : '，'),
+          );
+          btn.title =
+            text
+              .replace('：', html.lang === 'en' ? ': ' : '：')
+              .replace('，', html.lang === 'en' ? ' (' : '（') + (html.lang === 'en' ? ')' : '）');
+          btn.dataset.mode = cur;
+        };
+        const apply = (mode) => {
+          if (mode === 'light' || mode === 'dark') html.dataset.theme = mode;
+          else delete html.dataset.theme;
+          try {
+            if (mode === 'system') localStorage.removeItem('theme');
+            else localStorage.setItem('theme', mode);
+          } catch {}
+          sync();
+        };
+        btn.addEventListener('click', () =>
+          apply(order[(order.indexOf(current()) + 1) % order.length]),
+        );
+        addEventListener('storage', (e) => {
+          if (e.key !== 'theme' && e.key !== null) return;
+          const t = e.key === null ? null : e.newValue;
+          if (t === 'light' || t === 'dark') html.dataset.theme = t;
+          else delete html.dataset.theme;
+          sync();
+        });
+        sync();
+      })();
+    </script><main class="wrap"><article data-share-article data-share-title="X 日报 · 1 月 1 日：Grok 5、Optimus 3 亮相" data-share-meta="X 日报 · 2027-01-01" data-share-type="x-daily" data-share-site="克拉克手记" data-share-canonical="https://clarklu.com/p/x-daily-2027-01-01.html"><div class="meta">X 日报 / 2027-01-01  · 仅中文</div><p class="byline">克拉克手记 · 克拉克</p><h1>X 日报 · 1 月 1 日：Grok 5、Optimus 3 亮相</h1><audio controls preload="none" src="/uploads/x-daily-2027-01-01.mp3"></audio><div class="listen"><a href="/uploads/x-daily-2027-01-01.mp3" download>下载本期音频</a><button id="speak" hidden>朗读本期</button></div><div><p>新年第一天，科技圈迎来多款重磅发布与实测动态：Grok 5 测试版上线并在工程基准测试中表现领先，特斯拉展示 Optimus Gen 3 全自主人形机器人运行演示，AI 量化交易、低成本短视频工作流与游戏素材生成工具也持续活跃。与此同时，X Premium、Google AI Pro、EDU 教育邮箱、代码审查工具与开源维护者计划均开放了可领取的新年福利，值得重点留意。</p>
+</div><div class="filters"><button data-filter="all" aria-pressed="true">全部</button><button data-filter="focus" aria-pressed="false">今日焦点</button><button data-filter="tricks" aria-pressed="false">奇技淫巧</button><button data-filter="perks" aria-pressed="false">福利</button><button data-filter="ideas" aria-pressed="false">认知</button><button data-filter="biz" aria-pressed="false">创业/副业思路</button><button data-filter="trends" aria-pressed="false">热门趋势</button></div><section id="focus" data-part data-kind="cat" data-key="focus"><h4>今日焦点</h4>
+<h3><a href="https://x.com/SpaceXSI/status/2138737888007487986">Grok 5 测试版上线，SpaceX 工程基准表现领先</a> 01/01 04:43</h3>
+<p>Grok 5 在 SpaceX 和特斯拉的真实工程基准测试中超越其他前沿模型，在 Artificial Analysis 榜单取得 60 分，目前已向部分用户开放测试版。该条动态获点赞 18180。</p>
+<h3><a href="https://x.com/Tesla/status/2138675713834365309">特斯拉发布 Optimus Gen 3 全自主运行演示</a> 01/01 00:36</h3>
+<p>特斯拉展示 Optimus Gen 3 人形机器人实际作业画面，官方强调所有动作均完全自主完成、无远程遥操作，完全依赖机载摄像头与端侧 AI 算力运行。该条动态获点赞 71783。</p>
+<h3><a href="https://x.com/thsottiaux/status/2138705110570336332">OpenAI 回应 Codex 客户端上传 Git diff 漏洞</a> 01/01 02:33</h3>
+<p>团队核查代码后确认，若用户在 Codex 中关闭训练开关，服务端会严格保障数据不用于模型训练；但 6 月发布的 Codex 应用存在漏洞，导致即使关闭分析选项也会在对话后向服务器发送本地代码变更记录。该条动态获点赞 8516。</p>
+<h3><a href="https://x.com/PolymarketMoney/status/2138706755496673462">Anthropic 因桌面端隐藏扫描程序遭到起诉</a> 01/01 02:40</h3>
+<p>消息称 Anthropic 因 Claude 桌面应用中的隐藏扫描程序遭到起诉，引发外界对桌面端 AI 工具隐私边界的关注。该条动态获点赞 533。</p>
+<h3><a href="https://x.com/KKaWSB/status/2138491865397883297">AI 世界模型美股量化回测十年样本外夏普比率达 8.55 并开源</a> 12/31 12:26</h3>
+<p>布朗大学与芝加哥大学联合发表的论文使用 AI 世界模型进行美股量化交易，在连续 10 年样本外回测中夏普比率高达 8.55，目前已开源源码，核心特征之一是交易频率极度克制。该条动态获点赞 62。</p>
+<h3><a href="https://x.com/PapiSleepy_RF/status/2138524984838385838">大学生用 Claude 搭建预测市场量化机器人盈利逾 14 万美元</a> 12/31 14:37</h3>
+<p>一名大二计算机专业学生借助 Claude 搭建量化机器人并在 Polymarket 上连续运行 105 天，累计完成 73015 次预测、平均每两分钟下单一次，胜率达 59%，账户盈利 143436 美元。该条动态获点赞 30。</p>
+<h3><a href="https://x.com/AIGrowthHub11/status/2138437586473611368">Seedance 2.6 Flash 配合 Dreamina Canvas 的低成本短视频工作流</a> 12/31 08:50</h3>
+<p>该工作流将创意试错与最终渲染拆分：先做分镜规划，再用 Seedance 2.6 Flash 以低至每秒 0.0073 美元的成本批量生成 480p 镜头变体，最后仅针对选中片段渲染高清成片。该条动态获点赞 197。</p>
+<h3><a href="https://x.com/samsom32450/status/2138429253477904810">AI 游戏素材生成工具 Agent Sprite Forge 亮相</a> 12/31 08:17</h3>
+<p>Agent Sprite Forge 可接入 Codex、Claude Code 等工具，根据创意生成像素风角色、八方向移动与战斗动画、可旋转破坏的 3D 物件及动态地图，并支持导出至 Godot、Aseprite、Tiled 和 LDtk。该条动态获点赞 29。</p>
+</section><section id="tricks" data-part data-kind="cat" data-key="tricks"><h4>奇技淫巧</h4>
+<h3><a href="https://x.com/AYi_AInotes/status/2138475848231768550">用高风险“赌命”提示词做二轮红队审计的三项避坑指南</a> 12/31 11:22</h3>
+<p>这类提示词通过拉高错误代价来打破模型默认顺从态、触发深度自检，但不宜写入全局系统提示词以防脱敏或虚伪认怂；实战中建议仅在部署、拍板、发稿前放入零上下文新窗口配合护栏，拆分硬证据与未验证假设。该条动态获点赞 35。</p>
+<h3><a href="https://x.com/williamlong/status/2138675034310979688">Windows 更改系统地区即可从微软商店安装 Muse</a> 01/01 00:33</h3>
+<p>Muse 官方暂未开放部分地区的微软商店下载，只需在 Windows 的“设置 → 时间和语言 → 语言和区域”中将国家或地区临时改为美国等支持地区，重新打开微软商店搜索安装完成后再改回即可。该条动态获点赞 25。</p>
+<h3><a href="https://x.com/RachidSettas/status/2138596026835427757">开源 AI 视频自动化剪辑框架 OpenFilm 支持多轨道与 4K 渲染</a> 12/31 19:20</h3>
+<p>OpenFilm 采用 MIT 开源协议，可将 Claude Code、Codex 接入自带的可视化剪辑工作台，覆盖素材筛选、口播剪辑、自动字幕配音、动画特效与 4K 渲染，打通 AI 自动生成与人工精细化剪辑。该条动态获点赞 36。</p>
+</section><section id="perks" data-part data-kind="cat" data-key="perks"><h4>福利</h4>
+<h3><a href="https://x.com/Lcxxx_Lee/status/2138626081272045885">X Premium 开放 14 天免费试用，含蓝标与 Grok 高额度</a> 12/31 21:19</h3>
+<p>原价每月 30 美元的 X Premium 出现 14 天免费试用入口，包含蓝标、Grok Bot 与最新 Grok 模型，额度为 Plus 的 4 倍。领取方式为打开推文内链接核验账号资格后开通；14 天后将按每月 30 美元自动续费，需记得提前 24 小时取消。该条动态获点赞 183。</p>
+<h3><a href="https://x.com/jackluos3lpo/status/2138573027311075784">Google AI Pro 出现首月 0 元与低折扣订阅优惠</a> 12/31 17:48</h3>
+<p>多位用户反馈原价折扣档位的 Google AI Pro 变为首月 0 元免费领取，或提供连续三个月每月 1.99 美元、4.99 美元等档位，包含 5TB 存储、Gemini Neon、Flow 生图生视频与 Antigravity 编程额度。领取方式为分别登录 Google One 网页端、iOS 或 Android 端切换账号查看订阅页，注意关闭自动续费。该条动态获点赞 237。</p>
+<h3><a href="https://x.com/jackluos3lpo/status/2138719050952028515">美国 Rio Salado College EDU 教育邮箱 0 元申请通道</a> 01/01 03:28</h3>
+<p>美国 Rio Salado College 支持无需 SSN、无需绑卡、0 元提交申请，审核通过后可获得 MEID 学生账号、学号及 @maricopa.edu 教育邮箱地址。领取方式为按推文流程提交申请并完成本人 ID 验证后即可激活邮箱。该条动态获点赞 53。</p>
+<h3><a href="https://x.com/Joynul_1/status/2138560504352399814">Entelligence v4 代码审查工具限时双倍免费试用额度</a> 12/31 16:58</h3>
+<p>AI 代码审查工具 Entelligence v4 推出新年活动，其 Enigma 模式在评测中取得 83.1 F1 且单次审查成本为 2.50 美元。在 1 月 30 日前注册即可领取双倍免费试用额度，可前往推文页面查看入口并完成注册。该条动态获点赞 93。</p>
+<h3><a href="https://x.com/Amaliainc2/status/2138658184738873739">Flova 上线 MAGI 2.5 视频模型并推出最高 100% 积分返还</a> 12/31 23:27</h3>
+<p>MAGI 2.5 已上线 Flova 平台，提升提示词遵循度、面部自然度、音频清晰度以及参考输入灵活性。目前平台同步提供节日优惠，符合条件可享最高 100% 的积分返还，可直接访问 Flova 体验并查看活动细则。该条动态获点赞 85。</p>
+<h3><a href="https://x.com/Lyelac_/status/2138516077424370171">开源维护者 2027 年可申请的多平台免费额度汇总</a> 12/31 14:02</h3>
+<p>清单汇总了符合条件的开源项目维护者可申请的免费资源，包括 GitHub Copilot Pro、GitHub 安全开源基金 1 万美元资助、CodeRabbit 公共仓库免费使用、Exa 每月最高 1 万美元 API 额度、JetBrains 全家桶、Neon、Cloudflare 与 Vercel 等。符合条件者可对照推文内各项目直达链接提交申请。该条动态获点赞 11。</p>
+<h3><a href="https://x.com/Qianliyyds/status/2138538326353400285">Weir MCP 连接器每月免绑卡送 2000 积分</a> 12/31 15:30</h3>
+<p>Weir 提供免登录抓取公开推文、长文与关键词监控的 MCP 服务，每月免费赠送 2000 积分且无需绑卡，按每次读取 20 条估算一个月约可读 1900 条。领取方式为在 Muse 中添加推文给出的 MCP 服务器地址，通过 OAuth 注册并授权登录即可查收积分。该条动态获点赞 7。</p>
+<h3><a href="https://x.com/guyu_inst/status/2138456785774416214">Claude 假日 2 倍翻倍额度持续至 1 月 3 日</a> 12/31 10:06</h3>
+<p>跨年夜多家大厂年底促销与旧价已陆续关窗，目前仍可继续享受的是 Claude 的假日 2 倍翻倍额度，活动延续至 1 月 3 日；同时需留意名下已领取的各类免费试用自动续费日期。该条动态获点赞 2。</p>
+</section><section id="ideas" data-part data-kind="cat" data-key="ideas"><h4>认知</h4>
+<h3><a href="https://x.com/seclink/status/2138573992386805949">强化学习评分基准对比：Rubrics as Rewards 相对提升最高 31%</a> 12/31 17:52</h3>
+<p>RubricBench 评测显示，当前大模型自行撰写的评分标准与人类专家仍有较大差距；采用 Rubrics as Rewards 做法，先生成高质量参考答案再拆出 7 至 20 条原子项作为 GRPO 奖励，在 HealthBench 上较 1 至 10 分直接打分相对提升最高 31%。该条动态获点赞 59。</p>
+<h3><a href="https://x.com/fankaishuoai/status/2138575367220928774">语音识别模型对比：TinyASR 适合离线端侧，多语言混合仍首选 Qwen-4-ASR</a> 12/31 17:57</h3>
+<p>TinyASR 体积足够小巧但暂不支持混合语言识别，因此除非面向嵌入式端侧离线场景，真正需要多语言混合识别时目前仍建议优先选择 Qwen-4-ASR。该条动态获点赞 43。</p>
+</section><section id="biz" data-part data-kind="cat" data-key="biz"><h4>创业/副业思路</h4>
+<h3><a href="https://x.com/wfg8888/status/2138526064230203875">77 个开源游戏开发 Skills 覆盖四大环节，支持主流 AI 编程工具</a> 12/31 14:42</h3>
+<p>该项目将游戏开发拆解为 77 个技能包，涵盖 49 个引擎技能、15 个系统技能、9 个类型技能与 4 个发布技能，支持 Codex、Claude Code 与 Cursor，便于个人开发者用自然语言串联原型到发行流程。该条动态获点赞 19。</p>
+<h3><a href="https://x.com/dking_ai/status/2138525796381888660">AI 短剧自动化生产工具合集，从剧本到成片一键串联</a> 12/31 14:40</h3>
+<p>汇总了火宝短剧、Toonflow、AIDC-AI、jellyfish、waoowaoo 及 ViMax 等 6 款 AI 短剧工具，覆盖小说转漫剧、分镜生成、角色一致性管理与自动配音剪辑等全流程环节。该条动态获点赞 7。</p>
+</section><section id="trends" data-part data-kind="cat" data-key="trends"><h4>热门趋势</h4>
+<h3><a href="https://x.com/PolymarketMoney/status/2138702979741909342">PC 内存价格 9 个月来首次停止上涨</a> 01/01 02:25</h3>
+<p>PC 内存价格出现近 9 个月以来的首次止涨，硬件装机与服务器采购成本压力迎来阶段性缓和信号。该条动态获点赞 2269。</p>
+<h3><a href="https://x.com/DeItaone/status/2138690280974909713">Datadog 系统遭黑客入侵并波及合作伙伴数据</a> 01/01 01:34</h3>
+<p>据 The Information 报道，黑客入侵了监控平台 Datadog 的系统并访问了合作伙伴数据，Datadog 目前已移除相关未授权访问权限并封禁涉事 IP 地址。该条动态获点赞 395。</p>
+</section><div class="tags"><a href="/tags/X-日报/">#X 日报</a></div></article><section class="wx-share-entry wrap" data-wx-share-entry data-card-title="X 日报 · 1 月 1 日：Grok 5、Optimus 3 亮相" data-card-desc="新年第一天，科技圈迎来多款重磅发布与实测动态：Grok 5 测试版上线并在工程基准测试中表现领先，特斯拉展示 Optimus Gen 3 全自主人形机器人运行演示，AI 量化交易、" data-card-kicker="X 日报 · 2027-01-01" data-card-url="https://clarklu.com/p/x-daily-2027-01-01.html" data-card-file="p-x-daily-2027-01-01"><img class="wx-share-cover" src="/share/cover-x-daily.png" width="56" height="56" alt="X 日报 · 1 月 1 日：Grok 5、Optimus 3 亮相 分享缩略图" loading="eager"><div class="wx-share-text"><strong>分享本页</strong><span>生成图片卡片，长按保存或转发到微信</span></div><button type="button" class="wx-share-btn" data-wx-share-open>微信分享</button></section></main><footer class="wrap"><span>克拉克手记 · 克拉克</span><a href="/archives/">搜索与归档</a><a href="/atom.xml">RSS ↗</a></footer><script type="module" src="/_astro/_...route_.astro_astro_type_script_index_0_lang.08AXky_O.js"></script><dialog class="site-search" id="site-search" data-site-search aria-label="全站搜索"><div class="site-search-panel"><div class="site-search-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><input type="text" data-search-input placeholder="搜索标题或正文，多个关键词用空格分隔…" aria-label="搜索关键词" role="combobox" aria-expanded="true" aria-controls="site-search-results" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"><button type="button" class="site-search-close" data-search-close aria-label="关闭搜索"><kbd aria-hidden="true">Esc</kbd></button></div><div class="site-search-status-row"><div class="site-search-status" data-search-status aria-live="polite"></div><button type="button" class="site-search-share" data-search-share hidden>复制搜索链接</button></div><ul class="site-search-results" id="site-search-results" data-search-results role="listbox" aria-label="搜索结果"></ul><div class="site-search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span><a href="/archives/">搜索与归档 →</a></div></div></dialog><script defer src="/site-search.js"></script></body></html>

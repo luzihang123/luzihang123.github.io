@@ -1,0 +1,367 @@
+{
+  "slug": "v2ex-daily-2027-01-01",
+  "duration": 237.72,
+  "generatedDuration": 237.72,
+  "cues": [
+    {
+      "start": 0.1,
+      "end": 5.237,
+      "text": "大家好，这里是 2027 年 1 月 1 日 的 V2EX 日报。"
+    },
+    {
+      "start": 5.187,
+      "end": 13.362,
+      "text": "新年第一天，社区既在回顾过去、许下新年目标，也带来了不少硬核开源作品与 AI 工程讨论。"
+    },
+    {
+      "start": 13.362,
+      "end": 15.425,
+      "text": "我们先看热门板块。"
+    },
+    {
+      "start": 15.425,
+      "end": 21.675,
+      "text": "什么值得看（smzdk）更新：150+ 外媒早晚报与跨天事件时间线。"
+    },
+    {
+      "start": 21.675,
+      "end": 35.3,
+      "text": "这项资讯聚合工具在加入自定义 RSS 和 OPML 后，新增早晚各一次的每日早晚报与跨天事件时间线，目前不用登录就能直接查看，收获了 154 条回复。"
+    },
+    {
+      "start": 35.3,
+      "end": 39.15,
+      "text": "年底换键盘讨论：大家都用什么机械键盘。"
+    },
+    {
+      "start": 39.15,
+      "end": 48.85,
+      "text": "有 124 条回复围绕机械键盘换新展开，大家交流了各自的常用轴体与型号，想换办公装备的朋友可以参考。"
+    },
+    {
+      "start": 48.85,
+      "end": 53.737,
+      "text": "跨年展望：2026 最后一天，给 2027 的自己定个目标。"
+    },
+    {
+      "start": 53.737,
+      "end": 59.65,
+      "text": "89 条回复里写满了大家新一年的规划和祝福，气氛相当温暖。"
+    },
+    {
+      "start": 59.65,
+      "end": 61.9,
+      "text": "接下来进入 AI 板块。"
+    },
+    {
+      "start": 61.9,
+      "end": 64.425,
+      "text": "收 Claude 解封号跑蒸馏？"
+    },
+    {
+      "start": 64.425,
+      "end": 67.375,
+      "text": "相关话题引发 120 条热议。"
+    },
+    {
+      "start": 67.375,
+      "end": 78.487,
+      "text": "原帖提到有人收购解封号用于模型蒸馏，并提到了即将在 1 月 4 日结束的额度翻倍活动，引发了社区对风控和灰色产业链的讨论。"
+    },
+    {
+      "start": 78.487,
+      "end": 83.25,
+      "text": "长程 Agent 性能设计：a13n 排查的 6 个运行时瓶颈。"
+    },
+    {
+      "start": 83.25,
+      "end": 96.775,
+      "text": "开源项目 Agent Foundation 的维护者分享了实测调优经验，指出在 2.5 万轮长对话里，即便做了正文分页，读取延迟依然达到了 3.8 秒，并拆解了相应的改造思路。"
+    },
+    {
+      "start": 96.775,
+      "end": 101.862,
+      "text": "ChatGPT 与 Claude 非预期数据收集引发 Hacker News 热议。"
+    },
+    {
+      "start": 101.862,
+      "end": 112.275,
+      "text": "社区关注到相关 Coding Agent 在关闭训练与分析开关后仍上传本地代码的讨论，提醒大家注意桌面端工具的隐私边界。"
+    },
+    {
+      "start": 112.275,
+      "end": 116.462,
+      "text": "ModelGate：自建零依赖 OpenAI 兼容模型网关。"
+    },
+    {
+      "start": 116.462,
+      "end": 125.187,
+      "text": "这个 MIT 开源网关可以统一多家大模型的接口地址与密钥管理，支持桌面常驻和服务器部署。"
+    },
+    {
+      "start": 125.187,
+      "end": 130.312,
+      "text": "KiwiDoc：基于 Tauri 2 与 Rust 的本地离线 PDF 工具箱。"
+    },
+    {
+      "start": 130.312,
+      "end": 142.375,
+      "text": "它提供 24 项完全本地离线运行的 PDF 处理功能，适合处理合同、发票等敏感文件，还集成了本地 ONNX AI 与内置 MCP。"
+    },
+    {
+      "start": 142.375,
+      "end": 147.4,
+      "text": "用 AI 搭建「量化自我」系统：个人数据全自动整理思考。"
+    },
+    {
+      "start": 147.4,
+      "end": 157.375,
+      "text": "帖文分享了借助 AI 对个人多维度生活数据进行自动化采集和整理的思路，尝试用客观数据辅助回顾日常状态。"
+    },
+    {
+      "start": 157.375,
+      "end": 161.075,
+      "text": "最后来看看奇技淫巧板块的几个实用作品。"
+    },
+    {
+      "start": 161.075,
+      "end": 165.55,
+      "text": "voice-type：Linux Wayland 本地中英混输语音输入工具。"
+    },
+    {
+      "start": 165.55,
+      "end": 174.412,
+      "text": "它面向不可变 Linux 系统环境，通过向输入框粘贴识别文本的方式，提供了一种轻量的本地语音输入方案。"
+    },
+    {
+      "start": 174.412,
+      "end": 179.875,
+      "text": "给鼠须管加上原生 Liquid Glass 候选窗，可直接覆盖官方版。"
+    },
+    {
+      "start": 179.875,
+      "end": 188.25,
+      "text": "作者通过修改官方 1.1.2 版本源码，解决了纯改配置难以兼顾透明效果与文字清晰度的问题。"
+    },
+    {
+      "start": 188.25,
+      "end": 194.237,
+      "text": "2027 年 1 月开发者工具换代指南：从年度软件到退役清单。"
+    },
+    {
+      "start": 194.237,
+      "end": 204.1,
+      "text": "这份清单整理了 AI 编程、多智能体、模型路由、数据库和终端等方向的新老工具，方便开发者做新年选型参考。"
+    },
+    {
+      "start": 204.1,
+      "end": 209.337,
+      "text": "AOSStudio：Android Studio 及其 SDK 的开源构建版本。"
+    },
+    {
+      "start": 209.337,
+      "end": 217.45,
+      "text": "它移除了原版中的闭源组件，无需 EULA 即可使用，并补上了 Linux 和 Windows 的 arm64 支持。"
+    },
+    {
+      "start": 217.45,
+      "end": 222.412,
+      "text": "Tellawynn：基于 Three.js/WebGL 的自研 Web 3D 雪山世界。"
+    },
+    {
+      "start": 222.412,
+      "end": 231.337,
+      "text": "这个网页 3D 项目实现了真实山川高程、体积云海和实时昼夜天气，还开放了雪峰放天灯的跨年互动。"
+    },
+    {
+      "start": 231.337,
+      "end": 237.662,
+      "text": "以上就是今天 V2EX 日报的全部内容，祝大家新年快乐，我们明天见。"
+    }
+  ],
+  "topics": [
+    {
+      "fromCue": 3,
+      "toCue": 4,
+      "start": 15.425,
+      "end": 35.3,
+      "items": [
+        {
+          "id": "65eecd6663a2534be7a3",
+          "title": "什么值得看（smzdk）更新：150+ 外媒早晚报与跨天事件时间线",
+          "url": "https://www.v2ex.com/t/1268921"
+        }
+      ]
+    },
+    {
+      "fromCue": 5,
+      "toCue": 6,
+      "start": 35.3,
+      "end": 48.85,
+      "items": [
+        {
+          "id": "1fb6f32b92d6161ff9f2",
+          "title": "年底换键盘讨论：大家都用什么机械键盘",
+          "url": "https://www.v2ex.com/t/1268935"
+        }
+      ]
+    },
+    {
+      "fromCue": 7,
+      "toCue": 8,
+      "start": 48.85,
+      "end": 59.65,
+      "items": [
+        {
+          "id": "25e33cca8c6af818ebac",
+          "title": "跨年展望：2026 最后一天，给 2027 的自己定个目标",
+          "url": "https://www.v2ex.com/t/1268957"
+        }
+      ]
+    },
+    {
+      "fromCue": 10,
+      "toCue": 12,
+      "start": 61.9,
+      "end": 78.487,
+      "items": [
+        {
+          "id": "48e49358df79ad8d8322",
+          "title": "收 Claude 解封号跑蒸馏？相关话题引发 120 条热议",
+          "url": "https://www.v2ex.com/t/1268945"
+        }
+      ]
+    },
+    {
+      "fromCue": 13,
+      "toCue": 14,
+      "start": 78.487,
+      "end": 96.775,
+      "items": [
+        {
+          "id": "ea3d5ff883ea48e9ee9a",
+          "title": "长程 Agent 性能设计：a13n 排查的 6 个运行时瓶颈",
+          "url": "https://www.v2ex.com/t/1269171"
+        }
+      ]
+    },
+    {
+      "fromCue": 15,
+      "toCue": 16,
+      "start": 96.775,
+      "end": 112.275,
+      "items": [
+        {
+          "id": "73ac7ffd164ff108b384",
+          "title": "ChatGPT 与 Claude 非预期数据收集引发 Hacker News 热议",
+          "url": "https://www.v2ex.com/t/1269183"
+        }
+      ]
+    },
+    {
+      "fromCue": 17,
+      "toCue": 18,
+      "start": 112.275,
+      "end": 125.187,
+      "items": [
+        {
+          "id": "3722660734d7d33fc859",
+          "title": "ModelGate：自建零依赖 OpenAI 兼容模型网关",
+          "url": "https://www.v2ex.com/t/1269156"
+        }
+      ]
+    },
+    {
+      "fromCue": 19,
+      "toCue": 20,
+      "start": 125.187,
+      "end": 142.375,
+      "items": [
+        {
+          "id": "1e18a1b146736ebb3641",
+          "title": "KiwiDoc：基于 Tauri 2 与 Rust 的本地离线 PDF 工具箱",
+          "url": "https://www.v2ex.com/t/1269186"
+        }
+      ]
+    },
+    {
+      "fromCue": 21,
+      "toCue": 22,
+      "start": 142.375,
+      "end": 157.375,
+      "items": [
+        {
+          "id": "f20b79decc058b5aa9af",
+          "title": "用 AI 搭建「量化自我」系统：个人数据全自动整理思考",
+          "url": "https://www.v2ex.com/t/1269082"
+        }
+      ]
+    },
+    {
+      "fromCue": 24,
+      "toCue": 25,
+      "start": 161.075,
+      "end": 174.412,
+      "items": [
+        {
+          "id": "04bfac061f50a15214d2",
+          "title": "voice-type：Linux Wayland 本地中英混输语音输入工具",
+          "url": "https://www.v2ex.com/t/1269172"
+        }
+      ]
+    },
+    {
+      "fromCue": 26,
+      "toCue": 27,
+      "start": 174.412,
+      "end": 188.25,
+      "items": [
+        {
+          "id": "4a2893ac1dca5e355bd7",
+          "title": "给鼠须管加上原生 Liquid Glass 候选窗，可直接覆盖官方版",
+          "url": "https://www.v2ex.com/t/1269187"
+        }
+      ]
+    },
+    {
+      "fromCue": 28,
+      "toCue": 29,
+      "start": 188.25,
+      "end": 204.1,
+      "items": [
+        {
+          "id": "f6795717d5ce85ad027f",
+          "title": "2027 年 1 月开发者工具换代指南：从年度软件到退役清单",
+          "url": "https://www.v2ex.com/t/1269184"
+        }
+      ]
+    },
+    {
+      "fromCue": 30,
+      "toCue": 31,
+      "start": 204.1,
+      "end": 217.45,
+      "items": [
+        {
+          "id": "43238024e98800ca6f1d",
+          "title": "AOSStudio：Android Studio 及其 SDK 的开源构建版本",
+          "url": "https://www.v2ex.com/t/1269189"
+        }
+      ]
+    },
+    {
+      "fromCue": 32,
+      "toCue": 33,
+      "start": 217.45,
+      "end": 231.337,
+      "items": [
+        {
+          "id": "ec6cde37fce56b6a4820",
+          "title": "Tellawynn：基于 Three.js/WebGL 的自研 Web 3D 雪山世界",
+          "url": "https://www.v2ex.com/t/1269168"
+        }
+      ]
+    }
+  ],
+  "topicSchemaVersion": 1
+}

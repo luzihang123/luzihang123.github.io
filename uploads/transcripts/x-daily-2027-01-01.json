@@ -1,0 +1,635 @@
+{
+  "slug": "x-daily-2027-01-01",
+  "duration": 382.944,
+  "generatedDuration": 382.944,
+  "cues": [
+    {
+      "start": 0.1,
+      "end": 4.225,
+      "text": "大家好，这里是 2027 年 1 月 1 日 的 X 日报。"
+    },
+    {
+      "start": 4.175,
+      "end": 12.562,
+      "text": "新年第一天，科技圈迎来多款重要发布和实测进展，同时也汇总了一批可以直接领取的新年福利。"
+    },
+    {
+      "start": 12.562,
+      "end": 14.725,
+      "text": "我们先来看今日焦点。"
+    },
+    {
+      "start": 14.725,
+      "end": 19.325,
+      "text": "Grok 5 测试版上线，SpaceX 工程基准表现领先。"
+    },
+    {
+      "start": 19.325,
+      "end": 31.85,
+      "text": "Grok 5 在 SpaceX 和特斯拉的真实工程基准测试中超越其他前沿模型，在 Artificial Analysis 榜单拿到 60 分，目前已向部分用户开放测试版。"
+    },
+    {
+      "start": 31.85,
+      "end": 35.887,
+      "text": "特斯拉发布 Optimus Gen 3 全自主运行演示。"
+    },
+    {
+      "start": 35.887,
+      "end": 45.625,
+      "text": "官方表示画面中的动作均完全自主完成，没有远程遥操作，完全依靠机载摄像头和端侧 AI 算力运行。"
+    },
+    {
+      "start": 45.625,
+      "end": 49.825,
+      "text": "OpenAI 回应 Codex 客户端上传 Git diff 漏洞。"
+    },
+    {
+      "start": 49.825,
+      "end": 64.725,
+      "text": "团队核查后确认，只要关闭训练开关，服务端会严格保证数据不用于模型训练，但 6 月发布的 Codex 应用存在漏洞，即使关闭分析选项也会在对话后发送本地代码变更记录。"
+    },
+    {
+      "start": 64.725,
+      "end": 68.9,
+      "text": "Anthropic 因桌面端隐藏扫描程序遭到起诉。"
+    },
+    {
+      "start": 68.9,
+      "end": 74.325,
+      "text": "消息引发了外界对桌面端 AI 工具隐私边界的广泛讨论。"
+    },
+    {
+      "start": 74.325,
+      "end": 80.2,
+      "text": "AI 世界模型美股量化回测十年样本外夏普比率达 8.55 并开源。"
+    },
+    {
+      "start": 80.2,
+      "end": 89.45,
+      "text": "这项由布朗大学与芝加哥大学联合发表的研究，核心特征之一是交易频率极度克制，目前源码已经开源。"
+    },
+    {
+      "start": 89.45,
+      "end": 94.712,
+      "text": "大学生用 Claude 搭建预测市场量化机器人盈利逾 14 万美元。"
+    },
+    {
+      "start": 94.712,
+      "end": 106.475,
+      "text": "一名大二学生让机器人在 Polymarket 上连续运行 105 天，完成超过 7.3 万次预测，胜率 59%，盈利 143436 美元。"
+    },
+    {
+      "start": 106.475,
+      "end": 111.962,
+      "text": "Seedance 2.6 Flash 配合 Dreamina Canvas 的低成本短视频工作流。"
+    },
+    {
+      "start": 111.962,
+      "end": 125.237,
+      "text": "这套流程把创意试错和高清渲染拆开，先规划分镜，再用每秒 0.0073 美元的 480p 画面批量测试，最后只对选中镜头输出高清成片。"
+    },
+    {
+      "start": 125.237,
+      "end": 129.462,
+      "text": "AI 游戏素材生成工具 Agent Sprite Forge 亮相。"
+    },
+    {
+      "start": 129.462,
+      "end": 142.4,
+      "text": "它可以配合主流编程工具生成像素风角色、八方向动画、可破坏的 3D 物件和动态地图，并支持导出到 Godot、Aseprite 等常用引擎与编辑器。"
+    },
+    {
+      "start": 142.4,
+      "end": 144.837,
+      "text": "接下来是奇技淫巧部分。"
+    },
+    {
+      "start": 144.837,
+      "end": 150.125,
+      "text": "用高风险“赌命”提示词做二轮红队审计的三项避坑指南。"
+    },
+    {
+      "start": 150.125,
+      "end": 162.562,
+      "text": "这类提示词能打破模型默认顺从态，但不建议写进全局系统提示词，最好只在高风险节点放进零上下文新窗口里，拆分硬证据与未验证假设。"
+    },
+    {
+      "start": 162.562,
+      "end": 167.15,
+      "text": "Windows 更改系统地区即可从微软商店安装 Muse。"
+    },
+    {
+      "start": 167.15,
+      "end": 175.487,
+      "text": "把系统设置中的国家或地区临时改为美国等支持区域，重新打开商店搜索安装后再改回即可。"
+    },
+    {
+      "start": 175.487,
+      "end": 181.55,
+      "text": "开源 AI 视频自动化剪辑框架 OpenFilm 支持多轨道与 4K 渲染。"
+    },
+    {
+      "start": 181.55,
+      "end": 189.462,
+      "text": "它采用 MIT 协议，能把编程助手接入可视化剪辑工作台，打通自动化出片和人工精修。"
+    },
+    {
+      "start": 189.462,
+      "end": 193.075,
+      "text": "再来看看今天值得关注的可领取福利。"
+    },
+    {
+      "start": 193.075,
+      "end": 198.45,
+      "text": "X Premium 开放 14 天免费试用，含蓝标与 Grok 高额度。"
+    },
+    {
+      "start": 198.45,
+      "end": 205.65,
+      "text": "额度是 Plus 的 4 倍，注意查看账号资格并在到期前 24 小时取消自动续费。"
+    },
+    {
+      "start": 205.65,
+      "end": 209.962,
+      "text": "Google AI Pro 出现首月 0 元与低折扣订阅优惠。"
+    },
+    {
+      "start": 209.962,
+      "end": 221.875,
+      "text": "多位用户反馈订阅页出现了首月免费或连续三个月低至 1.99 美元的档位，包含 5TB 存储与多项 AI 权益，建议三端切换账号查看。"
+    },
+    {
+      "start": 221.875,
+      "end": 226.575,
+      "text": "美国 Rio Salado College EDU 教育邮箱 0 元申请通道。"
+    },
+    {
+      "start": 226.575,
+      "end": 233.0,
+      "text": "无需 SSN 和绑卡，提交申请并完成本人 ID 验证后即可激活使用。"
+    },
+    {
+      "start": 233.0,
+      "end": 237.837,
+      "text": "Entelligence v4 代码审查工具限时双倍免费试用额度。"
+    },
+    {
+      "start": 237.837,
+      "end": 244.412,
+      "text": "在 1 月 30 日前注册即可领取双倍试用额度，它的 Enigma 模式成本明显更低。"
+    },
+    {
+      "start": 244.412,
+      "end": 250.275,
+      "text": "Flova 上线 MAGI 2.5 视频模型并推出最高 100% 积分返还。"
+    },
+    {
+      "start": 250.275,
+      "end": 257.537,
+      "text": "新版本提升了提示词遵循度、面部自然度和音频清晰度，目前带有节日返积分活动。"
+    },
+    {
+      "start": 257.537,
+      "end": 262.362,
+      "text": "开源维护者 2027 年可申请的多平台免费额度汇总。"
+    },
+    {
+      "start": 262.362,
+      "end": 274.337,
+      "text": "包括 GitHub Copilot Pro、CodeRabbit、Exa 每月最高 1 万美元 API 额度、JetBrains 全家桶等多项支持，有真实用户的项目可以抓紧申请。"
+    },
+    {
+      "start": 274.337,
+      "end": 278.362,
+      "text": "Weir MCP 连接器每月免绑卡送 2000 积分。"
+    },
+    {
+      "start": 278.362,
+      "end": 284.975,
+      "text": "接入 Muse 后可以读取公开推文、长文与关键词，每月约能读取 1900 条。"
+    },
+    {
+      "start": 285.124,
+      "end": 288.811,
+      "text": "Claude 假日 2 倍翻倍额度持续至 1 月 3 日。"
+    },
+    {
+      "start": 288.761,
+      "end": 295.174,
+      "text": "在多数年底优惠陆续关窗之际，这项翻倍额度还可以继续用到 1 月 3 日。"
+    },
+    {
+      "start": 295.174,
+      "end": 297.411,
+      "text": "继续看认知与方法论。"
+    },
+    {
+      "start": 297.411,
+      "end": 303.561,
+      "text": "强化学习评分基准对比：Rubrics as Rewards 相对提升最高 31%。"
+    },
+    {
+      "start": 303.561,
+      "end": 310.524,
+      "text": "先把参考答案拆成 7 到 20 条原子项作为奖励，比直接 1 到 10 分打分更稳妥。"
+    },
+    {
+      "start": 310.524,
+      "end": 318.299,
+      "text": "语音识别模型对比：TinyASR 适合离线端侧，多语言混合仍首选 Qwen-4-ASR。"
+    },
+    {
+      "start": 318.299,
+      "end": 323.461,
+      "text": "TinyASR 胜在小巧离线，但暂不支持混合语言识别。"
+    },
+    {
+      "start": 323.461,
+      "end": 327.236,
+      "text": "创业和副业思路方面有两条工具合集。"
+    },
+    {
+      "start": 327.236,
+      "end": 333.761,
+      "text": "77 个开源游戏开发 Skills 覆盖四大环节，支持主流 AI 编程工具。"
+    },
+    {
+      "start": 333.761,
+      "end": 341.299,
+      "text": "涵盖引擎、系统、类型和发布四大模块，方便个人开发者用自然语言推进项目。"
+    },
+    {
+      "start": 341.299,
+      "end": 346.661,
+      "text": "AI 短剧自动化生产工具合集，从剧本到成片一键串联。"
+    },
+    {
+      "start": 346.661,
+      "end": 355.449,
+      "text": "汇总了火宝短剧、Toonflow、AIDC-AI 等 6 款工具，覆盖小说转漫剧、角色一致性与自动剪辑。"
+    },
+    {
+      "start": 355.449,
+      "end": 357.924,
+      "text": "最后看两条热门趋势。"
+    },
+    {
+      "start": 357.924,
+      "end": 361.611,
+      "text": "PC 内存价格 9 个月来首次停止上涨。"
+    },
+    {
+      "start": 361.611,
+      "end": 366.211,
+      "text": "硬件装机和服务器采购成本压力出现了缓和信号。"
+    },
+    {
+      "start": 366.211,
+      "end": 370.599,
+      "text": "Datadog 系统遭黑客入侵并波及合作伙伴数据。"
+    },
+    {
+      "start": 370.599,
+      "end": 375.574,
+      "text": "目前官方已移除未授权访问并封禁了相关 IP 地址。"
+    },
+    {
+      "start": 375.574,
+      "end": 380.111,
+      "text": "以上就是今天 2027 年 1 月 1 日 X 日报的全部内容。"
+    },
+    {
+      "start": 380.111,
+      "end": 382.874,
+      "text": "祝大家新年快乐，我们明天见。"
+    }
+  ],
+  "topics": [
+    {
+      "fromCue": 3,
+      "toCue": 4,
+      "start": 14.725,
+      "end": 31.85,
+      "items": [
+        {
+          "id": "051cb56c1f4dc92c405c",
+          "title": "Grok 5 测试版上线，SpaceX 工程基准表现领先",
+          "url": "https://x.com/SpaceXSI/status/2138737888007487986"
+        }
+      ]
+    },
+    {
+      "fromCue": 5,
+      "toCue": 6,
+      "start": 31.85,
+      "end": 45.625,
+      "items": [
+        {
+          "id": "9ef9c6e0007c1280967c",
+          "title": "特斯拉发布 Optimus Gen 3 全自主运行演示",
+          "url": "https://x.com/Tesla/status/2138675713834365309"
+        }
+      ]
+    },
+    {
+      "fromCue": 7,
+      "toCue": 8,
+      "start": 45.625,
+      "end": 64.725,
+      "items": [
+        {
+          "id": "9e2cd97d899da7bca2b2",
+          "title": "OpenAI 回应 Codex 客户端上传 Git diff 漏洞",
+          "url": "https://x.com/thsottiaux/status/2138705110570336332"
+        }
+      ]
+    },
+    {
+      "fromCue": 9,
+      "toCue": 10,
+      "start": 64.725,
+      "end": 74.325,
+      "items": [
+        {
+          "id": "3c82e25b4c806e6f79b9",
+          "title": "Anthropic 因桌面端隐藏扫描程序遭到起诉",
+          "url": "https://x.com/PolymarketMoney/status/2138706755496673462"
+        }
+      ]
+    },
+    {
+      "fromCue": 11,
+      "toCue": 12,
+      "start": 74.325,
+      "end": 89.45,
+      "items": [
+        {
+          "id": "a83a4ec7122b2c8e5efb",
+          "title": "AI 世界模型美股量化回测十年样本外夏普比率达 8.55 并开源",
+          "url": "https://x.com/KKaWSB/status/2138491865397883297"
+        }
+      ]
+    },
+    {
+      "fromCue": 13,
+      "toCue": 14,
+      "start": 89.45,
+      "end": 106.475,
+      "items": [
+        {
+          "id": "722add6a96b132e40e0a",
+          "title": "大学生用 Claude 搭建预测市场量化机器人盈利逾 14 万美元",
+          "url": "https://x.com/PapiSleepy_RF/status/2138524984838385838"
+        }
+      ]
+    },
+    {
+      "fromCue": 15,
+      "toCue": 16,
+      "start": 106.475,
+      "end": 125.237,
+      "items": [
+        {
+          "id": "f622a2d10abb60dd1e01",
+          "title": "Seedance 2.6 Flash 配合 Dreamina Canvas 的低成本短视频工作流",
+          "url": "https://x.com/AIGrowthHub11/status/2138437586473611368"
+        }
+      ]
+    },
+    {
+      "fromCue": 17,
+      "toCue": 18,
+      "start": 125.237,
+      "end": 142.4,
+      "items": [
+        {
+          "id": "606f1f1ddb7d2ad73584",
+          "title": "AI 游戏素材生成工具 Agent Sprite Forge 亮相",
+          "url": "https://x.com/samsom32450/status/2138429253477904810"
+        }
+      ]
+    },
+    {
+      "fromCue": 20,
+      "toCue": 21,
+      "start": 144.837,
+      "end": 162.562,
+      "items": [
+        {
+          "id": "ee59ef488b43ac9d419e",
+          "title": "用高风险“赌命”提示词做二轮红队审计的三项避坑指南",
+          "url": "https://x.com/AYi_AInotes/status/2138475848231768550"
+        }
+      ]
+    },
+    {
+      "fromCue": 22,
+      "toCue": 23,
+      "start": 162.562,
+      "end": 175.487,
+      "items": [
+        {
+          "id": "dee82f5cca7309bd7abd",
+          "title": "Windows 更改系统地区即可从微软商店安装 Muse",
+          "url": "https://x.com/williamlong/status/2138675034310979688"
+        }
+      ]
+    },
+    {
+      "fromCue": 24,
+      "toCue": 25,
+      "start": 175.487,
+      "end": 189.462,
+      "items": [
+        {
+          "id": "4c6b3402ea747d8009dd",
+          "title": "开源 AI 视频自动化剪辑框架 OpenFilm 支持多轨道与 4K 渲染",
+          "url": "https://x.com/RachidSettas/status/2138596026835427757"
+        }
+      ]
+    },
+    {
+      "fromCue": 27,
+      "toCue": 28,
+      "start": 193.075,
+      "end": 205.65,
+      "items": [
+        {
+          "id": "37771b99eaee261d2414",
+          "title": "X Premium 开放 14 天免费试用，含蓝标与 Grok 高额度",
+          "url": "https://x.com/Lcxxx_Lee/status/2138626081272045885"
+        }
+      ]
+    },
+    {
+      "fromCue": 29,
+      "toCue": 30,
+      "start": 205.65,
+      "end": 221.875,
+      "items": [
+        {
+          "id": "f78be6152bbd8cc58aa8",
+          "title": "Google AI Pro 出现首月 0 元与低折扣订阅优惠",
+          "url": "https://x.com/jackluos3lpo/status/2138573027311075784"
+        }
+      ]
+    },
+    {
+      "fromCue": 31,
+      "toCue": 32,
+      "start": 221.875,
+      "end": 233.0,
+      "items": [
+        {
+          "id": "16f0d8c796a9fb0c0294",
+          "title": "美国 Rio Salado College EDU 教育邮箱 0 元申请通道",
+          "url": "https://x.com/jackluos3lpo/status/2138719050952028515"
+        }
+      ]
+    },
+    {
+      "fromCue": 33,
+      "toCue": 34,
+      "start": 233.0,
+      "end": 244.412,
+      "items": [
+        {
+          "id": "671c914df700a3575b1d",
+          "title": "Entelligence v4 代码审查工具限时双倍免费试用额度",
+          "url": "https://x.com/Joynul_1/status/2138560504352399814"
+        }
+      ]
+    },
+    {
+      "fromCue": 35,
+      "toCue": 36,
+      "start": 244.412,
+      "end": 257.537,
+      "items": [
+        {
+          "id": "ad03488d463af0a42dab",
+          "title": "Flova 上线 MAGI 2.5 视频模型并推出最高 100% 积分返还",
+          "url": "https://x.com/Amaliainc2/status/2138658184738873739"
+        }
+      ]
+    },
+    {
+      "fromCue": 37,
+      "toCue": 38,
+      "start": 257.537,
+      "end": 274.337,
+      "items": [
+        {
+          "id": "fbdaaf060a7c93caa649",
+          "title": "开源维护者 2027 年可申请的多平台免费额度汇总",
+          "url": "https://x.com/Lyelac_/status/2138516077424370171"
+        }
+      ]
+    },
+    {
+      "fromCue": 39,
+      "toCue": 40,
+      "start": 274.337,
+      "end": 284.975,
+      "items": [
+        {
+          "id": "d79f177f8c4c5ced11ab",
+          "title": "Weir MCP 连接器每月免绑卡送 2000 积分",
+          "url": "https://x.com/Qianliyyds/status/2138538326353400285"
+        }
+      ]
+    },
+    {
+      "fromCue": 41,
+      "toCue": 42,
+      "start": 285.124,
+      "end": 295.174,
+      "items": [
+        {
+          "id": "ba7d374d082ff4ac0986",
+          "title": "Claude 假日 2 倍翻倍额度持续至 1 月 3 日",
+          "url": "https://x.com/guyu_inst/status/2138456785774416214"
+        }
+      ]
+    },
+    {
+      "fromCue": 44,
+      "toCue": 45,
+      "start": 297.411,
+      "end": 310.524,
+      "items": [
+        {
+          "id": "5b80ce457cd8d6bb6809",
+          "title": "强化学习评分基准对比：Rubrics as Rewards 相对提升最高 31%",
+          "url": "https://x.com/seclink/status/2138573992386805949"
+        }
+      ]
+    },
+    {
+      "fromCue": 46,
+      "toCue": 47,
+      "start": 310.524,
+      "end": 323.461,
+      "items": [
+        {
+          "id": "89775d06f2f833de0bb5",
+          "title": "语音识别模型对比：TinyASR 适合离线端侧，多语言混合仍首选 Qwen-4-ASR",
+          "url": "https://x.com/fankaishuoai/status/2138575367220928774"
+        }
+      ]
+    },
+    {
+      "fromCue": 49,
+      "toCue": 50,
+      "start": 327.236,
+      "end": 341.299,
+      "items": [
+        {
+          "id": "78e0475586ed266486c1",
+          "title": "77 个开源游戏开发 Skills 覆盖四大环节，支持主流 AI 编程工具",
+          "url": "https://x.com/wfg8888/status/2138526064230203875"
+        }
+      ]
+    },
+    {
+      "fromCue": 51,
+      "toCue": 52,
+      "start": 341.299,
+      "end": 355.449,
+      "items": [
+        {
+          "id": "6c6b6a63ca17b1afd063",
+          "title": "AI 短剧自动化生产工具合集，从剧本到成片一键串联",
+          "url": "https://x.com/dking_ai/status/2138525796381888660"
+        }
+      ]
+    },
+    {
+      "fromCue": 54,
+      "toCue": 55,
+      "start": 357.924,
+      "end": 366.211,
+      "items": [
+        {
+          "id": "3037be7d87dd18bf63dc",
+          "title": "PC 内存价格 9 个月来首次停止上涨",
+          "url": "https://x.com/PolymarketMoney/status/2138702979741909342"
+        }
+      ]
+    },
+    {
+      "fromCue": 56,
+      "toCue": 57,
+      "start": 366.211,
+      "end": 375.574,
+      "items": [
+        {
+          "id": "5968c7ce6924871d1e22",
+          "title": "Datadog 系统遭黑客入侵并波及合作伙伴数据",
+          "url": "https://x.com/DeItaone/status/2138690280974909713"
+        }
+      ]
+    }
+  ],
+  "topicSchemaVersion": 1
+}
